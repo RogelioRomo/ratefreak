@@ -21,7 +21,7 @@ metadata/poster refresh beginning at five months and removal of expired provider
 content at six months while keeping independent user records. This lifecycle is
 implemented and [locally verified](tmdb-lifecycle-verification.md), including
 current-policy restore protection. The
-[November 26 handoff](provider-implementation-handoff.md) selects the same lifecycle
+[provider implementation record](provider-implementation-verification.md) documents the same lifecycle
 for IGDB and direct Open Library cover URLs; this checkout implements those
 choices. The interval is our policy, and research limits remain recorded in the
 [November 26 reviews](provider-agreement-evidence.md#current-disposition-2026-11-26). Short request-cache TTLs do not resolve
@@ -39,8 +39,9 @@ reassess the security and capacity evidence before enabling JIT.
 The reference package limits glibc malloc to one arena in application, database
 and maintenance services to exclude aligned secondary thread arenas
 (CVE-2019-1010025). Removing or overriding `glibc.malloc.arena_max=1` requires
-security reassessment. This may increase allocation contention; representative
-capacity qualification remains outstanding. It does not resolve the separate
+security reassessment. This may increase allocation contention; the qualified
+candidate passed [representative capacity acceptance](release-evidence/2026-11-27-successor-acceptance/README.md).
+Other configurations require their own capacity checks. It does not resolve the separate
 thread-stack guard/address-reuse findings. See the
 [current security closure](security-closure-2026-11-26.md).
 
@@ -286,6 +287,20 @@ Download every file from the verified project release and retain its
 `release-manifest.json`. Check provenance before running supplied code. The
 manifest binds filenames, sizes, SHA-256 hashes, platform and all five image IDs;
 checksums alone do not authenticate a publisher.
+
+For `0.1.0`, the dependency-source archive is delivered as two parts to fit
+GitHub's per-file size limit. In the download directory, verify the transport
+checksums and reassemble it before running the bundle verifier or loader:
+
+```bash
+sha256sum -c SHA256SUMS
+cat sources.tar.gz.part-001 sources.tar.gz.part-002 > sources.tar.gz
+```
+
+The reassembled archive must match `release-manifest.json`; the original manifest
+and qualified artifact bytes are unchanged. `transport-manifest.json` records
+both part hashes and the full archive identity. Retain both parts until successful
+reassembly and verification. See the release's `DOWNLOAD-INSTRUCTIONS.md`.
 
 With writers stopped and a coordinated backup retained, use the matching source
 installation bundle's operator tool:

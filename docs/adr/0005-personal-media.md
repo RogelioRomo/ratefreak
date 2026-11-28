@@ -16,5 +16,5 @@ SQL aggregates over current local ratings avoid counter drift. No persisted
 community/provider score mixing. PostgreSQL atomic pair upserts handle concurrent
 tracking/rating writes; unique review conflicts return 409.
 
-See docs/superpowers/specs/2026-10-29-personal-media-design.md and README for input
+See docs/specs/personal-media.md and README for input
 bounds, pagination, independent lifecycle, deletion, spoiler and security semantics.

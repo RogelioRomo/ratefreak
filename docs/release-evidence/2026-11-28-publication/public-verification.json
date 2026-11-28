@@ -1,0 +1,174 @@
+{
+  "verified_at": "2026-11-28T17:35:42.290319+00:00",
+  "url": "https://github.com/RogelioRomo/ratefreak/releases/tag/v0.1.0",
+  "release_id": 461732598,
+  "tag": "v0.1.0",
+  "published_at": "2026-11-28T17:33:46Z",
+  "draft": false,
+  "prerelease": false,
+  "latest_stable": true,
+  "anonymous_api_access": true,
+  "all_anonymous_downloads_verified": true,
+  "announcement_matches": true,
+  "asset_count": 26,
+  "downloaded_bytes": 4207850177,
+  "assets": [
+    {
+      "name": "DOWNLOAD-INSTRUCTIONS.md",
+      "bytes": 1460,
+      "sha256": "87b8f24bb37afde3a68aa044bc2a1d5b998e4196f88fd35f9a62560eaa4dc19e",
+      "anonymous_download_verified": true
+    },
+    {
+      "name": "RELEASE-NOTES.md",
+      "bytes": 4357,
+      "sha256": "ba9170e7cc0df1f06d61b2ce97664ad5313e4243806a421b3d410f4acea5af96",
+      "anonymous_download_verified": true
+    },
+    {
+      "name": "SHA256SUMS",
+      "bytes": 2145,
+      "sha256": "0f86056adfb1fd2431b80993e0364e4dd6b121f148f107fd27e27ee99ccee28b",
+      "anonymous_download_verified": true
+    },
+    {
+      "name": "acceptance.tar.gz",
+      "bytes": 833,
+      "sha256": "457c1a447402ec6e8afe53570b404d4d80404ce85c2b59d317ebbcff3543214b",
+      "anonymous_download_verified": true
+    },
+    {
+      "name": "api-notices.tar.gz",
+      "bytes": 899537,
+      "sha256": "de8778976d79f6ef5f9b3e9b14590fbf03a46a501ca136d6fe68b5a503d13c07",
+      "anonymous_download_verified": true
+    },
+    {
+      "name": "api.tar.gz",
+      "bytes": 276362290,
+      "sha256": "7b550a3badfa03904e7ea66c589cd413e179360a2b84efe4890ed53a72f24cb4",
+      "anonymous_download_verified": true
+    },
+    {
+      "name": "baseline-images.json",
+      "bytes": 249,
+      "sha256": "d4fa63773dea2321b77847a7228b20fbcecc4a83cf239f5d693fb5ffbb28743a",
+      "anonymous_download_verified": true
+    },
+    {
+      "name": "built-images.json",
+      "bytes": 257,
+      "sha256": "ed3230424ec9a7286e9cab688d9ca4fe6a97b9f9bb4762b9f2d57ef55f982358",
+      "anonymous_download_verified": true
+    },
+    {
+      "name": "built-reference-images.json",
+      "bytes": 178,
+      "sha256": "8c1be59a0019ce664edbfc25e8fa4cec6f97dfde84dfceca6be259817b67bcdf",
+      "anonymous_download_verified": true
+    },
+    {
+      "name": "caddy-notices.tar.gz",
+      "bytes": 286822,
+      "sha256": "7f936dc997c03b6f3247011150dfaaa08f23cdb388a46ca5d862b08e0f37816a",
+      "anonymous_download_verified": true
+    },
+    {
+      "name": "caddy.tar.gz",
+      "bytes": 58899994,
+      "sha256": "ce54e5ce04487071a4827a1ab82a87c56a00cea6c58b70ef6086ee6aafa456c7",
+      "anonymous_download_verified": true
+    },
+    {
+      "name": "fresh-acceptance.tar.gz",
+      "bytes": 549,
+      "sha256": "2261a540ecc682f49c9117721e19da2513bfcafb8f756a00c608a84587160d14",
+      "anonymous_download_verified": true
+    },
+    {
+      "name": "installation.tar.gz",
+      "bytes": 5329540,
+      "sha256": "9130966da8ed597f55c28ca21f06fbd8d1783cf775148a944f440dfde150dafb",
+      "anonymous_download_verified": true
+    },
+    {
+      "name": "postgres-notices.tar.gz",
+      "bytes": 541911,
+      "sha256": "c7aaa247d655d1df031117120a2897a946a84188253226467dc190a0232b9978",
+      "anonymous_download_verified": true
+    },
+    {
+      "name": "postgres.tar.gz",
+      "bytes": 168045198,
+      "sha256": "948c56e32e804dd1bec408df3affb9ebae17912987cbf56d5840be09dae8a37c",
+      "anonymous_download_verified": true
+    },
+    {
+      "name": "reference-inventory.json",
+      "bytes": 552452,
+      "sha256": "d398623190d8d5f1b3f9bce7a81e4eeacca9ad767aaf2daba0750be60c848c47",
+      "anonymous_download_verified": true
+    },
+    {
+      "name": "release-manifest.json",
+      "bytes": 4122,
+      "sha256": "a111f38944c21395bb3d7fd8303457aa066b276e3f853b9374f9d98ac58a1463",
+      "anonymous_download_verified": true
+    },
+    {
+      "name": "reports.tar.gz",
+      "bytes": 520,
+      "sha256": "135ff583735816bd959bf32de6331b04749dcf2dbf94b169eb1a23e5b72c1bd4",
+      "anonymous_download_verified": true
+    },
+    {
+      "name": "source-inventory.json",
+      "bytes": 213734,
+      "sha256": "5f2e2e53223dd9ee586c0402e9447a3d1314247ffc45c2263333e06af4ec6112",
+      "anonymous_download_verified": true
+    },
+    {
+      "name": "sources.tar.gz.part-001",
+      "bytes": 1800000000,
+      "sha256": "86f421bab8de8b639720e5ede796a831bcd8cb532f5488e220941bfccba63540",
+      "anonymous_download_verified": true
+    },
+    {
+      "name": "sources.tar.gz.part-002",
+      "bytes": 1466796459,
+      "sha256": "56eb1d952aa53e609bfa05cf94a0cc0889733cace9719d612325b04c78b1d824",
+      "anonymous_download_verified": true
+    },
+    {
+      "name": "tools-notices.tar.gz",
+      "bytes": 999825,
+      "sha256": "a8c140a1a97925e011b98dc2fd279e1c76c07908923251304965e3b3af348a91",
+      "anonymous_download_verified": true
+    },
+    {
+      "name": "tools.tar.gz",
+      "bytes": 315445758,
+      "sha256": "90821398064664adebdc42a9c50d62c7cff43f8a6658793085f82e33e32b4416",
+      "anonymous_download_verified": true
+    },
+    {
+      "name": "transport-manifest.json",
+      "bytes": 884,
+      "sha256": "0cefdee40ade00fa1cc9b312a5f45e6cf45acba737086bf4b006d3019ddc37ed",
+      "anonymous_download_verified": true
+    },
+    {
+      "name": "web-notices.tar.gz",
+      "bytes": 847779,
+      "sha256": "c6f5aedc40dde920432674531f1b8a13832bb9b2a0c446aeddcbe037f073b87d",
+      "anonymous_download_verified": true
+    },
+    {
+      "name": "web.tar.gz",
+      "bytes": 112613324,
+      "sha256": "9ad6ad432062fd74837cdd1f98ba9891db58198fb18ab2dad4bd418a2ba3dd23",
+      "anonymous_download_verified": true
+    }
+  ],
+  "subscriber_notification_delivery": "Not independently observed; normal GitHub release publication was used."
+}

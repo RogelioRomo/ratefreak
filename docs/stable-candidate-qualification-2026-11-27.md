@@ -96,4 +96,4 @@ operational proofs passed. Preserve the reviewed bundle for authorized publicati
 maintainer security-report notification delivery; existing records prove private
 reporting is enabled, not that a report notification was received. No external
 report/message has been sent. Synchronization and explicit publication approval
-remain separate later steps. No finalized installable release is claimed.
+remain separate later steps. No release has been published.

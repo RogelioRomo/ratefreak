@@ -84,7 +84,7 @@ frequency requirement is satisfied. Confirmed removals and termination remain
 separate from ordinary age-based expiry; cover-processing conditions are not
 resolved by choosing a refresh schedule.
 
-The subsequent [implementation handoff](provider-implementation-handoff.md)
+The subsequent [implementation record](provider-implementation-verification.md)
 records the owner's request to return later for implementation. Begin with the
 selected lifecycle and its verification; provider correspondence is not a
 prerequisite to starting. The narrower

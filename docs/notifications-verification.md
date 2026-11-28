@@ -1,8 +1,7 @@
 # In-app notifications
 
 Implemented locally on 2026-11-18. This is feature acceptance, not deployment
-approval. See the [approved design](superpowers/specs/2026-11-18-notifications-design.md)
-and [implementation plan](superpowers/plans/2026-11-18-notifications.md).
+approval. See the [approved design](specs/notifications.md).
 
 ## Behavior
 

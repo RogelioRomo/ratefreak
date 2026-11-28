@@ -17,9 +17,10 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for development setup, verification and
 pull requests. Use [SECURITY.md](SECURITY.md) for private vulnerability reporting
 and the current reporting-channel setup status.
 
-Start with [current status and remaining work](docs/STATUS.md). The core application
-is implemented locally; self-hosted release and operational/policy gates remain
-open. The Next.js app is a thin browser-facing proxy; .NET owns authentication,
+Start with [current status and remaining work](docs/STATUS.md). Use the
+[documentation index](docs/README.md) to find current guides. The core application
+is implemented, and [0.1.0 is published](https://github.com/RogelioRomo/ratefreak/releases/tag/v0.1.0)
+for the qualified self-hosted reference configuration. The Next.js app is a thin browser-facing proxy; .NET owns authentication,
 authorization and business rules. See [web setup](web/README.md),
 [release evidence and launch gates](docs/frontend-release-verification.md), and
 [operations](docs/custom-catalog-operations.md).
@@ -471,7 +472,7 @@ docker compose --env-file .env -f deploy/compose.yaml down
 
 This preserves data. Adding `--volumes` deletes the local database volume.
 
-See `docs/adr/` for decisions and `docs/implementation-checklist.md` for current
+See `docs/adr/` for decisions and `docs/STATUS.md` for current
 verification results and remaining work.
 
 

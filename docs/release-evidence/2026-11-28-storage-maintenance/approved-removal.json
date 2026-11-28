@@ -1,0 +1,305 @@
+{
+  "startedUtc": "2026-11-28T16:13:47.684434+00:00",
+  "finishedUtc": "2026-11-28T16:14:27.021404+00:00",
+  "authorization": "Owner replied Yes approved to deletion of the 53 listed historical images.",
+  "inventorySha256": "89732b066770ecf5a2d37adfef2ded311ad54f6cbddf93e9780d1afbccc1b329",
+  "scope": "Exact approved tags only; no force, no parent pruning, no cache/volume/container deletion.",
+  "status": "complete",
+  "beforeUsage": "TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE\nImages          96        1         48.5GB    41.26GB (85%)\nContainers      3         1         118.8kB   32.77kB (27%)\nLocal Volumes   23        3         772.2MB   620.5MB (80%)\nBuild Cache     82        0         8.688GB   6.572GB",
+  "afterUsage": "TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE\nImages          43        1         23.93GB   19.84GB (82%)\nContainers      3         1         118.8kB   32.77kB (27%)\nLocal Volumes   23        3         772.2MB   620.5MB (80%)\nBuild Cache     82        0         8.688GB   6.572GB",
+  "protectedIds": [
+    "sha256:2254094e034214cf26437ef06573701ee68ffc33b1cef4ca60fa677ab82e4e2a",
+    "sha256:238c0ff9aa756644534d2626fd002047d7d5e5a3afc4247b7b0ad75197baaf56",
+    "sha256:3b0cda93be7c8dba2ed484d19393d93845dc3dafb88973e248ba8e6d99d784e1",
+    "sha256:71b51c8f9e0a14ec1cd2bee23293b21a98e82b55f9b774e2be2a1da38b01aeff",
+    "sha256:7349e81f654a5ac6f62ef54787927147be972e8ecaff3499596796c19e4c0189",
+    "sha256:9bb46deb17c663e22f96b1875ec3269a02ae519d10ee2d51ac1f724238e2b05e",
+    "sha256:9fc85864396c4724e9d6a1d35ef349dbe5e6eb241f974773379f02c0036a1273",
+    "sha256:a697cbaa4d7bdba4ee47737466cd78f3f64b4a6cac7188887e7166228e23b1d7",
+    "sha256:b34486f80782118b4312836bb698453deaeedb710bb53e4f742190d9551cb45e",
+    "sha256:bb44c12b0f3786618c94da10121b4b47b8bf45cbbd91a279e3d7cdf2527e5237",
+    "sha256:db65696090623e3f5336215360512837f38be773c913d593e558e81103eca646",
+    "sha256:e17b647a8bc72431576993405649a1f357ce4d76fdc16a3d0507dbdc7cb9b4cc",
+    "sha256:e18e5522137247e528661e14f18046141e60e5829dac125ff22bf46328d342a8",
+    "sha256:e8154a58abde88d996af17fe32996639c74a2e11a898d131f2cf087953c1536c",
+    "sha256:edc4f2f5cac78cceca02088e84032e9db9d102f26c84b41f6ccb28b7922ca221"
+  ],
+  "checks": {
+    "all53ApprovedIdsAbsent": true,
+    "allOtherImageIdsAndTagsPreserved": true,
+    "protectedImagesPresent": true,
+    "containersAndMountsUnchanged": true,
+    "volumeNamesUnchanged": true,
+    "frozenManifestUnchanged": true
+  },
+  "beforeImageCount": 96,
+  "afterImageCount": 43,
+  "privateReceiptSha256": "ee5a6db327ba534960374ea48a957fbe284975b58ccb4344c259bc60edbd2d22",
+  "removedImages": [
+    {
+      "tag": "ratefreak-api:before-candidate-2026-11-23",
+      "id": "sha256:e1d9d9b5eac51e9cb3fdc34f27ae290cb479d69cb32ec9767f2a04879c7a7789",
+      "returncode": 0
+    },
+    {
+      "tag": "ratefreak-api:credits-review",
+      "id": "sha256:4455f572ee9550fa648a942d32988802d3b67f205510a44087b6c9a184ec6005",
+      "returncode": 0
+    },
+    {
+      "tag": "ratefreak-api:debian-trial-2026-11-23",
+      "id": "sha256:1ca2ebd62204c0582ca7cf4010e98791359319e90bee5c31c681436f29480209",
+      "returncode": 0
+    },
+    {
+      "tag": "ratefreak-api:final-release-proof",
+      "id": "sha256:2318584ca628c142a512eaddd632d0ff759ff9b55228160c808ac74f3be68746",
+      "returncode": 0
+    },
+    {
+      "tag": "ratefreak-api:release-proof",
+      "id": "sha256:5a19bb7ad7fa6549c6744a43f3449416b325f76dbe4c27c1a78c2f480567af6c",
+      "returncode": 0
+    },
+    {
+      "tag": "ratefreak-api:runtime-compliance-proof",
+      "id": "sha256:c9ba5af3c81cbff763a83e83abd801412aa326b1f32bf093e75e95352b257db0",
+      "returncode": 0
+    },
+    {
+      "tag": "ratefreak-api:runtime-license-proof",
+      "id": "sha256:2c725a1fcc3bdd1495824bbd84099f557c6358fd9a910c6e78b6ec7cf03bf2bc",
+      "returncode": 0
+    },
+    {
+      "tag": "ratefreak-api:security-clearance-2026-11-25",
+      "id": "sha256:fa9acb48ba34c37801e702eca0f15179d37678e907537adac66db548cb63d1fb",
+      "returncode": 0
+    },
+    {
+      "tag": "ratefreak-api:security-clearance-final-2026-11-25",
+      "id": "sha256:f45911e7f43d995ff085f49a9c04baf826e0cc6587fe17181a75772b9785b53f",
+      "returncode": 0
+    },
+    {
+      "tag": "ratefreak-api:security-clearance-secured-2026-11-25",
+      "id": "sha256:9750197a2a3f9b86a3b2f89020ad311fa18d83e7948e08652c1316656190d555",
+      "returncode": 0
+    },
+    {
+      "tag": "ratefreak-api:security-clearance-verified-2026-11-25",
+      "id": "sha256:ed6892b5bb0217a3a8d21d251a8af0818eed1b397705b7f54afa5f38cd44b9c6",
+      "returncode": 0
+    },
+    {
+      "tag": "ratefreak-api:security-runtime-guard-2026-11-25",
+      "id": "sha256:3984e4af4f632a888cdb60337103b44bc8c88a9450e89631761fef1b87e822e0",
+      "returncode": 0
+    },
+    {
+      "tag": "ratefreak-api:security-skia-qualified-2026-11-25",
+      "id": "sha256:f3359d3594f31e845fa9cf1058a10effdbcd9260a5a6fff4a1a0a13261e18f83",
+      "returncode": 0
+    },
+    {
+      "tag": "ratefreak-api:security-skia-update-2026-11-25",
+      "id": "sha256:f7aa55a7974f954f1fd6e959c32f8bc43ac35ae8806aa893180d267a843b3748",
+      "returncode": 0
+    },
+    {
+      "tag": "ratefreak-api:security-trial-2026-11-27",
+      "id": "sha256:738c8837fdc4b9a985122b9454535e0bba3a4de96bc3b586e8459c5d44863445",
+      "returncode": 0
+    },
+    {
+      "tag": "ratefreak-api:security-update-2026-11-23",
+      "id": "sha256:8c7b6a49bb4cb1f3f76a8eab4e30d1607d2a7d7fd3213a41ef3156d4a715a3bd",
+      "returncode": 0
+    },
+    {
+      "tag": "ratefreak-native-builder:source-review",
+      "id": "sha256:dcd90b3211de093e77da8c09dfeba6a16ac7b1a9768b6da1458ac75c2a01e552",
+      "returncode": 0
+    },
+    {
+      "tag": "ratefreak-reference-trial-caddy:20261127-security-v1",
+      "id": "sha256:69a4e8bcf8c0eb168ba47d817c4163bfb5ccf82b681b9ad4362b4513344cdfbf",
+      "returncode": 0
+    },
+    {
+      "tag": "ratefreak-reference-trial-postgres:20261127-security-v1",
+      "id": "sha256:6038dc4023fb2c9b997fa2b9064e0cccd7f2f38c9814e3367d2f9e8d21dca86e",
+      "returncode": 0
+    },
+    {
+      "tag": "ratefreak-tools:before-candidate-2026-11-23",
+      "id": "sha256:f9925eb2fc0b3ffad633d0f364b3b4c6c927b82521cacbc22153762e7b69cb94",
+      "returncode": 0
+    },
+    {
+      "tag": "ratefreak-tools:credits-review",
+      "id": "sha256:e6cf0899458c75c2080c26d2a014267bcaa4bd27532c94591e3a6a49c3ddee1f",
+      "returncode": 0
+    },
+    {
+      "tag": "ratefreak-tools:debian-trial-2026-11-23",
+      "id": "sha256:9adcc76c8211b5b7b31c1b3c3b75cc311b8a151c3e1fd6ba9e940dacd63cf050",
+      "returncode": 0
+    },
+    {
+      "tag": "ratefreak-tools:final-release-proof",
+      "id": "sha256:2e9b87cd84c25026a3ae14fa501aade978b654e7275fc1ee6cedcf2739cad3c3",
+      "returncode": 0
+    },
+    {
+      "tag": "ratefreak-tools:release-proof",
+      "id": "sha256:c817dd872bb37d43eba2be18ada67417f3c9d6de1fd3390335fcc5469114af13",
+      "returncode": 0
+    },
+    {
+      "tag": "ratefreak-tools:runtime-compliance-proof",
+      "id": "sha256:70a3ee6071002397684ca19fd42df41a91400f654e2535dfcf27df6ee4130c2b",
+      "returncode": 0
+    },
+    {
+      "tag": "ratefreak-tools:runtime-license-proof",
+      "id": "sha256:7d91b7ccb68a91c1b8055bb85f22dc13b3fe5f4f23ae15366e38bbffddc72d2e",
+      "returncode": 0
+    },
+    {
+      "tag": "ratefreak-tools:security-clearance-2026-11-25",
+      "id": "sha256:d37f3ca6d435b1e1951aa2f4a1450e16e0d5409fdfed9482602b2b2f59d2346a",
+      "returncode": 0
+    },
+    {
+      "tag": "ratefreak-tools:security-clearance-final-2026-11-25",
+      "id": "sha256:acd1e7bdb00fa26568c116e10a7d448ba78c0ba2feb462acff896e5fd842aabc",
+      "returncode": 0
+    },
+    {
+      "tag": "ratefreak-tools:security-clearance-secured-2026-11-25",
+      "id": "sha256:16859b574cda517652f29a52e43da5fbf977900e799d6da7fb40a303efaf2fd2",
+      "returncode": 0
+    },
+    {
+      "tag": "ratefreak-tools:security-clearance-verified-2026-11-25",
+      "id": "sha256:57e7688f79384a7a80539dc19f5664cca48da1bc1bae5e75fb8e0a18b65fa365",
+      "returncode": 0
+    },
+    {
+      "tag": "ratefreak-tools:security-runtime-guard-2026-11-25",
+      "id": "sha256:4a3f1d57fecb70da5aadc05d16eb604545b0de59a502b6753511298e3804f772",
+      "returncode": 0
+    },
+    {
+      "tag": "ratefreak-tools:security-skia-qualified-2026-11-25",
+      "id": "sha256:b1d9464dd3fb3c3f109c9161b2cb03fc8132a149e1c8fb449fe3ea1176b49a9b",
+      "returncode": 0
+    },
+    {
+      "tag": "ratefreak-tools:security-skia-update-2026-11-25",
+      "id": "sha256:06d52350c27a05d81abda0d1091f02166739277c265c3076f0b63f9f9816f08d",
+      "returncode": 0
+    },
+    {
+      "tag": "ratefreak-tools:security-trial-2026-11-27",
+      "id": "sha256:8d7450f8da17b9cccf1544be6c260810a7c1a357db698443980c9ebf9911031c",
+      "returncode": 0
+    },
+    {
+      "tag": "ratefreak-tools:security-update-2026-11-23",
+      "id": "sha256:c04ff6ae9989ad32d31e17a6ab9bbbd14cc1353dfc6f348469cc4e2fa50fa74b",
+      "returncode": 0
+    },
+    {
+      "tag": "ratefreak-web:before-candidate-2026-11-23",
+      "id": "sha256:0b93c0f1d6bbcc17ad43d86593801a3bac8bedbf1ce260d44e737271d61508e3",
+      "returncode": 0
+    },
+    {
+      "tag": "ratefreak-web:books-cache-proof",
+      "id": "sha256:e990c90ce33ab82d32b4fdc4e530d53c795b10a8ee7c0a7b42e3a230bf3a3c26",
+      "returncode": 0
+    },
+    {
+      "tag": "ratefreak-web:credits-review",
+      "id": "sha256:06b94da5647bf9c55e2d2e702aa6c9123329632f5e5e0b1117e89ee5876ef55b",
+      "returncode": 0
+    },
+    {
+      "tag": "ratefreak-web:debian-trial-2026-11-23",
+      "id": "sha256:a56952300faac34885ea061879bf15b3adebb211f92e3537e0bfbcbfbabdede0",
+      "returncode": 0
+    },
+    {
+      "tag": "ratefreak-web:final-release-proof",
+      "id": "sha256:8a969cd0f6161bb47db4e6f9f0b464545466f1ef2a68a370fd0b0d2a6f7731a1",
+      "returncode": 0
+    },
+    {
+      "tag": "ratefreak-web:release-proof",
+      "id": "sha256:301e7089de608de2d2756ed19b47428b330dd305f6b53a238a257ce0319406e7",
+      "returncode": 0
+    },
+    {
+      "tag": "ratefreak-web:runtime-compliance-proof",
+      "id": "sha256:6363a343b140910a396a6cc5378c8a65ee66c2dc747d57c0db0d5ba55746c776",
+      "returncode": 0
+    },
+    {
+      "tag": "ratefreak-web:runtime-license-proof",
+      "id": "sha256:cdeaf927f704af71954516adec85643616a89a51ed907d91d759ed3d5f778489",
+      "returncode": 0
+    },
+    {
+      "tag": "ratefreak-web:security-clearance-2026-11-25",
+      "id": "sha256:318600611a3a835d55e0160ccf1545db92c360d24a1ff55680bb59ef789066b8",
+      "returncode": 0
+    },
+    {
+      "tag": "ratefreak-web:security-clearance-final-2026-11-25",
+      "id": "sha256:8ecc6945b96cb3d58b1b4a1b4f184e5b2832f328684e9d85cb2195bceb1d31c2",
+      "returncode": 0
+    },
+    {
+      "tag": "ratefreak-web:security-clearance-secured-2026-11-25",
+      "id": "sha256:462da97dd46d0a5f1852675eaf0f129f9cf15b540629a06e24cb2f5547d64e11",
+      "returncode": 0
+    },
+    {
+      "tag": "ratefreak-web:security-clearance-verified-2026-11-25",
+      "id": "sha256:dd22e0040bacac02a97147c36eb4090b0aae37f735042f43ec1a1f51e42d6e09",
+      "returncode": 0
+    },
+    {
+      "tag": "ratefreak-web:security-runtime-guard-2026-11-25",
+      "id": "sha256:c04ceb1759155f4b84d00b0bf51f24e0280a174affb8197430f3934316952e1e",
+      "returncode": 0
+    },
+    {
+      "tag": "ratefreak-web:security-skia-qualified-2026-11-25",
+      "id": "sha256:4a6b8ab7205e4876631bcd76313c756c74f2a1fb144340774f68fb9cd9e42bad",
+      "returncode": 0
+    },
+    {
+      "tag": "ratefreak-web:security-skia-update-2026-11-25",
+      "id": "sha256:f2822bf4369f7ab86f6e28e4c4d90c33a7e710d58e6a4413efc4816de9762380",
+      "returncode": 0
+    },
+    {
+      "tag": "ratefreak-web:security-trial-2026-11-27",
+      "id": "sha256:6689f4a07c3cf1b8243ed1aafb1e6ec606591101fb503ba4409e3011b60b9c64",
+      "returncode": 0
+    },
+    {
+      "tag": "ratefreak-web:security-update-2026-11-23",
+      "id": "sha256:21d9a27a3eb29c7f657f97d66a34a59f6da928d787d8d0ce49092c42e4afcc03",
+      "returncode": 0
+    },
+    {
+      "tag": "ratefreak-web:source-review",
+      "id": "sha256:d5fabe162b2cd4719f6e0cd8d1f7b727d1302f86a15cdeea0bbd77aa12a5bc53",
+      "returncode": 0
+    }
+  ]
+}

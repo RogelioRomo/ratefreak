@@ -1,0 +1,16 @@
+{
+  "verification_date": "2026-11-28",
+  "github_identity": "RogelioRomo",
+  "authentication": "SSH public key via owner-unlocked SSH agent",
+  "ssh_authentication_verified": true,
+  "ssh_test_exit_code": 1,
+  "ssh_test_note": "GitHub confirmed successful authentication and does not provide shell access.",
+  "repository": "RogelioRomo/ratefreak",
+  "remote_main": "77cadb8a628a72d17ac82df94be5c74466eb808b",
+  "local_head": "77cadb8a628a72d17ac82df94be5c74466eb808b",
+  "remote_main_matches_local_head": true,
+  "uncommitted_documentation_changes_remain_local": true,
+  "publication_authorized": false,
+  "remote_mutations_performed": false,
+  "scope": "Authenticated SSH identity and live repository read access verified. GitHub API/release upload credentials and write access were not tested."
+}

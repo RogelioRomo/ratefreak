@@ -115,9 +115,9 @@ No blanket permissive exception or complete `coverage.json` was generated.
 The OS-source acquisition portion is prepared for these exact retained images;
 the whole-image redistribution gate remains open. The recommended next slice is
 to fix notice/inventory coverage for the copied runtime tools, then complete
-their component-specific source decisions. The
-[primary-source research](os-source-delivery-research.md) explains the acquisition
-approach and the distinction between engineering policy and license terms.
+their component-specific source decisions. For the current process, use the
+[source-delivery requirements](releasing.md#source-delivery-evidence-input);
+historical acquisition research is retained in Git history.
 
 ## Durable evidence and repeatability
 

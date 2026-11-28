@@ -26,5 +26,5 @@ Suspensions, handle changes, appeals, notifications and version-based repeat
 reporting remain separate scope decisions. Existing browsers refresh through the
 normal query/session behavior; this slice adds no push updates.
 
-See the [approved design](../superpowers/specs/2026-11-09-profile-moderation-design.md)
+See the [approved design](../specs/profile-moderation.md)
 and [account operations](../account-data-operations.md).

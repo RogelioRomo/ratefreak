@@ -3,8 +3,7 @@
 The approved scope is title search, sorting, own-rating display and inline status
 updates. Implemented on `feat/personal-library` and merged into local `main` through
 `42ed721` on 2026-11-20 after explicit user authorization. See the
-[design](superpowers/specs/2026-11-20-personal-library-design.md)
-and [plan](superpowers/plans/2026-11-20-personal-library.md).
+[design](specs/personal-library.md).
 
 ## Behavior
 

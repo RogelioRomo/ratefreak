@@ -2,8 +2,9 @@
 
 RateFreak is an MIT-licensed application for self-hosted media catalogs and
 communities. Bug reports, documentation improvements and focused pull requests
-are welcome. Read [current status](docs/STATUS.md) before starting: older plans
-and verification notes record their original scope and may have been superseded.
+are welcome. Start with the [documentation index](docs/README.md) and
+[current status](docs/STATUS.md). Dated verification records describe their original
+scope; completed task plans are retained in Git history.
 
 For a suspected vulnerability, follow [SECURITY.md](SECURITY.md) instead of opening
 a public report with exploit details, credentials or private user data.
@@ -57,7 +58,7 @@ The main boundaries are:
   authorization and business rules remain in .NET.
 - `tests/`: .NET unit, provider-contract and PostgreSQL/API integration tests.
 - `deploy/`: development/self-hosted packaging and operator/compliance tools.
-- `docs/`: current decisions, operations, plans and dated verification evidence.
+- `docs/`: current decisions, specifications, operations and retained verification evidence.
 
 Follow nearby conventions and applicable `AGENTS.md` instructions. Before changing
 Next.js behavior, consult the version-matched documentation under

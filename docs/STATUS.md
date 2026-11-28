@@ -1,253 +1,125 @@
 # Current project status and release work
 
-Updated: 2026-11-27.
+Updated: 2026-11-28. See the [documentation index](README.md) for current guides.
 
-RateFreak's first-release product scope is implemented and merged locally into
-`main`. **Public release is not yet cleared.** The remaining work is provider
-requirements, final artifact/security qualification, operational acceptance and
-publication.
+The first-release product scope is implemented and integrated into `main`.
+The exact five-image 0.1.0 release completed local source, security and
+operational qualification and was published with owner authorization on
+2026-11-28: [RateFreak 0.1.0](https://github.com/RogelioRomo/ratefreak/releases/tag/v0.1.0).
 
-The release target is open-source software that others self-host, using the
-Next.js → .NET → PostgreSQL reference installation. A project-owned production
-service is not required ([ADR 0020](adr/0020-self-hosted-open-source-distribution.md)).
-This page records current scope and state; dated plans and verification documents
-retain their original evidence scope and do not override this backlog.
+## Implemented scope
 
-## Current implementation and local state
+- Local accounts, first-run Admin setup, saved-code recovery, optional linked
+  Google/GitHub sign-in, account export/deletion and durable erasure replay.
+- TMDB movies/TV, IGDB games, MusicBrainz albums/songs and Open Library books;
+  custom catalog items, protected artwork and ordered collections.
+- Private libraries/history, ratings/reviews/comments, profiles/avatars, follows,
+  Following/Community feeds, private recent ratings and notifications.
+- Reporting/moderation and staff management with last-Admin protection.
+- Self-hosted API/web/tools/PostgreSQL/Caddy packaging, HTTPS ingress, migration
+  and recovery commands, credits, source/notice delivery and version awareness.
 
-- Accounts, first-run Admin setup, saved-code recovery, optional linked
-  Google/GitHub sign-in, account export/deletion and erasure journal/replay.
-- Public catalog and provider search/import for TMDB movies/TV, IGDB games,
-  MusicBrainz albums and Open Library work-based books; custom catalog items,
-  protected uploads and ordered collections of existing items.
-- Private libraries with search, filters, sorting, status/date tracking and
-  completion history; ratings, reviews, comments, profiles, follows and avatars.
-- Following/Community feeds, explicit per-rating sharing and notifications.
-- Reporting/moderation, staff management and Admin removal with last-Admin
-  protection. Admin appointment remains an operator action.
-- Production API/web/tools packaging, reference Compose/HTTPS ingress,
-  installation/upgrade/recovery instructions, provider credits, package notices,
-  source-delivery tooling and release/versioning/update-awareness automation.
-- MIT license, contributor guidance and security policy. GitHub private
-  vulnerability reporting is enabled; maintainer notification delivery still
-  needs verification.
+Accepted policy is in the [architecture decisions](adr/). Detailed contracts and
+feature proofs are linked from the [project README](../README.md) and
+[documentation index](README.md). Provider adapters remain optional and default
+off; enabled installations retain their own eligibility, registration/contact,
+pacing, attribution, lifecycle/removal and rights responsibilities. See
+[provider agreement evidence](provider-agreement-evidence.md).
 
-The TMDB lifecycle is complete and merged through `8568481`: metadata and posters
-refresh from five UTC calendar months and expire at six, preserving user content,
-internal identities and TMDB IDs behind an unavailable placeholder. Independent
-removal/termination policy also protects restores. The staff clarification and
-owner's image-processing decision are recorded; no repeat TMDB storage/image
-permission request is pending. See [TMDB verification](tmdb-lifecycle-verification.md)
-and [provider disposition](provider-agreement-evidence.md#current-disposition-2026-11-24).
+TMDB and IGDB refresh from five UTC calendar months and expire at six, preserving
+independent user content. Current removal/termination policies protect restores.
+Open Library and MusicBrainz/CAA covers use direct browser delivery. The chosen
+IGDB interval is RateFreak policy, not a provider-approved deadline. Existing
+cover-processing/Archive interpretation and provenance limits remain explicit.
 
-The merged baseline passed **1,909 tests**: 778 backend (zero skips), 1,013
-frontend and 118 operator/release/compliance, plus model consistency. Runtime
-inputs match the recorded TMDB image proof. This is local verification, not
-qualification of a final stable release.
+## Published release
 
-Migration `20261124233146_AddTmdbContentLifecycle` is applied to the persistent
-local `ratefreak` database after a private database/artwork backup, matching
-isolated restore and upgrade/rollback/reapply rehearsal. All 29 original
-application tables' columns/data and existing artwork were preserved;
-reapplication was idempotent. See [integration/migration evidence](release-evidence/2026-11-24-tmdb-lifecycle/main-integration.json).
-Private backup and apply records are in
-`.local/localhost/tmdb-content-lifecycle-migration/`.
+Frozen source: `9eea2c76550fe03920dd999f1677565e4f43d12b`, version `0.1.0`, Linux
+amd64. The main checkout retains development version `0.1.0-dev.1`; maintenance
+edits do not change or requalify the frozen candidate.
 
-Following that TMDB migration, API/frontend were left stopped and persistent-instance
-provider/runtime settings were unchanged. Nothing was pushed or published. Upstream synchronization failed because GitHub SSH
-authentication was unavailable. Other installations need their own reviewed
-migration and configuration; this local migration does not upgrade them.
-
-On 2026-11-27, the owner requested application startup and explicitly authorized
-the IGDB migration. `20261127171719_AddIgdbContentLifecycle` was applied to the
-local `ratefreak` database after a private database/artwork backup and isolated
-restore, upgrade, rollback and reapplication rehearsal. All 32 existing application
-tables and artwork were preserved; repeat application was idempotent. Private
-records are under `.local/localhost/igdb-content-lifecycle-migration/`.
-The Development API and web app are running at `http://localhost:5080` and
-`http://localhost:3000` for owner review, with existing provider settings and
-credentials retained and local lifecycle policy/cache paths provisioned.
-Startup checks/logs are under `.local/localhost/provider-startup/`. This is local
-manual review, not final release qualification or publication.
-
-MusicBrainz album artwork, full song catalog support with associated-release
-artwork, and the signed-in Recently rated section were subsequently implemented.
-Album/song discovery defaults to results with loaded covers and permits showing
-all results. The signed-in home introduction was removed and the footer now
-displays "Made with RateFreak", linking to the repository in a new tab. The MIT
-license is unchanged; no mandatory visible-attribution condition was added.
-`20261127222703_AddSongs` is applied to the local database;
-the EF database update command was rerun successfully with no pending migration.
-See [ADR 0022](adr/0022-musicbrainz-songs-and-artwork.md). These local changes do
-not establish migration or release acceptance for other installations.
-The final frontend verification passed all 1,103 tests across 129 test files.
-All implementation commits are on local `main`; no local feature branches remain.
-GitHub synchronization remains blocked by unavailable SSH authentication, so the
-remote branch state has not been verified and these commits have not been pushed.
-
-The [2026-11-25 security follow-up](security-followup-2026-11-25.md) implements: Debian 13 web/tools runtimes, stable SkiaSharp 4.157.0
-with refreshed native notices, PostgreSQL 17.12 Trixie with collation safeguards,
-HEIF/AVIF and Node zstd decoder restrictions, and PostgreSQL JIT disabled.
-Verification passed 778 backend, 1,026 frontend and 123 tooling tests, plus lint,
-TypeScript, model consistency, compiled decoder checks, fresh/upgrade HTTPS,
-browser and 33-table coordinated restore acceptance. Source coverage and all 43
-image layers were inspected. JIT disabling was separately tested on those
-qualified application images; final installation-package qualification must
-include that later configuration delta. No persistent installation was upgraded.
-A fresh verification before local main integration reran all **1,927 tests**
-and passed lint, TypeScript and model consistency; see the
-[main integration record](release-evidence/2026-11-25-security-followup/main-integration.json).
-
-The [2026-11-26 security closure](security-closure-2026-11-26.md) applies a
-single-arena malloc policy to all six reference service roles and completes the
-missing OS C++ caller review, including 26 matching Build-ID debug companions.
-Six of the previous eight IDs now have conditional exclusions, including the
-additional Node stream-output candidates. All six real allocator probes,
-fresh HTTPS acceptance, a 40-request concurrency smoke, 33-table coordinated
-restore/replay and all 123 operator/release/compliance tests passed. This changes
-installation configuration on the previous exact images; the frozen installation
-archive must be regenerated at final qualification. Representative capacity
-evidence remains outstanding. No persistent installation was changed.
-
-**The 2026-11-26 security review has no unaccepted findings for its recorded
-images/configuration.** The later stable-candidate review below requires available
-vendor fixes before release. The owner authorized
-a [risk-based CVE policy](security-risk-policy.md) for all future findings:
-apply available compatible fixes; otherwise findings assessed as low practical
-risk may be accepted with documented reasons and reassessment conditions.
-CVE-2019-1010022 (thread-stack guard) and CVE-2019-1010024 (stack-address reuse)
-are accepted low risks, covering the six prior open image/source records and
-16 package associations. Their native behavior is unchanged; they are not
-claimed patched or unreachable. See the
-[acceptance decision](release-evidence/2026-11-26-security-risk-acceptance/decision.json)
-and [current dispositions](release-evidence/2026-11-26-security-risk-acceptance/dispositions.json).
-Earlier blocked receipts retain their historical scope. This closes those two
-blockers on the reviewed images/configuration; final stable artifacts still need
-fresh security qualification and any available compatible fixes.
-
-The **0.1.0 stable candidate is frozen locally**, at source revision
-`f54048c233e405843160bc16d857f8c32082599f`, with exact Linux amd64 API/web/tools
-image archives, collected notices, component inventory, installation source and
-release notes. The frozen revision passed all 15 release checks and **2,070 tests**
-(821 backend with zero skips, 1,103 frontend, 146 operator/release/compliance).
-All 11 artifact checksums and image platform/version/revision identities were
-validated. See the [freeze record](stable-candidate-freeze-2026-11-27.md).
-The candidate remains at `review`. Its [source/license reconciliation](release-evidence/2026-11-27-stable-sources/review.md)
-now covers all 502 component entries, with 849 OS source-input entries and the
-406-input native sidecar freshly verified. Its [all-layer/privacy review](release-evidence/2026-11-27-stable-layers/review.md)
-checked all 43 layers and exact tracked source without finding a new payload or
-configured-secret blocker. The [fresh security scan](release-evidence/2026-11-27-stable-security/summary.json)
-requires compatible vendor fixes: API krb5, Debian shadow, PostgreSQL zstd and
-Caddy OpenSSL/zlib packages. Conditional exclusions and the two existing accepted
-low risks remain explicit; available fixes still require a successor candidate.
-The owner approved supplying patched PostgreSQL/Caddy alongside the existing
-application images. The five-image successor is frozen locally at
-`9eea2c76550fe03920dd999f1677565e4f43d12b`; all 15 release checks and **2,128 tests**
-passed (821 backend with zero skips, 1,103 frontend, 204 tooling). The finalized local bundle has21indexed artifacts at `verified`, with exact five
-image archives, matching sources/notices and fresh/upgrade acceptance receipts.
-Independent readback verified all artifact bytes,404source archive members,
-880component entries and identical final image IDs. Compatible OS fixes are
-applied; source, security and operational qualification passed. See the
+The recorded qualification passed 15 checks and 2,128 tests: 821 backend with
+zero skips, 1,103 frontend and 204 tooling. The final verified bundle contains
+21 indexed artifacts totaling 4,207,841,566 bytes, including all five exact image
+archives, matching sources/notices and fresh-install/upgrade acceptance receipts.
+Independent review checked artifact bytes, 404 source members and 880 component
+entries. See [qualification](stable-candidate-qualification-2026-11-27.md) and
 [final package review](release-evidence/2026-11-27-successor-freeze/final-bundle-review.md).
-The local bundle is under
-`.local/stable-qualification-2026-11-27/successor-candidate/release/`.
-Caddy uses a Debian final runtime with the exact upstream static server/assets;
-the historical Alpine trial's unresolved grant question does not qualify that
-trial for delivery. Original candidate artifacts remain unchanged.
-The [successor security ledger](release-evidence/2026-11-27-successor-security/README.md)
-assesses all 1,433 associations across 633 image/source records, with zero unaccepted
-blockers. Compatible OS fixes are applied. Two previously accepted glibc risks
-and specific caller/configuration exclusions remain explicit, including 68
-fix-listed associations in unchanged static vendor Go/module copies; those
-copies are not claimed patched. All seven allocator roles, decoder restrictions,
-JIT-off and current configuration probes passed. The inherited public PostgreSQL
-snakeoil key is documented as unused with ssl=off and requires replacement if
-TLS is enabled.
 
-Successor recovery, 36-table nonempty restore/replay and representative
-720-operation capacity acceptance passed on all five exact final images. See the [qualification record](stable-candidate-qualification-2026-11-27.md)
-and [resumption handoff](release-handoff-2026-11-27.md) for current task state.
-The successor source/tag lives in an isolated clone; the main checkout retains
-its development version. No persistent installation was changed and nothing was
-pushed or published.
+The [security ledger](release-evidence/2026-11-27-successor-security/README.md)
+has zero unaccepted blockers. Compatible OS fixes are applied. Two accepted
+glibc risks and supported-caller/configuration exclusions remain visible; static
+vendor Go/module findings are not claimed patched. The public inherited
+PostgreSQL snakeoil key is unused with `ssl=off`; enabling database TLS requires
+operator replacement and reassessment. Caddy uses the qualified Debian runtime;
+the historical Alpine trial is excluded from delivery.
 
-## Remaining release gates
+[Operational acceptance](release-evidence/2026-11-27-successor-acceptance/README.md)
+includes trusted HTTPS/browser journeys, recovery/session controls, restart
+persistence, a nonempty 36-table restore/replay and 720-operation capacity proof.
+These results apply to the exact supported candidate/configuration, not arbitrary
+installations. Older evidence retains its original revision and scope.
 
-The local successor package and its provider/source/security/operational proof
-are complete. Providers remain optional/default-disabled; preserve eligibility,
-operator registration/contact, aggregate pacing, attribution and lifecycle/removal
-conditions. The described use remains free/noncommercial, with no commercial IGDB
-partnership pending. Existing cover/Archive interpretation and provenance limits
-remain in [provider agreement evidence](provider-agreement-evidence.md).
+## Publication and follow-up
 
-1. **Verify maintainer security-report notification delivery.** The owner confirms
-   private reporting is enabled but has not received notifications. This does not
-   establish a delivery failure or prove receipt. A clearly labeled private test
-   draft is prepared locally; no report/message was sent. Confirm receipt through
-   the configured maintainer notification channel before closing this gate.
-2. **Restore GitHub authentication and synchronize the reviewed source.** Prior
-   SSH authentication was unavailable. The 23 reviewed successor implementation
-   files and qualification evidence are committed and merged into local `main`.
-   The prior 204 tooling tests passed; the owner requested no additional test
-   runs for this commit/merge. The isolated frozen source commit
-   and local-only tag preserve the exact reviewed release. Preserve all current
-   main changes/evidence and the original candidate when integrating/synchronizing.
-3. **Publish only after authorization.** The local verified bundle is ready for
-   review. Obtain explicit approval for remote source/tag/artifact publication;
-   deliver its full matching sources/notices and the release announcement using
-   the existing [release plan](self-hosted-release-plan.md) and
-   [versioning process](release-versioning-verification.md). Nothing is published
-   and the persistent developer installation remains unchanged.
+Maintainer notification delivery is verified: on 2026-11-28 the owner confirmed
+email receipt of the labeled private test report. See the sanitized
+[receipt](release-evidence/2026-11-28-maintainer-notification/receipt.json).
+Exact submission/receipt times and closure of the private test were not confirmed.
 
-## Per-installation operator duties
+GitHub SSH authentication as `RogelioRomo` and live repository read access were
+verified on 2026-11-28. Remote `main` matches local `HEAD` at `77cadb8`;
+uncommitted documentation maintenance remains local. See the
+[access receipt](release-evidence/2026-11-28-github-access/receipt.json).
+The owner subsequently authorized publication, and GitHub API authentication and
+repository publishing permission were verified. The exact `v0.1.0` tag and stable
+release are public and marked latest stable. All 26 uploaded asset hashes/sizes
+matched before publication and again through full anonymous downloads afterward.
+The oversized dependency-source archive is delivered as two parts; reassembly
+reproduces the original qualified bytes. Follow the attached download instructions
+before bundle verification/loading. See the
+[publication record](release-evidence/2026-11-28-publication/README.md).
 
-These must be verified for each installation; local/reference evidence does not
-establish them for every self-hosted instance:
+No first-release publication gates remain. Release subscriber notification delivery
+has not been independently observed. Documentation maintenance and next-release
+planning are tracked separately from the unchanged frozen release source/artifacts.
 
-- Correct HTTPS origin/proxy attribution, secure session handling and optional
-  Google/GitHub callback configuration.
-- Protected secrets, durable Data Protection keys and persistent PostgreSQL/artwork
-  storage, including restart/recovery and replica behavior where applicable.
-- Coordinated database/artwork backups expiring within 30 days, an independently
-  protected erasure journal, current TMDB/IGDB policies and a successful isolated restore.
-- Current staff permissions, named operator attribution, protected external
-  records with 365-day expiration and Admin removal/recovery acceptance.
-- Monitoring, sanitized logging, secret rotation and perimeter/coordinated abuse
-  budgets; current application rate limiters are process-local. Verify
-  disconnect propagation and capacity for the chosen topology.
-- Provider credentials, eligibility/contact/registration and applicable agreements;
-  external-client compatibility and reviewed target-database upgrades.
+## Proposed next release
 
-Use the [self-hosting guide](self-hosting.md), [account operations](account-data-operations.md),
-[staff operations](staff-access-operations.md) and [release-gate table](frontend-release-verification.md#outstanding-release-gates).
+0.1.1 planning separates installation downloads from matching dependency sources:
+one runtime download, a small hash-bound source index and separately downloadable
+source archives. Current measured non-source payload is 941,045,107 bytes versus
+3,266,796,459 bytes of dependency sources; future rebuilt sizes must be measured.
+Full source-delivery verification remains a publication gate. See the proposed
+[design](specs/2026-11-28-smaller-release-downloads-design.md) and
+[implementation plan](superpowers/plans/2026-11-28-smaller-release-downloads.md).
+The plan awaits owner review; no 0.1.1 implementation/build/publication has begun.
 
-## Deferred product scope and retained decisions
+## Current maintenance and local state
+
+The owner-authorized image cleanup removed 53 historical images; 43 remained,
+with all protected images, containers and volumes preserved. The authorized
+filesystem cleanup removed 777 duplicate files, 50 historical build-output
+directories and 27 standalone test database dumps. Readable `.local` allocation
+fell from 95.6 to 69.3 GiB; service-owned permission errors limit the measurement.
+The owner regards the local database as testing data and does not require its
+dump backups to be retained. Production operator backup duties are unchanged.
+
+[Storage records](local-storage-review-2026-11-28.md) and the
+[resumption handoff](release-handoff-2026-11-27.md) record preservation checks and
+follow-up proposals. Baseline reuse, scratch lifecycle enforcement and an
+isolated project cache budget remain proposed work, not installed automation.
+No new tests/builds were run for the storage/documentation maintenance.
+
+## Deferred scope and operator duties
 
 No additional product features are required for the first release. Collection
-discussions, catalog correction UI and broader provider refresh/provenance work,
-account suspensions/appeals and richer private statistics are deferred. The
-required TMDB lifecycle is already implemented. First-use/onboarding work was
-explicitly declined.
+discussions, correction UI, broader provenance/refresh work, account suspensions/
+appeals, richer statistics, automatic upgrades and user-facing upgrade notices
+remain deferred. First-use/onboarding work was declined.
 
-Recovery uses saved codes and linked providers; local email verification and
-email-delivered recovery are excluded ([ADR 0014](adr/0014-account-recovery.md)).
-Collections reference catalog items; retired dynamic fields/free-standing entries
-are not planned ([ADR 0016](adr/0016-custom-catalog-and-list-collections.md)).
-Profile hiding covers avatar/name/bio together, with explicit staff restoration
-([ADR 0021](adr/0021-profile-avatars.md)). Staff access and operator attribution
-follow [ADR 0019](adr/0019-staff-access-and-operator-attribution.md).
-Upgrades remain manual; user-facing “What's new” notices are deferred.
-
-## Documentation and evidence
-
-- [Root README](../README.md), [web README](../web/README.md),
-  [contributor guide](../CONTRIBUTING.md) and [security policy](../SECURITY.md).
-- [Implementation history](implementation-checklist.md),
-  [frontend milestone history](frontend-checklist.md) and [architecture decisions](adr/).
-- [Release plan](self-hosted-release-plan.md),
-  [release verification](frontend-release-verification.md) and [self-hosting guide](self-hosting.md).
-
-Detailed feature, migration, source-delivery and browser evidence remains in its
-linked verification documents and Git history. Dated plans, old branch/port names
-and temporary paths describe their original runs; they do not establish current
-runtime state or final release clearance.
+Every real installation must independently verify HTTPS/proxy trust, OAuth,
+secure sessions, durable storage/keys, backup expiration, current erasure/provider
+policy replay, staff attribution, monitoring, abuse budgets and provider terms.
+Use [self-hosting](self-hosting.md), [account operations](account-data-operations.md)
+and [staff operations](staff-access-operations.md).

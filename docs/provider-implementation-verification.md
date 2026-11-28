@@ -1,9 +1,9 @@
 # Provider implementation verification
 
 Implemented on 2026-11-27 in `feat/provider-implementation`, based on `1e71d442`.
-This follows the settled [handoff](provider-implementation-handoff.md). The
+This implements the settled [provider decisions](provider-agreement-evidence.md#current-disposition-2026-11-26). The
 five/six-month IGDB interval is RateFreak policy, not a provider-approved deadline.
-The research limits recorded in the handoff remain applicable.
+The research limits recorded in the provider reviews remain applicable.
 
 IGDB metadata starts refreshing at five UTC calendar months and expires at six
 without a successful refresh. Retry/backoff and persisted provider cooldowns do

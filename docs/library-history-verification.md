@@ -2,9 +2,8 @@
 
 Implemented and verified on `feat/library-history`, then merged into local `main`
 through `7559fc4` on 2026-11-20 after explicit user authorization.
-The [approved design](superpowers/specs/2026-11-20-library-history-design.md) defines
+The [approved design](specs/library-history.md) defines
 a private recap of current Completed entries with dates, not a permanent diary.
-The [implementation plan](superpowers/plans/2026-11-20-library-history.md) records scope.
 
 ## Implemented behavior
 

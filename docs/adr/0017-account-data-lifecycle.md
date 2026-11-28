@@ -50,5 +50,5 @@ material. Ordinary background session checks remain silent.
 
 These are product/operating policies, not a legal compliance determination.
 Deployment, backup expiration, independent journal durability and restore acceptance
-remain explicit release gates. See the [design](../superpowers/specs/2026-11-09-account-data-lifecycle-design.md)
+remain explicit release gates. See the [design](../specs/account-data-lifecycle.md)
 and [operator runbook](../account-data-operations.md).

@@ -1,8 +1,7 @@
 # Home feeds and rating-sharing verification
 
 Date: 2026-11-18. Local feature branch `feat/home-feeds` implements the approved
-[design](superpowers/specs/2026-11-18-home-feeds-design.md) and
-[plan](superpowers/plans/2026-11-18-home-feeds.md).
+[design](specs/home-feeds.md).
 
 ## Delivered behavior
 

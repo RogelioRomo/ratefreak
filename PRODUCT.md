@@ -11,7 +11,7 @@ web
 RateFreak brings movies, TV, albums and video games into one personal media
 catalog, alongside user-created subjects, library tracking, ratings, reviews and lists.
 Current delivery status and remaining work are in `docs/STATUS.md`. Accepted
-architecture decisions live in `docs/adr/`; dated plans/checklists preserve history.
+architecture decisions live in `docs/adr/`; completed plans/checklists remain in Git history.
 
 ## Users
 
@@ -62,6 +62,6 @@ interface icons use Tabler. Preserve accessible names and selected theme states.
 
 ## Evidence on Hand
 
-Product and implementation evidence is in `docs/frontend-checklist.md`.
+Product and implementation evidence is in `docs/frontend-release-verification.md`.
 No testimonials or usage statistics are supplied. Homepage illustrative content
 must not imply an actual user's library or a live catalog feed.

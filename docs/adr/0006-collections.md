@@ -3,9 +3,8 @@
 Status: Accepted. User approved the full design and implementation plan on 2026-10-30.
 
 Direction update, 2026-11-08: the user approved proceeding with
-[custom catalog items and list-only collections](../superpowers/specs/2026-11-08-custom-catalog-and-list-collections-design.md).
-Its [implementation plan](../superpowers/plans/2026-11-08-custom-catalog-and-list-collections.md)
-replaces the field/custom-entry direction below with catalog item references.
+[custom catalog items and list-only collections](../specs/custom-catalog-and-list-collections.md).
+That decision replaces the field/custom-entry direction below with catalog item references.
 The list-only replacement is implemented and committed on local main as `91a5cce`; see
 [ADR 0016](0016-custom-catalog-and-list-collections.md). The text below preserves
 the historical field-based contract. No database clearing or deployment is implied.
@@ -41,5 +40,6 @@ owner-only deletion previews share personal-read limits; mutations share existin
 personal-write limits. This preserves shared rate budgets rather than introducing
 a separate collection allowance. No collection deletion endpoint or public launch.
 
-See `docs/superpowers/specs/2026-10-30-collections-design.md` and README for the
-complete contracts and `docs/implementation-checklist.md` for verification evidence.
+For current contracts and operation, use [ADR 0016](0016-custom-catalog-and-list-collections.md)
+and the [operator guide](../custom-catalog-operations.md). The superseded dynamic-field
+design is retained in Git history.

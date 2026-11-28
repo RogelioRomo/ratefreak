@@ -344,7 +344,7 @@ backup/restore gate.
 
 ## Google/GitHub browser integration — 2026-11-07
 
-Approved design: [browser sign-in](superpowers/specs/2026-11-07-external-sign-in-browser-design.md).
+Approved design: [browser sign-in](specs/external-sign-in-browser.md).
 The existing API OAuth integration now has optional login/signup buttons, new-user
 handle/display-name completion and explicit account-settings linking through Next.
 Provider credentials remain API-only and independently disabled until configured.
@@ -477,7 +477,7 @@ committed or merged; it is available locally on `feat/account-settings-tabs`.
 - [x] Local test database cutover explicitly authorized; backup, scoped reset, four migrations, preservation checks and API readiness passed.
 - [ ] Production rollout: confirm external clients and separately arrange hosting/deployment.
 
-See [execution evidence](superpowers/plans/2026-11-08-custom-catalog-and-list-collections.md#execution-evidence--2026-11-08)
-and [operations](custom-catalog-operations.md). Implementation tests used disposable
+See the acceptance results above and [operations](custom-catalog-operations.md).
+Implementation tests used disposable
 databases; the separately authorized local test-data cutover followed on 2026-11-08.
 No production reset or deployment is recorded.

@@ -450,7 +450,7 @@ Remaining: OAuth live setup/testing, optional live metadata imports, books,
 moderation/reporting, optional collection discussions/feeds, profiles and catalog
 correction/refresh policy. Email delivery/password reset remain deferred by user
 choice; resolve local-password-account recovery policy before public launch.
-See `docs/implementation-checklist.md` for current evidence and remaining work.
+See `docs/STATUS.md` for current evidence and remaining work.
 
 ### Phase 7 — Production hardening
 

@@ -1,7 +1,7 @@
 # Self-hosted reference verification
 
 Verified locally on 2026-11-10 for the approved
-[reference design](superpowers/specs/2026-11-10-self-hosted-reference-installation-design.md).
+[reference design](specs/self-hosted-reference-installation.md).
 Implementation was prepared on `feat/self-hosted-reference` based on `e7e1385`.
 The project owner subsequently requested a local commit and merge into `main`;
 see Git history for the integration commit. No public publication or deployment

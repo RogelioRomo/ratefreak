@@ -38,6 +38,6 @@ writers/validators allow only the avatar folder and flat catalog content, with
 separate inventory checks and safe legacy archive support. Normal backup/journal
 retention and restore-replay gates continue to apply.
 
-See the [design](../superpowers/specs/2026-11-19-profile-avatars-design.md),
+See the [design](../specs/profile-avatars.md),
 [verification](../profile-avatars-verification.md) and
 [storage guide](../self-hosting.md#profile-avatar-storage).

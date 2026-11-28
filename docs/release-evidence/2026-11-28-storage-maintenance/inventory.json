@@ -1,0 +1,1296 @@
+{
+  "recordedUtc": "2026-11-28T16:10:31.106435+00:00",
+  "scope": "Read-only snapshot. No Docker mutation, tests, or builds. Review-removal is a proposal, not deletion authorization.",
+  "dockerUsage": "TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE\nImages          96        1         48.5GB    41.26GB (85%)\nContainers      3         1         118.8kB   32.77kB (27%)\nLocal Volumes   23        3         772.2MB   620.5MB (80%)\nBuild Cache     82        0         8.688GB   6.572GB\n",
+  "builders": "NAME/NODE     DRIVER/ENDPOINT   STATUS    BUILDKIT   PLATFORMS\ndefault*      docker                                 \n \\_ default    \\_ default       running   v0.35.1    linux/amd64 (+3)\n",
+  "containers": [
+    {
+      "id": "fdff9356be4a034a78d0cd513e16e4cbd338ba0dba19c493d78d693ef384f463",
+      "name": "ratefreak-history-acceptance",
+      "imageId": "sha256:3b0cda93be7c8dba2ed484d19393d93845dc3dafb88973e248ba8e6d99d784e1",
+      "status": "exited"
+    },
+    {
+      "id": "640f85e287ed9c615037c5d1885d94fcdac23f7349b6b3fb5f3a31deba83af5d",
+      "name": "ratefreak-library-acceptance",
+      "imageId": "sha256:3b0cda93be7c8dba2ed484d19393d93845dc3dafb88973e248ba8e6d99d784e1",
+      "status": "exited"
+    },
+    {
+      "id": "38a0db4eb9f6e8695432978f76d249cd23dae39b26d056dfb51de01a8f75a613",
+      "name": "ratefreak-postgres-1",
+      "imageId": "sha256:3b0cda93be7c8dba2ed484d19393d93845dc3dafb88973e248ba8e6d99d784e1",
+      "status": "running"
+    }
+  ],
+  "images": [
+    {
+      "id": "sha256:06b94da5647bf9c55e2d2e702aa6c9123329632f5e5e0b1117e89ee5876ef55b",
+      "tags": [
+        "ratefreak-web:credits-review"
+      ],
+      "sizeBytes": 463238464,
+      "created": "2026-11-13T08:39:57.898427358-08:00",
+      "category": "review-removal",
+      "reasons": [
+        "unused historical project trial/proof tags; owner approval required"
+      ],
+      "containerReferences": []
+    },
+    {
+      "id": "sha256:06d52350c27a05d81abda0d1091f02166739277c265c3076f0b63f9f9816f08d",
+      "tags": [
+        "ratefreak-tools:security-skia-update-2026-11-25"
+      ],
+      "sizeBytes": 1252711219,
+      "created": "2026-11-25T14:00:29.172610221-08:00",
+      "category": "review-removal",
+      "reasons": [
+        "unused historical project trial/proof tags; owner approval required"
+      ],
+      "containerReferences": []
+    },
+    {
+      "id": "sha256:0b93c0f1d6bbcc17ad43d86593801a3bac8bedbf1ce260d44e737271d61508e3",
+      "tags": [
+        "ratefreak-web:before-candidate-2026-11-23"
+      ],
+      "sizeBytes": 466344800,
+      "created": "2026-11-20T18:55:22.697332207-08:00",
+      "category": "review-removal",
+      "reasons": [
+        "unused historical project trial/proof tags; owner approval required"
+      ],
+      "containerReferences": []
+    },
+    {
+      "id": "sha256:16859b574cda517652f29a52e43da5fbf977900e799d6da7fb40a303efaf2fd2",
+      "tags": [
+        "ratefreak-tools:security-clearance-secured-2026-11-25"
+      ],
+      "sizeBytes": 1240011761,
+      "created": "2026-11-25T08:23:41.170756072-08:00",
+      "category": "review-removal",
+      "reasons": [
+        "unused historical project trial/proof tags; owner approval required"
+      ],
+      "containerReferences": []
+    },
+    {
+      "id": "sha256:1ca2ebd62204c0582ca7cf4010e98791359319e90bee5c31c681436f29480209",
+      "tags": [
+        "ratefreak-api:debian-trial-2026-11-23"
+      ],
+      "sizeBytes": 1071766181,
+      "created": "2026-11-23T18:17:59.532900999-08:00",
+      "category": "review-removal",
+      "reasons": [
+        "unused historical project trial/proof tags; owner approval required"
+      ],
+      "containerReferences": []
+    },
+    {
+      "id": "sha256:1eff563f6c868b9b433566e9f3cf6e5c79fbd3b95bf70ec7277d376cdbfc50d7",
+      "tags": [
+        "postgres@sha256:1eff563f6c868b9b433566e9f3cf6e5c79fbd3b95bf70ec7277d376cdbfc50d7"
+      ],
+      "sizeBytes": 645702340,
+      "created": "2026-11-24T04:30:45.829908789Z",
+      "category": "hold-unclassified",
+      "reasons": [
+        "retain pending explicit classification"
+      ],
+      "containerReferences": []
+    },
+    {
+      "id": "sha256:21d9a27a3eb29c7f657f97d66a34a59f6da928d787d8d0ce49092c42e4afcc03",
+      "tags": [
+        "ratefreak-web:security-update-2026-11-23"
+      ],
+      "sizeBytes": 421968464,
+      "created": "2026-11-23T09:53:31.084525038-08:00",
+      "category": "review-removal",
+      "reasons": [
+        "unused historical project trial/proof tags; owner approval required"
+      ],
+      "containerReferences": []
+    },
+    {
+      "id": "sha256:2254094e034214cf26437ef06573701ee68ffc33b1cef4ca60fa677ab82e4e2a",
+      "tags": [
+        "ratefreak-api:baseline-9cc808aa86d6"
+      ],
+      "sizeBytes": 1070226409,
+      "created": "2026-11-27T21:33:16.625305054-08:00",
+      "category": "preserve",
+      "reasons": [
+        ".local/stable-qualification-2026-11-27/successor-candidate/release/baseline-images.json:api"
+      ],
+      "containerReferences": []
+    },
+    {
+      "id": "sha256:2318584ca628c142a512eaddd632d0ff759ff9b55228160c808ac74f3be68746",
+      "tags": [
+        "ratefreak-api:final-release-proof"
+      ],
+      "sizeBytes": 1070274761,
+      "created": "2026-11-20T18:53:32.796795054-08:00",
+      "category": "review-removal",
+      "reasons": [
+        "unused historical project trial/proof tags; owner approval required"
+      ],
+      "containerReferences": []
+    },
+    {
+      "id": "sha256:238c0ff9aa756644534d2626fd002047d7d5e5a3afc4247b7b0ad75197baaf56",
+      "tags": [
+        "ratefreak-api:0.1.0"
+      ],
+      "sizeBytes": 1084710104,
+      "created": "2026-11-27T16:39:19.70421708-08:00",
+      "category": "preserve",
+      "reasons": [
+        ".local/stable-qualification-2026-11-27/successor-candidate/candidate-manifest.json:api",
+        ".local/stable-qualification-2026-11-27/successor-candidate/release/release-manifest.json:api"
+      ],
+      "containerReferences": []
+    },
+    {
+      "id": "sha256:2a659c2ed51f7628fe9bb00fa2d07423b79c2938d1b9c611af7d4aef983705c9",
+      "tags": [
+        "ratefreak-api:0.1.0-dev.1"
+      ],
+      "sizeBytes": 1073148714,
+      "created": "2026-11-23T09:00:56.477435673-08:00",
+      "category": "hold-unclassified",
+      "reasons": [
+        "retain pending explicit classification"
+      ],
+      "containerReferences": []
+    },
+    {
+      "id": "sha256:2c725a1fcc3bdd1495824bbd84099f557c6358fd9a910c6e78b6ec7cf03bf2bc",
+      "tags": [
+        "ratefreak-api:runtime-license-proof"
+      ],
+      "sizeBytes": 1074120327,
+      "created": "2026-11-21T10:30:37.020177516-08:00",
+      "category": "review-removal",
+      "reasons": [
+        "unused historical project trial/proof tags; owner approval required"
+      ],
+      "containerReferences": []
+    },
+    {
+      "id": "sha256:2e9b87cd84c25026a3ae14fa501aade978b654e7275fc1ee6cedcf2739cad3c3",
+      "tags": [
+        "ratefreak-tools:final-release-proof"
+      ],
+      "sizeBytes": 1563157558,
+      "created": "2026-11-20T18:55:35.979527442-08:00",
+      "category": "review-removal",
+      "reasons": [
+        "unused historical project trial/proof tags; owner approval required"
+      ],
+      "containerReferences": []
+    },
+    {
+      "id": "sha256:301e7089de608de2d2756ed19b47428b330dd305f6b53a238a257ce0319406e7",
+      "tags": [
+        "ratefreak-web:release-proof"
+      ],
+      "sizeBytes": 466344284,
+      "created": "2026-11-20T18:25:59.745939521-08:00",
+      "category": "review-removal",
+      "reasons": [
+        "unused historical project trial/proof tags; owner approval required"
+      ],
+      "containerReferences": []
+    },
+    {
+      "id": "sha256:318600611a3a835d55e0160ccf1545db92c360d24a1ff55680bb59ef789066b8",
+      "tags": [
+        "ratefreak-web:security-clearance-2026-11-25"
+      ],
+      "sizeBytes": 449495890,
+      "created": "2026-11-25T08:11:52.021805026-08:00",
+      "category": "review-removal",
+      "reasons": [
+        "unused historical project trial/proof tags; owner approval required"
+      ],
+      "containerReferences": []
+    },
+    {
+      "id": "sha256:328fd83f41a0ae93ac766aeb64e3a0d38836b6de616daaf6fd6a24af4c39d548",
+      "tags": [
+        "ratefreak-tools:local"
+      ],
+      "sizeBytes": 1558933077,
+      "created": "2026-11-10T09:55:23.593531222-08:00",
+      "category": "hold-unclassified",
+      "reasons": [
+        "retain pending explicit classification"
+      ],
+      "containerReferences": []
+    },
+    {
+      "id": "sha256:3540c0362c809df084ffac0ae69fe794515f9de92692f02178bcdce0ef0302ac",
+      "tags": [
+        "postgres:17-alpine"
+      ],
+      "sizeBytes": 423196241,
+      "created": "2026-11-05T19:09:47.216787824Z",
+      "category": "hold-unclassified",
+      "reasons": [
+        "retain pending explicit classification"
+      ],
+      "containerReferences": []
+    },
+    {
+      "id": "sha256:3984e4af4f632a888cdb60337103b44bc8c88a9450e89631761fef1b87e822e0",
+      "tags": [
+        "ratefreak-api:security-runtime-guard-2026-11-25"
+      ],
+      "sizeBytes": 1084508486,
+      "created": "2026-11-25T18:29:38.08239767-08:00",
+      "category": "review-removal",
+      "reasons": [
+        "unused historical project trial/proof tags; owner approval required"
+      ],
+      "containerReferences": []
+    },
+    {
+      "id": "sha256:3b0cda93be7c8dba2ed484d19393d93845dc3dafb88973e248ba8e6d99d784e1",
+      "tags": [
+        "postgres:17"
+      ],
+      "sizeBytes": 639991864,
+      "created": "2026-10-28T01:31:27.199954911Z",
+      "category": "preserve",
+      "reasons": [
+        "container ratefreak-history-acceptance",
+        "container ratefreak-library-acceptance",
+        "container ratefreak-postgres-1"
+      ],
+      "containerReferences": [
+        "ratefreak-history-acceptance",
+        "ratefreak-library-acceptance",
+        "ratefreak-postgres-1"
+      ]
+    },
+    {
+      "id": "sha256:4455f572ee9550fa648a942d32988802d3b67f205510a44087b6c9a184ec6005",
+      "tags": [
+        "ratefreak-api:credits-review"
+      ],
+      "sizeBytes": 1069269228,
+      "created": "2026-11-13T08:39:46.010623801-08:00",
+      "category": "review-removal",
+      "reasons": [
+        "unused historical project trial/proof tags; owner approval required"
+      ],
+      "containerReferences": []
+    },
+    {
+      "id": "sha256:462da97dd46d0a5f1852675eaf0f129f9cf15b540629a06e24cb2f5547d64e11",
+      "tags": [
+        "ratefreak-web:security-clearance-secured-2026-11-25"
+      ],
+      "sizeBytes": 449503756,
+      "created": "2026-11-25T08:22:52.872019798-08:00",
+      "category": "review-removal",
+      "reasons": [
+        "unused historical project trial/proof tags; owner approval required"
+      ],
+      "containerReferences": []
+    },
+    {
+      "id": "sha256:4808988fd9738bf6ebaad172d72d73c11ce0d6807a76905cafab75951066df51",
+      "tags": [
+        "ratefreak-api:provider-implementation-proof"
+      ],
+      "sizeBytes": 1084603591,
+      "created": "2026-11-27T09:21:05.027368324-08:00",
+      "category": "hold-unclassified",
+      "reasons": [
+        "retain pending explicit classification"
+      ],
+      "containerReferences": []
+    },
+    {
+      "id": "sha256:4851e54a46b206517c574821bb5cc67f170d2156041e9fbc4c9193b45e84a75b",
+      "tags": [
+        "caddy@sha256:4851e54a46b206517c574821bb5cc67f170d2156041e9fbc4c9193b45e84a75b"
+      ],
+      "sizeBytes": 91673747,
+      "created": "2026-11-05T19:37:08.620385055Z",
+      "category": "hold-unclassified",
+      "reasons": [
+        "retain pending explicit classification"
+      ],
+      "containerReferences": []
+    },
+    {
+      "id": "sha256:4a3f1d57fecb70da5aadc05d16eb604545b0de59a502b6753511298e3804f772",
+      "tags": [
+        "ratefreak-tools:security-runtime-guard-2026-11-25"
+      ],
+      "sizeBytes": 1252719362,
+      "created": "2026-11-25T18:31:22.525677169-08:00",
+      "category": "review-removal",
+      "reasons": [
+        "unused historical project trial/proof tags; owner approval required"
+      ],
+      "containerReferences": []
+    },
+    {
+      "id": "sha256:4a6b8ab7205e4876631bcd76313c756c74f2a1fb144340774f68fb9cd9e42bad",
+      "tags": [
+        "ratefreak-web:security-skia-qualified-2026-11-25"
+      ],
+      "sizeBytes": 449486969,
+      "created": "2026-11-25T14:04:19.263557602-08:00",
+      "category": "review-removal",
+      "reasons": [
+        "unused historical project trial/proof tags; owner approval required"
+      ],
+      "containerReferences": []
+    },
+    {
+      "id": "sha256:4b2fc893d1eeb0822f89245a236edfa1265ca46139e38a8898af87178162faf2",
+      "tags": [
+        "ratefreak-tools:provider-implementation-proof"
+      ],
+      "sizeBytes": 1252898750,
+      "created": "2026-11-27T09:21:28.409556172-08:00",
+      "category": "hold-unclassified",
+      "reasons": [
+        "retain pending explicit classification"
+      ],
+      "containerReferences": []
+    },
+    {
+      "id": "sha256:513349ca19ea20bb30caed42414f89223b059efecc6041016d738e2a16705c4e",
+      "tags": [
+        "ratefreak-browser-acceptance:local"
+      ],
+      "sizeBytes": 3639420401,
+      "created": "2026-11-10T09:02:41.113044256-08:00",
+      "category": "hold-unclassified",
+      "reasons": [
+        "retain pending explicit classification"
+      ],
+      "containerReferences": []
+    },
+    {
+      "id": "sha256:57e7688f79384a7a80539dc19f5664cca48da1bc1bae5e75fb8e0a18b65fa365",
+      "tags": [
+        "ratefreak-tools:security-clearance-verified-2026-11-25"
+      ],
+      "sizeBytes": 1240011546,
+      "created": "2026-11-25T08:27:23.710354406-08:00",
+      "category": "review-removal",
+      "reasons": [
+        "unused historical project trial/proof tags; owner approval required"
+      ],
+      "containerReferences": []
+    },
+    {
+      "id": "sha256:5a19bb7ad7fa6549c6744a43f3449416b325f76dbe4c27c1a78c2f480567af6c",
+      "tags": [
+        "ratefreak-api:release-proof"
+      ],
+      "sizeBytes": 1070267302,
+      "created": "2026-11-20T18:15:31.664946015-08:00",
+      "category": "review-removal",
+      "reasons": [
+        "unused historical project trial/proof tags; owner approval required"
+      ],
+      "containerReferences": []
+    },
+    {
+      "id": "sha256:5d65a8e907048acb51c401b1cf3f8caf8f1f4f4dfb7d2755a29371d127945ffc",
+      "tags": [
+        "ratefreak-api:tmdb-lifecycle-proof"
+      ],
+      "sizeBytes": 1071923295,
+      "created": "2026-11-24T15:48:45.656309406-08:00",
+      "category": "hold-unclassified",
+      "reasons": [
+        "retain pending explicit classification"
+      ],
+      "containerReferences": []
+    },
+    {
+      "id": "sha256:6038dc4023fb2c9b997fa2b9064e0cccd7f2f38c9814e3367d2f9e8d21dca86e",
+      "tags": [
+        "ratefreak-reference-trial-postgres:20261127-security-v1"
+      ],
+      "sizeBytes": 675971600,
+      "created": "2026-11-27T16:16:00.36439229-08:00",
+      "category": "review-removal",
+      "reasons": [
+        "unused historical project trial/proof tags; owner approval required"
+      ],
+      "containerReferences": []
+    },
+    {
+      "id": "sha256:6363a343b140910a396a6cc5378c8a65ee66c2dc747d57c0db0d5ba55746c776",
+      "tags": [
+        "ratefreak-web:runtime-compliance-proof"
+      ],
+      "sizeBytes": 467439488,
+      "created": "2026-11-21T09:52:07.253992735-08:00",
+      "category": "review-removal",
+      "reasons": [
+        "unused historical project trial/proof tags; owner approval required"
+      ],
+      "containerReferences": []
+    },
+    {
+      "id": "sha256:665dc7b37ac52a17e298511414c21d23ffa4e6a6ef6225b3e5d59c7afb35e994",
+      "tags": [
+        "postgres:17-bookworm"
+      ],
+      "sizeBytes": 619680074,
+      "created": "2026-11-05T07:30:38.219799817Z",
+      "category": "hold-unclassified",
+      "reasons": [
+        "retain pending explicit classification"
+      ],
+      "containerReferences": []
+    },
+    {
+      "id": "sha256:6689f4a07c3cf1b8243ed1aafb1e6ec606591101fb503ba4409e3011b60b9c64",
+      "tags": [
+        "ratefreak-web:security-trial-2026-11-27"
+      ],
+      "sizeBytes": 452336386,
+      "created": "2026-11-27T16:07:42.857550486-08:00",
+      "category": "review-removal",
+      "reasons": [
+        "unused historical project trial/proof tags; owner approval required"
+      ],
+      "containerReferences": []
+    },
+    {
+      "id": "sha256:69a4e8bcf8c0eb168ba47d817c4163bfb5ccf82b681b9ad4362b4513344cdfbf",
+      "tags": [
+        "ratefreak-reference-trial-caddy:20261127-security-v1"
+      ],
+      "sizeBytes": 101850802,
+      "created": "2026-11-27T16:16:02.805977936-08:00",
+      "category": "review-removal",
+      "reasons": [
+        "unused historical project trial/proof tags; owner approval required"
+      ],
+      "containerReferences": []
+    },
+    {
+      "id": "sha256:6beaf7026a5117479614b21ec879686f3523cda0ca29f743b1c6fe28faadaa64",
+      "tags": [
+        "ratefreak-tools:tmdb-lifecycle-proof"
+      ],
+      "sizeBytes": 1204417202,
+      "created": "2026-11-24T15:49:12.611025198-08:00",
+      "category": "hold-unclassified",
+      "reasons": [
+        "retain pending explicit classification"
+      ],
+      "containerReferences": []
+    },
+    {
+      "id": "sha256:70a3ee6071002397684ca19fd42df41a91400f654e2535dfcf27df6ee4130c2b",
+      "tags": [
+        "ratefreak-tools:runtime-compliance-proof"
+      ],
+      "sizeBytes": 1564329440,
+      "created": "2026-11-21T09:52:07.695520983-08:00",
+      "category": "review-removal",
+      "reasons": [
+        "unused historical project trial/proof tags; owner approval required"
+      ],
+      "containerReferences": []
+    },
+    {
+      "id": "sha256:71b51c8f9e0a14ec1cd2bee23293b21a98e82b55f9b774e2be2a1da38b01aeff",
+      "tags": [
+        "ratefreak-tools:release-baseline"
+      ],
+      "sizeBytes": 1563052779,
+      "created": "2026-11-20T18:19:16.988328316-08:00",
+      "category": "preserve",
+      "reasons": [
+        ".local/stable-qualification-2026-11-27/successor-acceptance/baseline-images.json:tools",
+        ".local/stable-qualification-2026-11-27/acceptance/baseline-images.json:tools"
+      ],
+      "containerReferences": []
+    },
+    {
+      "id": "sha256:7349e81f654a5ac6f62ef54787927147be972e8ecaff3499596796c19e4c0189",
+      "tags": [
+        "ratefreak-caddy:0.1.0"
+      ],
+      "sizeBytes": 229916352,
+      "created": "2026-11-27T16:42:02.672514644-08:00",
+      "category": "preserve",
+      "reasons": [
+        ".local/stable-qualification-2026-11-27/successor-candidate/candidate-manifest.json:caddy",
+        ".local/stable-qualification-2026-11-27/successor-candidate/release/release-manifest.json:caddy"
+      ],
+      "containerReferences": []
+    },
+    {
+      "id": "sha256:734a72b3d6142a71993b4bc580ca01d8ca687f77a2c422d96a961d3376b179bc",
+      "tags": [
+        "debian@sha256:734a72b3d6142a71993b4bc580ca01d8ca687f77a2c422d96a961d3376b179bc"
+      ],
+      "sizeBytes": 113552752,
+      "created": "2026-11-04T21:23:39Z",
+      "category": "hold-unclassified",
+      "reasons": [
+        "retain pending explicit classification"
+      ],
+      "containerReferences": []
+    },
+    {
+      "id": "sha256:738c8837fdc4b9a985122b9454535e0bba3a4de96bc3b586e8459c5d44863445",
+      "tags": [
+        "ratefreak-api:security-trial-2026-11-27"
+      ],
+      "sizeBytes": 1084718647,
+      "created": "2026-11-27T16:07:13.052237928-08:00",
+      "category": "review-removal",
+      "reasons": [
+        "unused historical project trial/proof tags; owner approval required"
+      ],
+      "containerReferences": []
+    },
+    {
+      "id": "sha256:7535c5b7f62f4aa85a9d56bce607ad2c25fb929d86eea8ef4c93e8358e2c061f",
+      "tags": [
+        "ratefreak-web:provider-implementation-proof"
+      ],
+      "sizeBytes": 449524673,
+      "created": "2026-11-27T09:20:54.318032161-08:00",
+      "category": "hold-unclassified",
+      "reasons": [
+        "retain pending explicit classification"
+      ],
+      "containerReferences": []
+    },
+    {
+      "id": "sha256:7c1a8a9a47c780ed0f983770a662f80deb115d95cce3e2daa3d12115b8cd28f0",
+      "tags": [
+        "testcontainers/ryuk:0.14.0@sha256:7c1a8a9a47c780ed0f983770a662f80deb115d95cce3e2daa3d12115b8cd28f0"
+      ],
+      "sizeBytes": 4829372,
+      "created": "2025-09-26T08:46:58.274639597Z",
+      "category": "hold-unclassified",
+      "reasons": [
+        "retain pending explicit classification"
+      ],
+      "containerReferences": []
+    },
+    {
+      "id": "sha256:7d91b7ccb68a91c1b8055bb85f22dc13b3fe5f4f23ae15366e38bbffddc72d2e",
+      "tags": [
+        "ratefreak-tools:runtime-license-proof"
+      ],
+      "sizeBytes": 1567330644,
+      "created": "2026-11-21T10:30:36.652252704-08:00",
+      "category": "review-removal",
+      "reasons": [
+        "unused historical project trial/proof tags; owner approval required"
+      ],
+      "containerReferences": []
+    },
+    {
+      "id": "sha256:87c8b42f423b45d5247e6aa8fdb2e7762fec164c68a50fe3eb07e7bfcaf4dbcf",
+      "tags": [
+        "postgres@sha256:87c8b42f423b45d5247e6aa8fdb2e7762fec164c68a50fe3eb07e7bfcaf4dbcf"
+      ],
+      "sizeBytes": 665172756,
+      "created": "2026-11-24T04:30:34.85602997Z",
+      "category": "hold-unclassified",
+      "reasons": [
+        "retain pending explicit classification"
+      ],
+      "containerReferences": []
+    },
+    {
+      "id": "sha256:8a969cd0f6161bb47db4e6f9f0b464545466f1ef2a68a370fd0b0d2a6f7731a1",
+      "tags": [
+        "ratefreak-web:final-release-proof"
+      ],
+      "sizeBytes": 466345497,
+      "created": "2026-11-20T18:54:18.331920676-08:00",
+      "category": "review-removal",
+      "reasons": [
+        "unused historical project trial/proof tags; owner approval required"
+      ],
+      "containerReferences": []
+    },
+    {
+      "id": "sha256:8adae4896233a65b6bc365520e5dfa654802d34e5a566363eeaab777cde09033",
+      "tags": [
+        "ratefreak-tools:0.1.0-dev.1"
+      ],
+      "sizeBytes": 1566175100,
+      "created": "2026-11-23T09:02:23.331210238-08:00",
+      "category": "hold-unclassified",
+      "reasons": [
+        "retain pending explicit classification"
+      ],
+      "containerReferences": []
+    },
+    {
+      "id": "sha256:8c6edfb26c85153f236d26efebd9ad349aec403583f343f201ee67838b23658d",
+      "tags": [
+        "mcr.microsoft.com/dotnet/sdk@sha256:8c6edfb26c85153f236d26efebd9ad349aec403583f343f201ee67838b23658d"
+      ],
+      "sizeBytes": 1302497768,
+      "created": "2026-11-23T16:27:58.693922864Z",
+      "category": "hold-unclassified",
+      "reasons": [
+        "retain pending explicit classification"
+      ],
+      "containerReferences": []
+    },
+    {
+      "id": "sha256:8c7b6a49bb4cb1f3f76a8eab4e30d1607d2a7d7fd3213a41ef3156d4a715a3bd",
+      "tags": [
+        "ratefreak-api:security-update-2026-11-23"
+      ],
+      "sizeBytes": 1071764977,
+      "created": "2026-11-23T09:52:05.9690411-08:00",
+      "category": "review-removal",
+      "reasons": [
+        "unused historical project trial/proof tags; owner approval required"
+      ],
+      "containerReferences": []
+    },
+    {
+      "id": "sha256:8d7450f8da17b9cccf1544be6c260810a7c1a357db698443980c9ebf9911031c",
+      "tags": [
+        "ratefreak-tools:security-trial-2026-11-27"
+      ],
+      "sizeBytes": 1255920052,
+      "created": "2026-11-27T16:08:08.333159956-08:00",
+      "category": "review-removal",
+      "reasons": [
+        "unused historical project trial/proof tags; owner approval required"
+      ],
+      "containerReferences": []
+    },
+    {
+      "id": "sha256:8ecc6945b96cb3d58b1b4a1b4f184e5b2832f328684e9d85cb2195bceb1d31c2",
+      "tags": [
+        "ratefreak-web:security-clearance-final-2026-11-25"
+      ],
+      "sizeBytes": 449495758,
+      "created": "2026-11-25T08:14:21.417689248-08:00",
+      "category": "review-removal",
+      "reasons": [
+        "unused historical project trial/proof tags; owner approval required"
+      ],
+      "containerReferences": []
+    },
+    {
+      "id": "sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb",
+      "tags": [
+        "aquasec/trivy:0.76.2"
+      ],
+      "sizeBytes": 263455887,
+      "created": "2026-11-05T12:48:01.083417393Z",
+      "category": "hold-unclassified",
+      "reasons": [
+        "retain pending explicit classification"
+      ],
+      "containerReferences": []
+    },
+    {
+      "id": "sha256:9750197a2a3f9b86a3b2f89020ad311fa18d83e7948e08652c1316656190d555",
+      "tags": [
+        "ratefreak-api:security-clearance-secured-2026-11-25"
+      ],
+      "sizeBytes": 1071937217,
+      "created": "2026-11-25T08:21:54.907250863-08:00",
+      "category": "review-removal",
+      "reasons": [
+        "unused historical project trial/proof tags; owner approval required"
+      ],
+      "containerReferences": []
+    },
+    {
+      "id": "sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9",
+      "tags": [
+        "postgres@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9"
+      ],
+      "sizeBytes": 665172756,
+      "created": "2026-11-24T04:30:34.85602997Z",
+      "category": "hold-unclassified",
+      "reasons": [
+        "retain pending explicit classification"
+      ],
+      "containerReferences": []
+    },
+    {
+      "id": "sha256:9adcc76c8211b5b7b31c1b3c3b75cc311b8a151c3e1fd6ba9e940dacd63cf050",
+      "tags": [
+        "ratefreak-tools:debian-trial-2026-11-23"
+      ],
+      "sizeBytes": 1238542649,
+      "created": "2026-11-23T18:19:50.098239832-08:00",
+      "category": "review-removal",
+      "reasons": [
+        "unused historical project trial/proof tags; owner approval required"
+      ],
+      "containerReferences": []
+    },
+    {
+      "id": "sha256:9bb46deb17c663e22f96b1875ec3269a02ae519d10ee2d51ac1f724238e2b05e",
+      "tags": [
+        "ratefreak-web:freeze-2026-11-27-f54048c"
+      ],
+      "sizeBytes": 449529880,
+      "created": "2026-11-27T15:48:52.827178381-08:00",
+      "category": "preserve",
+      "reasons": [
+        "original frozen candidate"
+      ],
+      "containerReferences": []
+    },
+    {
+      "id": "sha256:9fc85864396c4724e9d6a1d35ef349dbe5e6eb241f974773379f02c0036a1273",
+      "tags": [
+        "ratefreak-web:release-baseline"
+      ],
+      "sizeBytes": 466136028,
+      "created": "2026-11-20T18:18:31.362651272-08:00",
+      "category": "preserve",
+      "reasons": [
+        ".local/stable-qualification-2026-11-27/successor-acceptance/baseline-images.json:web",
+        ".local/stable-qualification-2026-11-27/acceptance/baseline-images.json:web"
+      ],
+      "containerReferences": []
+    },
+    {
+      "id": "sha256:a56952300faac34885ea061879bf15b3adebb211f92e3537e0bfbcbfbabdede0",
+      "tags": [
+        "ratefreak-web:debian-trial-2026-11-23"
+      ],
+      "sizeBytes": 448126809,
+      "created": "2026-11-23T18:18:45.202012062-08:00",
+      "category": "review-removal",
+      "reasons": [
+        "unused historical project trial/proof tags; owner approval required"
+      ],
+      "containerReferences": []
+    },
+    {
+      "id": "sha256:a697cbaa4d7bdba4ee47737466cd78f3f64b4a6cac7188887e7166228e23b1d7",
+      "tags": [
+        "ratefreak-tools:baseline-9cc808aa86d6"
+      ],
+      "sizeBytes": 1563044829,
+      "created": "2026-11-27T21:35:00.037772444-08:00",
+      "category": "preserve",
+      "reasons": [
+        ".local/stable-qualification-2026-11-27/successor-candidate/release/baseline-images.json:tools"
+      ],
+      "containerReferences": []
+    },
+    {
+      "id": "sha256:aac50ceef10391e78a899e3d2ccd00bbafa2dcb56ccf4586cbccf00edb84fc21",
+      "tags": [
+        "mcr.microsoft.com/dotnet/aspnet@sha256:aac50ceef10391e78a899e3d2ccd00bbafa2dcb56ccf4586cbccf00edb84fc21"
+      ],
+      "sizeBytes": 341808914,
+      "created": "2026-11-23T16:27:22.437359243Z",
+      "category": "hold-unclassified",
+      "reasons": [
+        "retain pending explicit classification"
+      ],
+      "containerReferences": []
+    },
+    {
+      "id": "sha256:acd1e7bdb00fa26568c116e10a7d448ba78c0ba2feb462acff896e5fd842aabc",
+      "tags": [
+        "ratefreak-tools:security-clearance-final-2026-11-25"
+      ],
+      "sizeBytes": 1240011514,
+      "created": "2026-11-25T08:15:06.405275619-08:00",
+      "category": "review-removal",
+      "reasons": [
+        "unused historical project trial/proof tags; owner approval required"
+      ],
+      "containerReferences": []
+    },
+    {
+      "id": "sha256:b1d9464dd3fb3c3f109c9161b2cb03fc8132a149e1c8fb449fe3ea1176b49a9b",
+      "tags": [
+        "ratefreak-tools:security-skia-qualified-2026-11-25"
+      ],
+      "sizeBytes": 1252712750,
+      "created": "2026-11-25T14:05:15.427599067-08:00",
+      "category": "review-removal",
+      "reasons": [
+        "unused historical project trial/proof tags; owner approval required"
+      ],
+      "containerReferences": []
+    },
+    {
+      "id": "sha256:b34486f80782118b4312836bb698453deaeedb710bb53e4f742190d9551cb45e",
+      "tags": [
+        "ratefreak-web:0.1.0"
+      ],
+      "sizeBytes": 452336921,
+      "created": "2026-11-27T16:39:58.383430915-08:00",
+      "category": "preserve",
+      "reasons": [
+        ".local/stable-qualification-2026-11-27/successor-candidate/candidate-manifest.json:web",
+        ".local/stable-qualification-2026-11-27/successor-candidate/release/release-manifest.json:web"
+      ],
+      "containerReferences": []
+    },
+    {
+      "id": "sha256:baaa1df35920f23b6741cce3d90802022628a4cb082cd6546afbc49bf9b6649c",
+      "tags": [
+        "ratefreak-web:local"
+      ],
+      "sizeBytes": 460491236,
+      "created": "2026-11-10T09:55:39.525962115-08:00",
+      "category": "hold-unclassified",
+      "reasons": [
+        "retain pending explicit classification"
+      ],
+      "containerReferences": []
+    },
+    {
+      "id": "sha256:bb44c12b0f3786618c94da10121b4b47b8bf45cbbd91a279e3d7cdf2527e5237",
+      "tags": [
+        "ratefreak-api:release-baseline"
+      ],
+      "sizeBytes": 1070201822,
+      "created": "2026-11-20T18:17:56.197336412-08:00",
+      "category": "preserve",
+      "reasons": [
+        ".local/stable-qualification-2026-11-27/successor-acceptance/baseline-images.json:api",
+        ".local/stable-qualification-2026-11-27/acceptance/baseline-images.json:api"
+      ],
+      "containerReferences": []
+    },
+    {
+      "id": "sha256:c04ceb1759155f4b84d00b0bf51f24e0280a174affb8197430f3934316952e1e",
+      "tags": [
+        "ratefreak-web:security-runtime-guard-2026-11-25"
+      ],
+      "sizeBytes": 449491262,
+      "created": "2026-11-25T18:30:25.375564204-08:00",
+      "category": "review-removal",
+      "reasons": [
+        "unused historical project trial/proof tags; owner approval required"
+      ],
+      "containerReferences": []
+    },
+    {
+      "id": "sha256:c04ff6ae9989ad32d31e17a6ab9bbbd14cc1353dfc6f348469cc4e2fa50fa74b",
+      "tags": [
+        "ratefreak-tools:security-update-2026-11-23"
+      ],
+      "sizeBytes": 1204158803,
+      "created": "2026-11-23T09:54:34.60348278-08:00",
+      "category": "review-removal",
+      "reasons": [
+        "unused historical project trial/proof tags; owner approval required"
+      ],
+      "containerReferences": []
+    },
+    {
+      "id": "sha256:c567b231f65614688711a75f31518a064258a51d442117a3e771a3a8fdba78ef",
+      "tags": [
+        "hello-world:latest"
+      ],
+      "sizeBytes": 20399,
+      "created": "2026-03-23T21:33:59.562202219Z",
+      "category": "hold-unclassified",
+      "reasons": [
+        "retain pending explicit classification"
+      ],
+      "containerReferences": []
+    },
+    {
+      "id": "sha256:c5e3dbfe9018390e8d04f8a4d6ac0de7f5547255e4be19a91fd1678fdec0f32c",
+      "tags": [
+        "ratefreak-api:local"
+      ],
+      "sizeBytes": 1066655752,
+      "created": "2026-11-10T09:55:24.710408962-08:00",
+      "category": "hold-unclassified",
+      "reasons": [
+        "retain pending explicit classification"
+      ],
+      "containerReferences": []
+    },
+    {
+      "id": "sha256:c817dd872bb37d43eba2be18ada67417f3c9d6de1fd3390335fcc5469114af13",
+      "tags": [
+        "ratefreak-tools:release-proof"
+      ],
+      "sizeBytes": 1563158115,
+      "created": "2026-11-20T18:16:54.548237924-08:00",
+      "category": "review-removal",
+      "reasons": [
+        "unused historical project trial/proof tags; owner approval required"
+      ],
+      "containerReferences": []
+    },
+    {
+      "id": "sha256:c85941ecb545d5040cf84a6e18e82d4e2697e3fd12a4043d2079a206c2fab6a7",
+      "tags": [
+        "ratefreak-web:tmdb-lifecycle-proof"
+      ],
+      "sizeBytes": 422136363,
+      "created": "2026-11-24T15:43:47.230134033-08:00",
+      "category": "hold-unclassified",
+      "reasons": [
+        "retain pending explicit classification"
+      ],
+      "containerReferences": []
+    },
+    {
+      "id": "sha256:c9ba5af3c81cbff763a83e83abd801412aa326b1f32bf093e75e95352b257db0",
+      "tags": [
+        "ratefreak-api:runtime-compliance-proof"
+      ],
+      "sizeBytes": 1071242499,
+      "created": "2026-11-21T09:52:06.799898115-08:00",
+      "category": "review-removal",
+      "reasons": [
+        "unused historical project trial/proof tags; owner approval required"
+      ],
+      "containerReferences": []
+    },
+    {
+      "id": "sha256:cdeaf927f704af71954516adec85643616a89a51ed907d91d759ed3d5f778489",
+      "tags": [
+        "ratefreak-web:runtime-license-proof"
+      ],
+      "sizeBytes": 470383773,
+      "created": "2026-11-21T10:30:35.488794999-08:00",
+      "category": "review-removal",
+      "reasons": [
+        "unused historical project trial/proof tags; owner approval required"
+      ],
+      "containerReferences": []
+    },
+    {
+      "id": "sha256:ce773ec7a742ce15ee6bf2bb5f65882b9e2a4487b10733e6f1484f86e6b5d8bc",
+      "tags": [
+        "caddy:2"
+      ],
+      "sizeBytes": 91673747,
+      "created": "2026-11-05T19:37:08.620385055Z",
+      "category": "hold-unclassified",
+      "reasons": [
+        "retain pending explicit classification"
+      ],
+      "containerReferences": []
+    },
+    {
+      "id": "sha256:d37f3ca6d435b1e1951aa2f4a1450e16e0d5409fdfed9482602b2b2f59d2346a",
+      "tags": [
+        "ratefreak-tools:security-clearance-2026-11-25"
+      ],
+      "sizeBytes": 1240011546,
+      "created": "2026-11-25T08:12:21.336564422-08:00",
+      "category": "review-removal",
+      "reasons": [
+        "unused historical project trial/proof tags; owner approval required"
+      ],
+      "containerReferences": []
+    },
+    {
+      "id": "sha256:d5fabe162b2cd4719f6e0cd8d1f7b727d1302f86a15cdeea0bbd77aa12a5bc53",
+      "tags": [
+        "ratefreak-web:source-review"
+      ],
+      "sizeBytes": 465239023,
+      "created": "2026-11-17T14:10:09.222837059-08:00",
+      "category": "review-removal",
+      "reasons": [
+        "unused historical project trial/proof tags; owner approval required"
+      ],
+      "containerReferences": []
+    },
+    {
+      "id": "sha256:db65696090623e3f5336215360512837f38be773c913d593e558e81103eca646",
+      "tags": [
+        "ratefreak-api:freeze-2026-11-27-f54048c"
+      ],
+      "sizeBytes": 1084708882,
+      "created": "2026-11-27T15:48:15.892646312-08:00",
+      "category": "preserve",
+      "reasons": [
+        "original frozen candidate"
+      ],
+      "containerReferences": []
+    },
+    {
+      "id": "sha256:dc26ae92c9fb15cf6b1d63e20f0944b2efe0f115b20e00be48fb23fceb061c54",
+      "tags": [
+        "node@sha256:dc26ae92c9fb15cf6b1d63e20f0944b2efe0f115b20e00be48fb23fceb061c54"
+      ],
+      "sizeBytes": 330413742,
+      "created": "2026-11-11T18:43:08.365736666Z",
+      "category": "hold-unclassified",
+      "reasons": [
+        "retain pending explicit classification"
+      ],
+      "containerReferences": []
+    },
+    {
+      "id": "sha256:dcd90b3211de093e77da8c09dfeba6a16ac7b1a9768b6da1458ac75c2a01e552",
+      "tags": [
+        "ratefreak-native-builder:source-review"
+      ],
+      "sizeBytes": 3334944836,
+      "created": "2026-11-17T13:50:40.357958826-08:00",
+      "category": "review-removal",
+      "reasons": [
+        "unused historical project trial/proof tags; owner approval required"
+      ],
+      "containerReferences": []
+    },
+    {
+      "id": "sha256:dd22e0040bacac02a97147c36eb4090b0aae37f735042f43ec1a1f51e42d6e09",
+      "tags": [
+        "ratefreak-web:security-clearance-verified-2026-11-25"
+      ],
+      "sizeBytes": 449483941,
+      "created": "2026-11-25T08:26:36.829439039-08:00",
+      "category": "review-removal",
+      "reasons": [
+        "unused historical project trial/proof tags; owner approval required"
+      ],
+      "containerReferences": []
+    },
+    {
+      "id": "sha256:e17b647a8bc72431576993405649a1f357ce4d76fdc16a3d0507dbdc7cb9b4cc",
+      "tags": [
+        "ratefreak-tools:0.1.0"
+      ],
+      "sizeBytes": 1255919630,
+      "created": "2026-11-27T16:41:18.194765691-08:00",
+      "category": "preserve",
+      "reasons": [
+        ".local/stable-qualification-2026-11-27/successor-candidate/candidate-manifest.json:tools",
+        ".local/stable-qualification-2026-11-27/successor-candidate/release/release-manifest.json:tools"
+      ],
+      "containerReferences": []
+    },
+    {
+      "id": "sha256:e18e5522137247e528661e14f18046141e60e5829dac125ff22bf46328d342a8",
+      "tags": [
+        "ratefreak-web:baseline-9cc808aa86d6"
+      ],
+      "sizeBytes": 466132073,
+      "created": "2026-11-27T21:34:11.281122163-08:00",
+      "category": "preserve",
+      "reasons": [
+        ".local/stable-qualification-2026-11-27/successor-candidate/release/baseline-images.json:web"
+      ],
+      "containerReferences": []
+    },
+    {
+      "id": "sha256:e1d9d9b5eac51e9cb3fdc34f27ae290cb479d69cb32ec9767f2a04879c7a7789",
+      "tags": [
+        "ratefreak-api:before-candidate-2026-11-23"
+      ],
+      "sizeBytes": 1070270619,
+      "created": "2026-11-20T18:54:09.455347538-08:00",
+      "category": "review-removal",
+      "reasons": [
+        "unused historical project trial/proof tags; owner approval required"
+      ],
+      "containerReferences": []
+    },
+    {
+      "id": "sha256:e6cf0899458c75c2080c26d2a014267bcaa4bd27532c94591e3a6a49c3ddee1f",
+      "tags": [
+        "ratefreak-tools:credits-review"
+      ],
+      "sizeBytes": 1561754577,
+      "created": "2026-11-13T08:39:46.569118105-08:00",
+      "category": "review-removal",
+      "reasons": [
+        "unused historical project trial/proof tags; owner approval required"
+      ],
+      "containerReferences": []
+    },
+    {
+      "id": "sha256:e8154a58abde88d996af17fe32996639c74a2e11a898d131f2cf087953c1536c",
+      "tags": [
+        "ratefreak-tools:freeze-2026-11-27-f54048c"
+      ],
+      "sizeBytes": 1253109829,
+      "created": "2026-11-27T15:49:36.834000558-08:00",
+      "category": "preserve",
+      "reasons": [
+        "original frozen candidate"
+      ],
+      "containerReferences": []
+    },
+    {
+      "id": "sha256:e990c90ce33ab82d32b4fdc4e530d53c795b10a8ee7c0a7b42e3a230bf3a3c26",
+      "tags": [
+        "ratefreak-web:books-cache-proof"
+      ],
+      "sizeBytes": 465535928,
+      "created": "2026-11-17T20:44:05.312770954-08:00",
+      "category": "review-removal",
+      "reasons": [
+        "unused historical project trial/proof tags; owner approval required"
+      ],
+      "containerReferences": []
+    },
+    {
+      "id": "sha256:ea72bb7d383d29b66b6bd5d1632b88e0bbe0db182d7afc31d81f5eee94ab5a76",
+      "tags": [
+        "ratefreak-web:0.1.0-dev.1"
+      ],
+      "sizeBytes": 469336734,
+      "created": "2026-11-23T09:01:34.783010171-08:00",
+      "category": "hold-unclassified",
+      "reasons": [
+        "retain pending explicit classification"
+      ],
+      "containerReferences": []
+    },
+    {
+      "id": "sha256:ed6892b5bb0217a3a8d21d251a8af0818eed1b397705b7f54afa5f38cd44b9c6",
+      "tags": [
+        "ratefreak-api:security-clearance-verified-2026-11-25"
+      ],
+      "sizeBytes": 1071936994,
+      "created": "2026-11-25T08:25:59.409084272-08:00",
+      "category": "review-removal",
+      "reasons": [
+        "unused historical project trial/proof tags; owner approval required"
+      ],
+      "containerReferences": []
+    },
+    {
+      "id": "sha256:edc4f2f5cac78cceca02088e84032e9db9d102f26c84b41f6ccb28b7922ca221",
+      "tags": [
+        "ratefreak-postgres:0.1.0"
+      ],
+      "sizeBytes": 675971656,
+      "created": "2026-11-27T16:41:49.442248009-08:00",
+      "category": "preserve",
+      "reasons": [
+        ".local/stable-qualification-2026-11-27/successor-candidate/candidate-manifest.json:postgres",
+        ".local/stable-qualification-2026-11-27/successor-candidate/release/release-manifest.json:postgres"
+      ],
+      "containerReferences": []
+    },
+    {
+      "id": "sha256:f2822bf4369f7ab86f6e28e4c4d90c33a7e710d58e6a4413efc4816de9762380",
+      "tags": [
+        "ratefreak-web:security-skia-update-2026-11-25"
+      ],
+      "sizeBytes": 449486969,
+      "created": "2026-11-25T14:00:29.020412273-08:00",
+      "category": "review-removal",
+      "reasons": [
+        "unused historical project trial/proof tags; owner approval required"
+      ],
+      "containerReferences": []
+    },
+    {
+      "id": "sha256:f3359d3594f31e845fa9cf1058a10effdbcd9260a5a6fff4a1a0a13261e18f83",
+      "tags": [
+        "ratefreak-api:security-skia-qualified-2026-11-25"
+      ],
+      "sizeBytes": 1084508219,
+      "created": "2026-11-25T14:03:31.540056634-08:00",
+      "category": "review-removal",
+      "reasons": [
+        "unused historical project trial/proof tags; owner approval required"
+      ],
+      "containerReferences": []
+    },
+    {
+      "id": "sha256:f45911e7f43d995ff085f49a9c04baf826e0cc6587fe17181a75772b9785b53f",
+      "tags": [
+        "ratefreak-api:security-clearance-final-2026-11-25"
+      ],
+      "sizeBytes": 1071936993,
+      "created": "2026-11-25T08:13:43.509568596-08:00",
+      "category": "review-removal",
+      "reasons": [
+        "unused historical project trial/proof tags; owner approval required"
+      ],
+      "containerReferences": []
+    },
+    {
+      "id": "sha256:f7aa55a7974f954f1fd6e959c32f8bc43ac35ae8806aa893180d267a843b3748",
+      "tags": [
+        "ratefreak-api:security-skia-update-2026-11-25"
+      ],
+      "sizeBytes": 1084504526,
+      "created": "2026-11-25T13:59:34.524603397-08:00",
+      "category": "review-removal",
+      "reasons": [
+        "unused historical project trial/proof tags; owner approval required"
+      ],
+      "containerReferences": []
+    },
+    {
+      "id": "sha256:f9925eb2fc0b3ffad633d0f364b3b4c6c927b82521cacbc22153762e7b69cb94",
+      "tags": [
+        "ratefreak-tools:before-candidate-2026-11-23"
+      ],
+      "sizeBytes": 1563153673,
+      "created": "2026-11-20T18:56:15.227961251-08:00",
+      "category": "review-removal",
+      "reasons": [
+        "unused historical project trial/proof tags; owner approval required"
+      ],
+      "containerReferences": []
+    },
+    {
+      "id": "sha256:f9e40de3c091b03634b56315cd859a556742c6bfabe4f6df59f18793eb7f5002",
+      "tags": [
+        "ratefreak-reference-trial-caddy:20261127-debian-v1"
+      ],
+      "sizeBytes": 229916329,
+      "created": "2026-11-27T16:31:00.126127095-08:00",
+      "category": "hold-unclassified",
+      "reasons": [
+        "retain pending explicit classification"
+      ],
+      "containerReferences": []
+    },
+    {
+      "id": "sha256:fa9acb48ba34c37801e702eca0f15179d37678e907537adac66db548cb63d1fb",
+      "tags": [
+        "ratefreak-api:security-clearance-2026-11-25"
+      ],
+      "sizeBytes": 1071936980,
+      "created": "2026-11-25T08:11:18.082321863-08:00",
+      "category": "review-removal",
+      "reasons": [
+        "unused historical project trial/proof tags; owner approval required"
+      ],
+      "containerReferences": []
+    }
+  ],
+  "missingProtectedIds": [],
+  "limits": [
+    "Image Size includes shared layers and is not reclaimable storage. Do not sum it with cache usage.",
+    "No volume inventory or deletion proposed. Cache records are builder-wide and are not classified as project-owned.",
+    "Unclassified and dangling images remain held. Historical evidence is retained on disk."
+  ]
+}

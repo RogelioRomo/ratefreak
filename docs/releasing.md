@@ -159,6 +159,14 @@ backup/isolated restore and current erasure/TMDB/IGDB replay after runtime chang
 6. Check anonymous release/download access, checksum verification, installation
    instructions and subscriber notification behavior. Record publication evidence.
 
+For `0.1.0`, `sources.tar.gz` exceeds GitHub's 2 GiB per-file limit. Publish its
+two byte slices with `transport-manifest.json`, `SHA256SUMS` and
+`DOWNLOAD-INSTRUCTIONS.md`. Verify that concatenation reproduces the original
+manifest-listed archive exactly. Every other manifest-listed artifact and the
+original `release-manifest.json` are uploaded unchanged. Consumers must reassemble
+the source archive before bundle verification/loading. This is transport
+splitting, not a replacement candidate or a change to the qualified payload.
+
 Publishing the GitHub release announces availability. Operators can subscribe on
 the repository using **Watch → Custom → Releases**, then configure GitHub/email
 notifications in their account. No RateFreak mailing list or user email delivery

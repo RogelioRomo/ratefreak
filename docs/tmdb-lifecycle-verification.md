@@ -2,8 +2,7 @@
 
 Verified locally on 2026-11-24 (America/Los_Angeles) in
 `feat/tmdb-content-lifecycle`, based on `ecff792`. This implements the
-[approved design](superpowers/specs/2026-11-24-tmdb-content-lifecycle-design.md)
-and [plan](superpowers/plans/2026-11-24-tmdb-content-lifecycle.md).
+[approved design](specs/tmdb-content-lifecycle.md).
 The initial feature proof was isolated from `main`; no persistent instance was
 migrated or release published during that proof. The subsequent owner-authorized
 local integration and database migration are recorded below.

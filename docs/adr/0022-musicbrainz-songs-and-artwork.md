@@ -33,5 +33,6 @@ invalidation preserve privacy and freshness. Edits move items forward.
 Songs seed/constraint migration refuses conflicting categories on upgrade and any
 dependent content, aliases or seed edits on downgrade. No automatic data removal.
 
-See ../superpowers/specs/2026-11-27-music-discovery-design.md for the approved scope
-and ../superpowers/plans/2026-11-27-music-discovery.md for execution evidence.
+See the [current feature and qualification status](../STATUS.md) and the
+[MusicBrainz provider decision](0007-musicbrainz-albums.md). The original discovery
+plan predates the associated-release artwork decision above and is retained in Git history.

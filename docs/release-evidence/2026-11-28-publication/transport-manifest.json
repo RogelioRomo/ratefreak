@@ -1,0 +1,25 @@
+{
+  "format": 1,
+  "version": "0.1.0",
+  "release_manifest_sha256": "a111f38944c21395bb3d7fd8303457aa066b276e3f853b9374f9d98ac58a1463",
+  "split_artifacts": {
+    "sources.tar.gz": {
+      "bytes": 3266796459,
+      "sha256": "6fd604810f3f91e4f9cdb6d81f92039496229688ad96e596529c239eda152615",
+      "parts": [
+        {
+          "file": "sources.tar.gz.part-001",
+          "bytes": 1800000000,
+          "sha256": "86f421bab8de8b639720e5ede796a831bcd8cb532f5488e220941bfccba63540"
+        },
+        {
+          "file": "sources.tar.gz.part-002",
+          "bytes": 1466796459,
+          "sha256": "56eb1d952aa53e609bfa05cf94a0cc0889733cace9719d612325b04c78b1d824"
+        }
+      ],
+      "reassembly": "cat sources.tar.gz.part-001 sources.tar.gz.part-002 > sources.tar.gz"
+    }
+  },
+  "note": "Transport splitting only. Reassembly reproduces the unchanged qualified archive."
+}

@@ -1,0 +1,194 @@
+{
+  "recordedUtc": "2026-11-28T16:20:32.957642+00:00",
+  "scope": "Allocated-byte directory snapshot; inaccessible directories are partial, and hard-linked files are counted once across traversal. Parent/child entries overlap.",
+  "duExitCode": 1,
+  "permissionErrorCount": 87,
+  "topLevelDirectories": [
+    {
+      "bytes": 102649741312,
+      "path": ".local"
+    },
+    {
+      "bytes": 32640389120,
+      "path": ".local/stable-qualification-2026-11-27"
+    },
+    {
+      "bytes": 10897928192,
+      "path": ".local/security-clearance-2026-11-25"
+    },
+    {
+      "bytes": 8782807040,
+      "path": ".local/stable-candidate-2026-11-27"
+    },
+    {
+      "bytes": 8246063104,
+      "path": ".local/release-candidate-2026-11-23"
+    },
+    {
+      "bytes": 7190192128,
+      "path": ".local/release-security-update-2026-11-23"
+    },
+    {
+      "bytes": 7099736064,
+      "path": ".local/security-skia-update-2026-11-25"
+    },
+    {
+      "bytes": 6309478400,
+      "path": ".local/debian-trial-2026-11-23"
+    },
+    {
+      "bytes": 5852467200,
+      "path": ".local/release-compliance"
+    },
+    {
+      "bytes": 4865515520,
+      "path": ".local/security-runtime-guard-2026-11-25"
+    },
+    {
+      "bytes": 3861299200,
+      "path": ".local/release-versioning"
+    },
+    {
+      "bytes": 2894770176,
+      "path": ".local/worktrees"
+    },
+    {
+      "bytes": 1825579008,
+      "path": ".local/release-security-2026-11-23"
+    },
+    {
+      "bytes": 535949312,
+      "path": ".local/restore-drill"
+    },
+    {
+      "bytes": 504676352,
+      "path": ".local/releases"
+    },
+    {
+      "bytes": 501059584,
+      "path": ".local/custom-catalog-cutover"
+    },
+    {
+      "bytes": 387784704,
+      "path": ".local/security-closure-2026-11-26"
+    },
+    {
+      "bytes": 162304000,
+      "path": ".local/os-review-2026-11-23"
+    },
+    {
+      "bytes": 39079936,
+      "path": ".local/postgres-security-transition-2026-11-25"
+    },
+    {
+      "bytes": 21168128,
+      "path": ".local/security-residual-os-2026-11-25"
+    },
+    {
+      "bytes": 8261632,
+      "path": ".local/localhost"
+    },
+    {
+      "bytes": 6152192,
+      "path": ".local/tmdb-lifecycle-complete-2026-11-24"
+    },
+    {
+      "bytes": 4661248,
+      "path": ".local/wikidata-evaluation"
+    },
+    {
+      "bytes": 1650688,
+      "path": ".local/provider-runtime"
+    },
+    {
+      "bytes": 1544192,
+      "path": ".local/provider-implementation"
+    },
+    {
+      "bytes": 1515520,
+      "path": ".local/custom-catalog-integration"
+    },
+    {
+      "bytes": 1413120,
+      "path": ".local/debian-advisory-assessment-2026-11-23"
+    },
+    {
+      "bytes": 1396736,
+      "path": ".local/tmdb-main-integration-2026-11-24"
+    },
+    {
+      "bytes": 1236992,
+      "path": ".local/main-integration-2026-11-23"
+    },
+    {
+      "bytes": 1232896,
+      "path": ".local/security-main-commit-2026-11-25"
+    },
+    {
+      "bytes": 1073152,
+      "path": ".local/home-feeds-merge"
+    },
+    {
+      "bytes": 311296,
+      "path": ".local/tmdb-lifecycle-checkpoint-2026-11-24"
+    },
+    {
+      "bytes": 290816,
+      "path": ".local/selfhost-release-proof"
+    },
+    {
+      "bytes": 155648,
+      "path": ".local/backups"
+    },
+    {
+      "bytes": 69632,
+      "path": ".local/selfhost-acceptance"
+    },
+    {
+      "bytes": 65536,
+      "path": ".local/selfhost-release-restored"
+    },
+    {
+      "bytes": 61440,
+      "path": ".local/selfhost-legacy-upgrade"
+    },
+    {
+      "bytes": 61440,
+      "path": ".local/selfhost-final-restored"
+    },
+    {
+      "bytes": 61440,
+      "path": ".local/selfhost-edge-proof"
+    },
+    {
+      "bytes": 57344,
+      "path": ".local/selfhost-restored"
+    },
+    {
+      "bytes": 57344,
+      "path": ".local/selfhost-incomplete-restore"
+    },
+    {
+      "bytes": 49152,
+      "path": ".local/selfhost-secret-log-proof"
+    },
+    {
+      "bytes": 24576,
+      "path": ".local/library-planning-backup"
+    },
+    {
+      "bytes": 20480,
+      "path": ".local/history-planning-backup"
+    },
+    {
+      "bytes": 8192,
+      "path": ".local/uploads"
+    },
+    {
+      "bytes": 4096,
+      "path": ".local/storage-review-2026-11-28"
+    }
+  ],
+  "privateRawSnapshot": ".local/storage-review-2026-11-28/directory-sizes.json",
+  "privateRawSnapshotSha256": "239d0ff1815d3528c93e5a80ad357aaa2241cd3aa471e9d3a25cd92b2e68f736"
+}

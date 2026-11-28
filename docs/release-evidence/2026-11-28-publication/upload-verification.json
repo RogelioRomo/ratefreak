@@ -1,0 +1,194 @@
+{
+  "release_id": 461732598,
+  "tag": "v0.1.0",
+  "revision": "9eea2c76550fe03920dd999f1677565e4f43d12b",
+  "draft": true,
+  "prerelease": false,
+  "asset_count": 26,
+  "all_server_sha256_and_sizes_match": true,
+  "announcement_matches": true,
+  "assets": [
+    {
+      "id": 805394015,
+      "name": "acceptance.tar.gz",
+      "size": 833,
+      "state": "uploaded",
+      "digest": "sha256:457c1a447402ec6e8afe53570b404d4d80404ce85c2b59d317ebbcff3543214b"
+    },
+    {
+      "id": 805394004,
+      "name": "api-notices.tar.gz",
+      "size": 899537,
+      "state": "uploaded",
+      "digest": "sha256:de8778976d79f6ef5f9b3e9b14590fbf03a46a501ca136d6fe68b5a503d13c07"
+    },
+    {
+      "id": 805394058,
+      "name": "api.tar.gz",
+      "size": 276362290,
+      "state": "uploaded",
+      "digest": "sha256:7b550a3badfa03904e7ea66c589cd413e179360a2b84efe4890ed53a72f24cb4"
+    },
+    {
+      "id": 805394069,
+      "name": "baseline-images.json",
+      "size": 249,
+      "state": "uploaded",
+      "digest": "sha256:d4fa63773dea2321b77847a7228b20fbcecc4a83cf239f5d693fb5ffbb28743a"
+    },
+    {
+      "id": 805394068,
+      "name": "built-images.json",
+      "size": 257,
+      "state": "uploaded",
+      "digest": "sha256:ed3230424ec9a7286e9cab688d9ca4fe6a97b9f9bb4762b9f2d57ef55f982358"
+    },
+    {
+      "id": 805394073,
+      "name": "built-reference-images.json",
+      "size": 178,
+      "state": "uploaded",
+      "digest": "sha256:8c1be59a0019ce664edbfc25e8fa4cec6f97dfde84dfceca6be259817b67bcdf"
+    },
+    {
+      "id": 805394084,
+      "name": "caddy-notices.tar.gz",
+      "size": 286822,
+      "state": "uploaded",
+      "digest": "sha256:7f936dc997c03b6f3247011150dfaaa08f23cdb388a46ca5d862b08e0f37816a"
+    },
+    {
+      "id": 805394098,
+      "name": "caddy.tar.gz",
+      "size": 58899994,
+      "state": "uploaded",
+      "digest": "sha256:ce54e5ce04487071a4827a1ab82a87c56a00cea6c58b70ef6086ee6aafa456c7"
+    },
+    {
+      "id": 805394003,
+      "name": "DOWNLOAD-INSTRUCTIONS.md",
+      "size": 1460,
+      "state": "uploaded",
+      "digest": "sha256:87b8f24bb37afde3a68aa044bc2a1d5b998e4196f88fd35f9a62560eaa4dc19e"
+    },
+    {
+      "id": 805394106,
+      "name": "fresh-acceptance.tar.gz",
+      "size": 549,
+      "state": "uploaded",
+      "digest": "sha256:2261a540ecc682f49c9117721e19da2513bfcafb8f756a00c608a84587160d14"
+    },
+    {
+      "id": 805394118,
+      "name": "installation.tar.gz",
+      "size": 5329540,
+      "state": "uploaded",
+      "digest": "sha256:9130966da8ed597f55c28ca21f06fbd8d1783cf775148a944f440dfde150dafb"
+    },
+    {
+      "id": 805394125,
+      "name": "postgres-notices.tar.gz",
+      "size": 541911,
+      "state": "uploaded",
+      "digest": "sha256:c7aaa247d655d1df031117120a2897a946a84188253226467dc190a0232b9978"
+    },
+    {
+      "id": 805394146,
+      "name": "postgres.tar.gz",
+      "size": 168045198,
+      "state": "uploaded",
+      "digest": "sha256:948c56e32e804dd1bec408df3affb9ebae17912987cbf56d5840be09dae8a37c"
+    },
+    {
+      "id": 805394190,
+      "name": "reference-inventory.json",
+      "size": 552452,
+      "state": "uploaded",
+      "digest": "sha256:d398623190d8d5f1b3f9bce7a81e4eeacca9ad767aaf2daba0750be60c848c47"
+    },
+    {
+      "id": 805394208,
+      "name": "release-manifest.json",
+      "size": 4122,
+      "state": "uploaded",
+      "digest": "sha256:a111f38944c21395bb3d7fd8303457aa066b276e3f853b9374f9d98ac58a1463"
+    },
+    {
+      "id": 805394011,
+      "name": "RELEASE-NOTES.md",
+      "size": 4357,
+      "state": "uploaded",
+      "digest": "sha256:ba9170e7cc0df1f06d61b2ce97664ad5313e4243806a421b3d410f4acea5af96"
+    },
+    {
+      "id": 805394229,
+      "name": "reports.tar.gz",
+      "size": 520,
+      "state": "uploaded",
+      "digest": "sha256:135ff583735816bd959bf32de6331b04749dcf2dbf94b169eb1a23e5b72c1bd4"
+    },
+    {
+      "id": 805394014,
+      "name": "SHA256SUMS",
+      "size": 2145,
+      "state": "uploaded",
+      "digest": "sha256:0f86056adfb1fd2431b80993e0364e4dd6b121f148f107fd27e27ee99ccee28b"
+    },
+    {
+      "id": 805394244,
+      "name": "source-inventory.json",
+      "size": 213734,
+      "state": "uploaded",
+      "digest": "sha256:5f2e2e53223dd9ee586c0402e9447a3d1314247ffc45c2263333e06af4ec6112"
+    },
+    {
+      "id": 805394267,
+      "name": "sources.tar.gz.part-001",
+      "size": 1800000000,
+      "state": "uploaded",
+      "digest": "sha256:86f421bab8de8b639720e5ede796a831bcd8cb532f5488e220941bfccba63540"
+    },
+    {
+      "id": 805394280,
+      "name": "sources.tar.gz.part-002",
+      "size": 1466796459,
+      "state": "uploaded",
+      "digest": "sha256:56eb1d952aa53e609bfa05cf94a0cc0889733cace9719d612325b04c78b1d824"
+    },
+    {
+      "id": 805394519,
+      "name": "tools-notices.tar.gz",
+      "size": 999825,
+      "state": "uploaded",
+      "digest": "sha256:a8c140a1a97925e011b98dc2fd279e1c76c07908923251304965e3b3af348a91"
+    },
+    {
+      "id": 805394556,
+      "name": "tools.tar.gz",
+      "size": 315445758,
+      "state": "uploaded",
+      "digest": "sha256:90821398064664adebdc42a9c50d62c7cff43f8a6658793085f82e33e32b4416"
+    },
+    {
+      "id": 805395640,
+      "name": "transport-manifest.json",
+      "size": 884,
+      "state": "uploaded",
+      "digest": "sha256:0cefdee40ade00fa1cc9b312a5f45e6cf45acba737086bf4b006d3019ddc37ed"
+    },
+    {
+      "id": 805395661,
+      "name": "web-notices.tar.gz",
+      "size": 847779,
+      "state": "uploaded",
+      "digest": "sha256:c6f5aedc40dde920432674531f1b8a13832bb9b2a0c446aeddcbe037f073b87d"
+    },
+    {
+      "id": 805395697,
+      "name": "web.tar.gz",
+      "size": 112613324,
+      "state": "uploaded",
+      "digest": "sha256:9ad6ad432062fd74837cdd1f98ba9891db58198fb18ab2dad4bd418a2ba3dd23"
+    }
+  ]
+}

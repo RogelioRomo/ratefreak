@@ -1,76 +1,106 @@
-# Latest repository integration — user authorized continuing below20% allowance
+# Release and maintenance handoff
 
-The user explicitly waived the20% stop for this local commit/merge/cleanup and requested NO tests or builds. Release changes/evidence committed as458a527. The preserved release/patched-reference-images history is being merged into main, retaining current qualification STATUS and main's development VERSION0.1.0-dev.1; frozen9eea2c7 tag/archive/artifact identity stays unchanged. After the merge, both local copies of the merged feature branch are removed; the frozen clone is left detached at9eea2c7. No remote push/publication. Docker inspection found no running task service: only the user's developer ratefreak-postgres-1 is active, with two historical acceptance containers already stopped. Developer services/data preserved. No Docker images/cache/volumes deleted. Earlier pending/threshold notes below are historical and superseded by this integration entry. Current git log/status determine final merge commit identity.
+Updated: 2026-11-28. Current backlog: [STATUS](STATUS.md).
+Documentation: [index](README.md). Completed run details are in the linked
+receipts and Git history rather than repeated superseded handoff entries.
 
-# Release handoff — 2026-11-27
+## Repository and authorization
 
-## Current checkpoint — STOPPED AT USER'S 20% ALLOWANCE THRESHOLD
-Current session telemetry2026-11-28T05:42:51UTC: primary.used_percent80,window_minutes300, so20%remaining. User explicitly requested documenting a handoff at this threshold to resume in another session. No new implementation/commit/cleanup started after observing threshold. All release qualification/package work remains complete; the latest commit/merge/branch/service cleanup request is PENDING below.
+Main is integrated at `77cadb8`; a live SSH check on 2026-11-28 confirmed GitHub
+authentication as `RogelioRomo` and remote `main` at the same revision. The release feature
+branches were removed after merging. The frozen successor clone is detached.
+Documentation maintenance and next-release planning are tracked separately from
+the frozen release. The owner separately
+authorized release publication on 2026-11-28; the exact `v0.1.0` tag and stable
+GitHub release are now public. Cleanup tasks do not authorize external
+messages/security reports or persistent installation changes. The owner requested no new tests/builds
+for integration/maintenance; do not rerun completed qualification without a reason.
 
-Final local manifest: Q/successor-candidate/release/release-manifest.json,stage verified,21indexed artifacts4207841566bytes. ManifestSHA256a111f38944c21395bb3d7fd8303457aa066b276e3f853b9374f9d98ac58a1463. Finalizerexit0 and independent final reviewpassed. No pending release qualification remains, only external gates and latest repository/service cleanup request.
+Documentation cleanup removed 91 completed/superseded documents, moved 12 actively
+cited accepted specifications into `docs/specs/`, repaired references and condensed
+the status/release checklist/handoff. The [documentation index](README.md) identifies
+current guides and explains how to retrieve removed history from `77cadb8`.
+All 710 existing release-evidence files remain byte-identical.
 
-Root: /home/rhaydon/documents/repos/ratefreak
-Private work: .local/stable-qualification-2026-11-27 (called Q below)
-Frozen source: Q/successor-source, branch release/patched-reference-images, revision9eea2c76550fe03920dd999f1677565e4f43d12b, clean isolated clone, local-only annotated v0.1.0. Preserved source tar, Git bundle and successor-source-freeze.json. Do not edit this source or rebuild candidate images.
-Candidate: Q/successor-candidate/candidate-manifest.json, stage review,17indexed artifacts. All original exact bytes retained. Final output Q/successor-candidate/release/release-manifest.json is stage verified. Stage verified is packaging/acceptance proof, not publication approval.
+## Frozen release — preserve unchanged
 
-- api: `sha256:238c0ff9aa756644534d2626fd002047d7d5e5a3afc4247b7b0ad75197baaf56`
-- tools: `sha256:e17b647a8bc72431576993405649a1f357ce4d76fdc16a3d0507dbdc7cb9b4cc`
-- web: `sha256:b34486f80782118b4312836bb698453deaeedb710bb53e4f742190d9551cb45e`
-- caddy: `sha256:7349e81f654a5ac6f62ef54787927147be972e8ecaff3499596796c19e4c0189`
-- postgres: `sha256:edc4f2f5cac78cceca02088e84032e9db9d102f26c84b41f6ccb28b7922ca221`
+Private root `Q = .local/stable-qualification-2026-11-27`.
+Frozen source `Q/successor-source` at
+`9eea2c76550fe03920dd999f1677565e4f43d12b`, now published as `v0.1.0`.
+Preserve the source tar, Git bundle, freeze receipt and exact image archives.
+Main retains development `VERSION=0.1.0-dev.1`.
 
-## Next session actions
-Finalizer5980 FINISHED with exit0; do not rerun or rebuild. Q/successor-finalization.log retains commands/results. Independent final reviewer passed validate_bundle, all21indexed artifact byte/SHA readbacks, exact5IDs in fresh+upgrade receipts and404source archive members covering880components. Original11candidate artifacts match historical audit hashes+IDs; all17frozen successor artifacts/IDs are unchanged. Final receipt Q/final-bundle-review.json SHA2565383ace3b15c90bfc27c1d4dae8bbfa26ae4486f2a7639c1885c453c5bfb30d9, plusMarkdown. Exported under docs/release-evidence/2026-11-27-successor-freeze with release-manifest.json/finalization.json/evidence hashes. MainSTATUS/qualification/plan are updated; all204tooling tests and final diff whitespace check passed.
+Final bundle: `Q/successor-candidate/release/`, `release-manifest.json` stage
+`verified`; 21 indexed artifacts, 4,207,841,566 bytes. Manifest SHA-256:
+`a111f38944c21395bb3d7fd8303457aa066b276e3f853b9374f9d98ac58a1463`.
+Verified packaging does not authorize publication. Do not rebuild candidate
+images, edit the frozen source or rerun the completed finalizer.
 
-Remaining external gates: verify maintainer notification delivery (owner confirms enabled, no notifications received); restore GitHub authentication and synchronize source when authorized; obtain explicit publication authorization before remote tags/artifacts/release. Private test draft prepared but NOT SENT. No further local test reruns are needed unless new changes or evidence justify them. Main changes remain uncommitted; preserve them and all original evidence. User may review/authorize a concrete integration/publication step later.
+| Role | Exact image ID |
+| --- | --- |
+| API | `sha256:238c0ff9aa756644534d2626fd002047d7d5e5a3afc4247b7b0ad75197baaf56` |
+| Tools | `sha256:e17b647a8bc72431576993405649a1f357ce4d76fdc16a3d0507dbdc7cb9b4cc` |
+| Web | `sha256:b34486f80782118b4312836bb698453deaeedb710bb53e4f742190d9551cb45e` |
+| Caddy | `sha256:7349e81f654a5ac6f62ef54787927147be972e8ecaff3499596796c19e4c0189` |
+| PostgreSQL | `sha256:edc4f2f5cac78cceca02088e84032e9db9d102f26c84b41f6ccb28b7922ca221` |
 
-## Authorization and preserved state
-User explicitly approved supplying all five EXISTING services, including patched PostgreSQL/Caddy. Local reversible build/test/source acquisition and integration authorized. No publication, remote pushes/tags, external messages/security reports or persistent instance changes authorized. Preserve developer API5080/web3000 and persistent ratefreak-postgres-1, provider values and original artifacts.
+Qualification: 2,128 recorded tests / 15 checks; all 21 artifact byte/hash readbacks,
+404 source archive members / 880 components, zero unaccepted security blockers,
+fresh/upgrade trusted HTTPS/browser acceptance, nonempty 36-table restore/replay
+and representative 720-operation capacity. Limits and accepted risks remain in
+[qualification](stable-candidate-qualification-2026-11-27.md),
+[security](release-evidence/2026-11-27-successor-security/README.md) and
+[final package review](release-evidence/2026-11-27-successor-freeze/final-bundle-review.md).
 
-Original f54048c233e405843160bc16d857f8c32082599f candidate remains .local/stable-candidate-2026-11-27/source-qualified and candidate-qualified. Source bundle/archive intact. Its original Docker tags were preserved as ratefreak-{api,web,tools}:freeze-2026-11-27-f54048c before retiring unpublished version names; Q/original-local-tag-preservation.json. Do not confuse historical original proof with final successor proof.
+Preserve the original `f54048c` candidate separately under
+`.local/stable-candidate-2026-11-27/`, its archives/bundles and the
+`freeze-2026-11-27-f54048c` image tags. Do not confuse its historical qualification
+with the final successor. Preserve required baseline IDs and validated source copies.
 
-## Completed implementation and verification
-23reviewed implementation/docs files copied verbatim from successor9eea2c7 into main; main STATUS preserved and updated separately. Q/main-source-integration.json records SHA256s. Main working tree remains intentionally UNCOMMITTED; frozen successor commit already preserves the implementation. Preserve original evidence log-to-txt renames, updated verification.json paths, MusicBrainzImportTests imported-ID assertion and all new release docs/evidence. Main VERSION remains development version.
+## Completed storage maintenance
 
-Manifest retains app3 images and adds strict optional postgres/caddy reference_images. All5 exact hashes/platform/version/revision labels, archive OCI identity/notice bytes, immutable-tag conflicts and atomic selection/Compose wiring validated; legacy3 preserved. Reference inventories require actual package/native/Go IDs and original notices/source coverage. Upgrade harness uses current tools for storage-init, baseline tools for old migrations and strict original-column/row preservation with explicit expected schema/seeds. Independent code review fixed notice-byte verification and Docker-daemon-error-as-absence before freeze.204tooling tests pass after main integration; exact frozen verifier passed2128tests(821backend zero skips,1103frontend,116operator,68release,20compliance) and15checks.
+Owner approved the exact 53 historical image removals. Image count 96 → 43;
+Docker-reported image storage 48.5 → 23.93 GB. All other image IDs/tags, containers,
+mounts and volumes were preserved. Build cache remains 82 records / 8.688 GB;
+no cache pruning or Docker settings changes. Developer `ratefreak-postgres-1`
+remains running; two historical acceptance containers remain stopped.
 
-Final Caddy uses pinned Debian13 runtime plus exact upstream static2.11.9 Caddy/config/HTML from nondistributed vendor stage. Historical Alpine trial APK GPL2/OpenSSL3 linking-grant gap is unresolved and EXCLUDED from delivery. No new services or custom Caddy/database application code.
+Owner also approved the first filesystem batch: 777 hash-verified duplicate files,
+50 historical build-output directories and 27 standalone PostgreSQL test dumps.
+Readable allocated `.local` usage fell 95.6 → 69.3 GiB (26.3 GiB reduction).
+The same 87 service-owned permission errors limit both measurements. All retained
+duplicate copies, frozen artifacts, tracked source and Docker state were preserved.
+The local database is testing data; the owner does not require its dump backups.
+SQL migration source, live database files, keys and non-database backups remain.
+Historical raw backup manifests now refer to intentionally retired standalone
+dumps; packaged release/acceptance archives remain unchanged.
 
-## Completed sources and payload proof
-- App502component entries. Q/successor-sources/validated-app-materials:64indexed materials+coverage; all64current/55prior hashes independently checked,1186OSinput references and379descriptor closures verified. Every current/inherited raw-layer package source pair maps to supplied archives; new krb5.12+shadowupdates included, all lower-layer original sources retained.
-- Fresh exact-web406input native source sidecar created from locked profile/source-set, readback verified. Actual app notice manifests and nested license-text bytes match original. Sharp prebuild header resolution and font acquisition/subsetting provenance limits retained.
-- Independent app report Q/successor-sources/independent-app-review.json/md.1731committed source blobs match installation source; all63raw layers hashes/OCI/diffIDs/privacy inspected.104embedded migration files/36dependency libraries parsed, only5first-party assemblies differ; every third-party embedded byte/apphost/dependency record matches previous review, embeddedSkia matches actual layer.
-- Reference378component entries, zero source exceptions. Q/reference-sources/validated-final has339hashed materials+reference-coverage.103exact Debian source tuples/329unique inputs/334references;149fullGo module archives verifiedh1,2completeGo toolchains, exactgosu/Caddy/dist/Docker wrapper sources+full original grants. Final-vs-trial raw bytes differ only logs/time and ldconfig cache identity/time/order; RootFS equality NOT claimed. Independent receipt Q/reference-sources/source-independent-review.json.
-- Combined final delivery input Q/successor-sources/validated-common-materials:404flat files. Frozen source_evidence validated both actual image inventories, all source/notice digests and native sidecar. Source archive already independently read back by final artifact reviewer.
+Receipts: [Docker cleanup](release-evidence/2026-11-28-storage-maintenance/approved-removal.json)
+and [filesystem cleanup](release-evidence/2026-11-28-local-storage/approved-cleanup.json).
+Private raw snapshots are under `Q/storage-maintenance-2026-11-28/` and
+`.local/storage-review-2026-11-28/`. Further retention/baseline-reuse proposals are
+in the [Docker review](docker-storage-maintenance-2026-11-28.md) and
+[filesystem review](local-storage-review-2026-11-28.md). They are not implemented
+retention automation or authorization for blanket deletion of remaining files.
 
-Public source/layer/freeze proof directories under docs/release-evidence/2026-11-27-{successor-sources,successor-layers,reference-sources,successor-freeze}.
+## Next work and external gates
 
-## Completed security proof
-Public docs/release-evidence/2026-11-27-successor-security/{verification,summary,advisory-ledger,risk-decision}.json andREADME.1433associations/633assessedrecords/262distinctIDs,zero unaccepted blockers,zero OS fixed-version associations.68fix-listed static Go/module associations remain visible with specific supported-caller/config exclusions and latest vendor2.11.9/gosu1.20 verification; NOT patched. Two accepted unpatched glibc risksCVE-2019-1010022/24 bind8scannerrecords+manualAPI scope under preauthorized riskpolicy. All7allocatorroles, compileddecoder/realNextoptimizer, Nodeflags and actualPGJIT/provider/forcedquery/noLLVMprobes passed. Exact package/native/config/OCI/scanner bindings retained.
-PostgreSQL contains PUBLIC inherited snakeoil private-key fixture, ssl=off and defaultserver.crt/server.key verified; no private-key bytes exported. Do not claim private-key-free. EnablingPGTLSneedsoperator-controlled replacement/reassessment. Limits and retained weakness labels remain explicit. Raw scans/probes and HANDOFF in Q/successor-security.
+- Private security-report notification delivery is verified by owner-confirmed
+  email receipt on 2026-11-28; see the sanitized
+  [receipt](release-evidence/2026-11-28-maintainer-notification/receipt.json).
+  This supersedes the unsent status in the local test draft and the historical
+  acceptance notification gate. Private test closure has not been confirmed.
+- GitHub SSH authentication and live remote `main` synchronization are verified;
+  see the [access receipt](release-evidence/2026-11-28-github-access/receipt.json).
+  Documentation maintenance is separate from the frozen release. API identity and publishing permission
+  were subsequently verified and the release upload succeeded.
+- Owner-authorized `0.1.0` publication is complete; see the
+  [publication record](release-evidence/2026-11-28-publication/README.md).
+  The source archive is byte-split for GitHub transport; consumers must reassemble
+  it before bundle validation/loading. No candidate bytes were changed.
+- Separately implement validated baseline reuse and scoped scratch/image
+  lifecycle policies if requested. Existing frozen artifacts stay untouched.
 
-## Completed operational proof
-Public docs/release-evidence/2026-11-27-successor-acceptance/README.md andsummary.json: shipped fresh+9cc808a upgrade CLI; trusted realTLS browser staff/ordinary/themes/responsive/keyboard; recovery/single-use/session invalidation/logout/CSRF/restart persistence;36table nonempty isolated restore with newer erasure/TMDB/IGDB policies, startupguard and idempotent replay; songfullrow/protectedartwork/keys/usertracking retained. Capacity1003items/251entriesperaccount/180detailtargets,6users/720requests/188.56s,zeroerrors,p95read35.8ms/write40.0ms vs1s/2sbudgets. All3qualification projects cleaned with zero containers/volumes.23evidence hashes checked. Q/successor-acceptance/HANDOFF.md complete. Browser timing after interruption was driver hydration synchronization; no frozen image/source edits.
-
-## External gates and user reply
-Owner confirms GitHub private reporting ENABLED but has received no notifications. Delivery remains UNVERIFIED; absence of reports/notifications does not establish malfunction. Explained repo Watch→Custom→Securityalerts and accountSubscriptions/Watching email settings using official GitHub documentation. Prepared Q/maintainer-notification-test-draft.md: clearly labeled benign [TESTONLY] report content, receipt fields and no claimed vulnerability. NOT SENT. External submission requires explicit instruction; no authenticated GitHub integration confirmed. Do not send on resume without authorization.
-GitHub SSH authentication unavailable earlier; no gh or GitHub connector found. Source synchronization and explicit artifact/tag publication approval remain later gates. No persistent installation changed, no external messages or publication performed.
-
-## Tools and work habits
-Docker/network need require_escalated; scoped local tests authorized. Avoid Docker socket mounts; archive scanning works. Node/git fixtures need escalation for sandboxEPERM. No active goal object. Skills already applied: superpowers using/brainstorm/plans/isolation/debugging/TDD/parallel-review/verification. Parallel agents' task-local HANDOFFs retain details; completed tasks do not need rerunning. Keep user commentary updates within60s; monitor current local allowance and checkpoint at20remaining.
-
-## New owner issue: Docker storage inefficiency (read-only diagnosis complete)
-Owner reports previously clearing150GBcache and many unusedimages. Latest read-only Docker snapshot:96images/1active,48.5GB image storage/41.26GB Docker-reclaimable;82buildcache entries8.688GB/6.572GBreclaimable. Do not add sharedstorage figures as guaranteed recovery. Current baseline rebuild alone created fresh SDK/dependency/publish caches. Root causes and nextsteps in Q/docker-storage-diagnosis.json. Historical trial/proof/security tags accumulate despite disposable container cleanup; release baseline_images always invokes3builds each finalization; source/revision-before-restore and forcedruntime refresh amplify retainedlayers. No project retention/budget step. DaemonGC policy not inspected, do not claim disabled. Cannot reconstruct the previously removed150GBexactly.
-No images/cache/volumes deleted; no Docker config modified. Owner has asked why/raised inefficiency, has NOT explicitly authorized deleting artifacts or global pruning. Next session should implement a scoped retention/validated-baseline-reuse plan, preserve finalfrozen candidate/archives/source evidence and activePGdata; create exact reviewable removal inventory before destructive cleanup. Do not modify the frozen9ee source or rebuild candidateimages for this maintenance issue. Cache-only settings/cleanup and project tooling can be separate follow-up work, with appropriate tests. Latest observed78%used/22%remaining05:41:52UTC; near requested20remaining handoff threshold.
-
-## LATEST USER REQUEST — carry out next session
-User: "Ok please commit the changes,, merge to main, stop any services you were using, and delete any feature branches after merging to main." This authorizes local commit/merge, stopping task-owned services, deleting merged feature branches. No remote push/publication requested. Prior20%handoff instruction remains active; threshold observed on first inspection of this new request, so work paused before changes.
-
-Read-only findings just obtained:
-- Main repository is ALREADY on main atde41315 (origin/main7239a25; ahead7before committing this work). No local named feature branch in main repository; git branch lists onlymain. Worktree has intended release code/docs/evidence/testfix changes from completed work, all UNCOMMITTED. git status lists them; do not lose/delete any. Allnew files are underdeploy/docs plus prior MusicBrainz testassertionfix and .log→.txt evidence renames. No gitadd/commit/merge/deletion performed yet.
-- Isolated clone Q/successor-source retains branchrelease/patched-reference-images at9eea2c7 and local-onlyv0.1.0; actual23implementationfiles already copied verbatim into main (hashreceipt). That clone's frozen VERSION differs from developmentmain; inspect graph/diff carefully before integrating ancestry/version. Keep preserved source tar/Git bundle/tag and final qualified artifacts untouched. Any removal of the isolated feature branch should happen ONLY after its work is demonstrably integrated/preserved; do not force-delete unique work. Normal integration branch + fast-forwardmain is possible because changes already live in main working tree, but report honestly what was merged.
-- Main git worktree list also shows detached host-owned worktrees under/home/rhaydon/.codex/worktrees/{2f8a,3b10,ca6d}/ratefreak and .local/worktrees/tmdb-content-lifecycle at8568481. Do not clean unrelated/host-managed worktrees just because they exist.
-- Last Docker inspection showed3containers: active developer ratefreak-postgres-1 (preserve), stopped historicalratefreak-history-acceptance andratefreak-library-acceptance. All five release finalizer/qualification projects were already cleaned. Host DevelopmentAPI5080/web3000 were user-started and should be preserved unless clearly task-owned or user specifically asks stopping their development app. Need fresh process/Docker inspection for task-owned services, then stop only identified owned ones. Do not delete volumes or blanket-pruneimages for this request; cache/image maintenance is separately diagnosed, not authorized as broad destructivecleanup.
-- Read finishing-a-development-branch skill at/home/rhaydon/.codex/plugins/cache/openai-curated-remote/superpowers/7.0.1/skills/finishing-a-development-branch/SKILL.md. User already selected localmerge-to-main and branchcleanup; DO NOT ask menu/permission again. Verify current tree appropriately before commit/integration (skillrequestsfullsuite; existing frozenproof2128tests/15checks and postcopy204tooltests are recorded, no code changes since), review/stageexactintendedpaths, commit with clear release subject, integrateto main, verifymergedstate, deleteonlymergedfeaturebranches. Main .git writes mayrequire escalation under current managed permissions. No gitpull/pushneeded solely for localrequestedmerge; remoteauthpreviouslyunavailable.
-- User-facing update already explained20%threshold and that no commit/merge/service stop/branchdelete occurred. Nextsession should act on this request without re-asking authorization.
+All release qualification work is complete. Maintain commentary updates within
+60 seconds and checkpoint at 20% allowance remaining if current telemetry is
+available. Prior historical session percentages do not establish current usage.

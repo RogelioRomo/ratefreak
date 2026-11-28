@@ -1,0 +1,12 @@
+{
+  "date": "2026-11-28",
+  "source": "Explicit repository owner instruction in the release conversation",
+  "instruction": "Ok publish the release.",
+  "version": "0.1.0",
+  "tag": "v0.1.0",
+  "revision": "9eea2c76550fe03920dd999f1677565e4f43d12b",
+  "release_manifest_sha256": "a111f38944c21395bb3d7fd8303457aa066b276e3f853b9374f9d98ac58a1463",
+  "scope": "Publish the qualified candidate tag, exact artifacts and GitHub stable release; source archive may be byte-split for GitHub transport and reassembled unchanged.",
+  "candidate_rebuilt": false,
+  "uncommitted_maintenance_published_to_main": false
+}

@@ -34,17 +34,17 @@ an IGDB-published interval or a resolution of cover-processing permission. See t
 Fresh [Open Library research](open-library-provider-review-2026-11-26.md)
 confirms catalog reuse guidance and requested registration/identification/pacing.
 Its form expressly disclaims individual-case approval. Published cover guidance
-requests direct Covers image `src` URLs; the current optimizer arrangement remains
-unresolved. Direct cover delivery or omitting covers would avoid that particular
-mismatch, without deciding all underlying rights or Archive Collections scope.
+requests direct Covers image `src` URLs. The subsequent implementation uses direct
+cover delivery, replacing the optimizer arrangement reviewed here, without deciding
+all underlying rights or Archive Collections scope.
 The official Archive metadata terms body was freshly retrieved and matches the
 previously reviewed agreement description. No new metadata expiry was established.
 
-The owner requested a later implementation handoff after selecting the IGDB
-lifecycle and the recommended direct Open Library cover approach. The
-[handoff](provider-implementation-handoff.md) records these settled choices and
-their required verification. Provider correspondence is not a prerequisite to
-starting those implementations; implementation/acceptance remain release tasks.
+The owner selected the IGDB lifecycle and direct Open Library cover approach.
+Both are implemented; the [implementation record](provider-implementation-verification.md)
+describes their behavior and verification. The exact final artifact acceptance is
+recorded in [current qualification](stable-candidate-qualification-2026-11-27.md).
+Provider correspondence was not a prerequisite to those implementations.
 The terms interpretation limits above remain recorded, without claiming new
 provider permission. Clean software distribution with optional, default-disabled
 adapters is distinct from populated distribution, which is not cleared here.
@@ -76,7 +76,7 @@ unchanged-byte proxy permission question.
 The owner approved automatic refresh starting at five months, retries until six
 months and replacement of expired provider metadata/posters with an unavailable
 placeholder while preserving user content, internal UUIDs and TMDB IDs. See the
-[approved lifecycle design](superpowers/specs/2026-11-24-tmdb-content-lifecycle-design.md).
+[approved lifecycle design](specs/tmdb-content-lifecycle.md).
 Implementation/local acceptance are complete and merged locally into `main`: five-month refresh, six-month expiry, independent poster cache, removal
 and current-policy restore passed the [verification record](tmdb-lifecycle-verification.md).
 Final stable artifact/source qualification, required attribution

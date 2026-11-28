@@ -6,7 +6,7 @@ Reviewed 2026-11-26. This supplements the [November 18 guidance](provider-public
 
 Subsequent owner decision: use direct cover delivery and document the work for
 implementation in a later session. See the
-[implementation handoff](provider-implementation-handoff.md). That choice is
+[implementation record](provider-implementation-verification.md). That choice is
 settled; implementation/verification remain pending. The research findings and
 terms interpretation limits below retain their scope.
 
