@@ -1,6 +1,6 @@
 # Smaller installation downloads for 0.1.1
 
-Date: 2026-11-28. Status: proposed for owner review; planning only.
+Date: 2026-11-28. Updated: 2026-11-29. Status: implementation requested by the owner; new release qualification pending.
 
 ## Intent and measured baseline
 
@@ -14,8 +14,7 @@ sources reduces that measured installation payload by approximately 78%.
 This is a baseline, not a promised byte count for future rebuilt images.
 
 The owner requested a next-release plan after discussing this separation.
-The concrete schemas, archive layout and size thresholds below are recommendations
-for review, not previously approved implementation decisions.
+The owner requested implementation on 2026-11-29. The schemas, archive layout and size thresholds below are the implementation contract.
 
 ## Approaches and proposed decision
 
@@ -29,10 +28,10 @@ for review, not previously approved implementation decisions.
    authentication and retention concerns without being necessary for this change.
    Defer this approach.
 
-Proposed scope is a 0.1.1 packaging/tooling change. Existing application behavior,
+Scope is a 0.1.1 packaging/tooling change. Existing application behavior,
 five-image selection, migrations and operator security contracts stay intact.
 Do not mutate the public 0.1.0 tag, assets, manifest or qualification receipts.
-Do not implement or publish 0.1.1 as part of approving this planning request.
+Implementation is authorized by the subsequent request; publication still requires separate explicit owner authorization.
 
 ## Operator experience
 
@@ -195,7 +194,7 @@ stopped-writer, migration and recovery sequence. Extend the baseline selection
 interface and acceptance CLI to carry separate baseline reference IDs; never
 silently substitute candidate references during the baseline phase. Receipts must
 record baseline version/revision, `baselineImages`, `baselineReferenceImages`,
-candidate application/reference IDs and preservation checks. Legacy three-image
+candidate application/reference IDs and preservation checks. Format-2 runtime files include `baseline-reference-images.json` and `baseline-identity.json` alongside `baseline-images.json`, binding the receipt to retained baseline identities. Legacy three-image
 evidence retains its original scope; do not claim it proves this new five-image
 transition.
 

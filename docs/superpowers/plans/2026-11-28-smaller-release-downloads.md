@@ -8,7 +8,7 @@
 
 **Tech Stack:** Existing Python standard-library release/operator tools, Docker Compose, GitHub release assets and existing unittest suites.
 
-**Spec:** [Proposed design](../../specs/2026-11-28-smaller-release-downloads-design.md). Status: draft for owner review; no implementation is authorized by this document.
+**Spec:** [Proposed design](../../specs/2026-11-28-smaller-release-downloads-design.md). Status: owner requested implementation on 2026-11-29. Tooling and documentation implemented; exact candidate qualification/publication remain pending.
 
 ## Global Constraints
 
@@ -18,7 +18,7 @@
 - Release preparation/publication requires complete source verification; no skip switch.
 - Every public asset must be strictly below 1,900,000,000 bytes. Source grouping target: 512 MiB input bytes; oversized individual materials go alone and must fit the final asset cap.
 - Original material bytes and original notices remain preserved. No deeper source deduplication or image slimming in this scope.
-- Plan/review only now. Do not change VERSION, create tags, rebuild images, touch a persistent instance or publish another release during planning.
+- The owner requested implementation on 2026-11-29. Develop on the isolated implementation branch. Do not touch persistent instances or publish without separate authorization. Promote development version to stable only when freezing the reviewed exact candidate.
 
 ## Review Focus
 
@@ -122,8 +122,8 @@ Add `baseline_selection(repository: Path, identity: dict, bundle: Path | None = 
 
 ## Plan review and handoff
 
-This is a proposed implementation plan, not an instruction to begin execution.
+The owner requested execution on 2026-11-29. The original proposal is retained as the implementation checklist. Tasks 1–5 have implementation and fixture coverage; Task 6 requires a new exact tagged candidate and matching reviewed source materials.
 Review the two-manifest boundary, the single main download and separately usable
-source archives first. Default execution, if later requested, is inline in an
+source archives first. Execution is inline in an
 isolated checkout, retaining the current workspace's unrelated maintenance edits.
 Do not commit the current mixed working tree wholesale.
