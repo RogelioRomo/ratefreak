@@ -52,3 +52,68 @@ class RuntimeDeliveryTests(unittest.TestCase):
         result=subprocess.run([sys.executable,str(Path(__file__).with_name('bundle.py')),'verify',str(self.f.root)],capture_output=True,text=True)
         self.assertEqual(result.returncode,0,result.stderr)
         self.assertIn('Installation',result.stdout)
+
+class FullDeliveryTests(unittest.TestCase):
+    def setUp(self):
+        import source_delivery
+        self.delivery=source_delivery;self.f=DeliveryFixture();self.addCleanup(self.f.cleanup)
+    def test_full_verification_requires_all_sources_while_runtime_does_not(self):
+        (self.f.root/'dependency-sources-001.tar.gz').unlink()
+        validate_bundle(self.f.root)
+        with self.assertRaises(ValueError):self.delivery.validate_release(self.f.root)
+    def test_sources_verify_without_runtime_and_bind_to_separate_installation(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            sources=Path(temporary)
+            for name in ['sources-manifest.json','dependency-sources-001.tar.gz']:shutil.copyfile(self.f.root/name,sources/name)
+            self.assertEqual(self.delivery.validate_sources(sources)['kind'],'dependency-sources')
+            self.assertEqual(self.delivery.validate_release(self.f.root,sources)['format'],2)
+    def test_snapshot_and_index_bytes_must_equal_installation(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            sources=Path(temporary)
+            for name in ['sources-manifest.json','dependency-sources-001.tar.gz']:shutil.copyfile(self.f.root/name,sources/name)
+            (sources/'sources-manifest.json').write_text(json.dumps(self.f.index,indent=2))
+            with self.assertRaises(ValueError):self.delivery.validate_source_delivery(self.f.root,sources)
+        inventory=json.loads(self.f.materials['source-inventory.json'])
+        inventory['extra']='different snapshot';self.f.materials['source-inventory.json']=json.dumps(inventory).encode();self.f.pack()
+        self.delivery.validate_sources(self.f.root)
+        with self.assertRaises(ValueError):self.delivery.validate_release(self.f.root)
+    def test_changed_material_coverage_and_native_sidecar_fail(self):
+        original=dict(self.f.materials)
+        for name,data in [('review.md',b'wrong'),('coverage.json',b'{}'),('reference-coverage.json',b'{}'),('native.tar.gz',b'wrong')]:
+            self.f.materials=dict(original);self.f.materials[name]=data;self.f.pack()
+            with self.subTest(name=name),self.assertRaises(ValueError):self.delivery.validate_sources(self.f.root)
+    def test_unsafe_duplicate_extra_and_link_members_fail(self):
+        import io,tarfile
+        from source_delivery_fixture import entry
+        for name,kind in [('../escape','file'),('sources/review.md','duplicate'),('sources/extra','file'),('sources/link','link')]:
+            self.f.pack();path=self.f.root/'dependency-sources-001.tar.gz'
+            with tarfile.open(path,'w') as archive:
+                for leaf,data in self.f.materials.items():
+                    member=tarfile.TarInfo('sources/'+leaf);member.size=len(data);archive.addfile(member,io.BytesIO(data))
+                member=tarfile.TarInfo(name)
+                if kind=='link':member.type=tarfile.SYMTYPE;member.linkname='/tmp/escape'
+                archive.addfile(member,io.BytesIO(b''))
+            self.f.index['files'][path.name]=entry(path.read_bytes());self.f.save_index()
+            with self.subTest(name=name),self.assertRaises(ValueError):self.delivery.validate_sources(self.f.root)
+    def test_duplicate_json_properties_and_missing_coverage_rejected(self):
+        self.f.materials['coverage.json']=b'{"images":{},"images":{}}';self.f.pack()
+        with self.assertRaises(ValueError):self.delivery.validate_sources(self.f.root)
+        self.f.index['materials'].pop('coverage.json');self.f.save_index()
+        with self.assertRaises(ValueError):self.delivery.validate_sources(self.f.root)
+    def test_temporary_reconstruction_cleaned_after_success_and_failure(self):
+        from unittest.mock import patch
+        real=tempfile.TemporaryDirectory
+        with tempfile.TemporaryDirectory() as parent:
+            paths=[]
+            def temporary(**kw):
+                result=real(dir=parent,**kw);paths.append(Path(result.name));return result
+            with patch.object(self.delivery.tempfile,'TemporaryDirectory',side_effect=temporary):
+                self.delivery.validate_sources(self.f.root)
+                self.f.materials['coverage.json']=b'{}';self.f.pack()
+                with self.assertRaises(ValueError):self.delivery.validate_sources(self.f.root)
+            self.assertTrue(paths);self.assertTrue(all(not p.exists() for p in paths))
+    def test_source_only_cli_and_full_cli(self):
+        script=Path(__file__).with_name('bundle.py')
+        for command,text in [('verify-sources','declared inventories'),('verify-release','Full release')]:
+            result=subprocess.run([sys.executable,str(script),command,str(self.f.root)],capture_output=True,text=True)
+            self.assertEqual(result.returncode,0,result.stderr);self.assertIn(text,result.stdout)

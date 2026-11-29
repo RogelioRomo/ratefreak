@@ -56,3 +56,109 @@ def validate_source_index(index: dict, installation_manifest: dict) -> None:
             raise ValueError('Invalid source material archive/member mapping.')
         used.add(value['archive'])
     if used != set(files):raise ValueError('Empty or unreferenced source archive.')
+
+import hashlib
+import json
+import shutil
+import tarfile
+import tempfile
+from contextlib import contextmanager
+from release_bundle import read_manifest, regular_file, validate_bundle
+
+
+def installation_identity(index):
+    return {**{k:index.get(k) for k in ('version','revision','platform')},
+        **{key:{role:{'id':image} for role,image in index.get(key,{}).items()} for key in ('images','reference_images')}}
+
+
+def check_file(path, expected):
+    file_identity(expected)
+    if path.stat().st_size != expected['bytes']:
+        raise ValueError('Source archive size mismatch: '+path.name)
+    with path.open('rb') as stream:
+        if hashlib.file_digest(stream,'sha256').hexdigest() != expected['sha256']:
+            raise ValueError('Source archive checksum mismatch: '+path.name)
+
+
+@contextmanager
+def reconstructed_sources(directory):
+    """Copy only canonical regular members into a private, disposable directory."""
+    if directory.is_symlink():raise ValueError('Linked source directory.')
+    index = read_manifest(directory/'sources-manifest.json')
+    validate_source_index(index, installation_identity(index))
+    with tempfile.TemporaryDirectory(prefix='ratefreak-sources-') as temporary:
+        root = Path(temporary)
+        for name, expected in index['files'].items():
+            path = regular_file(directory,name); check_file(path,expected)
+            required = {row['path']: (leaf,row) for leaf,row in index['materials'].items() if row['archive']==name}
+            seen = set()
+            with tarfile.open(path) as archive:
+                for member in archive:
+                    if member.name in seen:raise ValueError('Duplicate source archive member.')
+                    seen.add(member.name)
+                    if member.isdir() and member.name=='sources':continue
+                    if not member.isfile() or member.name not in required:
+                        raise ValueError('Unsafe or unindexed source archive member.')
+                    leaf, row = required[member.name]
+                    if member.size != row['bytes']:raise ValueError('Source member size mismatch.')
+                    target = root/leaf
+                    with target.open('xb') as output, archive.extractfile(member) as stream:
+                        shutil.copyfileobj(stream,output)
+                    check_file(target,row)
+            if seen-{'sources'} != set(required):raise ValueError('Missing source archive members.')
+        yield index, root
+
+
+def validate_materials(index, root):
+    from source_inventory import validate_coverage, validate_native
+    from reference_sources import validate_inventory, validate_coverage as validate_references
+    inventory = read_manifest(root/'source-inventory.json')
+    references = read_manifest(root/'reference-inventory.json')
+    if {role:row['image_id'] for role,row in inventory.get('images',{}).items()} != index['images']:
+        raise ValueError('Source inventory differs from declared images.')
+    validate_inventory(references,index['reference_images'])
+    coverage = read_manifest(root/'coverage.json'); reference_coverage = read_manifest(root/'reference-coverage.json')
+    validate_coverage(coverage,inventory); validate_references(reference_coverage,references)
+    for row in [*coverage['images'].values(), *reference_coverage['images'].values()]:
+        for name, digest in row['files'].items():
+            if name not in index['materials'] or index['materials'][name]['sha256'] != digest:
+                raise ValueError('Missing or changed corresponding source/notice material.')
+    native = coverage['images']['web'].get('native_sidecar')
+    if native not in coverage['images']['web']['files']:
+        raise ValueError('Missing image-bound native source sidecar.')
+    sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'compliance'))
+    from source_bundle import verify
+    validate_native(verify(root/native),inventory)
+
+
+def validate_sources(sources_directory: Path) -> dict:
+    """Check source coverage against declared inventories, not image binaries."""
+    try:
+        with reconstructed_sources(sources_directory) as (index, root):
+            validate_materials(index,root)
+            return index
+    except (KeyError, TypeError, AttributeError, tarfile.TarError) as error:
+        raise ValueError('Malformed or incomplete dependency source evidence.') from error
+
+
+def validate_source_delivery(installation_directory: Path, sources_directory: Path) -> dict:
+    manifest = validate_bundle(installation_directory)
+    if manifest['format'] != 2:raise ValueError('Separate source delivery requires installation format 2.')
+    try:
+        with reconstructed_sources(sources_directory) as (index, root):
+            validate_source_index(index,manifest); validate_materials(index,root)
+            if (installation_directory/'sources-manifest.json').read_bytes() != (sources_directory/'sources-manifest.json').read_bytes():
+                raise ValueError('Source index bytes differ from installation.')
+            for name in ('source-inventory.json','reference-inventory.json'):
+                if (installation_directory/name).read_bytes() != (root/name).read_bytes():
+                    raise ValueError('Source inventory snapshot differs from installation: '+name)
+            return index
+    except (KeyError, TypeError, AttributeError, tarfile.TarError) as error:
+        raise ValueError('Malformed or incomplete dependency source evidence.') from error
+
+
+def validate_release(directory: Path, sources_directory: Path | None = None) -> dict:
+    manifest = validate_bundle(directory)
+    if manifest['format'] == 2:
+        validate_source_delivery(directory, sources_directory if sources_directory is not None else directory)
+    return manifest
