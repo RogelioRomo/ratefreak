@@ -39,7 +39,7 @@ held security receipts do not override the later qualified candidate decisions.
 
 ## Current maintenance
 
-- Proposed 0.1.1 smaller downloads: [design](specs/2026-11-28-smaller-release-downloads-design.md)
+- 0.1.1 smaller download implementation: [design](specs/2026-11-28-smaller-release-downloads-design.md)
   and [implementation plan](superpowers/plans/2026-11-28-smaller-release-downloads.md).
 - [Resumption handoff](release-handoff-2026-11-27.md).
 - [Docker image/cache maintenance](docker-storage-maintenance-2026-11-28.md).

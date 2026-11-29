@@ -46,6 +46,20 @@ Use the [release tooling guide](releasing.md) for commands and artifact contract
 [self-hosting](self-hosting.md) for installation/upgrade instructions. Workflows
 prepare/verify artifacts; they do not authorize publication or install updates.
 
+## 0.1.1 implementation and remaining qualification
+
+Format-2 tooling separates the one installation download from independently
+usable dependency-source packs. [ADR 0024](adr/0024-separate-installation-and-dependency-sources.md)
+records the verification boundary. Preparation produces expanded `release/` and
+validated `downloads/`; `verify-publication` is required before any upload.
+
+A new exact 0.1.1 candidate must still pass full verification, current source and
+security review, isolated offline fresh installation and five-image upgrade from
+the complete published 0.1.0 bundle, recovery/policy replay and measured download
+limits. Retain evidence under a new dated release-evidence directory. Old 0.1.0
+receipts do not qualify rebuilt images. Fresh owner authorization is required for
+publication; implementation does not authorize it.
+
 ## Duties for each operator
 
 Verify the actual instance's ingress, secrets, durable storage/keys, staff access,

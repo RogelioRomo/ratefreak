@@ -53,16 +53,16 @@ Instance secrets, storage, keys and backups do not belong in reports.
 For a clean existing tag with matching notes under `docs/releases/`:
 
 ```bash
-python3 deploy/release/prepare.py --tag v0.1.0 --output /new/path/candidate --compliance /protected/reviewed-source-materials
-python3 deploy/release/bundle.py verify /new/path/candidate/release
+python3 deploy/release/prepare.py --tag v0.1.1 --output /new/path/candidate --compliance /protected/reviewed-source-materials --baseline-bundle /retained/complete-0.1.0-bundle
+python3 deploy/release/bundle.py verify-publication /new/path/candidate/release --downloads-directory /new/path/candidate/downloads
 ```
 
 Image-bound source review can take place after a build. An incomplete candidate
 retains its exact image archives and `candidate-manifest.json`; it has no
 installable `release-manifest.json`. Supply the matching reviewed source materials
 and rerun the same tag/output with `--resume`. Finalization verifies and loads the
-retained archives without rebuilding, then writes a new `release/` directory.
-An existing final `release/` is never replaced. In Actions, `candidate_artifact_id`
+retained archives without rebuilding, then writes verified `release/` staging and `downloads/` publication assets. Full source and download verification must pass before promotion.
+Existing final `release/` or `downloads/` directories are never replaced. In Actions, `candidate_artifact_id`
 selects one immutable artifact from the original run for this second phase; `source_materials_artifact_id` selects
 one immutable reviewed source-material artifact. Missing evidence leaves the original
 candidate incomplete.
@@ -90,7 +90,7 @@ maintainer verifies that this retained bundle matches the published release.
 
 Missing source material or failed acceptance returns nonzero and must remain an
 incomplete candidate. `built-images.json`, `candidate-manifest.json` and diagnostic archives are not an
-installable release; distribute only the completed `release/` contents. Action artifacts are temporary review storage, not durable
+installable release; publish only the completed upload inventory in `downloads/`. Keep expanded `release/` staging for full verification. Action artifacts are temporary review storage, not durable
 public releases. Hosted workflow success must be verified on GitHub separately.
 
 ## Source-delivery evidence input
@@ -100,9 +100,9 @@ The supplied directory contains flat, regular source/review artifacts and a
 `tools`. Each image entry names its exact `image_id`, a `review_record`, `files`
 (mapping artifact filename to SHA-256) and the reviewed `scopes`:
 
-- API: `os`, `dotnet`, `nuget`.
-- Web: `os`, `node`, `npm`, `native`.
-- Tools: `os`, `dotnet`, `nuget`, `postgres`.
+- API: `os`, `dotnet`, `nuget`, `runtime`.
+- Web: `os`, `node`, `npm`, `native`, `runtime`.
+- Tools: `os`, `dotnet`, `nuget`, `postgres`, `runtime`.
 
 The review record must identify actual corresponding source/redistribution
 coverage for the shipped components and their versions, including permitted
@@ -132,15 +132,45 @@ It has `format: 1` and exact `postgres`/`caddy` `images` entries. Each names its
 `reference-inventory.json` by scope/name/version. Every component needs actual
 `notice_files` and corresponding `source_files`, or a documented reviewed
 permissive exception with an inventoried record. Review text alone cannot stand
-in for sources or original grant texts. The final `sources.tar.gz` delivers both
-coverage records and every referenced source/notice file; the validator checks
-their bytes again. Historical three-image material does not cover the newly
+in for sources or original grant texts. The format-2 dependency-source packs deliver both coverage records, exact inventory snapshots and every referenced source/notice file; full verification checks their bytes again. Format 1 retains its original `sources.tar.gz` contract. Historical three-image material does not cover the newly
 distributed reference binaries. Collector `coverage_gaps` describe supplementary
 review obligations and cannot themselves serve as clearance.
 
-Fresh and pinned-baseline upgrade receipts must both record the exact
-`referenceImages` IDs. Qualification also rechecks collation, HTTPS, persistence,
+Fresh and pinned-baseline upgrade receipts must both record exact candidate `referenceImages` IDs. Format-2 upgrade receipts additionally record `baselineVersion`, `baselineRevision`, `baselineImages`, `baselineReferenceImages` and preservation checks. Baseline startup uses all five baseline IDs, then switches all five to the candidate; old three-image receipts do not qualify this transition. Qualification also rechecks collation, HTTPS, persistence,
 backup/isolated restore and current erasure/TMDB/IGDB replay after runtime changes.
+
+## Format-2 download contract
+
+Installation-only `bundle.py verify` is an operator check, not maintainer release
+clearance. Finalization must run full release verification with every source pack,
+then `verify-publication` with the complete downloads directory. No skip switch or
+network source lookup is available. `verify-release` defaults its source directory
+to installation staging; use `--sources-directory` for separate downloads.
+
+The public inventory contains one `ratefreak-<version>-linux-amd64.tar`,
+`sources-manifest.json`, independent `dependency-sources-NNN.tar.gz` archives,
+`DEPENDENCY-SOURCES.md`, standalone `installation.tar.gz` tooling and `SHA256SUMS`.
+The source index inside the installation and its public copy are byte-identical.
+The outer tar contains only the installation manifest closure, with zero source
+packs. Source materials are sorted and grouped greedily at 512 MiB input bytes;
+a larger indivisible material goes alone. Every downloadable asset must be strictly
+below 1,900,000,000 bytes. Oversize output fails preparation; no byte slices are
+created. Original material bytes, notices, patches and review exceptions remain.
+
+`SHA256SUMS` covers every public payload except itself. `publication-files.json`
+is internal local/CI metadata and additionally records the checksum file's final
+hash. Do not publish that inventory, staging scratch or unpacked evidence files
+as extra required operator downloads. The announcement must distinguish the main
+installation download from optional dependency-source downloads, with the source
+index, all packs, guide and standalone tooling available from the same release.
+
+The initial 0.1.1 upgrade baseline is the exact public five-image 0.1.0 bundle,
+including its reassembled sources. Keep full format-1 validation for it. Future
+format-2 baselines need installation files only. Retain stopped writers,
+coordinated database/artwork/key backups and independent erasure/provider policy
+records throughout upgrade and recovery; follow [self-hosting](self-hosting.md#upgrade).
+Fresh qualification, source/security review and owner publication authorization
+are required for every newly versioned image set.
 
 ## Publication checklist
 
@@ -152,12 +182,11 @@ backup/isolated restore and current erasure/TMDB/IGDB replay after runtime chang
    against these exact images if the candidate changes; never rebuild accepted bytes
    during publication. Keep the candidate and verification records durably.
 4. Obtain explicit project-owner authorization to publish this exact release.
-5. Create a GitHub release using the existing matching tag, readable release notes
-   and every manifest-listed artifact plus `release-manifest.json`. Mark prereleases
+5. Run `verify-publication` against the retained installation staging and downloads. Create a GitHub release using the existing matching tag, readable release notes
+   and exactly the files indexed by `downloads/publication-files.json`. The local inventory is not uploaded. Mark prereleases
    correctly; use GitHub's latest designation only for the intended stable release.
    Do not reuse a published version or silently replace its artifacts.
-6. Check anonymous release/download access, checksum verification, installation
-   instructions and subscriber notification behavior. Record publication evidence.
+6. Check anonymous access and downloaded hashes/sizes for every uploaded payload, including every source pack and standalone tooling archive. Check installation instructions and subscriber notification behavior. Record publication evidence.
 
 For `0.1.0`, `sources.tar.gz` exceeds GitHub's 2 GiB per-file limit. Publish its
 two byte slices with `transport-manifest.json`, `SHA256SUMS` and

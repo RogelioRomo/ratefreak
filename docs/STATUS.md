@@ -1,6 +1,6 @@
 # Current project status and release work
 
-Updated: 2026-11-28. See the [documentation index](README.md) for current guides.
+Updated: 2026-11-29. See the [documentation index](README.md) for current guides.
 
 The first-release product scope is implemented and integrated into `main`.
 The exact five-image 0.1.0 release completed local source, security and
@@ -35,7 +35,7 @@ cover-processing/Archive interpretation and provenance limits remain explicit.
 ## Published release
 
 Frozen source: `9eea2c76550fe03920dd999f1677565e4f43d12b`, version `0.1.0`, Linux
-amd64. The main checkout retains development version `0.1.0-dev.1`; maintenance
+amd64. The implementation branch uses development version `0.1.1-dev.1`; maintenance
 edits do not change or requalify the frozen candidate.
 
 The recorded qualification passed 15 checks and 2,128 tests: 821 backend with
@@ -84,16 +84,23 @@ No first-release publication gates remain. Release subscriber notification deliv
 has not been independently observed. Documentation maintenance and next-release
 planning are tracked separately from the unchanged frozen release source/artifacts.
 
-## Proposed next release
+## Next release implementation
 
-0.1.1 planning separates installation downloads from matching dependency sources:
+0.1.1 tooling separates installation downloads from matching dependency sources:
 one runtime download, a small hash-bound source index and separately downloadable
 source archives. Current measured non-source payload is 941,045,107 bytes versus
 3,266,796,459 bytes of dependency sources; future rebuilt sizes must be measured.
-Full source-delivery verification remains a publication gate. See the proposed
+Full source-delivery verification remains a publication gate. See the
 [design](specs/2026-11-28-smaller-release-downloads-design.md) and
 [implementation plan](superpowers/plans/2026-11-28-smaller-release-downloads.md).
-The plan awaits owner review; no 0.1.1 implementation/build/publication has begun.
+Implementation is owner-requested on 2026-11-29: format-2 offline installation,
+independent source verification/packaging, complete publication checks and explicit
+five-image baseline transitions are implemented with synthetic fixture coverage.
+See [ADR 0024](adr/0024-separate-installation-and-dependency-sources.md).
+No exact 0.1.1 candidate has been built, tagged, source/security reviewed or
+operationally qualified. Real fresh/upgrade/recovery acceptance and measured
+asset totals remain release gates. Publication requires fresh owner authorization;
+the public 0.1.0 release remains unchanged.
 
 ## Current maintenance and local state
 

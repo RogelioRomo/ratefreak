@@ -283,35 +283,80 @@ over newer user data.
 
 ### Downloaded release bundles
 
-Download every file from the verified project release and retain its
-`release-manifest.json`. Check provenance before running supplied code. The
-manifest binds filenames, sizes, SHA-256 hashes, platform and all five image IDs;
-checksums alone do not authenticate a publisher.
-
-For `0.1.0`, the dependency-source archive is delivered as two parts to fit
-GitHub's per-file size limit. In the download directory, verify the transport
-checksums and reassemble it before running the bundle verifier or loader:
+For format-2 releases starting with 0.1.1, download
+`ratefreak-0.1.1-linux-amd64.tar` and `SHA256SUMS` from the verified project release.
+Check publisher provenance before executing supplied tooling. Verify only the
+main download's checksum when the optional source assets are absent:
 
 ```bash
-sha256sum -c SHA256SUMS
-cat sources.tar.gz.part-001 sources.tar.gz.part-002 > sources.tar.gz
+sha256sum --check <(awk '$2 == "ratefreak-0.1.1-linux-amd64.tar"' SHA256SUMS)
+tar -xf ratefreak-0.1.1-linux-amd64.tar
+mkdir ratefreak-0.1.1-source
+tar -xzf ratefreak-0.1.1-linux-amd64/installation.tar.gz -C ratefreak-0.1.1-source
+cd ratefreak-0.1.1-source
+python3 deploy/release/bundle.py verify ../ratefreak-0.1.1-linux-amd64
 ```
 
-The reassembled archive must match `release-manifest.json`; the original manifest
-and qualified artifact bytes are unchanged. `transport-manifest.json` records
-both part hashes and the full archive identity. Retain both parts until successful
-reassembly and verification. See the release's `DOWNLOAD-INSTRUCTIONS.md`.
+The uncompressed outer tar contains one versioned directory with the installation
+manifest and exactly its indexed files. Its inner `installation.tar.gz` contains
+the application source and operator tooling. The small `sources-manifest.json`
+binds matching dependency-source downloads to the same version, revision and all
+five image IDs. Installation verification checks that index and all runtime
+evidence offline. It does not read, fetch or extract dependency-source packs.
 
-With writers stopped and a coordinated backup retained, use the matching source
-installation bundle's operator tool:
+For a new instance, initialize and configure a private directory outside both
+source and downloads. For an upgrade, stop writers with the installed operator
+and retain a coordinated backup and previous image selection first. Then use the
+new matching tooling:
 
 ```bash
-python3 deploy/release/bundle.py verify /path/to/downloaded-release
-python3 deploy/self-host/ratefreak.py --instance-dir "$RATEFREAK_INSTANCE" load-release --bundle /path/to/downloaded-release
+export RATEFREAK_INSTANCE="$HOME/.local/share/ratefreak"
+# New installations only; retain the existing configuration when upgrading.
+python3 deploy/self-host/ratefreak.py --instance-dir "$RATEFREAK_INSTANCE" init --origin https://ratings.example.com
+python3 deploy/self-host/ratefreak.py --instance-dir "$RATEFREAK_INSTANCE" load-release --bundle ../ratefreak-0.1.1-linux-amd64
 python3 deploy/self-host/ratefreak.py --instance-dir "$RATEFREAK_INSTANCE" prepare
 python3 deploy/self-host/ratefreak.py --instance-dir "$RATEFREAK_INSTANCE" migrate
 python3 deploy/self-host/ratefreak.py --instance-dir "$RATEFREAK_INSTANCE" start
 ```
+
+Configure ingress, durable storage and secrets as described under [Install](#install).
+Loading does not start services or apply migrations. Format-2 installations need
+no registry login or dependency-source downloads. Runtime notices remain included.
+
+For dependency inspection or rebuilding, optionally download the separately
+published `sources-manifest.json`, every `dependency-sources-NNN.tar.gz`,
+`DEPENDENCY-SOURCES.md`, `installation.tar.gz` and checksums into a separate
+source-download directory. Each source pack opens independently. The standalone
+`installation.tar.gz` supplies verifier tooling without downloading runtime images;
+extract it into a different tooling directory. From that tooling directory run:
+
+```bash
+python3 deploy/release/bundle.py verify-sources /path/to/source-downloads
+python3 deploy/release/bundle.py verify-release /path/to/installation --sources-directory /path/to/source-downloads
+```
+
+Check each downloaded asset against its entry in `SHA256SUMS` first. Source-only
+verification checks coverage against declared application/reference inventories;
+it does not independently inspect image binaries. Full verification also binds
+source snapshots and index bytes to the validated installation. Maintainers must
+verify the full publication inventory before publishing.
+
+#### Legacy 0.1.0 downloads
+
+Format 1 still requires every manifest-indexed file, including full dependency
+sources, before verification or loading. Download the published 0.1.0 assets and
+follow its `DOWNLOAD-INSTRUCTIONS.md`:
+
+```bash
+sha256sum -c SHA256SUMS
+cat sources.tar.gz.part-001 sources.tar.gz.part-002 > sources.tar.gz
+python3 deploy/release/bundle.py verify /path/to/complete-0.1.0-bundle
+```
+
+The reassembled archive must match the original `release-manifest.json`;
+`transport-manifest.json` records both part hashes and the complete identity.
+Retain this exact complete bundle for 0.1.1 upgrade qualification and coordinated
+recovery. Its published bytes and qualification receipts are unchanged.
 
 Loading validates all artifact hashes and image/archive identities before selecting
 one complete versioned image set. A failed/partial load preserves the previous
