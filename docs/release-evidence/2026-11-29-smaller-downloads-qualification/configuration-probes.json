@@ -1,0 +1,114 @@
+{
+  "passed": true,
+  "postgres_command": [
+    "postgres",
+    "-c",
+    "jit=off"
+  ],
+  "roles": [
+    {
+      "image_id": "sha256:8f86e304095595df3afab467db31b4d6426d6412e778c3560fbc0be6e7e35c60",
+      "policy": "glibc.malloc.arena_max=1",
+      "policy_origin": "rendered-service-environment",
+      "rendered_image": "sha256:8f86e304095595df3afab467db31b4d6426d6412e778c3560fbc0be6e7e35c60",
+      "result": {
+        "arenas": 1,
+        "libc": "2.41",
+        "post_join_stack_mapped": 32,
+        "sequential_stack_reuses": 31,
+        "workers": 16
+      },
+      "service": "postgres"
+    },
+    {
+      "image_id": "sha256:1f9edb7711e968b9b5f91fc77daf2beb9704e37d672a05abd525e0519c7ab338",
+      "policy": "glibc.malloc.arena_max=1",
+      "policy_origin": "rendered-service-environment",
+      "rendered_image": "sha256:1f9edb7711e968b9b5f91fc77daf2beb9704e37d672a05abd525e0519c7ab338",
+      "result": {
+        "arenas": 1,
+        "libc": "2.39",
+        "post_join_stack_mapped": 32,
+        "sequential_stack_reuses": 31,
+        "workers": 16
+      },
+      "service": "api"
+    },
+    {
+      "image_id": "sha256:e3ec32311fb2706358b5209f7558d2132bf794c76c9351d21e853affdd3aaa96",
+      "policy": "glibc.malloc.arena_max=1",
+      "policy_origin": "rendered-service-environment",
+      "rendered_image": "sha256:e3ec32311fb2706358b5209f7558d2132bf794c76c9351d21e853affdd3aaa96",
+      "result": {
+        "arenas": 1,
+        "libc": "2.41",
+        "post_join_stack_mapped": 32,
+        "sequential_stack_reuses": 31,
+        "workers": 16
+      },
+      "service": "web"
+    },
+    {
+      "image_id": "sha256:8617b1cdaf2ad956efda96047f69f51cdc1b7bdee36e95020e38cf9d414ac347",
+      "policy": "glibc.malloc.arena_max=1",
+      "policy_origin": "rendered-service-environment",
+      "rendered_image": "sha256:8617b1cdaf2ad956efda96047f69f51cdc1b7bdee36e95020e38cf9d414ac347",
+      "result": {
+        "arenas": 1,
+        "libc": "2.41",
+        "post_join_stack_mapped": 32,
+        "sequential_stack_reuses": 31,
+        "workers": 16
+      },
+      "service": "storage-init"
+    },
+    {
+      "image_id": "sha256:8617b1cdaf2ad956efda96047f69f51cdc1b7bdee36e95020e38cf9d414ac347",
+      "policy": "glibc.malloc.arena_max=1",
+      "policy_origin": "rendered-service-environment",
+      "rendered_image": "sha256:8617b1cdaf2ad956efda96047f69f51cdc1b7bdee36e95020e38cf9d414ac347",
+      "result": {
+        "arenas": 1,
+        "libc": "2.41",
+        "post_join_stack_mapped": 32,
+        "sequential_stack_reuses": 31,
+        "workers": 16
+      },
+      "service": "migrate"
+    },
+    {
+      "image_id": "sha256:8617b1cdaf2ad956efda96047f69f51cdc1b7bdee36e95020e38cf9d414ac347",
+      "policy": "glibc.malloc.arena_max=1",
+      "policy_origin": "rendered-service-environment",
+      "rendered_image": "sha256:8617b1cdaf2ad956efda96047f69f51cdc1b7bdee36e95020e38cf9d414ac347",
+      "result": {
+        "arenas": 1,
+        "libc": "2.41",
+        "post_join_stack_mapped": 32,
+        "sequential_stack_reuses": 31,
+        "workers": 16
+      },
+      "service": "tools"
+    },
+    {
+      "image_id": "sha256:053128dfd857d486714e46969eeb471b40ba5950ae278126bb649e7c54a3be57",
+      "policy": "glibc.malloc.arena_max=1",
+      "policy_origin": "frozen-image-environment",
+      "rendered_image": "sha256:053128dfd857d486714e46969eeb471b40ba5950ae278126bb649e7c54a3be57",
+      "result": {
+        "arenas": 1,
+        "libc": "2.41",
+        "post_join_stack_mapped": 32,
+        "sequential_stack_reuses": 31,
+        "workers": 16
+      },
+      "service": "caddy"
+    }
+  ],
+  "source_hashes": {
+    "Caddyfile": "bb66f3a5289e39a9ea275f33f57d5a7429e7f7d45a08fcf8cc01f796f59e50a1",
+    "compose.caddy.yaml": "417d98c62b41aa3863d4305772e92d557e5e3cf054b4ec665683db2c1d21f497",
+    "compose.yaml": "eba3444a1aa42424fec1c68292c57e6c096dca1289ab29e9a8b5009864f50d4f",
+    "edge-entrypoint.sh": "ff212587333e34d04cefe8d400ac36d3f5ef0c7fa3fe0d7363c42211806502ee"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "facts": {
+    "jit": "off",
+    "llvm_not_mapped": true,
+    "pg_jit_available": false,
+    "ssl": "off",
+    "sum": 50005000,
+    "wal_compression": "off"
+  },
+  "forced_cost_plan": [
+    {
+      "Execution Time": 1.28,
+      "Plan": {
+        "Actual Loops": 1,
+        "Actual Rows": 1,
+        "Actual Startup Time": 1.248,
+        "Actual Total Time": 1.248,
+        "Async Capable": false,
+        "Node Type": "Aggregate",
+        "Parallel Aware": false,
+        "Partial Mode": "Simple",
+        "Plan Rows": 1,
+        "Plan Width": 32,
+        "Plans": [
+          {
+            "Actual Loops": 1,
+            "Actual Rows": 10000,
+            "Actual Startup Time": 0.506,
+            "Actual Total Time": 0.814,
+            "Alias": "g",
+            "Async Capable": false,
+            "Function Name": "generate_series",
+            "Node Type": "Function Scan",
+            "Parallel Aware": false,
+            "Parent Relationship": "Outer",
+            "Plan Rows": 10000,
+            "Plan Width": 4,
+            "Startup Cost": 0.0,
+            "Total Cost": 100.0
+          }
+        ],
+        "Startup Cost": 150.0,
+        "Strategy": "Plain",
+        "Total Cost": 150.01
+      },
+      "Planning Time": 0.024,
+      "Triggers": []
+    }
+  ],
+  "image_id": "sha256:8f86e304095595df3afab467db31b4d6426d6412e778c3560fbc0be6e7e35c60",
+  "passed": true,
+  "scope": "Disposable isolated SQL cluster; exact reference jit=off/native policy; no persistent installation, arbitrary user SQL or TLS/replication configuration qualified."
+}

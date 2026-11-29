@@ -1,0 +1,22 @@
+{
+  "caddy": {
+    "image_id": "sha256:053128dfd857d486714e46969eeb471b40ba5950ae278126bb649e7c54a3be57",
+    "libeconfPackageInstalled": false,
+    "pamEnv": {
+      "bytes": 18432,
+      "mode": "0o644",
+      "path": "/usr/lib/x86_64-linux-gnu/security/pam_env.so",
+      "sha256": "09d01bcb4a6533a910da61359b243e69128fa6b752b895e63245a3458320fdb5"
+    }
+  },
+  "postgres": {
+    "image_id": "sha256:8f86e304095595df3afab467db31b4d6426d6412e778c3560fbc0be6e7e35c60",
+    "libeconfPackageInstalled": false,
+    "pamEnv": {
+      "bytes": 18432,
+      "mode": "0o644",
+      "path": "/usr/lib/x86_64-linux-gnu/security/pam_env.so",
+      "sha256": "09d01bcb4a6533a910da61359b243e69128fa6b752b895e63245a3458320fdb5"
+    }
+  }
+}

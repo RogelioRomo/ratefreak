@@ -35,8 +35,8 @@ cover-processing/Archive interpretation and provenance limits remain explicit.
 ## Published release
 
 Frozen source: `9eea2c76550fe03920dd999f1677565e4f43d12b`, version `0.1.0`, Linux
-amd64. The implementation branch uses development version `0.1.1-dev.1`; maintenance
-edits do not change or requalify the frozen candidate.
+amd64. The implementation branch has a separately frozen local `0.1.1` candidate;
+maintenance edits do not change or requalify published 0.1.0 artifacts.
 
 The recorded qualification passed 15 checks and 2,128 tests: 821 backend with
 zero skips, 1,103 frontend and 204 tooling. The final verified bundle contains
@@ -98,10 +98,16 @@ independent source verification/packaging, complete publication checks and expli
 five-image baseline transitions are implemented with synthetic fixture coverage.
 See [ADR 0024](adr/0024-separate-installation-and-dependency-sources.md) and
 [development verification](release-evidence/2026-11-29-smaller-downloads-implementation/README.md).
-No exact 0.1.1 candidate has been built, tagged, source/security reviewed or
-operationally qualified. Real fresh/upgrade/recovery acceptance and measured
-asset totals remain release gates. Publication requires fresh owner authorization;
-the public 0.1.0 release remains unchanged.
+The exact local `v0.1.1` candidate at `bc9f28398d6314320a8fcfe2bfa59c26e57996f9`
+completed source/security review, all 15 verifier checks, downloaded-tooling fresh
+installation, five-image published-0.1.0 upgrade, recovery/current policy replay
+and offline verification/imports. The main tar is 946,391,040 bytes (902.55 MiB),
+77.51% below the complete indexed 0.1.0 payload. Seven source packs are separate;
+all 12 upload assets fit the cap, and the runtime contains zero source-pack bytes.
+See [exact qualification and limits](release-evidence/2026-11-29-smaller-downloads-qualification/README.md).
+Independent artifact review is complete. Publication requires fresh explicit owner
+authorization followed by remote and anonymous full-download checks. No push or
+publication occurred; public 0.1.0 remains unchanged.
 
 ## Current maintenance and local state
 
@@ -117,7 +123,12 @@ dump backups to be retained. Production operator backup duties are unchanged.
 [resumption handoff](release-handoff-2026-11-27.md) record preservation checks and
 follow-up proposals. Baseline reuse, scratch lifecycle enforcement and an
 isolated project cache budget remain proposed work, not installed automation.
-No new tests/builds were run for the storage/documentation maintenance.
+No new tests/builds were run for that earlier storage/documentation maintenance.
+The subsequent 0.1.1 qualification used a disposable uncached builder, pruned only
+its own cache after each image and removed the builder/bootstrap/scanner cache.
+Build cache stayed at 82 records / 8.688 GB; existing containers/volumes returned
+to baseline. Five qualified release images/artifacts are retained. This was a
+scoped qualification procedure, not installed persistent cache-budget automation.
 
 ## Deferred scope and operator duties
 

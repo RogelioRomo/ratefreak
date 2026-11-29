@@ -1,0 +1,32 @@
+{
+  "image_id": "sha256:e3ec32311fb2706358b5209f7558d2132bf794c76c9351d21e853affdd3aaa96",
+  "result": {
+    "avif_metadata_rejected": true,
+    "avif_optimization_rejected": true,
+    "commonjs_and_esm_decoders_rejected": [
+      "createZstdDecompress",
+      "ZstdDecompress",
+      "zstdDecompress",
+      "zstdDecompressSync"
+    ],
+    "compiled_register": true,
+    "embedded_zstd_version": "1.5.7",
+    "heif_version": "1.23.5",
+    "next_optimizer_same_sharp": true,
+    "node_version": "24.22.3",
+    "scope": "Local loopback HTTP only in a network-disabled container. Exact production compiled startup and optimizer module; safe synthetic inputs, no exploit payload or live-instance access.",
+    "sharp_version": "0.35.5",
+    "supported_inputs": [
+      "jpeg",
+      "png",
+      "webp",
+      "gif"
+    ],
+    "supported_response_encodings": [
+      "gzip",
+      "deflate",
+      "br"
+    ],
+    "warm_zstd_fetch_rejected": true
+  }
+}

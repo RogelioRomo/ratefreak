@@ -1,0 +1,21 @@
+{
+  "assetCapExclusiveBytes": 1900000000,
+  "comparison010": {
+    "completePayloadBytes": 4207841566,
+    "runtimeBytes": 941045107,
+    "savedBytes": 3261450526,
+    "savedFraction": 0.7750887182523735,
+    "sourceBytes": 3266796459
+  },
+  "everyAssetFitsCap": true,
+  "installationBytes": 946366234,
+  "largestAssetBytes": 1040211711,
+  "mainDownloadBytes": 946391040,
+  "publicAssets": 12,
+  "revision": "bc9f28398d6314320a8fcfe2bfa59c26e57996f9",
+  "sourceBytesInInstallation": 0,
+  "sourcePackBytes": 3272098079,
+  "sourcePacks": 7,
+  "totalUploadBytes": 4229143100,
+  "version": "0.1.1"
+}

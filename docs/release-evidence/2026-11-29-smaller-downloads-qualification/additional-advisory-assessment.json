@@ -1,0 +1,292 @@
+[
+  {
+    "advisory": "CVE-2026-137951",
+    "assessment": "Upstream issue requires XML_UNICODE. The exact installed library reports sizeof(XML_Char)=1 and no XML_UNICODE feature; this narrow-character build lacks that trigger. Not a patched-library claim.",
+    "class": "os-pkgs",
+    "currentEvidence": [
+      "new-advisory-probes.json"
+    ],
+    "disposition": "conditional-build-configuration-exclusion",
+    "image": "web",
+    "image_reference": "sha256:e3ec32311fb2706358b5209f7558d2132bf794c76c9351d21e853affdd3aaa96",
+    "matches": [
+      {
+        "fixed": "",
+        "installed": "2.9.0-1~deb13u1",
+        "package": "libexpat1",
+        "severity": "UNKNOWN",
+        "source_version": "2.9.0"
+      }
+    ],
+    "primarySource": "https://github.com/libexpat/libexpat/pull/1534",
+    "source": "expat",
+    "title": "libexpat 2.6.0 through 2.11.0 built with XML_GE=0 and XML_UNICODE cont ...",
+    "type": "debian"
+  },
+  {
+    "advisory": "CVE-2026-137992",
+    "assessment": "The upstream trigger requires attacker XML with repeated internal-DTD attribute declarations. Supported runtime startup/health/maintenance code does not parse XML, application artwork accepts supported raster formats and rejects SVG/XML, and static Caddy routes no XML parser. Same actual native bytes and runtime caller source as the reviewed predecessor are bound by fresh probes and layer readback. Python XML APIs remain installed; custom XML ingestion, SVG acceptance, local scripts or added native callers require reassessment. No patched or globally unaffected claim.",
+    "class": "os-pkgs",
+    "currentEvidence": [
+      "new-advisory-probes.json",
+      "source-reconciliation.json",
+      "layer-audit-summary.json",
+      "decoder-probe.json"
+    ],
+    "disposition": "conditional-supported-caller-exclusion",
+    "image": "web",
+    "image_reference": "sha256:e3ec32311fb2706358b5209f7558d2132bf794c76c9351d21e853affdd3aaa96",
+    "matches": [
+      {
+        "fixed": "",
+        "installed": "2.9.0-1~deb13u1",
+        "package": "libexpat1",
+        "severity": "UNKNOWN",
+        "source_version": "2.9.0"
+      }
+    ],
+    "primarySource": "https://github.com/libexpat/libexpat/pull/1537",
+    "source": "expat",
+    "title": "libexpat through 2.11.0 contains a denial of service vulnerability in  ...",
+    "type": "debian"
+  },
+  {
+    "advisory": "CVE-2026-137898",
+    "assessment": "The upstream flaw is in libeconf-enabled pam_econf handling with an unset vendor directory. Current pam_env.so does not reference libeconf; no econf package is installed. Exact PAM module bytes in both reference images equal the probed web module. Supported application/maintenance/reference paths do not introduce PAM login/session or attacker-selected privileged working-directory/configuration flows. Custom local PAM, interactive login, new module/configuration/loader trust or privileged scripts require reassessment. Not a patched-PAM claim.",
+    "class": "os-pkgs",
+    "currentEvidence": [
+      "new-advisory-probes.json",
+      "reference-pam-binding.json",
+      "source-reconciliation.json"
+    ],
+    "disposition": "conditional-build-and-supported-caller-exclusion",
+    "image": "web",
+    "image_reference": "sha256:e3ec32311fb2706358b5209f7558d2132bf794c76c9351d21e853affdd3aaa96",
+    "matches": [
+      {
+        "fixed": "",
+        "installed": "1.7.0-5",
+        "package": "libpam-modules",
+        "severity": "LOW",
+        "source_version": "1.7.0"
+      },
+      {
+        "fixed": "",
+        "installed": "1.7.0-5",
+        "package": "libpam-modules-bin",
+        "severity": "LOW",
+        "source_version": "1.7.0"
+      },
+      {
+        "fixed": "",
+        "installed": "1.7.0-5",
+        "package": "libpam-runtime",
+        "severity": "LOW",
+        "source_version": "1.7.0"
+      },
+      {
+        "fixed": "",
+        "installed": "1.7.0-5",
+        "package": "libpam0g",
+        "severity": "LOW",
+        "source_version": "1.7.0"
+      }
+    ],
+    "primarySource": "https://github.com/linux-pam/linux-pam/pull/1070",
+    "source": "pam",
+    "title": "pam: Linux-PAM pam_econf local privilege escalation via relative \"(null)\" config directory from empty vendor directory handling",
+    "type": "debian"
+  },
+  {
+    "advisory": "CVE-2026-137951",
+    "assessment": "Upstream issue requires XML_UNICODE. The exact installed library reports sizeof(XML_Char)=1 and no XML_UNICODE feature; this narrow-character build lacks that trigger. Not a patched-library claim.",
+    "class": "os-pkgs",
+    "currentEvidence": [
+      "new-advisory-probes.json"
+    ],
+    "disposition": "conditional-build-configuration-exclusion",
+    "image": "tools",
+    "image_reference": "sha256:8617b1cdaf2ad956efda96047f69f51cdc1b7bdee36e95020e38cf9d414ac347",
+    "matches": [
+      {
+        "fixed": "",
+        "installed": "2.9.0-1~deb13u1",
+        "package": "libexpat1",
+        "severity": "UNKNOWN",
+        "source_version": "2.9.0"
+      }
+    ],
+    "primarySource": "https://github.com/libexpat/libexpat/pull/1534",
+    "source": "expat",
+    "title": "libexpat 2.6.0 through 2.11.0 built with XML_GE=0 and XML_UNICODE cont ...",
+    "type": "debian"
+  },
+  {
+    "advisory": "CVE-2026-137992",
+    "assessment": "The upstream trigger requires attacker XML with repeated internal-DTD attribute declarations. Supported runtime startup/health/maintenance code does not parse XML, application artwork accepts supported raster formats and rejects SVG/XML, and static Caddy routes no XML parser. Same actual native bytes and runtime caller source as the reviewed predecessor are bound by fresh probes and layer readback. Python XML APIs remain installed; custom XML ingestion, SVG acceptance, local scripts or added native callers require reassessment. No patched or globally unaffected claim.",
+    "class": "os-pkgs",
+    "currentEvidence": [
+      "new-advisory-probes.json",
+      "source-reconciliation.json",
+      "layer-audit-summary.json",
+      "decoder-probe.json"
+    ],
+    "disposition": "conditional-supported-caller-exclusion",
+    "image": "tools",
+    "image_reference": "sha256:8617b1cdaf2ad956efda96047f69f51cdc1b7bdee36e95020e38cf9d414ac347",
+    "matches": [
+      {
+        "fixed": "",
+        "installed": "2.9.0-1~deb13u1",
+        "package": "libexpat1",
+        "severity": "UNKNOWN",
+        "source_version": "2.9.0"
+      }
+    ],
+    "primarySource": "https://github.com/libexpat/libexpat/pull/1537",
+    "source": "expat",
+    "title": "libexpat through 2.11.0 contains a denial of service vulnerability in  ...",
+    "type": "debian"
+  },
+  {
+    "advisory": "CVE-2026-137898",
+    "assessment": "The upstream flaw is in libeconf-enabled pam_econf handling with an unset vendor directory. Current pam_env.so does not reference libeconf; no econf package is installed. Exact PAM module bytes in both reference images equal the probed web module. Supported application/maintenance/reference paths do not introduce PAM login/session or attacker-selected privileged working-directory/configuration flows. Custom local PAM, interactive login, new module/configuration/loader trust or privileged scripts require reassessment. Not a patched-PAM claim.",
+    "class": "os-pkgs",
+    "currentEvidence": [
+      "new-advisory-probes.json",
+      "reference-pam-binding.json",
+      "source-reconciliation.json"
+    ],
+    "disposition": "conditional-build-and-supported-caller-exclusion",
+    "image": "tools",
+    "image_reference": "sha256:8617b1cdaf2ad956efda96047f69f51cdc1b7bdee36e95020e38cf9d414ac347",
+    "matches": [
+      {
+        "fixed": "",
+        "installed": "1.7.0-5",
+        "package": "libpam-modules",
+        "severity": "LOW",
+        "source_version": "1.7.0"
+      },
+      {
+        "fixed": "",
+        "installed": "1.7.0-5",
+        "package": "libpam-modules-bin",
+        "severity": "LOW",
+        "source_version": "1.7.0"
+      },
+      {
+        "fixed": "",
+        "installed": "1.7.0-5",
+        "package": "libpam-runtime",
+        "severity": "LOW",
+        "source_version": "1.7.0"
+      },
+      {
+        "fixed": "",
+        "installed": "1.7.0-5",
+        "package": "libpam0g",
+        "severity": "LOW",
+        "source_version": "1.7.0"
+      }
+    ],
+    "primarySource": "https://github.com/linux-pam/linux-pam/pull/1070",
+    "source": "pam",
+    "title": "pam: Linux-PAM pam_econf local privilege escalation via relative \"(null)\" config directory from empty vendor directory handling",
+    "type": "debian"
+  },
+  {
+    "advisory": "CVE-2026-137898",
+    "assessment": "The upstream flaw is in libeconf-enabled pam_econf handling with an unset vendor directory. Current pam_env.so does not reference libeconf; no econf package is installed. Exact PAM module bytes in both reference images equal the probed web module. Supported application/maintenance/reference paths do not introduce PAM login/session or attacker-selected privileged working-directory/configuration flows. Custom local PAM, interactive login, new module/configuration/loader trust or privileged scripts require reassessment. Not a patched-PAM claim.",
+    "class": "os-pkgs",
+    "currentEvidence": [
+      "new-advisory-probes.json",
+      "reference-pam-binding.json",
+      "source-reconciliation.json"
+    ],
+    "disposition": "conditional-build-and-supported-caller-exclusion",
+    "image": "caddy",
+    "image_reference": "sha256:053128dfd857d486714e46969eeb471b40ba5950ae278126bb649e7c54a3be57",
+    "matches": [
+      {
+        "fixed": "",
+        "installed": "1.7.0-5",
+        "package": "libpam-modules",
+        "severity": "LOW",
+        "source_version": "1.7.0"
+      },
+      {
+        "fixed": "",
+        "installed": "1.7.0-5",
+        "package": "libpam-modules-bin",
+        "severity": "LOW",
+        "source_version": "1.7.0"
+      },
+      {
+        "fixed": "",
+        "installed": "1.7.0-5",
+        "package": "libpam-runtime",
+        "severity": "LOW",
+        "source_version": "1.7.0"
+      },
+      {
+        "fixed": "",
+        "installed": "1.7.0-5",
+        "package": "libpam0g",
+        "severity": "LOW",
+        "source_version": "1.7.0"
+      }
+    ],
+    "primarySource": "https://github.com/linux-pam/linux-pam/pull/1070",
+    "source": "pam",
+    "title": "pam: Linux-PAM pam_econf local privilege escalation via relative \"(null)\" config directory from empty vendor directory handling",
+    "type": "debian"
+  },
+  {
+    "advisory": "CVE-2026-137898",
+    "assessment": "The upstream flaw is in libeconf-enabled pam_econf handling with an unset vendor directory. Current pam_env.so does not reference libeconf; no econf package is installed. Exact PAM module bytes in both reference images equal the probed web module. Supported application/maintenance/reference paths do not introduce PAM login/session or attacker-selected privileged working-directory/configuration flows. Custom local PAM, interactive login, new module/configuration/loader trust or privileged scripts require reassessment. Not a patched-PAM claim.",
+    "class": "os-pkgs",
+    "currentEvidence": [
+      "new-advisory-probes.json",
+      "reference-pam-binding.json",
+      "source-reconciliation.json"
+    ],
+    "disposition": "conditional-build-and-supported-caller-exclusion",
+    "image": "postgres",
+    "image_reference": "sha256:8f86e304095595df3afab467db31b4d6426d6412e778c3560fbc0be6e7e35c60",
+    "matches": [
+      {
+        "fixed": "",
+        "installed": "1.7.0-5",
+        "package": "libpam-modules",
+        "severity": "LOW",
+        "source_version": "1.7.0"
+      },
+      {
+        "fixed": "",
+        "installed": "1.7.0-5",
+        "package": "libpam-modules-bin",
+        "severity": "LOW",
+        "source_version": "1.7.0"
+      },
+      {
+        "fixed": "",
+        "installed": "1.7.0-5",
+        "package": "libpam-runtime",
+        "severity": "LOW",
+        "source_version": "1.7.0"
+      },
+      {
+        "fixed": "",
+        "installed": "1.7.0-5",
+        "package": "libpam0g",
+        "severity": "LOW",
+        "source_version": "1.7.0"
+      }
+    ],
+    "primarySource": "https://github.com/linux-pam/linux-pam/pull/1070",
+    "source": "pam",
+    "title": "pam: Linux-PAM pam_econf local privilege escalation via relative \"(null)\" config directory from empty vendor directory handling",
+    "type": "debian"
+  }
+]

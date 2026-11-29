@@ -1,0 +1,46 @@
+{
+  "image_id": "sha256:e3ec32311fb2706358b5209f7558d2132bf794c76c9351d21e853affdd3aaa96",
+  "result": {
+    "node": "v24.22.3",
+    "node_options": null,
+    "selected": [
+      "  --print-maglev-graph (print the final maglev graph)",
+      "        type: bool  default: --no-print-maglev-graph",
+      "  --print-maglev-graphs (print maglev graph across all phases)",
+      "        type: bool  default: --no-print-maglev-graphs",
+      "  --trace-maglev-regalloc (trace maglev register allocation)",
+      "        type: bool  default: --no-trace-maglev-regalloc"
+    ],
+    "versions": {
+      "acorn": "8.18.0",
+      "ada": "4.0.0",
+      "amaro": "1.1.11",
+      "ares": "1.34.9",
+      "brotli": "1.2.1",
+      "cldr": "48.0",
+      "icu": "78.3",
+      "llhttp": "9.4.4",
+      "merve": "1.2.2",
+      "modules": "137",
+      "napi": "10",
+      "nbytes": "0.1.4",
+      "ncrypto": "0.0.1",
+      "nghttp2": "1.70.0",
+      "nghttp3": "",
+      "ngtcp2": "",
+      "node": "24.22.3",
+      "openssl": "3.5.9",
+      "simdjson": "4.6.11",
+      "simdutf": "6.4.0",
+      "sqlite": "3.54.1",
+      "tz": "2026e",
+      "undici": "7.30.2",
+      "unicode": "17.0",
+      "uv": "1.52.1",
+      "uvwasi": "0.0.23",
+      "v8": "13.6.233.17-node.63",
+      "zlib": "1.3.2.1-motley-285e94b",
+      "zstd": "1.5.7"
+    }
+  }
+}

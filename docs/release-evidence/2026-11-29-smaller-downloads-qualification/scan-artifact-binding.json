@@ -1,0 +1,32 @@
+{
+  "api": {
+    "config_matches_fresh_scan": true,
+    "diffIDsMatch": true,
+    "image_id": "sha256:1f9edb7711e968b9b5f91fc77daf2beb9704e37d672a05abd525e0519c7ab338",
+    "scannerReportedConfigID": "sha256:ede1cee5eaf09909c5bec418e9c11ec8f20294ea65ad87284ad8868cd5f432c8"
+  },
+  "caddy": {
+    "config_matches_fresh_scan": true,
+    "diffIDsMatch": true,
+    "image_id": "sha256:053128dfd857d486714e46969eeb471b40ba5950ae278126bb649e7c54a3be57",
+    "scannerReportedConfigID": "sha256:2cd86b74f54bf89605fa4e42ca8a468b4a8b95af39ecf7a9a5721c2d189dfef1"
+  },
+  "postgres": {
+    "config_matches_fresh_scan": true,
+    "diffIDsMatch": true,
+    "image_id": "sha256:8f86e304095595df3afab467db31b4d6426d6412e778c3560fbc0be6e7e35c60",
+    "scannerReportedConfigID": "sha256:896a1bde852ec409f2113cf8f338d758d3fa69ca8bdf514a4e402b79170de9fb"
+  },
+  "tools": {
+    "config_matches_fresh_scan": true,
+    "diffIDsMatch": true,
+    "image_id": "sha256:8617b1cdaf2ad956efda96047f69f51cdc1b7bdee36e95020e38cf9d414ac347",
+    "scannerReportedConfigID": "sha256:d75fd85ef6e63479ce95b0b930ba645dead583faa8a1304270aff2b6951bf40d"
+  },
+  "web": {
+    "config_matches_fresh_scan": true,
+    "diffIDsMatch": true,
+    "image_id": "sha256:e3ec32311fb2706358b5209f7558d2132bf794c76c9351d21e853affdd3aaa96",
+    "scannerReportedConfigID": "sha256:f385c86e40a80b51df941668975c164147e0023617eae38d4705960ba31c40bb"
+  }
+}

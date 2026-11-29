@@ -8,7 +8,7 @@
 
 **Tech Stack:** Existing Python standard-library release/operator tools, Docker Compose, GitHub release assets and existing unittest suites.
 
-**Spec:** [Proposed design](../../specs/2026-11-28-smaller-release-downloads-design.md). Status: owner requested implementation on 2026-11-29. Tooling and documentation implemented; exact candidate qualification/publication remain pending.
+**Spec:** [Proposed design](../../specs/2026-11-28-smaller-release-downloads-design.md). Status: owner requested implementation on 2026-11-29. Tooling, documentation and exact local candidate qualification complete; publication authorization/remote checks remain pending.
 
 New runtime/source integration fixtures live in `deploy/release/test_source_delivery.py` with reusable `source_delivery_fixture.py`; existing format-1 operator tests remain unchanged. See [implementation verification](../../release-evidence/2026-11-29-smaller-downloads-implementation/README.md).
 
@@ -105,7 +105,7 @@ Add `baseline_selection(repository: Path, identity: dict, bundle: Path | None = 
 - [x] Write the installer walkthrough: download main tar and checksums, verify, extract, locate operator tooling, verify runtime, configure, load, explicitly prepare/migrate/start. Give a separate optional source-download/verification walkthrough and explain why the sources are not runtime prerequisites.
 - [x] Update release preparation instructions to require `verify-publication` and every source asset before publishing. State that `verify` alone is not maintainer release clearance. Keep the legacy 0.1.0 reassembly instructions labeled for that version.
 - [x] Document migration from 0.1.0 with the retained complete baseline, supported recovery and policy replay. Record next-release scope in STATUS; retain the published 0.1.0 evidence and links.
-- [ ] Promote `0.1.1-dev.1` to stable `0.1.1` and freeze a new exact candidate at release preparation time. Development/package base alignment and versioning tests are complete; no stable tag has been created.
+- [x] Promote `0.1.1-dev.1` to stable `0.1.1` and freeze a new exact candidate at release preparation time. Stable version/tag frozen locally at `bc9f283`; exact candidate qualification is recorded below. No push/publication occurred.
 - [x] Run versioning tests and document-link/format checks; commit only the intended changed files, preserving unrelated maintenance edits.
 
 ### Task 6: Qualify the new release and measure the improvement
@@ -114,17 +114,18 @@ Add `baseline_selection(repository: Path, identity: dict, bundle: Path | None = 
 
 **Interfaces:** Use the new download artifact and exact candidate identity; use the retained published 0.1.0 baseline. Fresh and upgrade receipts bind the new application/reference image IDs.
 
-- [ ] Run the existing complete release verifier for the new revision, then current source/notice/security and operational qualification appropriate to the candidate. Do not reuse old passes as qualification for newly versioned images.
-- [ ] Extract only the main installation tar into an isolated directory with no dependency-source packs and no outbound network for verification/loading. Use already provisioned test tooling and explicit Docker image imports; prove no validation step tries to fetch sources. Run an isolated fresh install with disposable data.
-- [ ] Run the supported 0.1.0-to-0.1.1 upgrade and recovery/policy-replay acceptance. Compare data/artwork/key preservation and exact image selection. No production installation is involved.
-- [ ] Separately run `verify-publication` with all source packs present; delete/corrupt one pack in a disposable copy and prove full validation fails while the unchanged runtime-only copy still verifies. Restore fixtures by recreating the disposable copy, not editing frozen evidence.
-- [ ] Record runtime bytes, dependency-source bytes, outer-download bytes, largest asset and fraction saved against the measured 941,045,107-byte runtime / 3,266,796,459-byte source baseline. Assert no source pack is in the installation closure and every asset fits the cap.
-- [ ] Review exact artifacts, instructions and upgrade evidence. Obtain fresh explicit owner authorization for 0.1.1 publication; the 0.1.0 authorization does not authorize this release.
+- [x] Run the existing complete release verifier for the new revision, then current source/notice/security and operational qualification appropriate to the candidate. Do not reuse old passes as qualification for newly versioned images.
+- [x] Extract only the main installation tar into an isolated directory with no dependency-source packs and no outbound network for verification/loading. Use already provisioned test tooling and explicit Docker image imports; prove no validation step tries to fetch sources. Run an isolated fresh install with disposable data.
+- [x] Run the supported 0.1.0-to-0.1.1 upgrade and recovery/policy-replay acceptance. Compare data/artwork/key preservation and exact image selection. No production installation is involved.
+- [x] Separately run `verify-publication` with all source packs present; delete/corrupt one pack in a disposable copy and prove full validation fails while the unchanged runtime-only copy still verifies. Restore fixtures by recreating the disposable copy, not editing frozen evidence.
+- [x] Record runtime bytes, dependency-source bytes, outer-download bytes, largest asset and fraction saved against the measured 941,045,107-byte runtime / 3,266,796,459-byte source baseline. Assert no source pack is in the installation closure and every asset fits the cap.
+- [x] Review exact artifacts, instructions and upgrade evidence. Independent artifact review and proof corrections are recorded in [qualification](../../release-evidence/2026-11-29-smaller-downloads-qualification/README.md).
+- [ ] Obtain fresh explicit owner authorization for 0.1.1 publication; the 0.1.0 authorization does not authorize this release.
 - [ ] When separately authorized, upload all expected assets to a draft, compare server hashes/sizes and source availability, publish without replacements, then verify anonymous download access and checksums for the full upload inventory. Save sanitized receipts and update STATUS.
 
 ## Plan review and handoff
 
-The owner requested execution on 2026-11-29. The original proposal is retained as the implementation checklist. Tasks 1–5 have implementation and fixture coverage; Task 6 requires a new exact tagged candidate and matching reviewed source materials.
+The owner requested execution on 2026-11-29. The original proposal is retained as the implementation checklist. Tasks 1–5 and local Task 6 qualification are complete. The exact local tagged candidate, matching reviewed sources, offline/operational proof and download measurements are recorded; owner publication approval and actual remote/anonymous verification remain pending.
 Review the two-manifest boundary, the single main download and separately usable
 source archives first. Execution is inline in an
 isolated checkout, retaining the current workspace's unrelated maintenance edits.

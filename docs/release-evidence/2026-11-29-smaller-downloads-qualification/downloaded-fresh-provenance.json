@@ -1,0 +1,10 @@
+{
+  "acceptanceReceiptSHA256": "efb09866a11ae1fb010afb1024468791e7e970dd48ca37e961a8d95e659bfafc",
+  "dependencySourcePacksRequired": false,
+  "imageIDsMatchedOfflineImports": true,
+  "imageMapOrigin": "Main download release-manifest.json",
+  "invokedDownloadedAcceptanceTool": true,
+  "loopbackHTTPSAllowedOnlyForSeparateAcceptanceProcess": true,
+  "revision": "bc9f28398d6314320a8fcfe2bfa59c26e57996f9",
+  "toolingOrigin": "ratefreak-0.1.1-linux-amd64.tar / installation.tar.gz"
+}

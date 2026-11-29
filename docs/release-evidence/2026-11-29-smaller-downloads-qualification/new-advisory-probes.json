@@ -1,0 +1,155 @@
+{
+  "api": {
+    "exitCode": 0,
+    "image_id": "sha256:1f9edb7711e968b9b5f91fc77daf2beb9704e37d672a05abd525e0519c7ab338",
+    "observations": {
+      "expat_features": [
+        {
+          "name": "sizeof(XML_Char)",
+          "value": 1
+        },
+        {
+          "name": "sizeof(XML_LChar)",
+          "value": 1
+        },
+        {
+          "name": "XML_DTD",
+          "value": 0
+        },
+        {
+          "name": "XML_CONTEXT_BYTES",
+          "value": 1024
+        },
+        {
+          "name": "XML_NS",
+          "value": 0
+        },
+        {
+          "name": "XML_BLAP_MAX_AMP",
+          "value": 100
+        },
+        {
+          "name": "XML_BLAP_ACT_THRES",
+          "value": 8388608
+        },
+        {
+          "name": "XML_GE",
+          "value": 0
+        },
+        {
+          "name": "XML_AT_MAX_AMP",
+          "value": 100
+        },
+        {
+          "name": "XML_AT_ACT_THRES",
+          "value": 67108864
+        }
+      ],
+      "pam_env_exists": true,
+      "pam_env_references_libeconf": false,
+      "pam_env_sha256": "8444f510b4c494d6ec4e161f37be6e6caed79f651e0e44cb00f644deef1610bc"
+    }
+  },
+  "tools": {
+    "exitCode": 0,
+    "image_id": "sha256:8617b1cdaf2ad956efda96047f69f51cdc1b7bdee36e95020e38cf9d414ac347",
+    "observations": {
+      "expat_features": [
+        {
+          "name": "sizeof(XML_Char)",
+          "value": 1
+        },
+        {
+          "name": "sizeof(XML_LChar)",
+          "value": 1
+        },
+        {
+          "name": "XML_DTD",
+          "value": 0
+        },
+        {
+          "name": "XML_CONTEXT_BYTES",
+          "value": 1024
+        },
+        {
+          "name": "XML_NS",
+          "value": 0
+        },
+        {
+          "name": "XML_BLAP_MAX_AMP",
+          "value": 100
+        },
+        {
+          "name": "XML_BLAP_ACT_THRES",
+          "value": 8388608
+        },
+        {
+          "name": "XML_GE",
+          "value": 0
+        },
+        {
+          "name": "XML_AT_MAX_AMP",
+          "value": 100
+        },
+        {
+          "name": "XML_AT_ACT_THRES",
+          "value": 67108864
+        }
+      ],
+      "pam_env_exists": true,
+      "pam_env_references_libeconf": false,
+      "pam_env_sha256": "09d01bcb4a6533a910da61359b243e69128fa6b752b895e63245a3458320fdb5"
+    }
+  },
+  "web": {
+    "exitCode": 0,
+    "image_id": "sha256:e3ec32311fb2706358b5209f7558d2132bf794c76c9351d21e853affdd3aaa96",
+    "observations": {
+      "expat_features": [
+        {
+          "name": "sizeof(XML_Char)",
+          "value": 1
+        },
+        {
+          "name": "sizeof(XML_LChar)",
+          "value": 1
+        },
+        {
+          "name": "XML_DTD",
+          "value": 0
+        },
+        {
+          "name": "XML_CONTEXT_BYTES",
+          "value": 1024
+        },
+        {
+          "name": "XML_NS",
+          "value": 0
+        },
+        {
+          "name": "XML_BLAP_MAX_AMP",
+          "value": 100
+        },
+        {
+          "name": "XML_BLAP_ACT_THRES",
+          "value": 8388608
+        },
+        {
+          "name": "XML_GE",
+          "value": 0
+        },
+        {
+          "name": "XML_AT_MAX_AMP",
+          "value": 100
+        },
+        {
+          "name": "XML_AT_ACT_THRES",
+          "value": 67108864
+        }
+      ],
+      "pam_env_exists": true,
+      "pam_env_references_libeconf": false,
+      "pam_env_sha256": "09d01bcb4a6533a910da61359b243e69128fa6b752b895e63245a3458320fdb5"
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "acceptedRiskIDs": [
+    "CVE-2019-1010022",
+    "CVE-2019-1010024"
+  ],
+  "additionalRecords": 8,
+  "advisoryIDs": 264,
+  "associations": 1452,
+  "database": {
+    "metadata": {
+      "DownloadedAt": "2026-11-29T19:46:00.417745415Z",
+      "NextUpdate": "2026-11-30T19:07:16.8329783Z",
+      "UpdatedAt": "2026-11-29T19:07:16.832978601Z",
+      "Version": 2
+    },
+    "sha256": "c9293b768e100dd37a502a49150c4b4a80eb3c2b3010ef3fe040b03e9241fda5"
+  },
+  "dispositions": {
+    "accepted-low-risk": 8,
+    "conditional-allocator-policy-exclusion": 1,
+    "conditional-build-and-supported-caller-exclusion": 4,
+    "conditional-build-configuration-exclusion": 2,
+    "conditional-configuration-exclusion": 3,
+    "conditional-exclusion-supported-gosu-flow": 60,
+    "conditional-exclusion-supported-reference-config": 10,
+    "conditional-supported-caller-exclusion": 340,
+    "conditional-supported-consumer-exclusion": 8,
+    "conditional-supported-flow-exclusion": 203,
+    "platform-exclusion-linux-image": 1
+  },
+  "images": {
+    "api": "sha256:1f9edb7711e968b9b5f91fc77daf2beb9704e37d672a05abd525e0519c7ab338",
+    "caddy": "sha256:053128dfd857d486714e46969eeb471b40ba5950ae278126bb649e7c54a3be57",
+    "postgres": "sha256:8f86e304095595df3afab467db31b4d6426d6412e778c3560fbc0be6e7e35c60",
+    "tools": "sha256:8617b1cdaf2ad956efda96047f69f51cdc1b7bdee36e95020e38cf9d414ac347",
+    "web": "sha256:e3ec32311fb2706358b5209f7558d2132bf794c76c9351d21e853affdd3aaa96"
+  },
+  "limits": [
+    "Existing accepted glibc risks and supported configuration exclusions remain; no blanket patched or security-absence claim.",
+    "Current source, native, configuration and scan evidence binds reused decisions; upstream compilation reproducibility and arbitrary operator configurations are not qualified.",
+    "No publication authorization."
+  ],
+  "open": 0,
+  "records": 640,
+  "revision": "bc9f28398d6314320a8fcfe2bfa59c26e57996f9",
+  "runtimeCallerSourcesUnchanged": [
+    "src",
+    "web/server",
+    "web/lib",
+    "deploy/self-host/entrypoint.py",
+    "deploy/self-host/maintenance.py",
+    "deploy/self-host/compose.yaml",
+    "deploy/self-host/compose.caddy.yaml",
+    "deploy/self-host/edge-entrypoint.sh",
+    "deploy/self-host/Caddyfile",
+    "deploy/compliance"
+  ],
+  "sourceDependencyFindings": 0
+}

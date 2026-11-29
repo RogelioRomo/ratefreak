@@ -1,0 +1,49 @@
+{
+  "declinedAndDisposition": [
+    {
+      "disposition": "Not claimed; exact source and byte comparison proofs retain original provenance limitations.",
+      "scope": "Upstream build reproducibility"
+    },
+    {
+      "disposition": "No legal opinion; prior component decisions, corresponding sources/notices, exceptions and original font/Sharp-header limitations remain explicit.",
+      "scope": "Legal sufficiency"
+    },
+    {
+      "disposition": "Qualification bound to the recorded fresh DB and exact tested caller/configuration scope; new advisories/configurations require reassessment.",
+      "scope": "Advisories beyond current database or supported configurations"
+    },
+    {
+      "disposition": "No production qualification claimed; disposable single-host Linux amd64 fixtures only.",
+      "scope": "Untested production environments"
+    },
+    {
+      "disposition": "Pending publication authorization and actual upload/anonymous verification; not claimed complete.",
+      "scope": "Public availability and remote hashes"
+    },
+    {
+      "disposition": "Executor standalone full publication verifier passed; reviewer inspected receipts and independent structural/binding evidence to avoid concurrent multi-GB temporary extraction.",
+      "scope": "Independent reexecution of full validators"
+    },
+    {
+      "disposition": "Executor subsequently inspected live builder/image/cache/container/volume state; storage.json records baseline restoration and removed bootstrap image.",
+      "scope": "Live Docker cleanup inspection by reviewer"
+    }
+  ],
+  "deferredMinors": [],
+  "fixedEvidenceFindings": [
+    "Added fresh-install acceptance driven by tooling and image maps extracted from the verified main download, matching all five offline imports.",
+    "Bound each scan execution archive hash to frozen manifest and asserted complete scanned container configuration equality, distinguishing manifest IDs from config IDs.",
+    "Published restart/session/library and restore/artwork/key scopes separately.",
+    "Mapped advisory evidence references to included public files.",
+    "Documented exact extracted-tooling operator guide path and freeze-time release-note status."
+  ],
+  "independentCrossChecks": [
+    "Main archive contains one directory and exactly the 23 indexed files plus manifest with matching member sizes.",
+    "All five scanned archive hashes match frozen manifest; container config dictionaries and role IDs match current image metadata.",
+    "Both directions of raw-layer native path/hash differences are confined to first-party assemblies and migration bundle.",
+    "632 retained advisory keys retain exact package/version/fixed/severity matches; eight records are newly assessed.",
+    "Unchanged 82-record 8.688 GB cache snapshots."
+  ],
+  "reviewScope": "Independent read-only review of real artifact structure, qualification scripts and receipts; full multi-gigabyte source validators were run by the executor, not repeated by the reviewer.",
+  "verdict": "No blocking artifact findings remain."
+}

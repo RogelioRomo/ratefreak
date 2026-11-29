@@ -1,0 +1,35 @@
+{
+  "buildPolicy": {
+    "dedicatedDockerContainerBuilder": true,
+    "gcLimitScope": "Garbage collection target; active build space is transient and not a hard quota.",
+    "gcMaxUsedSpace": "2GB",
+    "gcReservedSpace": "256MB",
+    "noCache": true,
+    "pruneAfterEachImage": true
+  },
+  "cacheAfter": {
+    "Active": "0",
+    "Reclaimable": "6.572GB",
+    "Size": "8.688GB",
+    "TotalCount": "82",
+    "Type": "Build Cache"
+  },
+  "cacheBefore": {
+    "Active": "0",
+    "Reclaimable": "6.572GB",
+    "Size": "8.688GB",
+    "TotalCount": "82",
+    "Type": "Build Cache"
+  },
+  "containerCountAfter": "3",
+  "containerCountBefore": "3",
+  "dedicatedBuilderRemoved": true,
+  "existingDockerDataPreserved": true,
+  "newBootstrapImageRemoved": true,
+  "newReleaseImagesRetained": 5,
+  "noNewBuildCacheRetained": true,
+  "taskScannerCacheRemoved": true,
+  "taskSourceAndToolingScratchRemoved": true,
+  "volumeCountAfter": "23",
+  "volumeCountBefore": "23"
+}

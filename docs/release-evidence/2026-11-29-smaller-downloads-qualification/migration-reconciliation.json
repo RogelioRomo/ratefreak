@@ -1,0 +1,15 @@
+{
+  "allThirdPartyEmbeddedBytesUnchanged": true,
+  "changedFirstPartyFiles": [
+    "efbundle.dll",
+    "RateFreak.Api.dll",
+    "RateFreak.Application.dll",
+    "RateFreak.Domain.dll",
+    "RateFreak.Infrastructure.dll",
+    "efbundle.deps.json"
+  ],
+  "dependencyPackageRecordsUnchanged": true,
+  "embeddedApphostSHA256": "19095cd7dcb053976f33a64a17d32373b9c23f220f8d8fe7b19bbd77134ded80",
+  "embeddedFiles": 104,
+  "image_id": "sha256:8617b1cdaf2ad956efda96047f69f51cdc1b7bdee36e95020e38cf9d414ac347"
+}

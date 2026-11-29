@@ -1,0 +1,19 @@
+{
+  "baselineImages": null,
+  "candidateImages": {
+    "api": "sha256:1f9edb7711e968b9b5f91fc77daf2beb9704e37d672a05abd525e0519c7ab338",
+    "tools": "sha256:8617b1cdaf2ad956efda96047f69f51cdc1b7bdee36e95020e38cf9d414ac347",
+    "web": "sha256:e3ec32311fb2706358b5209f7558d2132bf794c76c9351d21e853affdd3aaa96"
+  },
+  "dataPreserved": true,
+  "disabledUpdateChecks": true,
+  "freshInstall": true,
+  "https": true,
+  "logoutDenied": true,
+  "ordinaryDenied": true,
+  "referenceImages": {
+    "caddy": "sha256:053128dfd857d486714e46969eeb471b40ba5950ae278126bb649e7c54a3be57",
+    "postgres": "sha256:8f86e304095595df3afab467db31b4d6426d6412e778c3560fbc0be6e7e35c60"
+  },
+  "upgrade": false
+}

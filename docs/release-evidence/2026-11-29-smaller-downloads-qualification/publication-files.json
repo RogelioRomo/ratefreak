@@ -1,0 +1,53 @@
+{
+  "files": {
+    "DEPENDENCY-SOURCES.md": {
+      "bytes": 1213,
+      "sha256": "601b34da02bf3ae9d4f504d3db17eaee71a27c2c3ef832a002273adc8b13bee0"
+    },
+    "SHA256SUMS": {
+      "bytes": 1032,
+      "sha256": "7a9b7ce42fe57bb374aaf1f395238e59b8bb122a8c921f0ce5c615438ce04892"
+    },
+    "dependency-sources-001.tar.gz": {
+      "bytes": 529894532,
+      "sha256": "d165c7b3a93e60993472e00fcbdb1ed9df1365ba89d828e8a72934951d3e6d77"
+    },
+    "dependency-sources-002.tar.gz": {
+      "bytes": 225572733,
+      "sha256": "847c91daf336f3d219584a93831af7ea21d2685989f261716dc0affccd036877"
+    },
+    "dependency-sources-003.tar.gz": {
+      "bytes": 1040211711,
+      "sha256": "fda8cd543a8f6363ff8691047ea2b5a95da378d16288bb995bf365a358ddce3c"
+    },
+    "dependency-sources-004.tar.gz": {
+      "bytes": 1910974,
+      "sha256": "91b5212035395d020a8bb2a3b764482ca94278874aa97987112981f39663b647"
+    },
+    "dependency-sources-005.tar.gz": {
+      "bytes": 679185236,
+      "sha256": "fcf476a7c5b5513d343fec297b1ab572d745a9c0adb1e9dc7c64aa316d40965d"
+    },
+    "dependency-sources-006.tar.gz": {
+      "bytes": 514866754,
+      "sha256": "1f44a62becafca3dad4895ea8947759e785409336613d9dd40b1d27d1be1c473"
+    },
+    "dependency-sources-007.tar.gz": {
+      "bytes": 280456139,
+      "sha256": "bdc25ac1006ca51e23e60581c311264dfdf5e2861ba0988f9dafbac467daf719"
+    },
+    "installation.tar.gz": {
+      "bytes": 10534359,
+      "sha256": "03cf999d08cb707f486406c4fc2f59b5235c380ef729d682bc958f746e40d225"
+    },
+    "ratefreak-0.1.1-linux-amd64.tar": {
+      "bytes": 946391040,
+      "sha256": "f0b94d8ccd5c45900b09c0263aa69ed731c702c5b55e9fee1c5c4a3922671036"
+    },
+    "sources-manifest.json": {
+      "bytes": 117377,
+      "sha256": "7c2e30d840d878d8efdaab4fd7cab0368928b84b4ec2435596cbc282ab37d981"
+    }
+  },
+  "format": 1
+}
