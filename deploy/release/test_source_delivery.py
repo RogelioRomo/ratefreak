@@ -87,7 +87,7 @@ class FullDeliveryTests(unittest.TestCase):
         from source_delivery_fixture import entry
         for name,kind in [('../escape','file'),('sources/review.md','duplicate'),('sources/extra','file'),('sources/link','link')]:
             self.f.pack();path=self.f.root/'dependency-sources-001.tar.gz'
-            with tarfile.open(path,'w') as archive:
+            with tarfile.open(path,'w:gz') as archive:
                 for leaf,data in self.f.materials.items():
                     member=tarfile.TarInfo('sources/'+leaf);member.size=len(data);archive.addfile(member,io.BytesIO(data))
                 member=tarfile.TarInfo(name)
@@ -133,3 +133,23 @@ class BaselineReceiptTests(unittest.TestCase):
             members=dict(original);receipt=json.loads(members['acceptance/acceptance.json']);receipt[key]=value
             members['acceptance/acceptance.json']=json.dumps(receipt).encode();self.f.artifact(path.name,tar_bytes(members));self.f.save()
             with self.subTest(key=key),self.assertRaises(ValueError):validate_bundle(self.f.root)
+
+
+class StrictRuntimeSchemaTests(unittest.TestCase):
+    def setUp(self):self.f=DeliveryFixture();self.addCleanup(self.f.cleanup)
+    def test_format_two_rejects_indexed_private_and_legacy_source_payloads(self):
+        for name in ['diagnostics.txt','sources.tar.gz.part-001','dependency-sources-001-tar-gz']:
+            self.f.artifact(name,b'private or source data');self.f.save()
+            with self.subTest(name=name),self.assertRaises(ValueError):validate_bundle(self.f.root)
+            self.f.manifest['files'].pop(name)
+    def test_source_index_requires_safe_canonical_numbered_pack_names(self):
+        original=copy.deepcopy(self.f.index)
+        for name in ['dependency-sources-001/tar.gz','dependency-sources-001-tar-gz','dependency-sources-000.tar.gz','dependency-sources-002.tar.gz']:
+            self.f.index=copy.deepcopy(original);self.f.index['files']={name:next(iter(original['files'].values()))}
+            for row in self.f.index['materials'].values():row['archive']=name
+            self.f.save_index()
+            with self.subTest(name=name),self.assertRaises(ValueError):validate_bundle(self.f.root)
+    def test_malformed_reference_maps_fail_as_validation_errors(self):
+        for refs in [None,[],42]:
+            self.f.manifest['reference_images']=refs;self.f.save()
+            with self.subTest(refs=refs),self.assertRaises(ValueError):validate_bundle(self.f.root)

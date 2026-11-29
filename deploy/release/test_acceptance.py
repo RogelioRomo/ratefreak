@@ -176,8 +176,8 @@ class SelectionTests(unittest.TestCase):
             self.assertEqual(override['services']['caddy']['image'],refs['caddy'])
             preparation=[event for event in events if event[0] in ['prepare','migrate']]
             self.assertEqual(preparation,[('prepare',baseline['tools']),('migrate',baseline['tools']),('prepare',apps['tools']),('migrate',apps['tools'])])
-            self.assertEqual(events[0][1],['compose','run','--rm','--no-deps','storage-init'])
-            self.assertEqual(events[0][2]['RATEFREAK_TOOLS_IMAGE'],apps['tools'])
+            self.assertEqual(events[0],('prepare',baseline['tools']))
+            self.assertFalse(any(event[0]=='execute' and 'storage-init' in event[1] for event in events))
             verify.assert_called_once()
 
 

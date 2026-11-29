@@ -73,11 +73,18 @@ def installation_name(manifest):return f'ratefreak-{manifest["version"]}-linux-a
 
 
 def validate_installation_archive(directory,path,manifest):
+    try:
+        _validate_installation_archive(directory,path,manifest)
+    except tarfile.TarError as error:
+        raise ValueError('Invalid uncompressed installation tar.') from error
+
+
+def _validate_installation_archive(directory,path,manifest):
     prefix=installation_name(manifest);names={'release-manifest.json',*manifest['files']}
     expected={prefix}|{prefix+'/'+name for name in names}
     with tempfile.TemporaryDirectory(prefix='ratefreak-installation-') as temporary:
         root=Path(temporary)/prefix;root.mkdir()
-        with tarfile.open(path) as archive:
+        with tarfile.open(path,'r:') as archive:
             seen=set()
             for member in archive:
                 if member.name not in expected or member.name in seen:

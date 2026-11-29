@@ -60,8 +60,8 @@ strip checks merely to reach a size target.
 
 Keep `release-manifest.json`, increment `format` from 1 to 2, and retain current
 identity, stage, application/reference image maps and `files` entries. A verified
-format-2 manifest indexes the existing required non-source artifacts plus
-`sources-manifest.json`; it does not index dependency-source archives.
+format-2 manifest indexes exactly the required non-source artifacts plus
+`sources-manifest.json` and the explicit baseline identity/reference evidence described below; additional indexed files, including dependency-source archives or transport slices, are rejected.
 
 `sources-manifest.json` is required locally and hash-bound by `files`. Its version,
 full source revision, platform and exact five image IDs must match the installation

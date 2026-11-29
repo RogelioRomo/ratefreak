@@ -135,13 +135,15 @@ def fingerprints(command,env):
     return result
 
 
-def run(identities,reports,baseline=None,keep=False,reference_images=None,baseline_reference_images=None,baseline_identity=None):
-    if baseline is not None and reference_images is not None:
+def run(identities,reports,baseline=None,keep=False,reference_images=None,baseline_reference_images=None,baseline_identity=None,legacy_three_image_baseline=False):
+    if baseline is not None and reference_images is not None and not legacy_three_image_baseline:
         if (not isinstance(baseline_reference_images,dict) or set(baseline_reference_images)!={'postgres','caddy'}
                 or not isinstance(baseline_identity,dict) or not isinstance(baseline_identity.get('version'),str)
                 or not re.fullmatch('[a-f0-9]{40}',str(baseline_identity.get('revision','')))):
             raise ValueError('Five-image upgrade requires explicit baseline references and identity.')
-    initial_references=baseline_reference_images if baseline is not None else reference_images
+    if legacy_three_image_baseline and (baseline is None or baseline_reference_images is not None or baseline_identity is not None):
+        raise ValueError('Historical three-image baseline cannot claim five-image predecessor evidence.')
+    initial_references=reference_images if baseline is None or legacy_three_image_baseline else baseline_reference_images
     root=Path(tempfile.mkdtemp(prefix='ratefreak-release-acceptance-'));root.chmod(0o700)
     with socket.socket() as listener:listener.bind(('127.0.0.1',0));port=listener.getsockname()[1]
     origin='https://localhost:'+str(port)
@@ -161,10 +163,11 @@ def run(identities,reports,baseline=None,keep=False,reference_images=None,baseli
     if reference_images is not None:
         assert operator.selected_reference_images(root)==initial_references,'Selected reference images differ from requested identities'
         result['referenceImages']=dict(reference_images)
-        if baseline is not None:
+        if baseline is not None and not legacy_three_image_baseline:
             result.update(baselineReferenceImages=dict(baseline_reference_images),baselineVersion=baseline_identity['version'],baselineRevision=baseline_identity['revision'])
+    if legacy_three_image_baseline:result['baselineScope']='historical-three-application-images'
     try:
-        if baseline:prepare_candidate_storage(command,env,image_selection(identities,'release-proof',reference_images))
+        if baseline and (reference_images is None or legacy_three_image_baseline):prepare_candidate_storage(command,env,image_selection(identities,'release-proof',reference_images))
         cli('prepare');cli('migrate');operator.require_release(root,operator.release_images(root))
         operator.execute(command+['up','-d','--wait','api','web','caddy'],env)
         ca=root/'ca.crt'
@@ -225,7 +228,7 @@ def run(identities,reports,baseline=None,keep=False,reference_images=None,baseli
         # put private keys/passwords/backups into candidate verification reports.
 
 def argument_parser():
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--confirm-disposable',required=True,action='store_true');parser.add_argument('--report-directory',required=True,type=Path);parser.add_argument('--images-json',required=True,type=Path);parser.add_argument('--baseline-images-json',type=Path);parser.add_argument('--reference-images-json',type=Path);parser.add_argument('--baseline-reference-images-json',type=Path);parser.add_argument('--baseline-identity-json',type=Path);parser.add_argument('--keep-disposable',action='store_true')
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--confirm-disposable',required=True,action='store_true');parser.add_argument('--report-directory',required=True,type=Path);parser.add_argument('--images-json',required=True,type=Path);parser.add_argument('--baseline-images-json',type=Path);parser.add_argument('--reference-images-json',type=Path);parser.add_argument('--legacy-three-image-baseline',action='store_true',help='Retained format-1 synthetic baseline only; never qualifies a five-image transition.');parser.add_argument('--baseline-reference-images-json',type=Path);parser.add_argument('--baseline-identity-json',type=Path);parser.add_argument('--keep-disposable',action='store_true')
     return parser
 
 if __name__=='__main__':
@@ -234,4 +237,4 @@ if __name__=='__main__':
     references=json.loads(args.reference_images_json.read_text()) if args.reference_images_json else None
     baseline_references=json.loads(args.baseline_reference_images_json.read_text()) if args.baseline_reference_images_json else None
     baseline_identity=json.loads(args.baseline_identity_json.read_text()) if args.baseline_identity_json else None
-    run(images,args.report_directory,baseline,args.keep_disposable,references,baseline_references,baseline_identity)
+    run(images,args.report_directory,baseline,args.keep_disposable,references,baseline_references,baseline_identity,args.legacy_three_image_baseline)

@@ -289,12 +289,15 @@ Check publisher provenance before executing supplied tooling. Verify only the
 main download's checksum when the optional source assets are absent:
 
 ```bash
+(
+set -eu
 sha256sum --check <(awk '$2 == "ratefreak-0.1.1-linux-amd64.tar"' SHA256SUMS)
 tar -xf ratefreak-0.1.1-linux-amd64.tar
 mkdir ratefreak-0.1.1-source
 tar -xzf ratefreak-0.1.1-linux-amd64/installation.tar.gz -C ratefreak-0.1.1-source
 cd ratefreak-0.1.1-source
 python3 deploy/release/bundle.py verify ../ratefreak-0.1.1-linux-amd64
+) && cd ratefreak-0.1.1-source
 ```
 
 The uncompressed outer tar contains one versioned directory with the installation

@@ -169,6 +169,15 @@ including its reassembled sources. Keep full format-1 validation for it. Future
 format-2 baselines need installation files only. Retain stopped writers,
 coordinated database/artwork/key backups and independent erasure/provider policy
 records throughout upgrade and recovery; follow [self-hosting](self-hosting.md#upgrade).
+The initial baseline manifest is pinned to the published 0.1.0 SHA-256 recorded
+in the retained publication evidence; a version label alone is insufficient.
+Interrupted promotion can be resumed only after full validation of the retained
+review candidate, staged release and existing downloads. No accepted bytes are
+replaced. Retained format-1 five-image candidates use an explicit historical
+three-application-image baseline scope; their candidate-reference preparation
+workaround cannot qualify a new five-image transition. Format 2 rejects those
+legacy receipts.
+
 Fresh qualification, source/security review and owner publication authorization
 are required for every newly versioned image set.
 

@@ -69,9 +69,31 @@ class DistributionTests(unittest.TestCase):
         downloads=self.root/'downloads';distribution.prepare_downloads(self.f.root,downloads)
         path=downloads/'ratefreak-0.1.0-linux-amd64.tar'
         with tarfile.open(path) as archive:members={m.name:archive.extractfile(m).read() for m in archive if m.isfile()}
-        members['../escape']=b'bad';path.write_bytes(tar_bytes(members))
+        members['../escape']=b'bad';path.write_bytes(tar_bytes(members,mode="w"))
         inventory=json.loads((downloads/'publication-files.json').read_text());inventory['files'][path.name]=entry(path.read_bytes())
         checks=''.join(value['sha256']+'  '+name+'\n' for name,value in sorted(inventory['files'].items()) if name!='SHA256SUMS')
         (downloads/'SHA256SUMS').write_text(checks);inventory['files']['SHA256SUMS']=entry(checks.encode())
         (downloads/'publication-files.json').write_text(json.dumps(inventory))
         with self.assertRaises(ValueError):distribution.validate_publication(self.f.root,downloads)
+
+    def test_installation_and_source_archives_enforce_the_documented_formats(self):
+        target=self.root/'install.tar';distribution.package_installation(self.f.root,target)
+        with tarfile.open(target) as archive:members={m.name:archive.extractfile(m).read() for m in archive if m.isfile()}
+        # Include the root, so only the unexpected compression makes this invalid.
+        import gzip
+        target.write_bytes(gzip.compress(target.read_bytes(),mtime=0))
+        with self.assertRaises(ValueError):distribution.validate_installation_archive(self.f.root,target,self.f.manifest)
+    def test_source_packs_require_gzip_not_an_uncompressed_tar(self):
+        from source_delivery import validate_sources
+        with tarfile.open(self.f.root/'dependency-sources-001.tar.gz') as archive:materials={m.name:archive.extractfile(m).read() for m in archive}
+        path=self.f.root/'dependency-sources-001.tar.gz';path.write_bytes(tar_bytes(materials,mode='w'))
+        self.f.index['files'][path.name]=entry(path.read_bytes());self.f.save_index()
+        with self.assertRaises(ValueError):validate_sources(self.f.root)
+
+    def test_multiple_source_packs_all_remain_mandatory(self):
+        from source_delivery import validate_sources
+        with patch.object(distribution,'SOURCE_TARGET',100):index=self.package(self.root/'multiple')
+        self.assertGreater(len(index['files']),1)
+        validate_sources(self.root/'multiple')
+        (self.root/'multiple'/'dependency-sources-002.tar.gz').unlink()
+        with self.assertRaises(ValueError):validate_sources(self.root/'multiple')

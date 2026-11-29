@@ -147,7 +147,7 @@ class PreparationTests(unittest.TestCase):
         from unittest.mock import patch
         manifest={'version':'0.1.0','revision':'a'*40,'images':{name:{'id':'sha256:'+str(i)*64} for i,name in enumerate(['api','web','tools'])},'reference_images':{name:{'id':'sha256:'+str(i)*64} for i,name in enumerate(['postgres','caddy'],3)}}
         with patch.object(prepare,'validate_bundle',return_value=manifest),patch.object(prepare,'load_bundle'):
-            result=prepare.baseline_selection(Path('.'),{'version':'0.1.1'},Path('baseline'))
+            result=prepare.baseline_selection(Path('.'),{'version':'0.1.2'},Path('baseline'))
         self.assertEqual(result,{'version':'0.1.0','revision':'a'*40,'images':{'api':'sha256:'+'0'*64,'web':'sha256:'+'1'*64,'tools':'sha256:'+'2'*64},'reference_images':{'postgres':'sha256:'+'3'*64,'caddy':'sha256:'+'4'*64}})
 
     def test_snapshot_collision_preserves_original_and_fails(self):
@@ -184,7 +184,15 @@ class PreparationTests(unittest.TestCase):
                     receipt.update(baselineVersion=baseline['version'],baselineRevision=baseline['revision'],baselineReferenceImages=baseline['reference_images'],upgradePreservation={'original_column_rows_preserved':True,'originalArtworkAndKeysPreserved':True})
                 (target/'acceptance.json').write_text(json.dumps(receipt));return ''
             with patch.object(prepare.subprocess,'run',side_effect=inspected),patch.object(prepare,'run',side_effect=execute),patch.object(prepare,'baseline_selection',return_value=baseline),patch.object(prepare,'source_evidence',side_effect=materials):
-                result=prepare.resume_candidate(root,{'version':'0.1.0','revision':'a'*40},root/'inputs',root/'baseline')
+                rename=Path.rename
+                def interrupted(path,target):
+                    if path.name.startswith('.finalization-'):raise OSError('simulated interruption')
+                    return rename(path,target)
+                with patch.object(Path,'rename',interrupted),self.assertRaises(OSError):
+                    prepare.resume_candidate(root,{'version':'0.1.0','revision':'a'*40},root/'inputs',root/'baseline')
+                self.assertTrue((root/'downloads').exists());self.assertFalse((root/'release').exists())
+                with patch.object(prepare,'run',side_effect=AssertionError('Recovery reran acceptance')):
+                    result=prepare.resume_candidate(root,{'version':'0.1.0','revision':'a'*40},root/'inputs',root/'baseline')
             self.assertEqual(result['format'],2);self.assertNotIn('sources.tar.gz',result['files'])
             self.assertTrue((root/'downloads/publication-files.json').is_file())
             validate_publication(root/'release',root/'downloads')
@@ -198,16 +206,48 @@ class PreparationTests(unittest.TestCase):
         try:
             (f.root/'dependency-sources-001.tar.gz').unlink()
             with patch.object(prepare,'load_bundle'):
-                self.assertEqual(prepare.baseline_selection(Path('.'),{'version':'0.1.1'},f.root)['reference_images'],f.index['reference_images'])
+                self.assertEqual(prepare.baseline_selection(Path('.'),{'version':'0.1.2'},f.root)['reference_images'],f.index['reference_images'])
             f.manifest['format']=1
             f.artifact('sources.tar.gz',tar_bytes({'sources/'+name:data for name,data in f.materials.items()}));f.save()
             with patch.object(prepare,'load_bundle'):
-                self.assertEqual(prepare.baseline_selection(Path('.'),{'version':'0.1.1'},f.root)['version'],'0.1.0')
+                self.assertEqual(prepare.baseline_selection(Path('.'),{'version':'0.1.2'},f.root)['version'],'0.1.0')
             (f.root/'sources.tar.gz').unlink()
-            with self.assertRaises(ValueError):prepare.baseline_selection(Path('.'),{'version':'0.1.1'},f.root)
+            with self.assertRaises(ValueError):prepare.baseline_selection(Path('.'),{'version':'0.1.2'},f.root)
         finally:f.cleanup()
 
     def test_wrong_predecessor_version_is_rejected_before_loading(self):
         from unittest.mock import patch
         with patch.object(prepare,'validate_bundle',return_value={'version':'0.0.9'}),patch.object(prepare,'load_bundle',side_effect=AssertionError('Loaded wrong predecessor')):
             with self.assertRaises(ValueError):prepare.baseline_selection(Path('.'),{'version':'0.1.1'},Path('baseline'))
+
+    def test_initial_predecessor_is_exact_published_manifest_not_version_label(self):
+        from source_delivery_fixture import DeliveryFixture
+        from unittest.mock import patch
+        f=DeliveryFixture()
+        try:
+            with patch.object(prepare,'load_bundle',side_effect=AssertionError('Loaded unofficial baseline')):
+                with self.assertRaises(ValueError):prepare.baseline_selection(Path('.'),{'version':'0.1.1'},f.root)
+        finally:f.cleanup()
+
+    def test_format_one_reference_candidate_retains_explicit_historical_acceptance_scope(self):
+        from source_delivery_fixture import DeliveryFixture,tar_bytes,unpack
+        from unittest.mock import patch
+        f=DeliveryFixture()
+        try:
+            root=f.root;f.manifest['format']=1;f.manifest['stage']='review'
+            for name in ['sources-manifest.json','acceptance.tar.gz','fresh-acceptance.tar.gz','baseline-images.json','baseline-reference-images.json','baseline-identity.json']:f.manifest['files'].pop(name)
+            (root/'release-manifest.json').unlink();(root/'candidate-manifest.json').write_text(json.dumps(f.manifest))
+            f.artifact('sources.tar.gz',tar_bytes({'sources/'+k:v for k,v in f.materials.items()}))
+            images=f.index['images'];refs=f.index['reference_images']
+            def execute(command,cwd=None,output=None):
+                target=Path(command[command.index('--report-directory')+1]);target.mkdir()
+                upgrade='--baseline-images-json' in command
+                if upgrade:self.assertIn('--legacy-three-image-baseline',command)
+                receipt={'candidateImages':images,'referenceImages':refs,'freshInstall':not upgrade,'baselineImages':{k:'sha256:'+'f'*64 for k in images},**{k:True for k in ['https','upgrade','dataPreserved','disabledUpdateChecks','ordinaryDenied','logoutDenied']}}
+                (target/'acceptance.json').write_text(json.dumps(receipt));return ''
+            def materials(directory,actual,output,inventory,reference_inventory):
+                output.mkdir()
+                for name,data in f.materials.items():(output/name).write_bytes(data)
+            with patch.object(prepare,'load_bundle'),patch.object(prepare,'baseline_images',return_value={k:'sha256:'+'f'*64 for k in images}),patch.object(prepare,'source_evidence',side_effect=materials),patch.object(prepare,'run',side_effect=execute):
+                self.assertEqual(prepare.resume_candidate(root,{'version':'0.1.0','revision':'a'*40},root/'materials')['format'],1)
+        finally:f.cleanup()

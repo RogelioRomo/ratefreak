@@ -20,6 +20,7 @@ from release_bundle import validate_bundle, load_bundle, regular_file, read_mani
 
 SERVICES=('api','web','tools')
 REFERENCE_SERVICES=('postgres','caddy')
+PUBLISHED_010_MANIFEST_SHA256='a111f38944c21395bb3d7fd8303457aa066b276e3f853b9374f9d98ac58a1463'
 SOURCE_SCOPES={'api':{'os','dotnet','nuget','runtime'},'web':{'os','node','npm','native','runtime'},'tools':{'os','dotnet','nuget','postgres','runtime'}}
 
 def new_output(path):path.mkdir(parents=True,exist_ok=False)
@@ -142,6 +143,8 @@ def inventory(output):
 def baseline_selection(repository,identity,bundle=None):
     if bundle is None:
         raise ValueError('Five-image successor acceptance requires the preceding published stable --baseline-bundle.')
+    if identity['version'].split('-')[0].split('+')[0]=='0.1.1' and file_entry(regular_file(bundle,'release-manifest.json'))['sha256']!=PUBLISHED_010_MANIFEST_SHA256:
+        raise ValueError('The 0.1.1 baseline must match the exact published 0.1.0 manifest and complete sources.')
     manifest=validate_bundle(bundle)
     if identity['version'].split('-')[0].split('+')[0]=='0.1.1' and manifest['version']!='0.1.0':
         raise ValueError('The 0.1.1 upgrade baseline must be the published 0.1.0 release.')
@@ -189,7 +192,20 @@ def resume_candidate(output,identity,compliance,baseline_bundle=None):
     if candidate.get('version')!=identity['version'] or candidate.get('revision')!=identity['revision']:
         raise ValueError('Candidate differs from the selected tagged source.')
     candidate=validate_bundle(output,'candidate-manifest.json')
-    if (output/'release').exists() or (output/'downloads').exists():raise FileExistsError('Final release artifacts already exist; never replace accepted bytes.')
+    if (output/'release').exists() or (output/'release').is_symlink():raise FileExistsError('Final release artifacts already exist; never replace accepted bytes.')
+    if (output/'downloads').exists() or (output/'downloads').is_symlink():
+        # Recover only the completed transaction stranded between the two atomic renames.
+        from distribution import validate_publication
+        pending=[path for path in output.glob('.finalization-*') if not path.is_symlink() and (path/'release-manifest.json').is_file()]
+        if len(pending)!=1:raise ValueError('Ambiguous interrupted finalization; retained outputs require inspection.')
+        staging=pending[0];final=read_manifest(staging/'release-manifest.json')
+        if final.get('version')!=identity['version'] or final.get('revision')!=identity['revision']:
+            raise ValueError('Interrupted finalization differs from selected source.')
+        if any(final.get(key)!=candidate.get(key) for key in ('images','reference_images','migration','format')) or any(final.get('files',{}).get(name)!=row for name,row in candidate['files'].items()):
+            raise ValueError('Interrupted finalization differs from retained review candidate.')
+        validate_publication(staging,output/'downloads')
+        staging.rename(output/'release')
+        return final
     # Load the exact reviewed archives, never rebuild while resolving source evidence.
     def inspect(tag):
         result=subprocess.run(['docker','image','inspect',tag],text=True,capture_output=True)
@@ -224,7 +240,7 @@ def resume_candidate(output,identity,compliance,baseline_bundle=None):
     reference_args=['--reference-images-json',str(staging/'built-reference-images.json')] if reference_images else []
     run([sys.executable,str(root/'deploy/release/acceptance.py'),'--confirm-disposable','--report-directory',str(staging/'fresh-acceptance'),'--images-json',str(images_file),*reference_args],root)
     freeze_directory(staging,'fresh-acceptance')
-    baseline_args=['--baseline-reference-images-json',str(staging/'baseline-reference-images.json'),'--baseline-identity-json',str(staging/'baseline-identity.json')] if candidate['format']==2 else []
+    baseline_args=['--baseline-reference-images-json',str(staging/'baseline-reference-images.json'),'--baseline-identity-json',str(staging/'baseline-identity.json')] if candidate['format']==2 else (['--legacy-three-image-baseline'] if reference_images else [])
     run([sys.executable,str(root/'deploy/release/acceptance.py'),'--confirm-disposable','--report-directory',str(staging/'acceptance'),'--images-json',str(images_file),'--baseline-images-json',str(baseline_file),*reference_args,*baseline_args],root)
     freeze_directory(staging,'acceptance')
     files=inventory(staging)

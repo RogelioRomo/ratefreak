@@ -9,7 +9,7 @@ from release_bundle import VERSION
 IDENTITY_KEYS = ('version', 'revision', 'platform', 'images', 'reference_images')
 RESERVED = {'coverage.json', 'reference-coverage.json', 'source-inventory.json', 'reference-inventory.json'}
 NAME = re.compile(r'[A-Za-z0-9][A-Za-z0-9._-]{0,180}')
-PACK = re.compile(r'dependency-sources-[0-9]{3,}.tar.gz')
+PACK = re.compile(r'dependency-sources-[0-9]{3,}\.tar\.gz')
 ASSET_CAP = 1_900_000_000
 
 
@@ -48,6 +48,8 @@ def validate_source_index(index: dict, installation_manifest: dict) -> None:
         if not PACK.fullmatch(name):raise ValueError('Unsafe source archive name.')
         file_identity(value)
         if value['bytes'] >= ASSET_CAP:raise ValueError('Source archive exceeds asset cap: '+name)
+    if set(files)!={f'dependency-sources-{number:03d}.tar.gz' for number in range(1,len(files)+1)}:
+        raise ValueError('Source archives must be numbered consecutively from 001.')
     used = set()
     for name, value in materials.items():
         if not NAME.fullmatch(name):raise ValueError('Unsafe source material name.')
@@ -92,7 +94,7 @@ def reconstructed_sources(directory):
             path = regular_file(directory,name); check_file(path,expected)
             required = {row['path']: (leaf,row) for leaf,row in index['materials'].items() if row['archive']==name}
             seen = set()
-            with tarfile.open(path) as archive:
+            with tarfile.open(path,'r:gz') as archive:
                 for member in archive:
                     if member.name in seen:raise ValueError('Duplicate source archive member.')
                     seen.add(member.name)

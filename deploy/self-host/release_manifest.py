@@ -59,8 +59,11 @@ def validate(manifest,root,manifest_name,read_json):
     if manifest.get('stage')!=expected:raise ValueError('An incomplete review candidate is not an installable release.')
     final_files=FINAL_FILES if manifest['format']==1 else (FINAL_FILES-{'sources.tar.gz'})|{'sources-manifest.json','baseline-reference-images.json','baseline-identity.json'}
     required=BASE_FILES|(final_files if expected=='verified' else set())
-    if manifest['format']==2 and any(name=='sources.tar.gz' or re.fullmatch(r'dependency-sources-[0-9]+\.tar\.gz',name) for name in manifest['files']):raise ValueError('Dependency source archives are outside the installation closure.')
     if not required<=set(manifest['files']):raise ValueError('Missing required installation, notes, notices, verification or source/acceptance artifacts.')
+    if manifest['format']==2:
+        allowed=required|REFERENCE_FILES|{row['file'] for row in [*manifest['images'].values(),*manifest['reference_images'].values()]}
+        if set(manifest['files'])!=allowed:
+            raise ValueError('Format 2 installation must contain exactly the required runtime/evidence closure.')
     images={name:entry['id'] for name,entry in manifest['images'].items()}
     if read_json(root/'built-images.json')!=images:raise ValueError('Built image inventory differs from manifest.')
     inventory=read_json(root/'source-inventory.json')

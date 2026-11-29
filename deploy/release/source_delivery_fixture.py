@@ -11,9 +11,9 @@ def entry(data):
     return {'sha256': hashlib.sha256(data).hexdigest(), 'bytes': len(data)}
 
 
-def tar_bytes(members):
+def tar_bytes(members, mode="w:gz"):
     stream = io.BytesIO()
-    with tarfile.open(fileobj=stream, mode='w:gz') as archive:
+    with tarfile.open(fileobj=stream, mode=mode) as archive:
         for name, data in members.items():
             member = tarfile.TarInfo(name); member.size = len(data)
             archive.addfile(member, io.BytesIO(data))
