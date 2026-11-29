@@ -1,0 +1,188 @@
+"""Deterministic, immutable offline release download preparation and validation."""
+import gzip
+import hashlib
+import json
+from pathlib import Path
+import shutil
+import tarfile
+import tempfile
+from source_delivery import ASSET_CAP, NAME, RESERVED, validate_source_index, validate_sources, validate_release
+from release_bundle import read_manifest, regular_file, validate_bundle
+
+SOURCE_TARGET = 512 * 1024 * 1024
+
+
+def file_entry(path):
+    with path.open('rb') as stream:
+        return {'sha256':hashlib.file_digest(stream,'sha256').hexdigest(),'bytes':path.stat().st_size}
+
+
+def check_asset(path):
+    size = path.stat().st_size
+    if size >= ASSET_CAP:raise ValueError(f'Asset exceeds download cap: {path.name} ({size} bytes)')
+
+
+def group_materials(sizes):
+    groups = []; current = []; total = 0
+    for name in sorted(sizes):
+        size = sizes[name]
+        if current and total + size > SOURCE_TARGET:
+            groups.append(current);current=[];total=0
+        current.append(name);total+=size
+        if total >= SOURCE_TARGET:
+            groups.append(current);current=[];total=0
+    if current:groups.append(current)
+    return groups
+
+
+def add_file(archive,path,name):
+    member=tarfile.TarInfo(name);member.size=path.stat().st_size;member.mode=0o644
+    with path.open('rb') as stream:archive.addfile(member,stream)
+
+
+def write_json(path,value):
+    with path.open('x') as stream:json.dump(value,stream,sort_keys=True,indent=2);stream.write('\n')
+
+
+def package_sources(materials_directory: Path, output_directory: Path, identity: dict, images: dict, reference_images: dict) -> dict:
+    if materials_directory.is_symlink():raise ValueError('Linked source materials directory.')
+    materials={}
+    for path in materials_directory.iterdir():
+        if not NAME.fullmatch(path.name):raise ValueError('Unsafe source material name.')
+        materials[path.name]=file_entry(regular_file(materials_directory,path.name))
+    if not RESERVED <= materials.keys():raise ValueError('Missing coverage and inventory snapshots.')
+    output_directory.mkdir(parents=True,exist_ok=False)
+    index={'format':1,'kind':'dependency-sources',**{k:identity[k] for k in ('version','revision','platform')},
+        'images':images,'reference_images':reference_images,'files':{},'materials':{},
+        'coverage_file':'coverage.json','reference_coverage_file':'reference-coverage.json'}
+    for number, group in enumerate(group_materials({k:v['bytes'] for k,v in materials.items()}),1):
+        name=f'dependency-sources-{number:03d}.tar.gz';path=output_directory/name
+        with path.open('xb') as stream, gzip.GzipFile(filename='',mode='wb',fileobj=stream,mtime=0) as zipped:
+            with tarfile.open(fileobj=zipped,mode='w|',format=tarfile.USTAR_FORMAT) as archive:
+                for leaf in group:
+                    add_file(archive,materials_directory/leaf,'sources/'+leaf)
+                    index['materials'][leaf]={'archive':name,'path':'sources/'+leaf,**materials[leaf]}
+        check_asset(path);index['files'][name]=file_entry(path)
+    validate_source_index(index,{**identity,'images':{k:{'id':v} for k,v in images.items()},'reference_images':{k:{'id':v} for k,v in reference_images.items()}})
+    write_json(output_directory/'sources-manifest.json',index)
+    validate_sources(output_directory)
+    return index
+
+
+def installation_name(manifest):return f'ratefreak-{manifest["version"]}-linux-amd64'
+
+
+def validate_installation_archive(directory,path,manifest):
+    prefix=installation_name(manifest);names={'release-manifest.json',*manifest['files']}
+    expected={prefix}|{prefix+'/'+name for name in names}
+    with tempfile.TemporaryDirectory(prefix='ratefreak-installation-') as temporary:
+        root=Path(temporary)/prefix;root.mkdir()
+        with tarfile.open(path) as archive:
+            seen=set()
+            for member in archive:
+                if member.name not in expected or member.name in seen:
+                    raise ValueError('Unsafe, duplicate or unindexed installation archive member.')
+                seen.add(member.name)
+                if member.name==prefix:
+                    if not member.isdir():raise ValueError('Missing installation archive root directory.')
+                    continue
+                if not member.isfile():raise ValueError('Installation archive contains linked or special member.')
+                leaf=member.name[len(prefix)+1:];original=regular_file(directory,leaf)
+                if member.size!=original.stat().st_size:raise ValueError('Installation member size differs.')
+                target=root/leaf
+                with target.open('xb') as stream, archive.extractfile(member) as source:shutil.copyfileobj(source,stream)
+                if file_entry(target)!=file_entry(original):raise ValueError('Installation member differs from staged release.')
+            if seen!=expected:raise ValueError('Incomplete installation archive closure.')
+        validate_bundle(root)
+
+
+def package_installation(directory: Path, output: Path) -> Path:
+    manifest=validate_bundle(directory)
+    if manifest['format']!=2:raise ValueError('Installation download requires format 2.')
+    prefix=installation_name(manifest)
+    with output.open('xb') as stream, tarfile.open(fileobj=stream,mode='w|',format=tarfile.PAX_FORMAT) as archive:
+        root=tarfile.TarInfo(prefix);root.type=tarfile.DIRTYPE;root.mode=0o755;archive.addfile(root)
+        for name in sorted({'release-manifest.json',*manifest['files']}):
+            add_file(archive,regular_file(directory,name),prefix+'/'+name)
+    check_asset(output);validate_installation_archive(directory,output,manifest)
+    return output
+
+
+def source_guide(manifest):
+    return f'''# Dependency sources for RateFreak {manifest['version']}
+
+Download sources-manifest.json and every dependency-sources-NNN.tar.gz from
+this same versioned release. Each archive opens independently; do not concatenate.
+The source index maps each original material to a canonical sources/ member.
+coverage.json and reference-coverage.json map image roles and component versions
+to reviewed sources, original notices, build instructions and retained exceptions.
+The exact application and reference inventories are included as snapshots.
+
+Download installation.tar.gz separately for the small application/operator tools,
+extract it into a different directory, and run its verifier against this directory:
+
+    python3 deploy/release/bundle.py verify-sources /path/to/source-downloads
+
+This verifies coverage against declared inventories, not independent inspection
+of image binaries. Reviewed exceptions and rebuild/provenance limitations remain
+in the original materials. Full verification also requires the installation files:
+
+    python3 deploy/release/bundle.py verify-release /path/to/installation --sources-directory /path/to/source-downloads
+
+Operators can verify and load the installation offline without these source packs.
+'''
+
+
+def expected_uploads(manifest,index):
+    return {installation_name(manifest)+'.tar','sources-manifest.json','DEPENDENCY-SOURCES.md',
+        'installation.tar.gz','SHA256SUMS',*index['files']}
+
+
+def checksums(files):
+    return ''.join(row['sha256']+'  '+name+'\n' for name,row in sorted(files.items()) if name!='SHA256SUMS')
+
+
+def prepare_downloads(directory: Path, output: Path) -> dict:
+    manifest=validate_release(directory)
+    if manifest['format']!=2:raise ValueError('Download preparation requires format 2.')
+    index=read_manifest(directory/'sources-manifest.json')
+    output.mkdir(parents=True,exist_ok=False)
+    package_installation(directory,output/(installation_name(manifest)+'.tar'))
+    for name in ['sources-manifest.json','installation.tar.gz',*index['files']]:
+        with (output/name).open('xb') as target, regular_file(directory,name).open('rb') as source:shutil.copyfileobj(source,target)
+    with (output/'DEPENDENCY-SOURCES.md').open('x') as stream:stream.write(source_guide(manifest))
+    files={}
+    for name in sorted(expected_uploads(manifest,index)-{'SHA256SUMS'}):
+        path=regular_file(output,name);check_asset(path);files[name]=file_entry(path)
+    with (output/'SHA256SUMS').open('x') as stream:stream.write(checksums(files))
+    check_asset(output/'SHA256SUMS');files['SHA256SUMS']=file_entry(output/'SHA256SUMS')
+    # Written last. An interrupted operation never has a completed upload inventory.
+    write_json(output/'publication-files.json',{'format':1,'files':files})
+    return validate_publication(directory,output)
+
+
+def validate_publication(directory: Path, downloads_directory: Path) -> dict:
+    manifest=validate_release(directory)
+    if manifest['format']!=2:raise ValueError('Publication downloads require format 2.')
+    index=read_manifest(directory/'sources-manifest.json')
+    if downloads_directory.is_symlink():raise ValueError('Linked downloads directory.')
+    inventory=read_manifest(downloads_directory/'publication-files.json')
+    expected=expected_uploads(manifest,index)
+    if inventory.get('format')!=1 or not isinstance(inventory.get('files'),dict) or set(inventory['files'])!=expected:
+        raise ValueError('Incomplete publication upload inventory.')
+    if {p.name for p in downloads_directory.iterdir()} != expected|{'publication-files.json'}:
+        raise ValueError('Unexpected publication downloads.')
+    files={}
+    for name in sorted(expected):
+        path=regular_file(downloads_directory,name);check_asset(path);files[name]=file_entry(path)
+        if files[name]!=inventory['files'][name]:raise ValueError('Publication file checksum/size differs: '+name)
+    if (downloads_directory/'SHA256SUMS').read_text()!=checksums(files):raise ValueError('Incomplete or changed public checksums.')
+    for name in ['sources-manifest.json','installation.tar.gz',*index['files']]:
+        if files[name]!=file_entry(regular_file(directory,name)):raise ValueError('Publication copy differs: '+name)
+    if (downloads_directory/'DEPENDENCY-SOURCES.md').read_text()!=source_guide(manifest):raise ValueError('Source guide differs from release.')
+    validate_release(directory,downloads_directory)
+    validate_installation_archive(directory,downloads_directory/(installation_name(manifest)+'.tar'),manifest)
+    return {'files':files,'installation_bytes':sum(row['bytes'] for row in manifest['files'].values())+(directory/'release-manifest.json').stat().st_size,
+        'source_bytes':sum(row['bytes'] for row in index['files'].values()),
+        'download_bytes':files[installation_name(manifest)+'.tar']['bytes'],
+        'largest_asset':max(row['bytes'] for row in files.values()),'dependency_source_bytes_in_installation':0}
