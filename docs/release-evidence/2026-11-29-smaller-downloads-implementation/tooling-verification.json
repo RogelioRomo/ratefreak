@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "revision": "da95fefa05e192bbed5cf9999584f18b1e34e2d0",
+  "results": [
+    {
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "deploy/self-host",
+        "-p",
+        "test_*.py"
+      ],
+      "tests": 116,
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "deploy/release",
+        "-p",
+        "test_*.py"
+      ],
+      "tests": 108,
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "deploy/compliance",
+        "-p",
+        "test_*.py"
+      ],
+      "tests": 20,
+      "exitCode": 0
+    }
+  ],
+  "total": 244
+}

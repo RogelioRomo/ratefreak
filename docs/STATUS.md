@@ -96,7 +96,8 @@ Full source-delivery verification remains a publication gate. See the
 Implementation is owner-requested on 2026-11-29: format-2 offline installation,
 independent source verification/packaging, complete publication checks and explicit
 five-image baseline transitions are implemented with synthetic fixture coverage.
-See [ADR 0024](adr/0024-separate-installation-and-dependency-sources.md).
+See [ADR 0024](adr/0024-separate-installation-and-dependency-sources.md) and
+[development verification](release-evidence/2026-11-29-smaller-downloads-implementation/README.md).
 No exact 0.1.1 candidate has been built, tagged, source/security reviewed or
 operationally qualified. Real fresh/upgrade/recovery acceptance and measured
 asset totals remain release gates. Publication requires fresh owner authorization;
