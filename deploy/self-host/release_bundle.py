@@ -99,8 +99,9 @@ def validate_bundle(directory: Path, manifest_name="release-manifest.json") -> d
     version=manifest.get('version','');revision=manifest.get('revision','')
     if not isinstance(version,str) or len(version)>128 or not VERSION.fullmatch(version) or any(p.isdigit() and len(p)>1 and p[0]=='0' for p in version.partition('-')[2].partition('+')[0].split('.')):
         raise ValueError('Invalid release version.')
-    if manifest.get('format')!=1 or manifest.get('platform')!='linux/amd64' or (not isinstance(revision,str) or not re.fullmatch('[a-f0-9]{40}',revision)) or not manifest.get('migration'):
+    if (type(manifest.get('format')) is not int or manifest['format'] not in (1,2)) or manifest.get('platform')!='linux/amd64' or (not isinstance(revision,str) or not re.fullmatch('[a-f0-9]{40}',revision)) or not manifest.get('migration'):
         raise ValueError('Unsupported release identity/platform.')
+    if manifest['format']==2 and set(manifest.get('reference_images',{}))!={'postgres','caddy'}:raise ValueError('Format 2 requires all five images.')
     files=manifest.get('files');images=manifest.get('images')
     if not isinstance(files,dict) or not files or not isinstance(images,dict) or set(images)!={'api','web','tools'}:raise ValueError('Incomplete release inventory.')
     for name,entry in files.items():

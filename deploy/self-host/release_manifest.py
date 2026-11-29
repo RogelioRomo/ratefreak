@@ -57,7 +57,9 @@ def validate_reference_notices(path,role,inventory):
 def validate(manifest,root,manifest_name,read_json):
     expected='review' if manifest_name=='candidate-manifest.json' else 'verified'
     if manifest.get('stage')!=expected:raise ValueError('An incomplete review candidate is not an installable release.')
-    required=BASE_FILES|(FINAL_FILES if expected=='verified' else set())
+    final_files=FINAL_FILES if manifest['format']==1 else (FINAL_FILES-{'sources.tar.gz'})|{'sources-manifest.json'}
+    required=BASE_FILES|(final_files if expected=='verified' else set())
+    if manifest['format']==2 and any(name=='sources.tar.gz' or re.fullmatch(r'dependency-sources-[0-9]+\.tar\.gz',name) for name in manifest['files']):raise ValueError('Dependency source archives are outside the installation closure.')
     if not required<=set(manifest['files']):raise ValueError('Missing required installation, notes, notices, verification or source/acceptance artifacts.')
     images={name:entry['id'] for name,entry in manifest['images'].items()}
     if read_json(root/'built-images.json')!=images:raise ValueError('Built image inventory differs from manifest.')
@@ -103,6 +105,10 @@ def validate(manifest,root,manifest_name,read_json):
         if acceptance.get('candidateImages')!=images or acceptance.get('baselineImages')!=baseline or set(baseline)!=set(images) or baseline==images or any(acceptance.get(key) is not True for key in ['https','upgrade','dataPreserved','disabledUpdateChecks','ordinaryDenied','logoutDenied']):raise ValueError('Exact-candidate fresh/upgrade acceptance is incomplete.')
         if references and (fresh.get('referenceImages')!=references or acceptance.get('referenceImages')!=references):
             raise ValueError('Fresh/upgrade acceptance does not bind the selected reference images.')
+        if manifest['format']==2:
+            from source_delivery import validate_source_index
+            validate_source_index(read_json(root/'sources-manifest.json'),manifest)
+            return
         coverage=archived_json(root/'sources.tar.gz','sources/coverage.json')
         for name,image in images.items():
             if coverage.get('images',{}).get(name,{}).get('image_id')!=image:raise ValueError('Source evidence differs from release images.')
