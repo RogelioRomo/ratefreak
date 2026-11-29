@@ -191,6 +191,8 @@ class PreparationTests(unittest.TestCase):
                 with patch.object(Path,'rename',interrupted),self.assertRaises(OSError):
                     prepare.resume_candidate(root,{'version':'0.1.0','revision':'a'*40},root/'inputs',root/'baseline')
                 self.assertTrue((root/'downloads').exists());self.assertFalse((root/'release').exists())
+                stale=root/'.finalization-stale';stale.mkdir()
+                (stale/'release-manifest.json').write_text(json.dumps({'version':'other','revision':'c'*40}))
                 with patch.object(prepare,'run',side_effect=AssertionError('Recovery reran acceptance')):
                     result=prepare.resume_candidate(root,{'version':'0.1.0','revision':'a'*40},root/'inputs',root/'baseline')
             self.assertEqual(result['format'],2);self.assertNotIn('sources.tar.gz',result['files'])

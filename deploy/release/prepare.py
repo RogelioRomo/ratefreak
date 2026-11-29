@@ -196,14 +196,19 @@ def resume_candidate(output,identity,compliance,baseline_bundle=None):
     if (output/'downloads').exists() or (output/'downloads').is_symlink():
         # Recover only the completed transaction stranded between the two atomic renames.
         from distribution import validate_publication
-        pending=[path for path in output.glob('.finalization-*') if not path.is_symlink() and (path/'release-manifest.json').is_file()]
-        if len(pending)!=1:raise ValueError('Ambiguous interrupted finalization; retained outputs require inspection.')
-        staging=pending[0];final=read_manifest(staging/'release-manifest.json')
-        if final.get('version')!=identity['version'] or final.get('revision')!=identity['revision']:
-            raise ValueError('Interrupted finalization differs from selected source.')
-        if any(final.get(key)!=candidate.get(key) for key in ('images','reference_images','migration','format')) or any(final.get('files',{}).get(name)!=row for name,row in candidate['files'].items()):
-            raise ValueError('Interrupted finalization differs from retained review candidate.')
-        validate_publication(staging,output/'downloads')
+        matches=[]
+        for path in sorted(output.glob('.finalization-*')):
+            if path.is_symlink() or not (path/'release-manifest.json').is_file():continue
+            try:
+                final=read_manifest(path/'release-manifest.json')
+                if final.get('version')!=identity['version'] or final.get('revision')!=identity['revision']:continue
+                if any(final.get(key)!=candidate.get(key) for key in ('images','reference_images','migration','format')) or any(final.get('files',{}).get(name)!=row for name,row in candidate['files'].items()):continue
+                validate_publication(path,output/'downloads')
+            except (ValueError,OSError,tarfile.TarError):continue
+            matches.append((path,final))
+        if not matches:raise ValueError('No validated interrupted finalization matches retained downloads and candidate.')
+        # Every match has byte-identical manifest closure, verified against the same outer tar.
+        staging,final=matches[0]
         staging.rename(output/'release')
         return final
     # Load the exact reviewed archives, never rebuild while resolving source evidence.
