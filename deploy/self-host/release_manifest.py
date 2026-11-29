@@ -57,7 +57,7 @@ def validate_reference_notices(path,role,inventory):
 def validate(manifest,root,manifest_name,read_json):
     expected='review' if manifest_name=='candidate-manifest.json' else 'verified'
     if manifest.get('stage')!=expected:raise ValueError('An incomplete review candidate is not an installable release.')
-    final_files=FINAL_FILES if manifest['format']==1 else (FINAL_FILES-{'sources.tar.gz'})|{'sources-manifest.json'}
+    final_files=FINAL_FILES if manifest['format']==1 else (FINAL_FILES-{'sources.tar.gz'})|{'sources-manifest.json','baseline-reference-images.json','baseline-identity.json'}
     required=BASE_FILES|(final_files if expected=='verified' else set())
     if manifest['format']==2 and any(name=='sources.tar.gz' or re.fullmatch(r'dependency-sources-[0-9]+\.tar\.gz',name) for name in manifest['files']):raise ValueError('Dependency source archives are outside the installation closure.')
     if not required<=set(manifest['files']):raise ValueError('Missing required installation, notes, notices, verification or source/acceptance artifacts.')
@@ -107,6 +107,18 @@ def validate(manifest,root,manifest_name,read_json):
             raise ValueError('Fresh/upgrade acceptance does not bind the selected reference images.')
         if manifest['format']==2:
             from source_delivery import validate_source_index
+            from release_bundle import VERSION
+            baseline_identity=read_json(root/'baseline-identity.json')
+            baseline_references=read_json(root/'baseline-reference-images.json')
+            if (not isinstance(baseline_identity.get('version'),str) or not VERSION.fullmatch(baseline_identity['version'])
+                    or not isinstance(baseline_identity.get('revision'),str) or not re.fullmatch('[a-f0-9]{40}',baseline_identity['revision'])
+                    or set(baseline_references)!={'postgres','caddy'}
+                    or any(not isinstance(v,str) or not re.fullmatch('sha256:[a-f0-9]{64}',v) for v in [*baseline_references.values(),*baseline.values()])
+                    or acceptance.get('baselineVersion')!=baseline_identity['version']
+                    or acceptance.get('baselineRevision')!=baseline_identity['revision']
+                    or acceptance.get('baselineReferenceImages')!=baseline_references
+                    or any(acceptance.get('upgradePreservation',{}).get(key) is not True for key in ['original_column_rows_preserved','originalArtworkAndKeysPreserved'])):
+                raise ValueError('Five-image upgrade baseline identity/preservation evidence is incomplete.')
             validate_source_index(read_json(root/'sources-manifest.json'),manifest)
             return
         coverage=archived_json(root/'sources.tar.gz','sources/coverage.json')

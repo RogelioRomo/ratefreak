@@ -139,6 +139,23 @@ def freeze_directory(output,name):
 def inventory(output):
     return {path.name:file_entry(path) for path in sorted(output.iterdir()) if path.is_file() and path.name not in {'candidate-manifest.json','release-manifest.json'}}
 
+def baseline_selection(repository,identity,bundle=None):
+    if bundle is None:
+        raise ValueError('Five-image successor acceptance requires the preceding published stable --baseline-bundle.')
+    manifest=validate_bundle(bundle)
+    if identity['version'].split('-')[0].split('+')[0]=='0.1.1' and manifest['version']!='0.1.0':
+        raise ValueError('The 0.1.1 upgrade baseline must be the published 0.1.0 release.')
+    if set(manifest.get('reference_images',{}))!={'postgres','caddy'}:
+        raise ValueError('Published upgrade baseline requires five exact image IDs.')
+    def inspect(tag):
+        result=subprocess.run(['docker','image','inspect',tag],text=True,capture_output=True)
+        return json.loads(result.stdout)[0] if result.returncode==0 else None
+    load_bundle(bundle,inspect,lambda path:run(['docker','image','load','--input',str(path)]))
+    return {'version':manifest['version'],'revision':manifest['revision'],
+        'images':{name:entry['id'] for name,entry in manifest['images'].items()},
+        'reference_images':{name:entry['id'] for name,entry in manifest['reference_images'].items()}}
+
+
 def baseline_images(repository,identity,bundle=None):
     if bundle is not None:
         manifest=validate_bundle(bundle)
@@ -159,12 +176,20 @@ def baseline_images(repository,identity,bundle=None):
     return images
 
 
+
+def copy_snapshot(source,destination):
+    if destination.exists() or destination.is_symlink():
+        if destination.is_symlink() or not destination.is_file() or source.read_bytes()!=destination.read_bytes():
+            raise ValueError('Conflicting reserved source inventory snapshot: '+destination.name)
+    else:shutil.copyfile(source,destination)
+
+
 def resume_candidate(output,identity,compliance,baseline_bundle=None):
     candidate=read_manifest(output/'candidate-manifest.json')
     if candidate.get('version')!=identity['version'] or candidate.get('revision')!=identity['revision']:
         raise ValueError('Candidate differs from the selected tagged source.')
     candidate=validate_bundle(output,'candidate-manifest.json')
-    if (output/'release').exists():raise FileExistsError('Final release artifacts already exist; never replace accepted bytes.')
+    if (output/'release').exists() or (output/'downloads').exists():raise FileExistsError('Final release artifacts already exist; never replace accepted bytes.')
     # Load the exact reviewed archives, never rebuild while resolving source evidence.
     def inspect(tag):
         result=subprocess.run(['docker','image','inspect',tag],text=True,capture_output=True)
@@ -178,19 +203,42 @@ def resume_candidate(output,identity,compliance,baseline_bundle=None):
         source_evidence(compliance,images,staging/'sources',read_manifest(output/'source-inventory.json'),reference_inventory=read_manifest(output/'reference-inventory.json'))
     else:
         source_evidence(compliance,images,staging/'sources',read_manifest(output/'source-inventory.json'))
-    freeze_directory(staging,'sources')
-    baseline=baseline_images(Path(__file__).resolve().parents[2],identity,baseline_bundle)
+    if candidate['format']==2:
+        from distribution import package_sources
+        for name in ('source-inventory.json','reference-inventory.json'):
+            copy_snapshot(staging/name,staging/'sources'/name)
+        delivery=staging/'source-delivery'
+        index=package_sources(staging/'sources',delivery,candidate,images,reference_images)
+        for name in ('sources-manifest.json',*index['files']):shutil.move(delivery/name,staging/name)
+        delivery.rmdir();shutil.rmtree(staging/'sources')
+        selected_baseline=baseline_selection(Path(__file__).resolve().parents[2],identity,baseline_bundle)
+        baseline=selected_baseline['images']
+        (staging/'baseline-reference-images.json').write_text(json.dumps(selected_baseline['reference_images'],sort_keys=True)+'\n')
+        (staging/'baseline-identity.json').write_text(json.dumps({k:selected_baseline[k] for k in ('version','revision')},sort_keys=True)+'\n')
+    else:
+        freeze_directory(staging,'sources')
+        baseline=baseline_images(Path(__file__).resolve().parents[2],identity,baseline_bundle)
     baseline_file=staging/'baseline-images.json';baseline_file.write_text(json.dumps(baseline,sort_keys=True)+'\n')
     images_file=staging/'built-images.json'
     root=Path(__file__).resolve().parents[2]
     reference_args=['--reference-images-json',str(staging/'built-reference-images.json')] if reference_images else []
     run([sys.executable,str(root/'deploy/release/acceptance.py'),'--confirm-disposable','--report-directory',str(staging/'fresh-acceptance'),'--images-json',str(images_file),*reference_args],root)
     freeze_directory(staging,'fresh-acceptance')
-    run([sys.executable,str(root/'deploy/release/acceptance.py'),'--confirm-disposable','--report-directory',str(staging/'acceptance'),'--images-json',str(images_file),'--baseline-images-json',str(baseline_file),*reference_args],root)
+    baseline_args=['--baseline-reference-images-json',str(staging/'baseline-reference-images.json'),'--baseline-identity-json',str(staging/'baseline-identity.json')] if candidate['format']==2 else []
+    run([sys.executable,str(root/'deploy/release/acceptance.py'),'--confirm-disposable','--report-directory',str(staging/'acceptance'),'--images-json',str(images_file),'--baseline-images-json',str(baseline_file),*reference_args,*baseline_args],root)
     freeze_directory(staging,'acceptance')
-    final={**candidate,'stage':'verified','files':inventory(staging)}
+    files=inventory(staging)
+    if candidate['format']==2:
+        files={name:row for name,row in files.items() if name not in index['files']}
+    final={**candidate,'stage':'verified','files':files}
     (staging/'release-manifest.json').write_text(json.dumps(final,sort_keys=True,indent=2)+'\n')
-    validate_bundle(staging)
+    from source_delivery import validate_release
+    validate_release(staging)
+    if candidate['format']==2:
+        from distribution import prepare_downloads
+        downloads=output/('.downloads-'+secrets.token_hex(8))
+        prepare_downloads(staging,downloads)
+        downloads.rename(output/'downloads')
     staging.rename(output/'release')
     return final
 
@@ -216,7 +264,7 @@ def prepare(repository,tag,output,compliance=None,resume=False,baseline_bundle=N
     with tempfile.TemporaryDirectory(prefix='ratefreak-private-verification-') as temporary:
         run([sys.executable,str(repository/'deploy/release/verify.py'),'--report-directory',str(Path(temporary)/'raw'),'--public-report-directory',str(reports),'--tag',tag],repository)
     images={};reference_images={}
-    manifest={'format':1,**identity,'stage':'review','platform':'linux/amd64','images':{},'reference_images':{},'files':{}}
+    manifest={'format':2,**identity,'stage':'review','platform':'linux/amd64','images':{},'reference_images':{},'files':{}}
     migrations=sorted((repository/'src/RateFreak.Infrastructure/Persistence/Migrations').glob('[0-9]*.cs'))
     manifest['migration']=next(p.stem for p in reversed(migrations) if not p.name.endswith('.Designer.cs'))
     with tempfile.TemporaryDirectory(prefix='ratefreak-tagged-build-') as temporary:

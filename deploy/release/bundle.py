@@ -12,9 +12,10 @@ from source_delivery import validate_sources, validate_release
 def main(argv=None):
     parser=argparse.ArgumentParser(description=__doc__)
     commands=parser.add_subparsers(dest='command',required=True)
-    for command in ('verify','verify-sources','verify-release'):
+    for command in ('verify','verify-sources','verify-release','verify-publication'):
         sub=commands.add_parser(command);sub.add_argument('directory',type=Path)
         if command=='verify-release':sub.add_argument('--sources-directory',type=Path)
+        if command=='verify-publication':sub.add_argument('--downloads-directory',required=True,type=Path)
     args=parser.parse_args(argv)
     try:
         if args.command=='verify':
@@ -23,6 +24,9 @@ def main(argv=None):
         elif args.command=='verify-sources':
             validate_sources(args.directory)
             print('Dependency sources verified against declared inventories; this does not independently inspect image binaries.')
+        elif args.command=='verify-publication':
+            from distribution import validate_publication
+            print(__import__('json').dumps(validate_publication(args.directory,args.downloads_directory),sort_keys=True,indent=2))
         else:
             validate_release(args.directory,args.sources_directory)
             print('Full release installation and matching dependency source delivery verified.')

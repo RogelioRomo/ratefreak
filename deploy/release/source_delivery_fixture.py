@@ -67,6 +67,8 @@ class DeliveryFixture:
                 self.artifact(name, tar_bytes(members))
         self.materials = {name.removeprefix('sources/'):data for name,data in unpack((self.root/'sources.tar.gz').read_bytes()).items()}
         for name in ['source-inventory.json','reference-inventory.json']:self.materials[name] = (self.root/name).read_bytes()
+        self.artifact('baseline-reference-images.json',json.dumps({'postgres':'sha256:'+'e'*64,'caddy':'sha256:'+'d'*64}).encode())
+        self.artifact('baseline-identity.json',json.dumps({'version':'0.1.0','revision':'b'*40}).encode())
         self.manifest['format'] = 2
         self.manifest['files'].pop('sources.tar.gz'); (self.root/'sources.tar.gz').unlink()
         self.index = {'format':1,'kind':'dependency-sources',**{k:self.manifest[k] for k in ['version','revision','platform']},

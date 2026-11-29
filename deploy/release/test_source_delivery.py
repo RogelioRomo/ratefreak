@@ -117,3 +117,19 @@ class FullDeliveryTests(unittest.TestCase):
         for command,text in [('verify-sources','declared inventories'),('verify-release','Full release')]:
             result=subprocess.run([sys.executable,str(script),command,str(self.f.root)],capture_output=True,text=True)
             self.assertEqual(result.returncode,0,result.stderr);self.assertIn(text,result.stdout)
+
+class BaselineReceiptTests(unittest.TestCase):
+    def setUp(self):self.f=DeliveryFixture();self.addCleanup(self.f.cleanup)
+    def test_format_two_rejects_legacy_three_image_upgrade_evidence(self):
+        from source_delivery_fixture import unpack,tar_bytes
+        path=self.f.root/'acceptance.tar.gz';members=unpack(path.read_bytes());receipt=json.loads(members['acceptance/acceptance.json'])
+        for key in ['baselineVersion','baselineRevision','baselineReferenceImages','upgradePreservation']:receipt.pop(key)
+        members['acceptance/acceptance.json']=json.dumps(receipt).encode();self.f.artifact(path.name,tar_bytes(members));self.f.save()
+        with self.assertRaises(ValueError):validate_bundle(self.f.root)
+    def test_format_two_binds_baseline_identity_references_and_preservation(self):
+        from source_delivery_fixture import unpack,tar_bytes
+        path=self.f.root/'acceptance.tar.gz';original=unpack(path.read_bytes())
+        for key,value in [('baselineVersion','0.2.0'),('baselineRevision','c'*40),('baselineReferenceImages',{}),('upgradePreservation',{})]:
+            members=dict(original);receipt=json.loads(members['acceptance/acceptance.json']);receipt[key]=value
+            members['acceptance/acceptance.json']=json.dumps(receipt).encode();self.f.artifact(path.name,tar_bytes(members));self.f.save()
+            with self.subTest(key=key),self.assertRaises(ValueError):validate_bundle(self.f.root)

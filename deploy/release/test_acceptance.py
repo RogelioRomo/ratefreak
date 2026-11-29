@@ -129,8 +129,9 @@ class SelectionTests(unittest.TestCase):
         apps={role:'sha256:'+str(i)*64 for i,role in enumerate(['api','web','tools'],1)}
         baseline={role:'sha256:'+str(i)*64 for i,role in enumerate(['api','web','tools'],6)}
         refs={'postgres':'sha256:'+'4'*64,'caddy':'sha256:'+'5'*64}
+        baseline_refs={'postgres':'sha256:'+'a'*64,'caddy':'sha256:'+'b'*64}
         roles={value:role for role,value in (apps|refs).items()}
-        roles.update({value:role for role,value in baseline.items()})
+        roles.update({value:role for role,value in (baseline|baseline_refs).items()})
         events=[]
         def execute(command,env=None,capture=False):
             if command[:3]==['docker','image','inspect']:
@@ -139,9 +140,10 @@ class SelectionTests(unittest.TestCase):
         def selection(root):return json.loads((root/'release-selection.json').read_text())
         def compose(root,config):
             selected=selection(root)
-            self.assertEqual({name:item['id'] for name,item in selected['reference_images'].items()},refs)
+            actual={name:item['id'] for name,item in selected['reference_images'].items()}
+            self.assertEqual(actual,baseline_refs if selected['images']['api']['id']==baseline['api'] else refs)
             return ['compose'],{'RATEFREAK_TOOLS_IMAGE':selected['images']['tools']['id'],
-                'RATEFREAK_POSTGRES_IMAGE':refs['postgres'],'RATEFREAK_CADDY_IMAGE':refs['caddy']}
+                'RATEFREAK_POSTGRES_IMAGE':actual['postgres'],'RATEFREAK_CADDY_IMAGE':actual['caddy']}
         def dispatch(args,root,config,command,env):events.append((args.command,env['RATEFREAK_TOOLS_IMAGE']))
         def seed(root,origin,ca):
             (root/'acceptance.json').write_text(json.dumps({'password':'fixture','public':{'id':'item','imageReference':'/api/v1/artwork/fixture'}}))
@@ -162,8 +164,11 @@ class SelectionTests(unittest.TestCase):
                  patch.object(a.subprocess,'run',return_value=subprocess.CompletedProcess([],0)),patch.object(a,'Client',Client),\
                  patch.object(a,'seed',side_effect=seed),patch.object(a,'database_snapshot',side_effect=[before,after]),\
                  patch.object(a,'verify_backup_storage') as verify:
-                _,result=a.run(apps,Path(directory)/'reports',baseline,reference_images=refs)
+                _,result=a.run(apps,Path(directory)/'reports',baseline,reference_images=refs,baseline_reference_images=baseline_refs,baseline_identity={'version':'0.1.0','revision':'a'*40})
             self.assertEqual(result['referenceImages'],refs)
+            self.assertEqual(result['baselineReferenceImages'],baseline_refs)
+            self.assertEqual(result['baselineVersion'],'0.1.0')
+            self.assertEqual(result['baselineRevision'],'a'*40)
             self.assertEqual(result['candidateImages'],apps)
             self.assertTrue(result['upgrade'])
             self.assertEqual(selection(root)['reference_images']['caddy']['id'],refs['caddy'])
@@ -190,3 +195,11 @@ class BackupPreservationTests(unittest.TestCase):
             actual['artwork']['original']='changed'
             with patch.object(a.subprocess,'check_output',return_value=json.dumps(actual)),self.assertRaises(AssertionError):
                 a.verify_backup_storage(root,['docker','compose'],{})
+
+class BaselineRequirementsTests(unittest.TestCase):
+    def test_missing_baseline_references_or_identity_fails_before_startup(self):
+        apps={name:'sha256:'+'a'*64 for name in ['api','web','tools']};refs={name:'sha256:'+'b'*64 for name in ['postgres','caddy']}
+        with patch.object(a.operator,'initialize',side_effect=AssertionError('Instance initialized before baseline validation')):
+            for baseline_refs,identity in [(None,None),(refs,None),(None,{'version':'0.1.0','revision':'a'*40})]:
+                with self.subTest(refs=baseline_refs),self.assertRaises(ValueError):
+                    a.run(apps,Path('reports'),baseline=apps,reference_images=refs,baseline_reference_images=baseline_refs,baseline_identity=identity)

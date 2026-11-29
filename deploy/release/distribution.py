@@ -58,7 +58,7 @@ def package_sources(materials_directory: Path, output_directory: Path, identity:
     for number, group in enumerate(group_materials({k:v['bytes'] for k,v in materials.items()}),1):
         name=f'dependency-sources-{number:03d}.tar.gz';path=output_directory/name
         with path.open('xb') as stream, gzip.GzipFile(filename='',mode='wb',fileobj=stream,mtime=0) as zipped:
-            with tarfile.open(fileobj=zipped,mode='w|',format=tarfile.USTAR_FORMAT) as archive:
+            with tarfile.open(fileobj=zipped,mode='w|',format=tarfile.PAX_FORMAT) as archive:
                 for leaf in group:
                     add_file(archive,materials_directory/leaf,'sources/'+leaf)
                     index['materials'][leaf]={'archive':name,'path':'sources/'+leaf,**materials[leaf]}

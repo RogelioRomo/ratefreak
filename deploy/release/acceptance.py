@@ -7,6 +7,7 @@ import json
 import os
 from pathlib import Path
 import secrets
+import re
 import socket
 import subprocess
 import sys
@@ -134,15 +135,21 @@ def fingerprints(command,env):
     return result
 
 
-def run(identities,reports,baseline=None,keep=False,reference_images=None):
+def run(identities,reports,baseline=None,keep=False,reference_images=None,baseline_reference_images=None,baseline_identity=None):
+    if baseline is not None and reference_images is not None:
+        if (not isinstance(baseline_reference_images,dict) or set(baseline_reference_images)!={'postgres','caddy'}
+                or not isinstance(baseline_identity,dict) or not isinstance(baseline_identity.get('version'),str)
+                or not re.fullmatch('[a-f0-9]{40}',str(baseline_identity.get('revision','')))):
+            raise ValueError('Five-image upgrade requires explicit baseline references and identity.')
+    initial_references=baseline_reference_images if baseline is not None else reference_images
     root=Path(tempfile.mkdtemp(prefix='ratefreak-release-acceptance-'));root.chmod(0o700)
     with socket.socket() as listener:listener.bind(('127.0.0.1',0));port=listener.getsockname()[1]
     origin='https://localhost:'+str(port)
     config=operator.initialize(root,origin,True)
-    selection=image_selection(baseline or identities,'release-baseline' if baseline else 'release-proof',reference_images)
+    selection=image_selection(baseline or identities,'release-baseline' if baseline else 'release-proof',initial_references)
     operator.write_state(root/'release-selection.json',selection)
     # An isolated edge with its own CA/port; no host 80/443 or developer web port.
-    caddy={'image':reference_images['caddy'] if reference_images is not None else 'caddy:2@sha256:ce773ec7a742ce15ee6bf2bb5f65882b9e2a4487b10733e6f1484f86e6b5d8bc','entrypoint':['/bin/sh','/etc/ratefreak/edge-entrypoint.sh'],
+    caddy={'image':initial_references['caddy'] if initial_references is not None else 'caddy:2@sha256:ce773ec7a742ce15ee6bf2bb5f65882b9e2a4487b10733e6f1484f86e6b5d8bc','entrypoint':['/bin/sh','/etc/ratefreak/edge-entrypoint.sh'],
            'ports':[f'127.0.0.1:{port}:{port}'],'environment':{'RATEFREAK_PUBLIC_ORIGIN':origin,'RATEFREAK_CADDY_TLS':'tls internal'},
            'volumes':[str(operator.PACKAGE/'Caddyfile')+':/etc/caddy/Caddyfile:ro',str(operator.PACKAGE/'edge-entrypoint.sh')+':/etc/ratefreak/edge-entrypoint.sh:ro',str(root/'runtime/web/ingress')+':/run/ratefreak/ingress:ro','release_ca:/data'],
            'networks':['ingress'],'depends_on':{'web':{'condition':'service_healthy'}}}
@@ -152,8 +159,10 @@ def run(identities,reports,baseline=None,keep=False,reference_images=None):
         operator.dispatch(argparse.Namespace(command=action),root,config,command,env)
     result={'candidateImages':identities,'baselineImages':baseline,'https':False,'freshInstall':baseline is None,'upgrade':False}
     if reference_images is not None:
-        assert operator.selected_reference_images(root)==reference_images,'Selected reference images differ from requested identities'
+        assert operator.selected_reference_images(root)==initial_references,'Selected reference images differ from requested identities'
         result['referenceImages']=dict(reference_images)
+        if baseline is not None:
+            result.update(baselineReferenceImages=dict(baseline_reference_images),baselineVersion=baseline_identity['version'],baselineRevision=baseline_identity['revision'])
     try:
         if baseline:prepare_candidate_storage(command,env,image_selection(identities,'release-proof',reference_images))
         cli('prepare');cli('migrate');operator.require_release(root,operator.release_images(root))
@@ -176,6 +185,12 @@ def run(identities,reports,baseline=None,keep=False,reference_images=None):
             before=database_snapshot(command,env)
             # Preserve a real coordinated synthetic-data backup outside public reports.
             operator.dispatch(argparse.Namespace(command='backup',output=root/'backup'),root,config,command,env)
+            operator.execute(command+['stop','postgres'],env)
+            if reference_images is not None:
+                caddy['image']=reference_images['caddy']
+                override=json.loads((root/'compose.override.yaml').read_text())
+                override['services']['caddy']=caddy
+                operator.write_state(root/'compose.override.yaml',override)
             operator.write_state(root/'release-selection.json',image_selection(identities,'release-proof',reference_images))
             if reference_images is not None:
                 assert operator.selected_reference_images(root)==reference_images,'Upgrade changed reference selection'
@@ -210,11 +225,13 @@ def run(identities,reports,baseline=None,keep=False,reference_images=None):
         # put private keys/passwords/backups into candidate verification reports.
 
 def argument_parser():
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--confirm-disposable',required=True,action='store_true');parser.add_argument('--report-directory',required=True,type=Path);parser.add_argument('--images-json',required=True,type=Path);parser.add_argument('--baseline-images-json',type=Path);parser.add_argument('--reference-images-json',type=Path);parser.add_argument('--keep-disposable',action='store_true')
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--confirm-disposable',required=True,action='store_true');parser.add_argument('--report-directory',required=True,type=Path);parser.add_argument('--images-json',required=True,type=Path);parser.add_argument('--baseline-images-json',type=Path);parser.add_argument('--reference-images-json',type=Path);parser.add_argument('--baseline-reference-images-json',type=Path);parser.add_argument('--baseline-identity-json',type=Path);parser.add_argument('--keep-disposable',action='store_true')
     return parser
 
 if __name__=='__main__':
     args=argument_parser().parse_args()
     images=json.loads(args.images_json.read_text());baseline=json.loads(args.baseline_images_json.read_text()) if args.baseline_images_json else None
     references=json.loads(args.reference_images_json.read_text()) if args.reference_images_json else None
-    run(images,args.report_directory,baseline,args.keep_disposable,references)
+    baseline_references=json.loads(args.baseline_reference_images_json.read_text()) if args.baseline_reference_images_json else None
+    baseline_identity=json.loads(args.baseline_identity_json.read_text()) if args.baseline_identity_json else None
+    run(images,args.report_directory,baseline,args.keep_disposable,references,baseline_references,baseline_identity)

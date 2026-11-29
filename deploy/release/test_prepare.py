@@ -142,3 +142,72 @@ class PreparationTests(unittest.TestCase):
         failure=subprocess.CompletedProcess(['docker'],1,stdout='',stderr='permission denied')
         with patch.object(prepare.subprocess,'run',return_value=failure):
             with self.assertRaisesRegex(ValueError,'verify'):prepare.require_unused_image_tag('ratefreak-api:0.1.0')
+
+    def test_baseline_selection_retains_published_version_revision_and_five_ids(self):
+        from unittest.mock import patch
+        manifest={'version':'0.1.0','revision':'a'*40,'images':{name:{'id':'sha256:'+str(i)*64} for i,name in enumerate(['api','web','tools'])},'reference_images':{name:{'id':'sha256:'+str(i)*64} for i,name in enumerate(['postgres','caddy'],3)}}
+        with patch.object(prepare,'validate_bundle',return_value=manifest),patch.object(prepare,'load_bundle'):
+            result=prepare.baseline_selection(Path('.'),{'version':'0.1.1'},Path('baseline'))
+        self.assertEqual(result,{'version':'0.1.0','revision':'a'*40,'images':{'api':'sha256:'+'0'*64,'web':'sha256:'+'1'*64,'tools':'sha256:'+'2'*64},'reference_images':{'postgres':'sha256:'+'3'*64,'caddy':'sha256:'+'4'*64}})
+
+    def test_snapshot_collision_preserves_original_and_fails(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root=Path(temporary);(root/'source').write_text('snapshot');(root/'destination').write_text('conflict')
+            with self.assertRaises(ValueError):prepare.copy_snapshot(root/'source',root/'destination')
+            self.assertEqual((root/'destination').read_text(),'conflict')
+
+    def test_format_two_finalization_has_full_sources_downloads_and_baseline_references(self):
+        from unittest.mock import patch
+        from source_delivery_fixture import DeliveryFixture
+        from distribution import validate_publication
+        f=DeliveryFixture()
+        try:
+            root=f.root;manifest=f.manifest;manifest['stage']='review'
+            for name in ['sources-manifest.json','acceptance.tar.gz','fresh-acceptance.tar.gz','baseline-images.json','baseline-reference-images.json','baseline-identity.json']:manifest['files'].pop(name)
+            (root/'release-manifest.json').unlink();(root/'candidate-manifest.json').write_text(json.dumps(manifest))
+            images=f.index['images'];refs=f.index['reference_images']
+            baseline={'version':'0.1.0','revision':'b'*40,'images':{k:'sha256:'+'f'*64 for k in images},'reference_images':{'postgres':'sha256:'+'e'*64,'caddy':'sha256:'+'d'*64}}
+            def inspected(command,**kwargs):
+                name=command[-1].split(':')[0].removeprefix('ratefreak-')
+                return subprocess.CompletedProcess(command,0,stdout=json.dumps([{'Id':(images|refs)[name],'Os':'linux','Architecture':'amd64','Config':{'Labels':{'org.opencontainers.image.version':'0.1.0','org.opencontainers.image.revision':'a'*40}}}]))
+            def materials(directory,actual,output,inventory,reference_inventory):
+                output.mkdir()
+                for name,data in f.materials.items():
+                    if name not in ['source-inventory.json','reference-inventory.json']:(output/name).write_bytes(data)
+            def execute(command,cwd=None,output=None):
+                if command[:3]==['docker','image','load']:return ''
+                target=Path(command[command.index('--report-directory')+1]);target.mkdir()
+                upgrade='--baseline-images-json' in command
+                receipt={'candidateImages':images,'baselineImages':baseline['images'] if upgrade else None,'freshInstall':not upgrade,'upgrade':upgrade,'referenceImages':refs,**{key:True for key in ['https','dataPreserved','disabledUpdateChecks','ordinaryDenied','logoutDenied']}}
+                if upgrade:
+                    self.assertIn('--baseline-reference-images-json',command);self.assertIn('--baseline-identity-json',command)
+                    receipt.update(baselineVersion=baseline['version'],baselineRevision=baseline['revision'],baselineReferenceImages=baseline['reference_images'],upgradePreservation={'original_column_rows_preserved':True,'originalArtworkAndKeysPreserved':True})
+                (target/'acceptance.json').write_text(json.dumps(receipt));return ''
+            with patch.object(prepare.subprocess,'run',side_effect=inspected),patch.object(prepare,'run',side_effect=execute),patch.object(prepare,'baseline_selection',return_value=baseline),patch.object(prepare,'source_evidence',side_effect=materials):
+                result=prepare.resume_candidate(root,{'version':'0.1.0','revision':'a'*40},root/'inputs',root/'baseline')
+            self.assertEqual(result['format'],2);self.assertNotIn('sources.tar.gz',result['files'])
+            self.assertTrue((root/'downloads/publication-files.json').is_file())
+            validate_publication(root/'release',root/'downloads')
+            with self.assertRaises(FileExistsError):prepare.resume_candidate(root,{'version':'0.1.0','revision':'a'*40},root/'inputs')
+        finally:f.cleanup()
+
+    def test_baseline_bundle_sources_are_required_for_format_one_but_not_format_two(self):
+        from unittest.mock import patch
+        from source_delivery_fixture import DeliveryFixture,tar_bytes
+        f=DeliveryFixture()
+        try:
+            (f.root/'dependency-sources-001.tar.gz').unlink()
+            with patch.object(prepare,'load_bundle'):
+                self.assertEqual(prepare.baseline_selection(Path('.'),{'version':'0.1.1'},f.root)['reference_images'],f.index['reference_images'])
+            f.manifest['format']=1
+            f.artifact('sources.tar.gz',tar_bytes({'sources/'+name:data for name,data in f.materials.items()}));f.save()
+            with patch.object(prepare,'load_bundle'):
+                self.assertEqual(prepare.baseline_selection(Path('.'),{'version':'0.1.1'},f.root)['version'],'0.1.0')
+            (f.root/'sources.tar.gz').unlink()
+            with self.assertRaises(ValueError):prepare.baseline_selection(Path('.'),{'version':'0.1.1'},f.root)
+        finally:f.cleanup()
+
+    def test_wrong_predecessor_version_is_rejected_before_loading(self):
+        from unittest.mock import patch
+        with patch.object(prepare,'validate_bundle',return_value={'version':'0.0.9'}),patch.object(prepare,'load_bundle',side_effect=AssertionError('Loaded wrong predecessor')):
+            with self.assertRaises(ValueError):prepare.baseline_selection(Path('.'),{'version':'0.1.1'},Path('baseline'))
