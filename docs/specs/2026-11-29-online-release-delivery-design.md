@@ -1,7 +1,7 @@
 # Online release delivery through GitHub Container Registry
 
-Status: implementation authorized by the owner on 2026-11-30. Local identity,
-packaging and operator acquisition implementation is underway. Registry pushes,
+Status: implementation authorized by the owner on 2026-11-30. Identity binding, online packaging/acquisition, free GHCR staging/publication tooling
+and the operational acceptance adapter are implemented and fixture-tested. Registry pushes,
 release publication and live qualification remain separate gates; no live
 release images or installations have been changed by this implementation.
 

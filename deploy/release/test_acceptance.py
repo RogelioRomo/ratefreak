@@ -203,3 +203,82 @@ class BaselineRequirementsTests(unittest.TestCase):
             for baseline_refs,identity in [(None,None),(refs,None),(None,{'version':'0.1.0','revision':'a'*40})]:
                 with self.subTest(refs=baseline_refs),self.assertRaises(ValueError):
                     a.run(apps,Path('reports'),baseline=apps,reference_images=refs,baseline_reference_images=baseline_refs,baseline_identity=identity)
+
+class OnlineAcquisitionTests(unittest.TestCase):
+    def setUp(self):
+        from test_online import OnlineTests
+        self.f=OnlineTests();self.f.setUp();self.addCleanup(self.f.doCleanups);self.f.package()
+        self.images={};self.calls=[]
+        for group in ('images','reference_images'):
+            for role,image in self.f.receipt[group].items():
+                raw=json.loads((self.f.out/'image-configs'/f'{role}.json').read_text())
+                self.images[image['repository']+'@'+image['manifest_digest']]={'Id':image['local_id'],'Os':'linux','Architecture':'amd64','Config':raw['config'],'RootFS':{'Type':'layers','Layers':raw['rootfs']['diff_ids']}}
+        self.available={}
+
+    def acquire(self,**kwargs):
+        self.assertTrue(hasattr(a,'acquire_online'),'online acceptance adapter missing')
+        def pull(reference):
+            self.calls.append(reference)
+            if kwargs.get('fail')==reference:raise OSError('registry unavailable or private')
+            self.available[reference]=self.images[reference]
+        def tag(source,target):self.available[target]=self.available[source]
+        return a.acquire_online(self.f.out,self.available.get,pull,tag)
+
+    def test_adapter_returns_existing_five_image_schema_and_exact_mapping_receipt(self):
+        selected=self.acquire()
+        self.assertEqual(selected['images'],{r:v['id'] for r,v in self.f.f.manifest['images'].items()})
+        self.assertEqual(selected['reference_images'],{r:v['id'] for r,v in self.f.f.manifest['reference_images'].items()})
+        self.assertEqual(selected['acquisition']['mode'],'online')
+        self.assertFalse(selected['acquisition']['anonymous'])
+        self.assertEqual(selected['acquisition']['mapping'],self.f.receipt)
+        self.assertEqual(len(self.calls),5)
+
+    def test_invalid_metadata_or_missing_private_digest_never_runs_acceptance(self):
+        with patch.object(a,'run',side_effect=AssertionError('acceptance ran after acquisition failure')):
+            self.assertTrue(hasattr(a,'run_online'),'online acceptance harness entry missing')
+            with self.assertRaises(OSError):a.run_online(self.f.out,Path('reports'),inspect_image=self.available.get,pull_image=lambda ref:(_ for _ in ()).throw(OSError('private digest')),tag_image=lambda source,target:None)
+        (self.f.out/'online-release.json').write_text('{}')
+        with self.assertRaises(ValueError):self.acquire()
+        self.assertEqual(self.calls,[])
+
+    def test_anonymous_claim_requires_fresh_empty_docker_configuration(self):
+        import os
+        self.assertTrue(hasattr(a,'acquire_online'),'online acceptance adapter missing')
+        with tempfile.TemporaryDirectory() as temporary,patch.dict(os.environ,{'DOCKER_CONFIG':temporary}):
+            (Path(temporary)/'config.json').write_text('{"auths":{"ghcr.io":{}}}')
+            with self.assertRaises(ValueError):a.acquire_online(self.f.out,anonymous=True)
+        self.assertEqual(self.calls,[])
+
+    def test_same_adapter_feeds_fresh_and_real_baseline_acceptance(self):
+        self.assertTrue(hasattr(a,'run_online'),'online acceptance harness entry missing')
+        baseline={role:'sha256:'+'f'*64 for role in ('api','web','tools')}
+        baseline_refs={role:'sha256:'+'e'*64 for role in ('postgres','caddy')}
+        def pull(reference):self.available[reference]=self.images[reference]
+        def tag(source,target):self.available[target]=self.available[source]
+        seen=[]
+        def acceptance(images,reports,baseline=None,keep=False,reference_images=None,baseline_reference_images=None,baseline_identity=None,legacy_three_image_baseline=False,*,acquisition=None):
+            seen.append((images,reference_images,baseline,baseline_reference_images,baseline_identity,acquisition))
+            return 'fixture',{'acquisition':acquisition}
+        with patch.object(a,'run',side_effect=acceptance):
+            for previous in [None,baseline]:
+                a.run_online(self.f.out,Path('reports'),baseline=previous,baseline_reference_images=baseline_refs if previous else None,baseline_identity={'version':'0.1.1','revision':'b'*40} if previous else None,inspect_image=self.available.get,pull_image=pull,tag_image=tag)
+        self.assertEqual([row[2] for row in seen],[None,baseline])
+        self.assertEqual(seen[1][3],baseline_refs);self.assertEqual(seen[1][4]['version'],'0.1.1')
+        for row in seen:
+            self.assertEqual(row[0],{r:v['id'] for r,v in self.f.f.manifest['images'].items()});self.assertEqual(row[1],{r:v['id'] for r,v in self.f.f.manifest['reference_images'].items()});self.assertEqual(row[5]['mode'],'online')
+
+    def test_cli_selects_one_acquisition_source(self):
+        args=a.argument_parser().parse_args(['--confirm-disposable','--report-directory','out','--online-directory','online','--anonymous-online'])
+        self.assertEqual(args.online_directory,Path('online'));self.assertTrue(args.anonymous_online)
+        import contextlib
+        with contextlib.redirect_stderr(io.StringIO()),self.assertRaises(SystemExit):a.argument_parser().parse_args(['--confirm-disposable','--report-directory','out','--online-directory','online','--images-json','images.json'])
+
+    def test_anonymous_acquisition_issues_all_five_digest_pulls_even_when_cached(self):
+        import os
+        self.assertTrue(hasattr(a,'acquire_online'))
+        self.available.update(self.images)
+        def pull(reference):self.calls.append(reference)
+        def tag(source,target):self.available[target]=self.available[source]
+        with tempfile.TemporaryDirectory() as temporary,patch.dict(os.environ,{'DOCKER_CONFIG':temporary,'DOCKER_AUTH_CONFIG':'','REGISTRY_AUTH_FILE':''}):
+            selected=a.acquire_online(self.f.out,self.available.get,pull,tag,anonymous=True)
+        self.assertEqual(len(self.calls),5);self.assertTrue(selected['acquisition']['anonymous'])

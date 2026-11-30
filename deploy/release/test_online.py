@@ -36,7 +36,7 @@ class OnlineTests(unittest.TestCase):
         tools = {str(p.relative_to(source)): p.read_bytes()
             for folder in ['deploy/self-host', 'deploy/release']
             for p in (source / folder).iterdir()
-            if p.is_file() and p.suffix in {'.py', '.yaml'} and not p.name.startswith('test_')}
+            if p.is_file() and p.suffix in {'.py', '.yaml', '.sql', '.sh'} and not p.name.startswith('test_')}
         tools.update({'deploy/self-host/Caddyfile': (source / 'deploy/self-host/Caddyfile').read_bytes(),
             'LICENSE': (source / 'LICENSE').read_bytes(), 'VERSION': b'0.1.0\n',
             'SOURCE_REVISION': b'a' * 40 + b'\n'})
@@ -62,6 +62,17 @@ class OnlineTests(unittest.TestCase):
         inventory = self.document('online-files.json')
         inventory['files'][name] = entry((self.out / name).read_bytes())
         (self.out / 'online-files.json').write_text(json.dumps(inventory))
+
+    def test_every_compose_local_file_mount_exists_with_frozen_bytes(self):
+        import re
+        self.package()
+        frozen=unpack((self.f.root/'installation.tar.gz').read_bytes())
+        for compose in (self.out/'deploy/self-host').glob('compose*.yaml'):
+            for name in re.findall(r'\./([A-Za-z0-9_.-]+):',compose.read_text()):
+                mounted=compose.parent/name
+                with self.subTest(compose=compose.name,name=name):
+                    self.assertTrue(mounted.is_file(),'online installation is missing a Compose file mount')
+                    self.assertEqual(mounted.read_bytes(),frozen['deploy/self-host/'+name])
 
     def test_exact_five_role_schema_and_offline_manifest_copy(self):
         result = self.package()

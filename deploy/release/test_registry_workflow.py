@@ -135,3 +135,11 @@ class HostedPublishIntegrationTests(unittest.TestCase):
                 self.assertEqual(summaries[-1]['publication_digest'],digest)
                 self.assertEqual(store_factory.call_args.args,('ghcr.io/rogelioromo/ratefreak-review',))
                 self.assertEqual(store_factory.call_args.kwargs,{})
+
+class NewReleaseVersionTests(unittest.TestCase):
+    def test_initial_cloud_build_cannot_target_published_010_or_011_versions(self):
+        self.assertIsNotNone(driver)
+        self.assertTrue(hasattr(driver,'validate_new_release'),'new release version gate missing')
+        for version in ['0.1.0','0.1.1','0.1.1+online','0.1.1-rc.2']:
+            with self.subTest(version=version),self.assertRaises(ValueError):driver.validate_new_release(version)
+        for version in ['0.1.2','0.1.2-rc.1','0.2.0','1.0.0']:self.assertEqual(driver.validate_new_release(version),version)

@@ -3,8 +3,7 @@
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking. Do not delegate unless the owner selects a delegated execution workflow.
 
 **Execution update (2026-11-30):** The owner authorized implementation and an
-isolated worktree. Tasks 1–5 are implemented (fixture-tested; live hosted qualification is pending); hosted build/storage, registry
-publishing and live qualification remain pending. `c00430c` is already integrated
+isolated worktree. Tasks 1–5 and the Task 6 acceptance adapter/docs are implemented and fixture-tested. Live hosted build/storage, registry compatibility and operational qualification remain pending. `c00430c` is already integrated
 into `main`, so the historical merge prerequisite is satisfied. No builds,
 registry pushes, cloud runs or release publication have been performed for this
 implementation.
@@ -125,13 +124,13 @@ New files follow existing sibling module/test conventions:
 
 **Interfaces:** Acceptance adds an explicit online acquisition adapter that calls Task 3, then reuses the existing five-image application/reference selection and operational assertions. Retain separate receipt fields for acquisition mode, anonymous status, exact digest/config/layer mapping, baseline identity and tested operations.
 
-- [ ] Write failing integration assertions for online acquisition reaching the existing exact-image acceptance harness, a real offline-to-online five-image transition and source/publication gate preservation. Require the final combined validator to reject a missing online directory/asset; the pre-push validator must still validate the complete original offline/source closure without registry access. Add missing/private digest and registry-unavailable failure cases preserving the old instance selection.
-- [ ] Run focused acceptance and online suites; confirm expected failures, then implement the adapter and receipt fields.
-- [ ] Run all tooling suites: `python3 -m unittest discover -s deploy/self-host -p 'test_*.py'`, then equivalent commands for `deploy/release` and `deploy/compliance`; require PASS. Run the existing full release verifier when qualifying new images, not merely for these planning documents.
+- [x] Write failing integration assertions for online acquisition reaching the existing exact-image acceptance harness, a real offline-to-online five-image transition and source/publication gate preservation. Require the final combined validator to reject a missing online directory/asset; the pre-push validator must still validate the complete original offline/source closure without registry access. Add missing/private digest and registry-unavailable failure cases preserving the old instance selection.
+- [x] Run focused acceptance and online suites; confirm expected failures, then implement the adapter and receipt fields.
+- [x] Run all tooling suites: `python3 -m unittest discover -s deploy/self-host -p 'test_*.py'`, then equivalent commands for `deploy/release` and `deploy/compliance`; require PASS. Run the existing full release verifier when qualifying new images, not merely for these planning documents.
 - [ ] On disposable hosted infrastructure, qualify anonymous fresh online install and real nonempty 0.1.1 offline-to-online upgrade, all five IDs, supported HTTPS, recovery/session/persistence, backup/restore and provider/erasure replay. Use retained published artifacts as the baseline. Keep the existing full source/security/offline qualification gates. Prove same-release offline-to-online and online-to-offline selection compatibility with identical local IDs, then restore an online-created backup using offline images and the reverse, without bypassing existing compatibility checks.
 - [ ] Measure online/offline attachment bytes, cold/warm pull transfers where measurable, installed disk use and runner peak storage/time. Record unsupported measurements explicitly. Re-run offline no-network loading with the new release. Never claim the 25 MiB installer target describes total runtime download size.
-- [ ] Write operator steps for download provenance/checksum verification, online extraction, init, pull-release, prepare/migrate/start, explicit upgrades and coordinated restore. Explain release-image retention, retries, first-time package setup and cache policy. Validate commands against the real CLI.
-- [ ] Commit `docs: qualify and explain dual online offline delivery` with allowlisted evidence only.
+- [x] Write operator steps for download provenance/checksum verification, online extraction, init, pull-release, prepare/migrate/start, explicit upgrades and coordinated restore. Explain release-image retention, retries, first-time package setup and cache policy. Validate commands against the real CLI.
+- [x] Commit the implemented adapter/operator docs as `feat: connect online acquisition to release acceptance`. Full live qualification/evidence remains incomplete; do not mark Task 6 complete or invent a dated qualification directory.
 
 ### Task 7: Review and roll out the first registry-backed release
 

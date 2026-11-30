@@ -135,7 +135,44 @@ def fingerprints(command,env):
     return result
 
 
-def run(identities,reports,baseline=None,keep=False,reference_images=None,baseline_reference_images=None,baseline_identity=None,legacy_three_image_baseline=False):
+def acquire_online(directory,inspect_image=None,pull_image=None,tag_image=None,*,anonymous=False):
+    """Use the operator's exact acquisition path before disposable acceptance."""
+    from online import validate_online
+    from online_release import pull_release
+    document=validate_online(directory)
+    if anonymous:
+        config=Path(os.environ.get('DOCKER_CONFIG','/nonexistent-docker-config'))
+        if not config.is_dir() or config.is_symlink() or any(config.iterdir()) or os.environ.get('DOCKER_AUTH_CONFIG') or os.environ.get('REGISTRY_AUTH_FILE'):
+            raise ValueError('Anonymous acceptance requires a fresh empty Docker configuration without registry credentials.')
+    def inspected(reference):
+        result=subprocess.run(['docker','image','inspect',reference],text=True,capture_output=True)
+        return json.loads(result.stdout)[0] if result.returncode==0 else None
+    inspect_image=inspect_image or inspected
+    pull_image=pull_image or (lambda reference:operator.execute(['docker','pull','--platform','linux/amd64',reference]))
+    tag_image=tag_image or (lambda source,target:operator.execute(['docker','image','tag',source,target]))
+    original_inspect,original_pull=inspect_image,pull_image
+    acquired=set()
+    def inspect(reference):
+        if anonymous and '@sha256:' in reference and reference not in acquired:return None
+        return original_inspect(reference)
+    def pull(reference):
+        original_pull(reference);acquired.add(reference)
+    selection=pull_release(directory,inspect,pull,tag_image)
+    return {'images':{role:image['id'] for role,image in selection['images'].items()},
+            'reference_images':{role:image['id'] for role,image in selection['reference_images'].items()},
+            'acquisition':{'mode':'online','anonymous':anonymous,'version':document['version'],'revision':document['revision'],
+                'offline_manifest_sha256':document['offline_manifest_sha256'],
+                'mapping':{group:document[group] for group in ('images','reference_images')}}}
+
+
+def run_online(directory,reports,*,baseline=None,keep=False,baseline_reference_images=None,baseline_identity=None,
+               anonymous=False,inspect_image=None,pull_image=None,tag_image=None):
+    selected=acquire_online(directory,inspect_image,pull_image,tag_image,anonymous=anonymous)
+    return run(selected['images'],reports,baseline,keep,selected['reference_images'],baseline_reference_images,baseline_identity,
+               acquisition=selected['acquisition'])
+
+
+def run(identities,reports,baseline=None,keep=False,reference_images=None,baseline_reference_images=None,baseline_identity=None,legacy_three_image_baseline=False,*,acquisition=None):
     if baseline is not None and reference_images is not None and not legacy_three_image_baseline:
         if (not isinstance(baseline_reference_images,dict) or set(baseline_reference_images)!={'postgres','caddy'}
                 or not isinstance(baseline_identity,dict) or not isinstance(baseline_identity.get('version'),str)
@@ -160,6 +197,7 @@ def run(identities,reports,baseline=None,keep=False,reference_images=None,baseli
     def cli(action):
         operator.dispatch(argparse.Namespace(command=action),root,config,command,env)
     result={'candidateImages':identities,'baselineImages':baseline,'https':False,'freshInstall':baseline is None,'upgrade':False}
+    if acquisition is not None:result['acquisition']=acquisition
     if reference_images is not None:
         assert operator.selected_reference_images(root)==initial_references,'Selected reference images differ from requested identities'
         result['referenceImages']=dict(reference_images)
@@ -228,13 +266,17 @@ def run(identities,reports,baseline=None,keep=False,reference_images=None,baseli
         # put private keys/passwords/backups into candidate verification reports.
 
 def argument_parser():
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--confirm-disposable',required=True,action='store_true');parser.add_argument('--report-directory',required=True,type=Path);parser.add_argument('--images-json',required=True,type=Path);parser.add_argument('--baseline-images-json',type=Path);parser.add_argument('--reference-images-json',type=Path);parser.add_argument('--legacy-three-image-baseline',action='store_true',help='Retained format-1 synthetic baseline only; never qualifies a five-image transition.');parser.add_argument('--baseline-reference-images-json',type=Path);parser.add_argument('--baseline-identity-json',type=Path);parser.add_argument('--keep-disposable',action='store_true')
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--confirm-disposable',required=True,action='store_true');parser.add_argument('--report-directory',required=True,type=Path);source=parser.add_mutually_exclusive_group(required=True);source.add_argument('--images-json',type=Path);source.add_argument('--online-directory',type=Path);parser.add_argument('--anonymous-online',action='store_true');parser.add_argument('--baseline-images-json',type=Path);parser.add_argument('--reference-images-json',type=Path);parser.add_argument('--legacy-three-image-baseline',action='store_true',help='Retained format-1 synthetic baseline only; never qualifies a five-image transition.');parser.add_argument('--baseline-reference-images-json',type=Path);parser.add_argument('--baseline-identity-json',type=Path);parser.add_argument('--keep-disposable',action='store_true')
     return parser
 
 if __name__=='__main__':
     args=argument_parser().parse_args()
-    images=json.loads(args.images_json.read_text());baseline=json.loads(args.baseline_images_json.read_text()) if args.baseline_images_json else None
+    if args.anonymous_online and args.online_directory is None:argument_parser().error('--anonymous-online requires --online-directory')
+    images=json.loads(args.images_json.read_text()) if args.images_json else None;baseline=json.loads(args.baseline_images_json.read_text()) if args.baseline_images_json else None
     references=json.loads(args.reference_images_json.read_text()) if args.reference_images_json else None
     baseline_references=json.loads(args.baseline_reference_images_json.read_text()) if args.baseline_reference_images_json else None
     baseline_identity=json.loads(args.baseline_identity_json.read_text()) if args.baseline_identity_json else None
-    run(images,args.report_directory,baseline,args.keep_disposable,references,baseline_references,baseline_identity,args.legacy_three_image_baseline)
+    if args.online_directory:
+        if references is not None or args.legacy_three_image_baseline:argument_parser().error('Online acquisition supplies the complete five-image set and requires a real five-image baseline.')
+        run_online(args.online_directory,args.report_directory,baseline=baseline,keep=args.keep_disposable,baseline_reference_images=baseline_references,baseline_identity=baseline_identity,anonymous=args.anonymous_online)
+    else:run(images,args.report_directory,baseline,args.keep_disposable,references,baseline_references,baseline_identity,args.legacy_three_image_baseline)

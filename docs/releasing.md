@@ -191,6 +191,48 @@ against GitHub run/attempt/repository/actor metadata by the hosted workflow; an
 embedded approval claim has no authority. Keep exact review digests and approved
 runtime versions. No automatic registry garbage collection is configured.
 
+## Online operational qualification
+
+After the anonymous registry gate succeeds, download the exact publication
+envelope to disposable hosted infrastructure and verify both layouts:
+
+```bash
+python3 deploy/release/bundle.py verify-online /review/online
+python3 deploy/release/bundle.py verify-online-publication /review/release --downloads-directory /review/combined-downloads --online-directory /review/online
+```
+
+The existing HTTPS acceptance harness accepts `--online-directory` instead of
+`--images-json`. It acquires through the operator's five-image digest path and
+records acquisition mode, anonymous status and the exact mapping alongside the
+existing operational receipt. To claim anonymous acquisition, run on a fresh
+runner with a newly created empty `DOCKER_CONFIG`, without registry credential
+environment variables. The adapter issues all five digest pulls even when images
+are already cached. Execute fresh install acceptance:
+
+```bash
+python3 deploy/release/acceptance.py --confirm-disposable --online-directory /review/online --anonymous-online --report-directory /new/path/online-fresh
+```
+
+For the real nonempty preceding stable upgrade, additionally supply the exact
+published and verified baseline's `--baseline-images-json`,
+`--baseline-reference-images-json` and `--baseline-identity-json`. This reuses the
+existing five-image migration, synthetic-data preservation, HTTPS/session and
+coordinated-backup assertions. It never substitutes a three-image or synthetic
+version baseline. Invalid metadata or failed acquisition prevents the acceptance
+harness from starting.
+
+The registry workflow's anonymous job proves digest acquisition only. It does
+not yet run this operational matrix automatically, and its success is not release
+readiness. Before publication, retain dated allowlisted live evidence for fresh
+online install, nonempty published 0.1.1 upgrade, offline no-network loading,
+same-release switching both ways, backup/restore in both delivery directions,
+provider-removal/erasure replay, recovery and sessions, all five IDs, source and
+security review, and measured archive/transfer/installed/runner disk/time. Keep
+private passwords, journals, keys and backups out of public receipts. Mark cold
+or warm transfer measurements unsupported when the backend cannot report them.
+Online-to-online upgrade with two genuine qualified versions remains pending
+until the next real release; do not synthesize versions or reuse old evidence.
+
 ## Source-delivery evidence input
 
 The supplied directory contains flat, regular source/review artifacts and a

@@ -378,6 +378,78 @@ See [release preparation and announcements](releasing.md) for versioning, requir
 matching source materials and optional administrator update checks. Update checks
 are disabled by default; an available upstream release does not install itself.
 
+### Online release downloads
+
+Online delivery is implemented on the `online-release-delivery` branch and still
+requires hosted qualification and a new authorized release. Published 0.1.0/0.1.1
+assets remain unchanged; do not assume they contain an online installer. Use this
+procedure only when the project's trusted release page supplies a qualified
+`ratefreak-VERSION-linux-amd64-online.tar.gz` and matching `SHA256SUMS`.
+
+Download both from that same release page. A checksum proves the bytes match;
+obtain the checksums and tooling from the project's trusted publisher. Set
+`RATEFREAK_RELEASE` to that exact published version, then verify and extract:
+
+```bash
+(
+set -eu
+: "${RATEFREAK_RELEASE:?Set the exact published version}"
+RATEFREAK_ONLINE_ASSET="ratefreak-${RATEFREAK_RELEASE}-linux-amd64-online.tar.gz"
+sha256sum --check <(awk -v asset="$RATEFREAK_ONLINE_ASSET" '$2 == asset' SHA256SUMS)
+tar -xzf "$RATEFREAK_ONLINE_ASSET"
+cd "ratefreak-${RATEFREAK_RELEASE}-linux-amd64-online"
+python3 deploy/release/bundle.py verify-online .
+) && cd "ratefreak-${RATEFREAK_RELEASE}-linux-amd64-online"
+```
+
+The verifier checks the complete local metadata, original frozen tooling, notices,
+source index and image identity mapping without contacting Docker or a registry.
+The installer target is 25 MiB compressed. The five runtime images are additional
+network downloads and may require several gigabytes of transfer and installed
+space. Mandatory notices remain included; optional corresponding source packs
+stay available separately with the offline assets.
+
+For a new instance, use a private directory outside the extracted installer and
+configure ingress, storage and secrets as described under [Install](#install):
+
+```bash
+export RATEFREAK_INSTANCE="$HOME/.local/share/ratefreak"
+python3 deploy/self-host/ratefreak.py --instance-dir "$RATEFREAK_INSTANCE" init --origin https://ratings.example.com
+python3 deploy/self-host/ratefreak.py --instance-dir "$RATEFREAK_INSTANCE" pull-release --bundle "$PWD"
+python3 deploy/self-host/ratefreak.py --instance-dir "$RATEFREAK_INSTANCE" prepare
+python3 deploy/self-host/ratefreak.py --instance-dir "$RATEFREAK_INSTANCE" migrate
+python3 deploy/self-host/ratefreak.py --instance-dir "$RATEFREAK_INSTANCE" start
+```
+
+No registry login is required. `pull-release` requests only the manifest's five
+immutable Linux amd64 digests and validates their actual local IDs, configs and
+ordered layers. It activates the selection only after the full set verifies.
+It does not start services or apply migrations. A missing/private digest, registry
+outage, identity mismatch or conflicting local version tag blocks activation.
+Previous selection and migration acceptance survive failed acquisition. Downloaded
+layers or matching unselected tags may remain; retry the same command after the
+problem is resolved. Never remove a conflicting tag without first identifying
+and preserving its content.
+
+For an upgrade, follow [Upgrade](#upgrade): make a coordinated backup, retain the
+previous five-image selection, stop writers with the installed tooling, and use
+the new version's verified tooling to run `pull-release`, `prepare`, `migrate` and
+`start`. Keep existing instance configuration; do not initialize new secrets.
+Selecting a new release invalidates prior migration acceptance. There are no
+floating tags, automatic checks that install updates, background image pulls or
+automatic migrations.
+
+Online and offline delivery must resolve to the same qualified local IDs for the
+same release. Use `load-release` with its complete offline installation or
+`pull-release` with its online installer; both use the existing instance and
+Compose stack. Follow [Backup and isolated restore](#backup-and-isolated-restore)
+for recovery: acquire the exact compatible image set and retain keys, journals
+and provider-removal policies. Cross-mode selection and both backup/restore
+directions remain explicit live qualification gates for the first online release;
+fixture tests do not qualify a production restore. Project release digests are
+retained, but keep offline images/backups for recovery during registry outages.
+No automatic registry or Docker garbage collection is performed.
+
 ## Provider configuration and image cache
 
 Optional provider settings belong in the protected instance

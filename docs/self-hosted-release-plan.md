@@ -60,6 +60,34 @@ limits. Retain evidence under a new dated release-evidence directory. Old 0.1.0
 receipts do not qualify rebuilt images. Fresh owner authorization is required for
 publication; implementation does not authorize it.
 
+## First online release: pending hosted qualification
+
+Implementation now includes frozen identity binding, online packaging/acquisition,
+measured disposable builders and owner-approved GHCR review staging/publication.
+The legacy Actions-artifact candidate job is disabled. No live build, registry
+push or release publication was performed while implementing this path.
+
+- [ ] Verify public standard-runner/GHCR pricing and account controls blocking
+  paid usage; set the short-lived free-delivery attestation only after review.
+- [ ] Configure public/linkage/access settings for the review and five runtime
+  packages, provide real measured capacity and reviewed source evidence.
+- [ ] Obtain explicit scope authorization before hosted staging/runtime pushes;
+  select a new version greater than 0.1.1 without replacing published artifacts.
+- [ ] Pass actual anonymous five-digest pulls and full online fresh/nonempty
+  published-0.1.1 upgrade acceptance, including HTTPS, sessions and recovery.
+- [ ] Prove offline no-network loading, same-release switching both ways and
+  coordinated backup/restore across delivery modes with policy/erasure replay.
+- [ ] Measure online/offline archive bytes, cold/warm transfer where supported,
+  installed disk use and hosted runner peak disk/time; preserve source/security gates.
+- [ ] Review exact approval/inventory/provenance and combined publication closure;
+  obtain separate owner authorization before GitHub release publication.
+- [ ] At the next genuine release, qualify online-to-online upgrade using two
+  real versions. This remains unproven until then.
+
+See [the hosted workflow and setup](releasing.md#hosted-delivery-without-paid-storage)
+and [online operator steps](self-hosting.md#online-release-downloads). Tooling test
+results are implementation evidence only and do not close any live gate above.
+
 ## Duties for each operator
 
 Verify the actual instance's ingress, secrets, durable storage/keys, staff access,

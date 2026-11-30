@@ -22,7 +22,7 @@ TOOL_FILES = {
     'LICENSE', 'VERSION', 'SOURCE_REVISION',
     *{'deploy/self-host/' + name for name in ['ratefreak.py', 'release_bundle.py',
         'release_manifest.py', 'online_release.py', 'entrypoint.py', 'maintenance.py', 'compose.yaml',
-        'compose.caddy.yaml', 'compose.host-proxy.yaml', 'Caddyfile']},
+        'compose.caddy.yaml', 'compose.host-proxy.yaml', 'Caddyfile', 'database.sql', 'edge-entrypoint.sh']},
     *{'deploy/release/' + name for name in ['bundle.py', 'online.py', 'distribution.py',
         'registry.py', 'source_delivery.py', 'source_inventory.py', 'reference_sources.py']},
 }

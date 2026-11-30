@@ -220,6 +220,13 @@ def cleanup_job():
         if re.fullmatch(OWNER_PATTERN,path.name):cleanup_owned_resources(path.name,path)
 
 
+def validate_new_release(version):
+    validate_version(version)
+    base=version.split('+',1)[0].split('-',1)[0]
+    if tuple(map(int,base.split('.'))) <= (0,1,1):raise ValueError('Online delivery requires a new release after published 0.1.1.')
+    return version
+
+
 def main(operation):
     root=Path(__file__).resolve().parents[2]
     if operation=='cleanup':cleanup_job();return
@@ -239,6 +246,7 @@ def main(operation):
     proof.update(workflow_revision=ctx['workflow_sha'],revision=revision,version=version,kind='candidate')
     store=GhcrStore(REVIEW_REPOSITORY,username=ctx['actor'],password=os.environ['GITHUB_TOKEN'])
     if operation=='stage':
+        validate_new_release(version)
         if revision!=ctx['workflow_sha']:raise ValueError('Build staging requires the owner-reviewed tag at current trusted main.')
         with disposable_builder() as (builder,scratch):build_review_candidate(root,tag,work/'candidate',capacity,builder,scratch)
         receipt=stage_directory(work/'candidate',proof,store)
@@ -252,6 +260,7 @@ def main(operation):
         extract_materials(archive,work/'sources',maximum)
         if not (work/'sources/coverage.json').is_file() or not (work/'sources/reference-coverage.json').is_file():raise ValueError('Reviewed five-image source coverage is missing.')
         proof['kind']='sources';receipt=stage_directory(work/'sources',proof,store)
+        summary({'reviewed_source_asset_id':asset_id,'reviewed_source_asset_sha256':expected})
     elif operation in {'finalize','publish'}:
         candidate_digest=os.environ.get('CANDIDATE_DIGEST','')
         candidate=work/'candidate';frozen=restore_directory(candidate_digest,candidate,store);origin(frozen,github,repository,owner)
