@@ -55,6 +55,22 @@ def validate_reference_notices(path,role,inventory):
 
 
 def validate(manifest,root,manifest_name,read_json):
+    return _validate_evidence(manifest,root,manifest_name,read_json)
+
+
+def validate_online_evidence(manifest,root,read_json):
+    """Share format-2 qualification checks without requiring runtime archives.
+
+    The online validator separately verifies the byte-identical offline manifest,
+    every retained evidence artifact and the frozen installation/tooling archive.
+    Offline validation always retains the full archive and source checks.
+    """
+    if type(manifest.get('format')) is not int or manifest['format']!=2:
+        raise ValueError('Online evidence requires format 2.')
+    return _validate_evidence(manifest,root,'release-manifest.json',read_json)
+
+
+def _validate_evidence(manifest,root,manifest_name,read_json):
     expected='review' if manifest_name=='candidate-manifest.json' else 'verified'
     if manifest.get('stage')!=expected:raise ValueError('An incomplete review candidate is not an installable release.')
     final_files=FINAL_FILES if manifest['format']==1 else (FINAL_FILES-{'sources.tar.gz'})|{'sources-manifest.json','baseline-reference-images.json','baseline-identity.json'}

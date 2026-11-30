@@ -168,7 +168,13 @@ def prepare_downloads(directory: Path, output: Path) -> dict:
     return validate_publication(directory,output)
 
 
-def validate_publication(directory: Path, downloads_directory: Path) -> dict:
+def validate_publication(directory: Path, downloads_directory: Path, *, online_directory: Path | None = None) -> dict:
+    if online_directory is not None:
+        return validate_online_publication(directory,downloads_directory,online_directory)
+    return _validate_offline_publication(directory,downloads_directory)
+
+
+def _validate_offline_publication(directory: Path, downloads_directory: Path, *, combined=False) -> dict:
     manifest=validate_release(directory)
     if manifest['format']!=2:raise ValueError('Publication downloads require format 2.')
     index=read_manifest(directory/'sources-manifest.json')
@@ -177,13 +183,14 @@ def validate_publication(directory: Path, downloads_directory: Path) -> dict:
     expected=expected_uploads(manifest,index)
     if inventory.get('format')!=1 or not isinstance(inventory.get('files'),dict) or set(inventory['files'])!=expected:
         raise ValueError('Incomplete publication upload inventory.')
-    if {p.name for p in downloads_directory.iterdir()} != expected|{'publication-files.json'}:
+    extras={'online-publication-files.json','OFFLINE-SHA256SUMS',installation_name(manifest)+'-online.tar.gz'} if combined else set()
+    if {p.name for p in downloads_directory.iterdir()} != expected|{'publication-files.json'}|extras:
         raise ValueError('Unexpected publication downloads.')
     files={}
     for name in sorted(expected):
-        path=regular_file(downloads_directory,name);check_asset(path);files[name]=file_entry(path)
+        path=regular_file(downloads_directory,'OFFLINE-SHA256SUMS' if combined and name=='SHA256SUMS' else name);check_asset(path);files[name]=file_entry(path)
         if files[name]!=inventory['files'][name]:raise ValueError('Publication file checksum/size differs: '+name)
-    if (downloads_directory/'SHA256SUMS').read_text()!=checksums(files):raise ValueError('Incomplete or changed public checksums.')
+    if (downloads_directory/('OFFLINE-SHA256SUMS' if combined else 'SHA256SUMS')).read_text()!=checksums(files):raise ValueError('Incomplete or changed public checksums.')
     for name in ['sources-manifest.json','installation.tar.gz',*index['files']]:
         if files[name]!=file_entry(regular_file(directory,name)):raise ValueError('Publication copy differs: '+name)
     if (downloads_directory/'DEPENDENCY-SOURCES.md').read_text()!=source_guide(manifest):raise ValueError('Source guide differs from release.')
@@ -193,3 +200,51 @@ def validate_publication(directory: Path, downloads_directory: Path) -> dict:
         'source_bytes':sum(row['bytes'] for row in index['files'].values()),
         'download_bytes':files[installation_name(manifest)+'.tar']['bytes'],
         'largest_asset':max(row['bytes'] for row in files.values()),'dependency_source_bytes_in_installation':0}
+
+
+def prepare_online_downloads(directory: Path, downloads_directory: Path, online_directory: Path, output: Path) -> dict:
+    """Stage a new combined closure; never alter the approved offline downloads."""
+    original=validate_publication(directory,downloads_directory)
+    from online import validate_online,validate_online_archive,archive_name
+    document=validate_online(online_directory)
+    if (online_directory/'release-manifest.json').read_bytes()!=(directory/'release-manifest.json').read_bytes():
+        raise ValueError('Online package differs from staged offline release.')
+    name=archive_name(document);source=online_directory.parent/name
+    validate_online_archive(online_directory,source)
+    output.mkdir(parents=True,exist_ok=False)
+    for leaf in [*original['files'],'publication-files.json']:
+        target='OFFLINE-SHA256SUMS' if leaf=='SHA256SUMS' else leaf
+        shutil.copyfile(regular_file(downloads_directory,leaf),output/target)
+    shutil.copyfile(source,output/name)
+    files={key:row for key,row in original['files'].items() if key!='SHA256SUMS'}
+    files.update({name:file_entry(output/name),'OFFLINE-SHA256SUMS':original['files']['SHA256SUMS']})
+    with (output/'SHA256SUMS').open('x') as stream:stream.write(checksums(files))
+    files['SHA256SUMS']=file_entry(output/'SHA256SUMS')
+    write_json(output/'online-publication-files.json',{'format':1,
+        'offline_inventory_sha256':file_entry(downloads_directory/'publication-files.json')['sha256'],'files':files})
+    return validate_online_publication(directory,output,online_directory)
+
+
+def validate_online_publication(directory: Path, downloads_directory: Path, online_directory: Path) -> dict:
+    if online_directory is None:raise ValueError('Final registry release gate requires an online directory.')
+    original=_validate_offline_publication(directory,downloads_directory,combined=True)
+    from online import validate_online,validate_online_archive,archive_name
+    document=validate_online(online_directory)
+    if (online_directory/'release-manifest.json').read_bytes()!=(directory/'release-manifest.json').read_bytes():
+        raise ValueError('Combined publication mixes offline and online releases.')
+    inventory=read_manifest(downloads_directory/'online-publication-files.json')
+    name=archive_name(document)
+    expected={*original['files'],name,'OFFLINE-SHA256SUMS'}
+    if (set(inventory)!={'format','offline_inventory_sha256','files'}
+            or type(inventory['format']) is not int or inventory['format']!=1
+            or inventory['offline_inventory_sha256']!=file_entry(downloads_directory/'publication-files.json')['sha256']
+            or not isinstance(inventory['files'],dict) or set(inventory['files'])!=expected):
+        raise ValueError('Incomplete or substituted combined publication inventory.')
+    for leaf,row in inventory['files'].items():
+        path=regular_file(downloads_directory,leaf);check_asset(path)
+        if file_entry(path)!=row:raise ValueError('Combined publication checksum/size differs.')
+    if (downloads_directory/'SHA256SUMS').read_text()!=checksums(inventory['files']):
+        raise ValueError('Incomplete online publication checksums.')
+    validate_online_archive(online_directory,downloads_directory/name)
+    return {**original,'files':inventory['files'],'online_bytes':inventory['files'][name]['bytes'],
+        'largest_asset':max(row['bytes'] for row in inventory['files'].values())}

@@ -33,7 +33,7 @@ class DeliveryFixture:
         self.root = self.fixture.root; self.manifest = self.fixture.manifest
         replacement = {}
         for role, image in (self.manifest['images'] | self.manifest['reference_images']).items():
-            raw = json.dumps({'architecture':'amd64','os':'linux','config':{'Labels':{
+            raw = json.dumps({'architecture':'amd64','os':'linux','rootfs':{'type':'layers','diff_ids':[]},'config':{'Labels':{
                 'org.opencontainers.image.version':'0.1.0', 'org.opencontainers.image.revision':'a'*40, 'role':role}}}).encode()
             digest = hashlib.sha256(raw).hexdigest()
             replacement[image['id']] = 'sha256:' + digest; image['id'] = 'sha256:' + digest
