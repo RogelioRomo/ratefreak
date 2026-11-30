@@ -187,7 +187,8 @@ def copy_snapshot(source,destination):
     else:shutil.copyfile(source,destination)
 
 
-def resume_candidate(output,identity,compliance,baseline_bundle=None):
+def resume_candidate(output,identity,compliance,baseline_bundle=None,*,capacity=None):
+    if capacity is not None:capacity.check("finalization",output.parent)
     candidate=read_manifest(output/'candidate-manifest.json')
     if candidate.get('version')!=identity['version'] or candidate.get('revision')!=identity['revision']:
         raise ValueError('Candidate differs from the selected tagged source.')
@@ -232,12 +233,14 @@ def resume_candidate(output,identity,compliance,baseline_bundle=None):
         index=package_sources(staging/'sources',delivery,candidate,images,reference_images)
         for name in ('sources-manifest.json',*index['files']):shutil.move(delivery/name,staging/name)
         delivery.rmdir();shutil.rmtree(staging/'sources')
+        if capacity is not None:capacity.check('baseline',output.parent)
         selected_baseline=baseline_selection(Path(__file__).resolve().parents[2],identity,baseline_bundle)
         baseline=selected_baseline['images']
         (staging/'baseline-reference-images.json').write_text(json.dumps(selected_baseline['reference_images'],sort_keys=True)+'\n')
         (staging/'baseline-identity.json').write_text(json.dumps({k:selected_baseline[k] for k in ('version','revision')},sort_keys=True)+'\n')
     else:
         freeze_directory(staging,'sources')
+        if capacity is not None:capacity.check('baseline',output.parent)
         baseline=baseline_images(Path(__file__).resolve().parents[2],identity,baseline_bundle)
     baseline_file=staging/'baseline-images.json';baseline_file.write_text(json.dumps(baseline,sort_keys=True)+'\n')
     images_file=staging/'built-images.json'
@@ -271,30 +274,41 @@ def require_unused_image_tag(image):
         raise ValueError('Refusing to replace an existing immutable candidate image tag; explicitly preserve and retire the prior unpublished local candidate first: '+image)
 
 
-def prepare(repository,tag,output,compliance=None,resume=False,baseline_bundle=None):
+def build_command(context,name,image,identity,builder=None):
+    command=['docker','buildx','build','--load','--platform','linux/amd64','--pull','--no-cache']
+    if builder is not None:command.extend(['--builder',builder])
+    return [*command,'--build-arg','RATEFREAK_VERSION='+identity['version'],'--build-arg','RATEFREAK_REVISION='+identity['revision'],'--build-arg','RATEFREAK_OFFICIAL=true','-f',str(context/'deploy/self-host'/f'{name}.Dockerfile'),'-t',image,str(context)]
+
+
+def prepare(repository,tag,output,compliance=None,resume=False,baseline_bundle=None,*,capacity=None,builder=None,scratch=None):
+    if os.environ.get('GITHUB_ACTIONS')=='true' and capacity is None:
+        raise ValueError('Hosted releases require a measured capacity profile.')
+    if not resume and os.environ.get('GITHUB_ACTIONS')=='true' and builder is None:
+        raise ValueError('Hosted builds require a disposable builder.')
+    if capacity is not None:capacity.check('finalization' if resume else 'build',output.parent)
     identity=read_identity(repository,tag)
     if resume:
         if compliance is None:raise ValueError('Finalization requires reviewed image-bound source materials.')
-        return resume_candidate(output,identity,compliance,baseline_bundle)
+        return resume_candidate(output,identity,compliance,baseline_bundle,capacity=capacity)
     if output.exists() or output.is_symlink():raise FileExistsError('Candidate output already exists; never replace retained artifacts.')
     for name in (*SERVICES,*REFERENCE_SERVICES):
         require_unused_image_tag('ratefreak-'+name+':'+identity['version'].replace('+','_'))
     new_output(output)
     notes=repository/'docs/releases'/f'{identity["version"]}.md';validate_notes(notes,identity['version'])
     reports=output/'reports'
-    with tempfile.TemporaryDirectory(prefix='ratefreak-private-verification-') as temporary:
+    with tempfile.TemporaryDirectory(prefix='ratefreak-private-verification-',dir=scratch) as temporary:
         run([sys.executable,str(repository/'deploy/release/verify.py'),'--report-directory',str(Path(temporary)/'raw'),'--public-report-directory',str(reports),'--tag',tag],repository)
     images={};reference_images={}
     manifest={'format':2,**identity,'stage':'review','platform':'linux/amd64','images':{},'reference_images':{},'files':{}}
     migrations=sorted((repository/'src/RateFreak.Infrastructure/Persistence/Migrations').glob('[0-9]*.cs'))
     manifest['migration']=next(p.stem for p in reversed(migrations) if not p.name.endswith('.Designer.cs'))
-    with tempfile.TemporaryDirectory(prefix='ratefreak-tagged-build-') as temporary:
+    with tempfile.TemporaryDirectory(prefix='ratefreak-tagged-build-',dir=scratch) as temporary:
         context=Path(temporary)/'source';export_context(repository,identity['revision'],context)
         (context/'.build-identity.json').write_text(json.dumps(identity)+'\n')
         for name in (*SERVICES,*REFERENCE_SERVICES):
             image='ratefreak-'+name+':'+identity['version'].replace('+','_')
             require_unused_image_tag(image)
-            command=['docker','build','--platform','linux/amd64','--pull','--no-cache-filter','runtime','--build-arg','RATEFREAK_VERSION='+identity['version'],'--build-arg','RATEFREAK_REVISION='+identity['revision'],'--build-arg','RATEFREAK_OFFICIAL=true','-f',str(context/'deploy/self-host'/f'{name}.Dockerfile'),'-t',image,str(context)]
+            command=build_command(context,name,image,identity,builder)
             run(command,context);metadata=json.loads(run(['docker','image','inspect',image]))[0]
             selected=images if name in SERVICES else reference_images
             selected[name]=metadata['Id']
@@ -322,9 +336,17 @@ def prepare(repository,tag,output,compliance=None,resume=False,baseline_bundle=N
     validate_bundle(output,'candidate-manifest.json')
     if compliance is None or not (compliance/'coverage.json').exists():
         raise ValueError('Incomplete candidate: review the retained exact image archives and provide image-bound source materials, then rerun with --resume. No installable release manifest was produced.')
-    return resume_candidate(output,identity,compliance,baseline_bundle)
+    return resume_candidate(output,identity,compliance,baseline_bundle,capacity=capacity)
 
 if __name__=='__main__':
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--tag',required=True);parser.add_argument('--output',required=True,type=Path);parser.add_argument('--compliance',type=Path);parser.add_argument('--resume',action='store_true');parser.add_argument('--baseline-bundle',type=Path,default=Path(os.environ['RATEFREAK_BASELINE_BUNDLE']) if os.environ.get('RATEFREAK_BASELINE_BUNDLE') else None);args=parser.parse_args()
-    try:prepare(Path(__file__).resolve().parents[2],args.tag,args.output.resolve(),args.compliance,args.resume,args.baseline_bundle)
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--tag',required=True);parser.add_argument('--output',required=True,type=Path);parser.add_argument('--compliance',type=Path);parser.add_argument('--resume',action='store_true');parser.add_argument('--storage-profile',type=Path);parser.add_argument('--storage-receipt',type=Path);parser.add_argument('--baseline-bundle',type=Path,default=Path(os.environ['RATEFREAK_BASELINE_BUNDLE']) if os.environ.get('RATEFREAK_BASELINE_BUNDLE') else None);args=parser.parse_args()
+    try:
+        from runner_storage import CapacityPolicy,disposable_builder
+        from contextlib import nullcontext
+        if bool(args.storage_profile)!=bool(args.storage_receipt):raise ValueError('Both storage profile and receipt are required.')
+        capacity=CapacityPolicy(args.storage_profile,args.storage_receipt) if args.storage_profile else None
+        if os.environ.get('GITHUB_ACTIONS')=='true' and capacity is None:raise ValueError('Hosted releases require a measured capacity profile.')
+        if capacity is not None:capacity.check('finalization' if args.resume else 'build',args.output.resolve().parent)
+        with disposable_builder() if capacity is not None and not args.resume else nullcontext((None,None)) as (builder,scratch):
+            prepare(Path(__file__).resolve().parents[2],args.tag,args.output.resolve(),args.compliance,args.resume,args.baseline_bundle,capacity=capacity,builder=builder,scratch=scratch)
     except (ValueError,OSError,subprocess.CalledProcessError) as error:parser.exit(1,str(error)+'\n')

@@ -22,3 +22,19 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(workflow_checks.validate_artifact_metadata(artifact,run,'candidate','owner/repo')['artifact_id'],'10')
         for key,value in [('head_branch','untrusted'),('path','.github/workflows/other.yml'),('head_repository',{'full_name':'fork/repo'})]:
             with self.subTest(key=key),self.assertRaises(ValueError):workflow_checks.validate_artifact_metadata(artifact,{**run,key:value},'candidate','owner/repo')
+
+class FreeCandidateWorkflowTests(unittest.TestCase):
+    def test_paid_runners_persistent_caches_and_large_artifact_uploads_are_rejected(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            path=Path(temporary)/'release-candidate.yml'
+            for content in ['jobs:\n  prepare:\n    runs-on: self-hosted\n','jobs:\n  prepare:\n    runs-on: ubuntu-24.04-16core\n','run: docker buildx build --cache-to type=gha .\n','run: docker system prune --all\n','- uses: actions/cache@'+'a'*40+'\n','- uses: actions/upload-artifact@'+'a'*40+'\n']:
+                path.write_text(content)
+                with self.subTest(content=content),self.assertRaises(ValueError):workflow_checks.check(path)
+
+    def test_legacy_candidate_workflow_stops_before_allocating_a_runner(self):
+        path=Path(__file__).resolve().parents[2]/'.github/workflows/release-candidate.yml'
+        workflow_checks.check(path)
+        with tempfile.TemporaryDirectory() as temporary:
+            changed=Path(temporary)/path.name
+            changed.write_text(path.read_text().replace('if: ${{ false }}','if: ${{ true }}'))
+            with self.assertRaises(ValueError):workflow_checks.check(changed)

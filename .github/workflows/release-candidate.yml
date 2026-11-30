@@ -23,6 +23,8 @@ permissions:
   actions: read
 jobs:
   prepare:
+    # Superseded by GHCR staging; never upload large candidates to Actions storage.
+    if: ${{ false }}
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     steps:
@@ -113,11 +115,3 @@ jobs:
         run: python3 deploy/release/prepare.py --resume --tag "$CANDIDATE_TAG" --output "$RUNNER_TEMP/candidate" --compliance "$RUNNER_TEMP/release-source-materials"
       - name: Verify complete installation and source download publication inventory
         run: python3 deploy/release/bundle.py verify-publication "$RUNNER_TEMP/candidate/release" --downloads-directory "$RUNNER_TEMP/candidate/downloads"
-      - name: Retain candidate or incomplete diagnostics
-        if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
-        with:
-          name: candidate-review-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/candidate
-          retention-days: 14
-          if-no-files-found: warn

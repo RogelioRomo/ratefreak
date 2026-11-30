@@ -3,7 +3,7 @@
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking. Do not delegate unless the owner selects a delegated execution workflow.
 
 **Execution update (2026-11-30):** The owner authorized implementation and an
-isolated worktree. Tasks 1–3 are implemented; hosted build/storage, registry
+isolated worktree. Tasks 1–4 are implemented; hosted build/storage, registry
 publishing and live qualification remain pending. `c00430c` is already integrated
 into `main`, so the historical merge prerequisite is satisfied. No builds,
 registry pushes, cloud runs or release publication have been performed for this
@@ -16,7 +16,7 @@ uploads to Actions artifacts are not authorized by this plan; 14-day retention
 alone does not ensure zero cost. Tasks 4–5 must adapt storage and provenance to
 that constraint before their workflows can be enabled. Insufficient free
 capacity stops delivery; no paid runner, paid storage or local-build fallback.
-Existing workflow definitions have not yet been changed or run.
+The legacy candidate job is now disabled and its artifact upload removed; no workflow has been run. The owner approved narrowly scoped GHCR candidate staging on 2026-11-30, with exact-content approval required before release.
 
 **Goal:** Offer a small online installer backed by public GHCR images, preserving offline delivery and exact-image qualification while keeping release builds off the owner's PC.
 
@@ -100,11 +100,11 @@ New files follow existing sibling module/test conventions:
 
 **Interfaces:** `check_capacity(path: Path, required_bytes: int) -> dict` records available/required bytes and rejects insufficient space. `required_bytes` derives from measured candidate + source + baseline staging needs with 20% headroom, persisted in the receipt; no fictitious universal constant. `cleanup_owned_resources(builder_name: str, task_directory: Path) -> dict` accepts only the job's generated builder and allowlisted task scratch. Builder environment is passed explicitly into existing build commands.
 
-- [ ] Write failing tests for insufficient capacity, measured budget receipt, failure cleanup ownership and refusal of global prune. Workflow assertions forbid persistent cache import/export, `actions/cache`, self-hosted/paid runner fallback and image rebuild during resume.
-- [ ] Run `test_runner_storage.py`, `test_prepare.py`, `test_workflows.py`; confirm expected new failures.
-- [ ] Add disk preflights at build/finalization/baseline boundaries and a dedicated job builder with cache disabled and bounded GC targets. Use `always()` cleanup for task-owned builder/scratch; retain required exact candidate outputs for review. Keep 14-day artifact retention and include a disk-use summary, not private runner paths/secrets, in public receipts.
-- [ ] Run focused suites; require PASS. Qualification later measures real peak usage/time before asserting a standard runner is adequate. If it fails, split exact-artifact stages and remeasure without introducing local builds or silently paying for larger runners.
-- [ ] Commit `ci: isolate release builds and bound temporary storage`.
+- [x] Write failing tests for insufficient capacity, measured budget receipt, failure cleanup ownership and refusal of global prune. Workflow assertions forbid persistent cache import/export, `actions/cache`, self-hosted/paid runner fallback and image rebuild during resume.
+- [x] Run `test_runner_storage.py`, `test_prepare.py`, `test_workflows.py`; confirm expected new failures.
+- [x] Add disk preflights at build/finalization/baseline boundaries and a dedicated job builder with cache disabled and bounded GC targets. Use `always()` cleanup for task-owned builder/scratch; retain required exact candidate outputs for review. Include a portable disk-use receipt. The owner approved GHCR candidate staging on 2026-11-30; disable the legacy Actions-artifact candidate job until its GHCR replacement is implemented in Task 5. Do not upload large candidate artifacts or enable paid fallback.
+- [x] Run focused suites; require PASS. Qualification later measures real peak usage/time before asserting a standard runner is adequate. If it fails, split exact-artifact stages and remeasure without introducing local builds or silently paying for larger runners.
+- [x] Commit `ci: isolate release builds and bound temporary storage`.
 
 ### Task 5: Publish approved candidates through a dedicated workflow
 

@@ -253,3 +253,30 @@ class PreparationTests(unittest.TestCase):
             with patch.object(prepare,'load_bundle'),patch.object(prepare,'baseline_images',return_value={k:'sha256:'+'f'*64 for k in images}),patch.object(prepare,'source_evidence',side_effect=materials),patch.object(prepare,'run',side_effect=execute):
                 self.assertEqual(prepare.resume_candidate(root,{'version':'0.1.0','revision':'a'*40},root/'materials')['format'],1)
         finally:f.cleanup()
+
+class HostedPreparationTests(unittest.TestCase):
+    def test_missing_measured_budget_blocks_before_docker_or_verification(self):
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as temporary,patch.dict(prepare.os.environ,{'GITHUB_ACTIONS':'true'}),patch.object(prepare,'read_identity',return_value={'version':'0.1.2','revision':'a'*40}),patch.object(prepare,'run') as command,patch.object(prepare,'require_unused_image_tag') as tags:
+            with self.assertRaisesRegex(ValueError,'capacity'):
+                prepare.prepare(Path(temporary),'v0.1.2',Path(temporary)/'candidate')
+            command.assert_not_called();tags.assert_not_called()
+
+    def test_build_uses_explicit_disposable_builder_without_persistent_cache(self):
+        self.assertTrue(hasattr(prepare,'build_command'),'builder command policy missing')
+        command=prepare.build_command(Path('/source'),'api','ratefreak-api:0.1.2',{'version':'0.1.2','revision':'a'*40},'ratefreak-release-123-1-abcdef123456')
+        self.assertEqual(command[:3],['docker','buildx','build'])
+        self.assertEqual(command[command.index('--builder')+1],'ratefreak-release-123-1-abcdef123456')
+        self.assertIn('--load',command);self.assertIn('--no-cache',command)
+        self.assertNotIn('--cache-to',command);self.assertNotIn('--cache-from',command)
+
+    def test_capacity_is_checked_before_finalization_reads_or_loads_candidate(self):
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as temporary:
+            root=Path(temporary)
+            class RejectCapacity:
+                def check(self,phase,path):
+                    if phase!='finalization':raise AssertionError(phase)
+                    raise ValueError('capacity shortfall')
+            with self.assertRaisesRegex(ValueError,'capacity shortfall'):
+                prepare.resume_candidate(root,{},root/'sources',capacity=RejectCapacity())

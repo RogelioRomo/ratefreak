@@ -7,6 +7,12 @@ from versioning import validate_version,git
 
 def check(path):
     text=path.read_text()
+    if path.name in {'release-candidate.yml','release-registry.yml'}:
+        if re.search(r'runs-on:\s*(?!ubuntu-24\.04\s*$)\S+',text,re.M):raise ValueError('Release jobs require the standard free Ubuntu runner.')
+        if any(value in text for value in ('actions/cache@','actions/upload-artifact@','--cache-to','--cache-from','docker system prune','docker builder prune','docker buildx prune')):
+            raise ValueError('Release workflow forbids paid artifact staging, persistent caches and global cleanup.')
+    if path.name=='release-candidate.yml' and 'if: ${{ false }}' not in text:
+        raise ValueError('Legacy Actions-artifact candidate delivery is disabled; use approved GHCR staging.')
     for forbidden in ['pull_request_target','write-all','gh release create','docker push','git push']:
         if forbidden in text:raise ValueError('Workflow contains forbidden write/publication behavior.')
     if re.search(r'\b(?:contents|packages|actions|id-token)\s*:\s*write\b',text):raise ValueError('Workflow must be read-only.')
