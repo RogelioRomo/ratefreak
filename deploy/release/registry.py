@@ -223,13 +223,18 @@ def validate_registry_identity(qualified: dict, remote: dict) -> dict:
     if len(node['layers']) != len(qualified['diff_ids']):
         raise ValueError('Registry layer count differs from qualified content.')
     inspected = remote.get('inspection')
+    validate_inspected_identity(qualified, inspected)
+    return {'repository': qualified['repository'], 'manifest_digest': descriptor['digest'],
+        'config_digest': qualified['config_digest'], 'diff_ids': list(qualified['diff_ids']),
+        'qualified_archive_id': qualified['qualified_archive_id'], 'local_id': inspected['Id'],
+        'tag': qualified['tag']}
+
+
+def validate_inspected_identity(qualified: dict, inspected: dict) -> None:
+    """Require Docker's actual local identity/config/layers to match qualification."""
     if not isinstance(inspected, dict) or inspected.get('Id') != qualified['qualified_archive_id']:
         raise ValueError('Registry backend local identity differs from offline qualified ID.')
     if (inspected.get('Architecture') != 'amd64' or inspected.get('Os') != 'linux'
             or inspected.get('Config') != qualified['runtime_config']
             or inspected.get('RootFS') != {'Type': 'layers', 'Layers': qualified['diff_ids']}):
         raise ValueError('Pulled image platform/config/ordered layers differ from qualification.')
-    return {'repository': qualified['repository'], 'manifest_digest': descriptor['digest'],
-        'config_digest': qualified['config_digest'], 'diff_ids': list(qualified['diff_ids']),
-        'qualified_archive_id': qualified['qualified_archive_id'], 'local_id': inspected['Id'],
-        'tag': qualified['tag']}

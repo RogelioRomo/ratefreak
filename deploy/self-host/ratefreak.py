@@ -12,6 +12,8 @@ import secrets
 import stat
 import subprocess
 import sys
+# Downloaded online packages have an exact, immutable file inventory.
+sys.dont_write_bytecode = True
 from urllib.parse import urlsplit
 
 class OperatorError(Exception):
@@ -139,7 +141,8 @@ def main():
     for name in ['build','prepare','migrate','start','stop','status']:
         action=sub.add_parser(name)
         if name=='start':action.add_argument('--ingress',choices=['caddy','external'],default='caddy')
-    release=sub.add_parser('load-release');release.add_argument('--bundle',required=True,type=Path)
+    for name in ['load-release','pull-release']:
+        release=sub.add_parser(name);release.add_argument('--bundle',required=True,type=Path)
     deletion=sub.add_parser('enable-deletion');deletion.add_argument('--confirm-independent-journal',required=True,action='store_true')
     backup=sub.add_parser('backup');backup.add_argument('--output',required=True,type=Path)
     restore=sub.add_parser('restore');restore.add_argument('--backup',required=True,type=Path);restore.add_argument('--journal',required=True,type=Path);restore.add_argument('--tmdb-policy',required=True,type=Path);restore.add_argument('--igdb-policy',required=True,type=Path);restore.add_argument('--confirm-restore',action='store_true',required=True)
@@ -168,7 +171,8 @@ def main():
         root=safe_path(args.instance_dir)
         with instance_lock(root):
             root,config=load_instance(root)
-            command,env=compose(root,config,getattr(args,'ingress',None))
+            # Online metadata must validate before even Docker/Compose inspection.
+            command,env=(None,None) if args.command=='pull-release' else compose(root,config,getattr(args,'ingress',None))
             dispatch(args,root,config,command,env)
         return 0
     except (OperatorError,OSError,UnicodeError,ValueError,KeyError) as error:
@@ -377,6 +381,22 @@ def dispatch(args,root,config,command,env):
         for name in ['api','web','tools','postgres','caddy']:
             execute(['docker','build','--pull','--no-cache-filter','runtime','--build-arg','RATEFREAK_VERSION='+identity['version'],'--build-arg','RATEFREAK_REVISION='+identity['revision'],'--build-arg','RATEFREAK_OFFICIAL=false','-f',str(PACKAGE/(name+'.Dockerfile')),'-t','ratefreak-'+name+':local',str(PACKAGE.parents[1])])
         select_source(root)
+    elif operation=='pull-release':
+        from online_release import pull_release, validate_online
+        try:
+            validate_online(args.bundle)
+            command,env=compose(root,config)
+            stopped_writers(command,env)
+            def inspect(reference):
+                result=subprocess.run(['docker','image','inspect',reference],text=True,capture_output=True)
+                return json.loads(result.stdout)[0] if result.returncode==0 else None
+            def pull(reference):execute(['docker','pull','--platform','linux/amd64',reference])
+            def tag(source,target):execute(['docker','image','tag',source,target])
+            selection=pull_release(args.bundle,inspect,pull,tag)
+        except (ValueError,KeyError,TypeError) as error:
+            raise OperatorError('Online release validation failed; previous selection is preserved.') from error
+        activate_selection(root,selection)
+        print('Release pulled and verified. Explicitly prepare and migrate before starting writers.')
     elif operation=='load-release':
         stopped_writers(command,env)
         from release_bundle import load_bundle

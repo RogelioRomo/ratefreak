@@ -3,6 +3,8 @@
 from pathlib import Path
 import argparse
 import sys
+# Downloaded online packages have an exact, immutable file inventory.
+sys.dont_write_bytecode = True
 import tarfile
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'self-host'))
 from release_bundle import validate_bundle

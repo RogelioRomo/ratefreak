@@ -151,6 +151,13 @@ class OnlineTests(unittest.TestCase):
                 patch('urllib.request.urlopen', side_effect=AssertionError('no network')):
             with contextlib.redirect_stdout(io.StringIO()): bundle.main(['verify-online', str(self.out)])
 
+    def test_bundled_verifier_runs_from_an_unrelated_working_directory(self):
+        self.package()
+        result = subprocess.run([sys.executable, str(self.out / 'deploy/release/bundle.py'),
+            'verify-online', str(self.out)], cwd=self.root, capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn('qualification evidence verified', result.stdout)
+
     def test_unverified_offline_sources_or_bad_mapping_block_packaging(self):
         self.receipt['images']['api']['local_id'] = 'sha256:' + 'f' * 64
         with self.assertRaises(ValueError): self.package()

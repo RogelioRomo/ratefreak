@@ -21,7 +21,7 @@ DOCUMENT_KEYS = {'format', 'version', 'revision', 'platform', 'migration',
 TOOL_FILES = {
     'LICENSE', 'VERSION', 'SOURCE_REVISION',
     *{'deploy/self-host/' + name for name in ['ratefreak.py', 'release_bundle.py',
-        'release_manifest.py', 'entrypoint.py', 'maintenance.py', 'compose.yaml',
+        'release_manifest.py', 'online_release.py', 'entrypoint.py', 'maintenance.py', 'compose.yaml',
         'compose.caddy.yaml', 'compose.host-proxy.yaml', 'Caddyfile']},
     *{'deploy/release/' + name for name in ['bundle.py', 'online.py', 'distribution.py',
         'registry.py', 'source_delivery.py', 'source_inventory.py', 'reference_sources.py']},
