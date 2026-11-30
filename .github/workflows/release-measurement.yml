@@ -1,0 +1,45 @@
+name: Measure release build storage
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: ratefreak-release-registry
+  cancel-in-progress: false
+env:
+  FREE_DELIVERY_VERIFIED_UNTIL: ${{ vars.RATEFREAK_FREE_DELIVERY_VERIFIED_UNTIL }}
+jobs:
+  measure:
+    if: ${{ github.repository == 'RogelioRomo/ratefreak' && github.event.repository.visibility == 'public' && github.ref == 'refs/heads/main' && github.actor == 'RogelioRomo' && github.triggering_actor == 'RogelioRomo' && vars.RATEFREAK_FREE_DELIVERY_VERIFIED_UNTIL != '' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.workflow_sha }}
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Verify owner dispatch and recent free-delivery attestation
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 deploy/release/measure_storage.py guard
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6
+        with:
+          dotnet-version: '10.0.x'
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - run: npm install --global pnpm@10.28.2
+      - name: Measure verification, five image builds and archive exports
+        run: python3 deploy/release/measure_storage.py measure
+      - name: Remove only this job's disposable builder and scratch
+        if: always()
+        run: python3 deploy/release/registry_workflow.py cleanup
+      - name: Write bounded measurement summary
+        if: always()
+        run: python3 deploy/release/measure_storage.py summary

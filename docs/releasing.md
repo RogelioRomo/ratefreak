@@ -113,7 +113,35 @@ passed on stdin into a temporary Docker config removed on exit. See GitHub's
 [Container registry setup](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry).
 No registry credentials are needed on the owner's PC.
 
-Every dispatch needs `storage_profile`, a format-1 JSON object with exactly:
+If no historical build peak exists, run **Measure release build storage**
+(`release-measurement.yml`) manually from current `main` first. It needs no tag,
+storage profile or package setup. It uses the same owner/public/main and recent
+free-delivery attestation checks, with read-only permissions. It verifies source,
+builds the five existing Dockerfiles without cache on the standard runner, and
+exports temporary archives. Measurement images have run-specific names and
+`official=false`; they are discarded with the runner and cannot be promoted to
+a release. No image/source payload or Actions artifact is uploaded.
+
+The run summary contains JSON of at most 32 KiB: source revision/run identity,
+archive sizes, elapsed time and initial/minimum free space on each distinct
+filesystem containing checkout, runner scratch or Docker data. Sampling runs
+once per second and includes builder creation/cleanup; sampled peaks are lower
+bounds. Below 2 GiB free on any monitored filesystem, the supervisor stops the
+worker process group. This is an emergency reserve, not an estimated release
+budget. The worker deadline is 80 minutes inside the 90-minute job. Cleanup
+removes only its owned builder/scratch. The ordinary runner discards remaining
+temporary images when the job ends. Failed/timed-out runs retain an incomplete
+summary where possible and never count as successful measurements.
+
+Copy the summary into dated release evidence after inspecting it. It measures
+the build/verification/export workload only: reviewed-source expansion, final
+download packaging and baseline/operational acceptance still need their own
+measurements. It deliberately sets `complete_capacity_profile=false`; do not
+paste this report into `storage_profile` or claim full runner qualification.
+Create the final candidate tag only after all delivery tooling changes are on
+main. Never move an already published tag to accommodate later tooling changes.
+
+Every registry delivery dispatch needs `storage_profile`, a format-1 JSON object with exactly:
 
 | Field | Required measurement |
 | --- | --- |

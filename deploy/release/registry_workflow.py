@@ -216,13 +216,13 @@ def inspect_pull(reference):
     return json.loads(subprocess.check_output(['docker','image','inspect',reference],text=True))[0]
 
 
-def context(github):
+def context(github, *, workflow_path='.github/workflows/release-registry.yml'):
     names=('actor','triggering_actor','actor_id','repository','repository_id','event_name','ref','sha','workflow_sha','workflow_ref','run_id','run_attempt')
     values={name:os.environ.get('GITHUB_'+name.upper(),'') for name in names};values['billing_verified_until']=os.environ.get('FREE_DELIVERY_VERIFIED_UNTIL','')
     repository=github.get('/repos/RogelioRomo/ratefreak');owner=github.get('/users/RogelioRomo')
     run=github.get('/repos/RogelioRomo/ratefreak/actions/runs/'+values['run_id']+'/attempts/'+values['run_attempt'])
     main=github.get('/repos/RogelioRomo/ratefreak/commits/main')['sha']
-    validate_registry_dispatch(values,repository,owner,run,main)
+    validate_registry_dispatch(values,repository,owner,run,main,workflow_path=workflow_path)
     return values,repository,owner
 
 

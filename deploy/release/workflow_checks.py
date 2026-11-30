@@ -59,13 +59,19 @@ def _check_registry_permissions(text):
 
 def check(path, *, policy=None):
     text=path.read_text()
-    if path.name in {'release-candidate.yml','release-registry.yml'}:
+    if path.name in {'release-candidate.yml','release-registry.yml','release-measurement.yml'}:
         if re.search(r'runs-on:\s*(?!ubuntu-24\.04\s*$)\S+',text,re.M):raise ValueError('Release jobs require the standard free Ubuntu runner.')
         storage_text=text.replace(RECEIPT_UPLOAD_STEP,'') if policy=='registry' and path.name=='release-registry.yml' else text
         if any(value in storage_text for value in ('actions/cache@','actions/upload-artifact@','--cache-to','--cache-from','docker system prune','docker builder prune','docker buildx prune')):
             raise ValueError('Release workflow forbids paid artifact staging, persistent caches and global cleanup.')
     if path.name=='release-candidate.yml' and 'if: ${{ false }}' not in text:
         raise ValueError('Legacy Actions-artifact candidate delivery is disabled; use approved GHCR staging.')
+    if path.name=='release-measurement.yml':
+        guard=next((line for line in text.splitlines() if line.startswith('    if:')), '')
+        for required in ("github.repository == 'RogelioRomo/ratefreak'", "vars.RATEFREAK_FREE_DELIVERY_VERIFIED_UNTIL != ''", "github.ref == 'refs/heads/main'", "github.actor == 'RogelioRomo'", "github.triggering_actor == 'RogelioRomo'", "github.event.repository.visibility == 'public'"):
+            if required not in guard:raise ValueError('Measurement job lacks owner/public/main admission guard.')
+        if 'workflow_dispatch:' not in text or 'ref: ${{ github.workflow_sha }}' not in text or any(value in text for value in ('persist-credentials: true','pull_request:', 'push:', 'workflow_call:')):
+            raise ValueError('Measurement requires trusted manual dispatch and isolated checkout.')
     for job,scope,value in _permission_entries(text):
         if value=='write' and not (policy=='registry' and scope=='packages' and job in {'stage','publish'}):raise ValueError('Write permission is outside the isolated registry jobs.')
     for forbidden in ['pull_request_target','write-all','gh release create','docker push','git push']:
@@ -110,9 +116,11 @@ def validate_artifact():
     with open(os.environ['GITHUB_OUTPUT'],'a') as output:
         for key,value in values.items():output.write(key+'='+value+'\n')
 
-def validate_registry_dispatch(context, repository, owner, run, main_revision, *, today=None):
+def validate_registry_dispatch(context, repository, owner, run, main_revision, *, today=None, workflow_path='.github/workflows/release-registry.yml'):
     """Authenticate owner-only manual dispatch/rerun against live GitHub metadata."""
     from datetime import date
+    if workflow_path not in {'.github/workflows/release-registry.yml','.github/workflows/release-measurement.yml'}:
+        raise ValueError('Unexpected delivery workflow.')
     if (repository.get('full_name')!='RogelioRomo/ratefreak' or repository.get('visibility')!='public'
             or repository.get('default_branch')!='main' or owner.get('login')!='RogelioRomo'
             or context.get('repository')!=repository['full_name']
@@ -125,8 +133,8 @@ def validate_registry_dispatch(context, repository, owner, run, main_revision, *
             or run.get('head_repository',{}).get('id')!=repository.get('id')
             or context.get('event_name')!='workflow_dispatch' or run.get('event')!='workflow_dispatch'
             or context.get('ref')!='refs/heads/main' or run.get('head_branch')!='main'
-            or run.get('path')!='.github/workflows/release-registry.yml'
-            or context.get('workflow_ref')!='RogelioRomo/ratefreak/.github/workflows/release-registry.yml@refs/heads/main'
+            or run.get('path')!=workflow_path
+            or context.get('workflow_ref')!='RogelioRomo/ratefreak/'+workflow_path+'@refs/heads/main'
             or context.get('sha')!=main_revision or context.get('workflow_sha')!=main_revision or run.get('head_sha')!=main_revision
             or not isinstance(main_revision,str) or not re.fullmatch('[a-f0-9]{40}',main_revision)
             or context.get('run_id')!=str(run.get('id')) or context.get('run_attempt')!=str(run.get('run_attempt'))):
