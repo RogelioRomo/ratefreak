@@ -1,7 +1,19 @@
 # Online release delivery through GitHub Container Registry
 
-Status: proposed for owner review. Planning only; no registry images, workflows,
-release assets or installations are changed by this document.
+Status: implementation authorized by the owner on 2026-11-30. Local identity,
+packaging and operator acquisition implementation is underway. Registry pushes,
+release publication and live qualification remain separate gates; no live
+release images or installations have been changed by this implementation.
+
+Owner constraint added 2026-11-30: release delivery must incur no paid services or
+overages. Verify account-level paid-usage blocking before hosted execution, use
+only free standard public-repository runners, and stop if free capacity is
+insufficient. Large frozen candidates and source packs must not be uploaded as
+Actions artifacts under the old 14-day retention policy: retention alone cannot
+guarantee zero cost. Resolve free staging and its approval/provenance boundaries
+before enabling hosted delivery; retain only small review artifacts within the
+verified free allowance. This constraint supersedes conflicting storage details
+below. No paid or local-build fallback is authorized.
 
 ## Intent and chosen direction
 

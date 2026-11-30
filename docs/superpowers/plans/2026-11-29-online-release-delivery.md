@@ -2,13 +2,29 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking. Do not delegate unless the owner selects a delegated execution workflow.
 
+**Execution update (2026-11-30):** The owner authorized implementation and an
+isolated worktree. Tasks 1–3 are implemented; hosted build/storage, registry
+publishing and live qualification remain pending. `c00430c` is already integrated
+into `main`, so the historical merge prerequisite is satisfied. No builds,
+registry pushes, cloud runs or release publication have been performed for this
+implementation.
+
+**Binding owner constraint:** No paid services or overages. Before hosted
+execution, verify account billing controls that block paid usage and resolve a
+free storage design for the frozen candidate/source closure. Large candidate
+uploads to Actions artifacts are not authorized by this plan; 14-day retention
+alone does not ensure zero cost. Tasks 4–5 must adapt storage and provenance to
+that constraint before their workflows can be enabled. Insufficient free
+capacity stops delivery; no paid runner, paid storage or local-build fallback.
+Existing workflow definitions have not yet been changed or run.
+
 **Goal:** Offer a small online installer backed by public GHCR images, preserving offline delivery and exact-image qualification while keeping release builds off the owner's PC.
 
 **Architecture:** Publish the five frozen candidate images without rebuilding. A separate online manifest binds registry digests to qualified config/layer identities; the existing operator pulls and validates the full set before activating it. Keep candidate workflows read-only and isolate registry writes behind explicit approval.
 
 **Tech Stack:** Existing Python standard-library tooling/unittest, Docker/BuildKit and Compose, GHCR, GitHub Actions and GitHub release assets.
 
-**Spec:** [Online release delivery design](../../specs/2026-11-29-online-release-delivery-design.md). Proposed for owner review; this document authorizes no merge, implementation, registry push or publication.
+**Spec:** [Online release delivery design](../../specs/2026-11-29-online-release-delivery-design.md). Implementation is authorized as recorded above; registry pushes and release publication still require separate explicit owner authorization.
 
 ## Global Constraints
 
@@ -20,7 +36,7 @@
 - Source/notice/security/operational gates remain required for both delivery modes. Every release asset remains strictly below 1,900,000,000 bytes.
 - Online archive target at most 25 MiB compressed, measured without stripping mandatory notices; report any required target revision.
 - Preserve offline format-1 and format-2 behavior and all existing instance safety controls.
-- Keep released registry digests; review artifacts expire after 14 days. No automatic registry garbage collection.
+- Keep released registry digests. Retain only small review artifacts within verified free allowance, for at most 14 days; do not upload large candidates to Actions artifact storage. No automatic registry garbage collection.
 
 ## Review Focus
 
@@ -48,11 +64,11 @@ New files follow existing sibling module/test conventions:
 
 **Interfaces:** `qualified_identity(archive: Path, image: dict, release: dict) -> dict` returns qualified archive ID, config digest, ordered diff IDs, runtime config, version/revision/platform. `validate_registry_identity(qualified: dict, remote: dict) -> dict` validates content and returns repository, registry manifest digest and expected local identity mapping. Network/CLI adapters are injected in tests; no writes in these functions.
 
-- [ ] Write failing tests `test_registry_digest_is_not_local_id`, `test_changed_config_is_rejected`, `test_reordered_layers_are_rejected`, `test_wrong_platform_or_labels_are_rejected`, `test_index_must_resolve_one_linux_amd64_manifest`. Assert serializer differences alone do not reject identical config/diff IDs and runtime configuration.
-- [ ] Run `python3 -m unittest discover -s deploy/release -p test_registry.py`; confirm failures identify missing new behavior. Add `test_local_id_must_equal_offline_qualified_id` to prevent config/layer equality from masking an incompatible selected identity.
-- [ ] Implement identity extraction using the existing safe archive parsing rules. Resolve descriptors with bounded depth/size and hash verification; do not infer local ID from a registry digest. Require every mapped `local_id` to equal its frozen offline image `id`. Preserve descriptors where needed; fail unsupported backend mappings explicitly.
-- [ ] Run the focused suite; require PASS. Record fixture cases for both Docker archive and OCI descriptor layouts supported by existing qualified bundles.
-- [ ] Commit `feat: bind registry manifests to qualified image content`.
+- [x] Write failing tests `test_registry_digest_is_not_local_id`, `test_changed_config_is_rejected`, `test_reordered_layers_are_rejected`, `test_wrong_platform_or_labels_are_rejected`, `test_index_must_resolve_one_linux_amd64_manifest`. Assert serializer differences alone do not reject identical config/diff IDs and runtime configuration.
+- [x] Run `python3 -m unittest discover -s deploy/release -p test_registry.py`; confirm failures identify missing new behavior. Add `test_local_id_must_equal_offline_qualified_id` to prevent config/layer equality from masking an incompatible selected identity.
+- [x] Implement identity extraction using the existing safe archive parsing rules. Resolve descriptors with bounded depth/size and hash verification; do not infer local ID from a registry digest. Require every mapped `local_id` to equal its frozen offline image `id`. Preserve descriptors where needed; fail unsupported backend mappings explicitly.
+- [x] Run the focused suite; require PASS. Record fixture cases for both Docker archive and OCI descriptor layouts supported by existing qualified bundles.
+- [x] Commit `feat: bind registry manifests to qualified image content`.
 
 ### Task 2: Package and validate a small online release
 
@@ -60,11 +76,11 @@ New files follow existing sibling module/test conventions:
 
 **Interfaces:** `validate_online(directory: Path) -> dict` is read-only and network-free. `package_online(directory: Path, registry_receipt: dict, output: Path) -> dict` consumes a fully verified offline release and Task 1 mappings, returning online archive metadata. Add `bundle.py verify-online DIRECTORY`; preserve existing verify commands. `validate_publication` gains keyword-only `online_directory: Path | None = None` so historical layouts stay verifiable. Define `validate_online_publication(directory: Path, downloads_directory: Path, online_directory: Path) -> dict` as the mandatory final registry-release gate: it checks both layouts and their combined inventory, requires the online argument and cannot fall back to offline-only verification. Before pushing, validate the original offline/source inventory and bind its SHA-256 to approval; after pushing, generate and verify a separate combined inventory referencing that original hash.
 
-- [ ] Write failing tests for exact five-role schema, duplicate/unknown keys and formats, safe closed file inventory, tool/evidence/source-index hashes, wrong release/revision, deterministic archive bytes and exclusion of image/source-pack payloads. Assert the offline validator rejects online-only directories. Assert `verify-online` makes no network/Docker calls.
-- [ ] Run `python3 -m unittest discover -s deploy/release -p test_online.py`; confirm expected failures.
-- [ ] Implement format-1 online documents exactly as the spec describes. Reuse archive safety and metadata/notice checks without weakening full offline evidence checks. Package an allowlisted closure with normalized tar metadata and gzip headers. Include the online archive in SHA256SUMS/upload inventory without changing historical layouts.
-- [ ] Run focused tests plus `test_distribution.py`, `test_reference_manifest.py` and self-host `test_release_bundle.py`; require PASS. Measure a real metadata-only packaging sample against 25 MiB target without builds.
-- [ ] Commit `feat: package verified online release downloads`.
+- [x] Write failing tests for exact five-role schema, duplicate/unknown keys and formats, safe closed file inventory, tool/evidence/source-index hashes, wrong release/revision, deterministic archive bytes and exclusion of image/source-pack payloads. Assert the offline validator rejects online-only directories. Assert `verify-online` makes no network/Docker calls.
+- [x] Run `python3 -m unittest discover -s deploy/release -p test_online.py`; confirm expected failures.
+- [x] Implement format-1 online documents exactly as the spec describes. Reuse archive safety and metadata/notice checks without weakening full offline evidence checks. Package an allowlisted closure with normalized tar metadata and gzip headers. Include the online archive in SHA256SUMS/upload inventory without changing historical layouts.
+- [x] Run focused tests plus `test_distribution.py`, `test_reference_manifest.py` and self-host `test_release_bundle.py`; require PASS. Measure a real metadata-only packaging sample against 25 MiB target without builds.
+- [x] Commit `feat: package verified online release downloads`.
 
 ### Task 3: Pull and activate a complete online image set
 
@@ -72,11 +88,11 @@ New files follow existing sibling module/test conventions:
 
 **Interfaces:** `pull_release(directory: Path, inspect_image, pull_image, tag_image) -> dict` consumes Task 2 metadata and returns the existing selection schema with canonical local version tags/IDs. Callbacks accept digest references for pull/inspection and `(source, target)` for tagging. Add `pull-release --bundle PATH` under the existing `--instance-dir` CLI; activate only through existing `activate_selection` inside `instance_lock`.
 
-- [ ] Write failing tests: valid five-image pull/activation; invalid metadata triggers no Docker command; fifth pull failure leaves previous selection and migrated marker byte-identical; identity mismatch and local tag conflict abort; interruption/retry reuses matching images; operator lock prevents simultaneous selection; successful activation invalidates migration acceptance. Assert no start/migrate/build/prune commands are emitted.
-- [ ] Run `python3 -m unittest discover -s deploy/self-host -p test_online_release.py`; confirm expected failures.
-- [ ] Implement digest-only `docker pull --platform linux/amd64`, inspect config/layer/platform/label mapping, preflight/recheck existing local tag conflicts and assign canonical tags after the complete set verifies. Preserve existing selection mode/schema unless a compatibility test proves a new value is necessary. Do not add a second Compose stack.
-- [ ] Run new tests and existing `test_operator.py`, `test_reference_selection.py`, `test_release_bundle.py`; require PASS. Confirm prepare/migrate/start continue to use local immutable selections with no registry lookup.
-- [ ] Commit `feat: add verified online release selection`.
+- [x] Write failing tests: valid five-image pull/activation; invalid metadata triggers no Docker command; fifth pull failure leaves previous selection and migrated marker byte-identical; identity mismatch and local tag conflict abort; interruption/retry reuses matching images; operator lock prevents simultaneous selection; successful activation invalidates migration acceptance. Assert no start/migrate/build/prune commands are emitted.
+- [x] Run `python3 -m unittest discover -s deploy/self-host -p test_online_release.py`; confirm expected failures.
+- [x] Implement digest-only `docker pull --platform linux/amd64`, inspect config/layer/platform/label mapping, preflight/recheck existing local tag conflicts and assign canonical tags after the complete set verifies. Preserve existing selection mode/schema unless a compatibility test proves a new value is necessary. Do not add a second Compose stack.
+- [x] Run new tests and existing `test_operator.py`, `test_reference_selection.py`, `test_release_bundle.py`; require PASS. Confirm prepare/migrate/start continue to use local immutable selections with no registry lookup.
+- [x] Commit `feat: add verified online release selection`.
 
 ### Task 4: Make hosted candidate builds disposable and capacity-aware
 

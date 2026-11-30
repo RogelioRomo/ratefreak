@@ -119,6 +119,14 @@ def _resolve(descriptor, read, depth=0):
 
 
 def qualified_identity(archive: Path, image: dict, release: dict) -> dict:
+    """Reject malformed/unsafe archive metadata through one validation boundary."""
+    try:
+        return _qualified_identity(archive,image,release)
+    except (KeyError,TypeError,AttributeError,UnicodeError,tarfile.TarError) as error:
+        raise ValueError('Malformed qualified image archive.') from error
+
+
+def _qualified_identity(archive: Path, image: dict, release: dict) -> dict:
     """Extract and verify a frozen Docker/OCI archive without loading it."""
     archive_members(archive, image['tag'])
     _digest(image.get('id'))
@@ -210,7 +218,10 @@ def validate_registry_identity(qualified: dict, remote: dict) -> dict:
         raise ValueError('Registry repository does not match qualified role.')
 
     def read(identity, maximum):
-        raw = remote.get('blobs', {}).get(identity)
+        blobs = remote.get('blobs')
+        if not isinstance(blobs, dict):
+            raise ValueError('Invalid registry metadata blob inventory.')
+        raw = blobs.get(identity)
         if not isinstance(raw, bytes) or len(raw) > maximum:
             raise ValueError('Missing or oversized registry identity bytes.')
         return raw

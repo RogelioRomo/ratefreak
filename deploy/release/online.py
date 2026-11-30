@@ -82,7 +82,8 @@ def _validate_documents(document, offline):
     if (type(offline.get('format')) is not int or offline['format'] != 2
             or not isinstance(version, str) or not VERSION.fullmatch(version) or len(version) > 128
             or not isinstance(offline.get('revision'), str) or not re.fullmatch('[a-f0-9]{40}', offline['revision'])
-            or offline.get('platform') != 'linux/amd64' or not offline.get('migration')):
+            or offline.get('platform') != 'linux/amd64' or not offline.get('migration')
+            or not isinstance(offline.get('files'), dict)):
         raise ValueError('Online delivery requires a qualified format-2 offline manifest.')
     if any(document.get(key) != offline.get(key) for key in ('version', 'revision', 'platform', 'migration')):
         raise ValueError('Online/offline release identities differ.')
@@ -106,7 +107,8 @@ def _validate_documents(document, offline):
                         for v in [image.get('manifest_digest'), image.get('config_digest'),
                             image.get('local_id'), *image['diff_ids']])):
                 raise ValueError('Invalid online image identity mapping.')
-            if frozen['file'] in archives or frozen['file'] not in offline.get('files', {}):
+            if (not isinstance(frozen['file'], str) or frozen['file'] in archives
+                    or frozen['file'] not in offline['files']):
                 raise ValueError('Incomplete offline archive identities.')
             archives.add(frozen['file'])
 

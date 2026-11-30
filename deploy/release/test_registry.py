@@ -216,6 +216,18 @@ class RegistryIdentityTests(unittest.TestCase):
                 archive.addfile(member, io.BytesIO(b''))
             with self.subTest(name=name), self.assertRaises(ValueError): self.qualified()
 
+    def test_malformed_oci_archive_is_rejected_as_a_validation_error(self):
+        self.oci_archive()
+        index = json.loads(self.members['index.json'])
+        index['manifests'][0]['annotations'] = []
+        self.members['index.json'] = encoded(index)
+        self.write_archive()
+        with self.assertRaises(ValueError): self.qualified()
+
+    def test_malformed_remote_blob_inventory_is_rejected_as_a_validation_error(self):
+        self.remote['blobs'] = []
+        with self.assertRaises(ValueError): self.validate()
+
     def test_duplicate_json_keys_are_rejected(self):
         raw = b'{"schemaVersion":2,"schemaVersion":2}'
         self.remote['blobs'][digest(raw)] = raw

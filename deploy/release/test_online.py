@@ -111,6 +111,16 @@ class OnlineTests(unittest.TestCase):
         path.symlink_to(elsewhere)
         with self.assertRaises(ValueError): online.validate_online(self.out)
 
+    def test_malformed_offline_image_path_is_rejected_as_a_validation_error(self):
+        self.package()
+        offline = self.document('release-manifest.json')
+        offline['images']['api']['file'] = []
+        self.save('release-manifest.json', offline)
+        doc = self.document('online-release.json')
+        doc['offline_manifest_sha256'] = entry((self.out / 'release-manifest.json').read_bytes())['sha256']
+        self.save('online-release.json', doc)
+        with self.assertRaises(ValueError): online.validate_online(self.out)
+
     def test_duplicate_json_keys_are_rejected(self):
         self.package()
         (self.out / 'online-files.json').write_text('{"format":1,"format":1,"files":{}}')
