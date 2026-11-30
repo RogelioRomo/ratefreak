@@ -1,0 +1,134 @@
+name: Stage and publish approved registry images
+on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: stage builds a review candidate; sources imports reviewed evidence; finalize reuses exact archives; publish requires approval
+        required: true
+        type: choice
+        options: [stage, sources, finalize, publish]
+      tag:
+        description: Existing reviewed version tag; initial stage must identify current main
+        required: true
+        type: string
+      storage_profile:
+        description: Measured format-1 disk profile JSON with candidate/source/baseline/build workspace bytes and provenance
+        required: true
+        type: string
+      candidate_digest:
+        description: Exact GHCR review manifest digest; required for finalize and publish
+        type: string
+      approved_inventory_sha256:
+        description: Explicit owner approval of this qualified candidate publication-files.json; required for publish
+        type: string
+      sources_digest:
+        description: Exact reviewed GHCR source envelope digest; required for finalize
+        type: string
+      baseline_digest:
+        description: Optional retained completed GHCR baseline; otherwise obtain preceding stable published offline assets
+        type: string
+      source_asset_id:
+        description: Exact owner-uploaded reviewed-source-materials-VERSION.tar.gz GitHub release asset ID; sources only
+        type: string
+      source_asset_sha256:
+        description: Explicitly reviewed source asset SHA-256; sources only
+        type: string
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: ratefreak-release-registry
+  cancel-in-progress: false
+env:
+  FREE_DELIVERY_VERIFIED_UNTIL: ${{ vars.RATEFREAK_FREE_DELIVERY_VERIFIED_UNTIL }}
+  CANDIDATE_TAG: ${{ inputs.tag }}
+  STORAGE_PROFILE: ${{ inputs.storage_profile }}
+  CANDIDATE_DIGEST: ${{ inputs.candidate_digest }}
+  APPROVED_INVENTORY_SHA256: ${{ inputs.approved_inventory_sha256 }}
+  SOURCES_DIGEST: ${{ inputs.sources_digest }}
+  BASELINE_DIGEST: ${{ inputs.baseline_digest }}
+  SOURCE_ASSET_ID: ${{ inputs.source_asset_id }}
+  SOURCE_ASSET_SHA256: ${{ inputs.source_asset_sha256 }}
+jobs:
+  stage:
+    if: ${{ inputs.operation != 'publish' && github.repository == 'RogelioRomo/ratefreak' && github.event.repository.visibility == 'public' && github.ref == 'refs/heads/main' && github.actor == 'RogelioRomo' && github.triggering_actor == 'RogelioRomo' && vars.RATEFREAK_FREE_DELIVERY_VERIFIED_UNTIL != '' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    permissions:
+      contents: read
+      actions: read
+      packages: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.workflow_sha }}
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Verify trusted owner dispatch and free-delivery account attestation
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 deploy/release/registry_workflow.py guard
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6
+        with:
+          dotnet-version: '10.0.x'
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - run: npm install --global pnpm@10.28.2
+      - name: Stage exact reviewed content in GHCR
+        env:
+          DELIVERY_OPERATION: ${{ inputs.operation }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 deploy/release/registry_workflow.py "$DELIVERY_OPERATION"
+      - name: Remove only this job's disposable builder and scratch
+        if: always()
+        run: python3 deploy/release/registry_workflow.py cleanup
+  publish:
+    if: ${{ inputs.operation == 'publish' && github.repository == 'RogelioRomo/ratefreak' && github.event.repository.visibility == 'public' && github.ref == 'refs/heads/main' && github.actor == 'RogelioRomo' && github.triggering_actor == 'RogelioRomo' && vars.RATEFREAK_FREE_DELIVERY_VERIFIED_UNTIL != '' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      actions: read
+      packages: write
+    outputs:
+      publication_digest: ${{ steps.publish.outputs.publication_digest }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.workflow_sha }}
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Verify trusted owner dispatch and free-delivery account attestation
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 deploy/release/registry_workflow.py guard
+      - name: Publish approved frozen images and verify the combined download inventory
+        id: publish
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 deploy/release/registry_workflow.py publish
+  anonymous:
+    needs: publish
+    if: ${{ needs.publish.result == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.workflow_sha }}
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Verify trusted owner dispatch and free-delivery account attestation
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 deploy/release/registry_workflow.py guard
+      - name: Verify complete anonymous digest pulls on a fresh runner
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PUBLICATION_DIGEST: ${{ needs.publish.outputs.publication_digest }}
+        run: python3 deploy/release/registry_workflow.py anonymous

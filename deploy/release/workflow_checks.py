@@ -5,7 +5,50 @@ import os
 import re
 from versioning import validate_version,git
 
-def check(path):
+def _permission_entries(text):
+    level=None;job=None;in_jobs=False
+    for line in text.splitlines():
+        stripped=line.strip()
+        if not stripped or stripped.startswith('#'):continue
+        indent=len(line)-len(line.lstrip())
+        if line=='jobs:':in_jobs=True
+        match=re.fullmatch(r'  ([a-z][a-z0-9_-]*):',line)
+        if in_jobs and match:job=match[1]
+        if level is not None:
+            if indent<=level:level=None
+            else:
+                item=re.fullmatch(r'([a-z][a-z-]*):\s*(none|read|write)(?:\s+#.*)?',stripped)
+                if not item:raise ValueError('Permissions require explicit literal block values; no YAML aliases or tags.')
+                yield job if level>0 else None,item[1],item[2]
+                continue
+        if re.search(r'\bpermissions:',line):
+            if not re.fullmatch(r'permissions:(?:\s+#.*)?',stripped):raise ValueError('Permissions require explicit block syntax.')
+            level=indent
+
+
+def _check_registry_permissions(text):
+    if any(value in text for value in ('persist-credentials: true','pull_request:', 'push:', 'workflow_call:', 'secrets: inherit')):
+        raise ValueError('Registry workflow must use only trusted manual dispatch and isolated checkout.')
+    if 'workflow_dispatch:' not in text or 'ref: ${{ github.workflow_sha }}' not in text or 'cancel-in-progress: false' not in text:
+        raise ValueError('Registry workflow requires trusted workflow revision and serialized writes.')
+    if re.search(r'(?:permissions:|runs-on:)\s*[\[{&*]',text):raise ValueError('Registry permissions/runners must use explicit block syntax.')
+    job=None;in_jobs=False;permission_level=None
+    for line in text.splitlines():
+        if line=='jobs:':in_jobs=True;continue
+        match=re.fullmatch(r'  ([a-z][a-z0-9_-]*):',line)
+        if in_jobs and match:
+            job=match[1]
+            if job not in {'stage','publish','anonymous'}:raise ValueError('Unknown registry workflow job.')
+        if re.search(r'\bpermissions:',line):permission_level=len(line)-len(line.lstrip());continue
+        if re.search(r':\s*write\b',line):
+            if line.strip()!='packages: write' or job not in {'stage','publish'} or permission_level!=4 or len(line)-len(line.lstrip())!=6:
+                raise ValueError('Only isolated staging and approved publishing jobs may write packages.')
+        if line.strip().startswith('if:') and job in {'stage','publish'} and 'always()' not in line:
+            for required in ("github.ref == 'refs/heads/main'", "github.actor == 'RogelioRomo'", "github.triggering_actor == 'RogelioRomo'", "github.event.repository.visibility == 'public'"):
+                if required not in line:raise ValueError('Registry write job lacks owner/public/main admission guard.')
+
+
+def check(path, *, policy=None):
     text=path.read_text()
     if path.name in {'release-candidate.yml','release-registry.yml'}:
         if re.search(r'runs-on:\s*(?!ubuntu-24\.04\s*$)\S+',text,re.M):raise ValueError('Release jobs require the standard free Ubuntu runner.')
@@ -13,9 +56,14 @@ def check(path):
             raise ValueError('Release workflow forbids paid artifact staging, persistent caches and global cleanup.')
     if path.name=='release-candidate.yml' and 'if: ${{ false }}' not in text:
         raise ValueError('Legacy Actions-artifact candidate delivery is disabled; use approved GHCR staging.')
+    for job,scope,value in _permission_entries(text):
+        if value=='write' and not (policy=='registry' and scope=='packages' and job in {'stage','publish'}):raise ValueError('Write permission is outside the isolated registry jobs.')
     for forbidden in ['pull_request_target','write-all','gh release create','docker push','git push']:
         if forbidden in text:raise ValueError('Workflow contains forbidden write/publication behavior.')
-    if re.search(r'\b(?:contents|packages|actions|id-token)\s*:\s*write\b',text):raise ValueError('Workflow must be read-only.')
+    if policy is not None:
+        if policy!='registry' or tuple(path.parts[-3:])!=('.github','workflows','release-registry.yml'):raise ValueError('Registry policy applies only to its named workflow.')
+        _check_registry_permissions(text)
+    elif re.search(r'\b(?:contents|packages|actions|id-token)\s*:\s*write\b',text):raise ValueError('Workflow must be read-only.')
     for line in text.splitlines():
         if re.search(r'\buses:',line) and not re.search(r'uses:\s+[\w.-]+/[\w./-]+@[a-f0-9]{40}(?:\s|$)',line):raise ValueError('Action must be pinned to a reviewed full SHA.')
         if re.search(r'\brun:',line) and '${{' in line:raise ValueError('Never interpolate expressions in shell commands.')
@@ -48,11 +96,59 @@ def validate_artifact():
     with open(os.environ['GITHUB_OUTPUT'],'a') as output:
         for key,value in values.items():output.write(key+'='+value+'\n')
 
+def validate_registry_dispatch(context, repository, owner, run, main_revision, *, today=None):
+    """Authenticate owner-only manual dispatch/rerun against live GitHub metadata."""
+    from datetime import date
+    if (repository.get('full_name')!='RogelioRomo/ratefreak' or repository.get('visibility')!='public'
+            or repository.get('default_branch')!='main' or owner.get('login')!='RogelioRomo'
+            or context.get('repository')!=repository['full_name']
+            or context.get('repository_id')!=str(repository.get('id'))
+            or context.get('actor')!='RogelioRomo' or context.get('triggering_actor')!='RogelioRomo'
+            or context.get('actor_id')!=str(owner.get('id'))
+            or run.get('actor',{}).get('id')!=owner.get('id')
+            or run.get('triggering_actor',{}).get('id')!=owner.get('id')
+            or run.get('repository',{}).get('id')!=repository.get('id')
+            or run.get('head_repository',{}).get('id')!=repository.get('id')
+            or context.get('event_name')!='workflow_dispatch' or run.get('event')!='workflow_dispatch'
+            or context.get('ref')!='refs/heads/main' or run.get('head_branch')!='main'
+            or run.get('path')!='.github/workflows/release-registry.yml'
+            or context.get('workflow_ref')!='RogelioRomo/ratefreak/.github/workflows/release-registry.yml@refs/heads/main'
+            or context.get('sha')!=main_revision or context.get('workflow_sha')!=main_revision or run.get('head_sha')!=main_revision
+            or not isinstance(main_revision,str) or not re.fullmatch('[a-f0-9]{40}',main_revision)
+            or context.get('run_id')!=str(run.get('id')) or context.get('run_attempt')!=str(run.get('run_attempt'))):
+        raise ValueError('Registry delivery requires owner dispatch/rerun of the current trusted public main workflow.')
+    try:
+        current=date.fromisoformat(today) if today else date.today()
+        until=date.fromisoformat(context.get('billing_verified_until',''))
+    except (ValueError,TypeError) as error:raise ValueError('A recent free-delivery billing verification is required.') from error
+    if not 0 <= (until-current).days <= 7:raise ValueError('Free-delivery billing verification is expired or exceeds seven days.')
+    return {key:context[key] for key in ('actor','triggering_actor','actor_id','repository','repository_id','run_id','run_attempt','workflow_sha')}
+
+
+def validate_staged_run(proof, run, repository, owner, *, current_run=None):
+    from staging import validate_provenance
+    validate_provenance(proof)
+    same_live_run = (isinstance(current_run,dict) and proof['kind']=='publication'
+                    and proof['run_id']==current_run.get('run_id') and proof['run_attempt']==current_run.get('run_attempt')
+                    and proof['workflow_revision']==current_run.get('workflow_sha')
+                    and run.get('status')=='in_progress' and run.get('conclusion') is None)
+    if (proof['repository_id']!=str(repository.get('id')) or proof['repository']!=repository.get('full_name')
+            or proof['actor_id']!=str(owner.get('id')) or owner.get('login')!='RogelioRomo'
+            or proof['run_id']!=str(run.get('id')) or proof['run_attempt']!=str(run.get('run_attempt'))
+            or proof['workflow_revision']!=run.get('head_sha') or run.get('path')!='.github/workflows/release-registry.yml'
+            or run.get('event')!='workflow_dispatch' or run.get('head_branch')!='main'
+            or not (same_live_run or run.get('status')=='completed' and run.get('conclusion')=='success')
+            or run.get('repository',{}).get('id')!=repository.get('id') or run.get('head_repository',{}).get('id')!=repository.get('id')
+            or run.get('actor',{}).get('id')!=owner.get('id') or run.get('triggering_actor',{}).get('id')!=owner.get('id')):
+        raise ValueError('Staged content does not match a successful trusted owner workflow attempt.')
+    return proof
+
+
 if __name__=='__main__':
     parser=argparse.ArgumentParser();parser.add_argument('command',choices=['check','resolve','validate-artifact']);args=parser.parse_args()
     root=Path(__file__).resolve().parents[2]
     if args.command=='check':
-        for file in (root/'.github/workflows').glob('*.yml'):check(file)
+        for file in (root/'.github/workflows').glob('*.yml'):check(file,policy='registry' if file.name=='release-registry.yml' else None)
     elif args.command=='validate-artifact':validate_artifact()
     else:
         tag=os.environ['CANDIDATE_TAG']

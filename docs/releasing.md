@@ -3,7 +3,7 @@
 RateFreak is distributed for single-host Linux amd64 self-hosting. The maintainer
 prepares a candidate, reviews its exact artifacts and publishes only after the
 project owner authorizes publication and the independent release gates are closed.
-The workflows never publish releases, push tags or upload registry images.
+The normal CI workflow is read-only. The separate owner-dispatched registry workflow can stage review data and push explicitly approved images; it never publishes a GitHub release or pushes Git tags. Hosted execution of the new delivery path is still unqualified; the implementation branch has not run it.
 
 ## Versions and development builds
 
@@ -33,7 +33,7 @@ artifact hash manifest. All five archives, labels, Linux amd64 identities and
 existing-tag conflicts are checked before selecting the new set. Source builds
 select the complete set only after every build and inspection succeeds.
 
-Official preparation refreshes each Dockerfile's `runtime` stage and pulls its
+Official hosted preparation disables build cache for every stage and pulls each
 pinned base. It refuses existing version tags. If an unpublished candidate needs
 replacement, first preserve its exact archives and IDs, retain dated backup image
 tags, and explicitly retire its old local version tags; never force the loader to
@@ -50,32 +50,19 @@ public summary with `--public-report-directory /new/path/public-reports`; Action
 uploads and candidate report archives contain summaries, not raw logs or TRX.
 Instance secrets, storage, keys and backups do not belong in reports.
 
-For a clean existing tag with matching notes under `docs/releases/`:
+Release builds use the owner-dispatched **Stage and publish approved registry
+images** workflow described below. The legacy **Prepare release candidate** job
+is disabled before runner allocation and no longer uploads candidates to Actions
+artifact storage. Use a new version greater than 0.1.1; published versions and
+assets are immutable.
 
-```bash
-python3 deploy/release/prepare.py --tag v0.1.1 --output /new/path/candidate --compliance /protected/reviewed-source-materials --baseline-bundle /retained/complete-0.1.0-bundle
-python3 deploy/release/bundle.py verify-publication /new/path/candidate/release --downloads-directory /new/path/candidate/downloads
-```
-
-Image-bound source review can take place after a build. An incomplete candidate
-retains its exact image archives and `candidate-manifest.json`; it has no
-installable `release-manifest.json`. Supply the matching reviewed source materials
-and rerun the same tag/output with `--resume`. Finalization verifies and loads the
-retained archives without rebuilding, then writes verified `release/` staging and `downloads/` publication assets. Full source and download verification must pass before promotion.
-Existing final `release/` or `downloads/` directories are never replaced. In Actions, `candidate_artifact_id`
-selects one immutable artifact from the original run for this second phase; `source_materials_artifact_id` selects
-one immutable reviewed source-material artifact. Missing evidence leaves the original
-candidate incomplete.
-
-The manually dispatched **Prepare release candidate** workflow resolves its tag to
-one commit. It accepts an optional same-repository artifact ID named
-`release-source-materials`; the download needs only Actions read access.
-Artifact provenance must match a completed manual main-branch workflow in this
-repository; retry attempts are never merged by pattern. Source-material uploads
-are expected from the separately reviewed `release-source-materials.yml` workflow
-when that outstanding source-delivery work is ready. All third-party actions are pinned. The normal Verify workflow has only contents
-read access, including for fork pull requests. Artifact access follows repository
-rules: never put private instance data in Actions uploads.
+Image-bound source review happens after the initial build. An incomplete candidate
+retains exact archives and `candidate-manifest.json`; it has no installable
+`release-manifest.json`. GHCR staging preserves those bytes by manifest digest.
+Finalization reuses them with `--resume` behavior and never builds replacement
+images. Complete source coverage and fresh/upgrade acceptance remain mandatory.
+Do not use the historical artifact-ID inputs or the previously proposed missing
+`release-source-materials.yml` workflow for the new path.
 
 Preparation verifies source, builds API/web/tools, checks reviewed image-bound
 source materials, runs disposable HTTPS acceptance and collects compressed image
@@ -85,13 +72,124 @@ local files are never Docker build inputs. Output paths are new;
 existing candidates are never overwritten. Retain the exact accepted bytes. Finalization requires separate fresh-install
 and upgrade acceptance. For 0.1.0 the upgrade baseline is pinned source revision
 `9cc808a`; later versions require the preceding published stable bundle supplied
-with `--baseline-bundle` (or the exact `baseline_artifact_id` in Actions). The
+with `--baseline-bundle` (from retained GHCR content or exact published release assets). The
 maintainer verifies that this retained bundle matches the published release.
 
 Missing source material or failed acceptance returns nonzero and must remain an
 incomplete candidate. `built-images.json`, `candidate-manifest.json` and diagnostic archives are not an
-installable release; publish only the completed upload inventory in `downloads/`. Keep expanded `release/` staging for full verification. Action artifacts are temporary review storage, not durable
-public releases. Hosted workflow success must be verified on GitHub separately.
+installable release; publish only the completed upload inventory in `downloads/`. Keep expanded `release/` staging for full verification. GHCR review envelopes are retained content, separate from approved runtime
+version references and GitHub releases. No release artifacts use Actions storage. Hosted workflow success must be verified on GitHub separately.
+
+## Hosted delivery without paid storage
+
+The owner requires $0 service charges. Standard GitHub-hosted Ubuntu runners are
+free for public repositories; GHCR container storage and bandwidth are currently
+free. These are service policies, not permanent guarantees. Before enabling this
+path, recheck [Actions billing](https://docs.github.com/en/billing/concepts/product-billing/github-actions)
+and [Packages billing](https://docs.github.com/en/billing/concepts/product-billing/github-packages).
+Verify the repository is public, use standard `ubuntu-24.04` only, and configure
+account billing budgets to **stop usage when the budget limit is reached** for
+billable Actions/Packages usage. Notifications alone do not stop spending. The
+ordinary CI workflow still retains small reports; account-level blocking must
+cover its shared storage allowance too. If GitHub cannot enforce the required
+zero paid usage for this account, stop here. Never enable a larger runner, paid
+storage, persistent cache, or a local release-build fallback.
+
+After checking those controls and current GHCR pricing, set repository variable
+`RATEFREAK_FREE_DELIVERY_VERIFIED_UNTIL` to an ISO date no more than seven days in
+the future. Leave it unset until that review is complete. Empty/expired values,
+private repository visibility, nonowner actors/rerun actors, non-main dispatches,
+and a workflow revision different from current main all block delivery. This
+variable is an expiring maintainer attestation; the code cannot query or enforce
+GitHub account billing settings itself.
+
+Create/link `ratefreak-review` and the five `ratefreak-{api,web,tools,postgres,caddy}`
+GHCR packages to this repository, grant its Actions token package access and set
+visibility to **public**. First pushes may create private packages. Public GitHub
+repository visibility does not make packages public. Review package settings;
+never rebuild or relabel accepted images to establish repository linkage.
+Workflow authentication uses only ephemeral `GITHUB_TOKEN`, with credentials
+passed on stdin into a temporary Docker config removed on exit. See GitHub's
+[Container registry setup](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry).
+No registry credentials are needed on the owner's PC.
+
+Every dispatch needs `storage_profile`, a format-1 JSON object with exactly:
+
+| Field | Required measurement |
+| --- | --- |
+| `measurement` | Object with full source `revision`, `method`, and `measured_at` date |
+| `candidate_bytes` | Measured candidate/archive and final download staging footprint |
+| `source_bytes` | Measured reviewed source input, expanded content and packaging footprint |
+| `baseline_bytes` | Measured preceding stable download/extraction footprint |
+| `build_workspace_bytes` | Measured build context, expanded images, BuildKit and acceptance workspace footprint |
+
+All byte fields are nonnegative integers; candidate/build workspace must be
+positive. The policy adds 20% headroom to their sum and rechecks free space at
+build, finalization and baseline boundaries. Use retained release measurements
+and historical build peaks for the initial conservative profile; do not invent a
+universal disk allowance. Missing measurements block the run. Actual hosted peak
+disk/time qualification is still required before claiming the standard runner is
+adequate. GC is a target, not a peak guarantee. Failure stops the run; builder
+cleanup affects only its generated name and scratch, never the shared daemon or
+retained outputs. Portable capacity receipts go into job summaries.
+
+Run the workflow from current `main`, with both actor and rerun actor
+`RogelioRomo`, in this order:
+
+1. `operation=stage`: select the reviewed existing tag at current main. This
+   verifies source, builds the five images once, freezes the incomplete candidate
+   and streams its existing files into `ghcr.io/rogelioromo/ratefreak-review` as OCI
+   blobs. The review reference is `candidate-RUN-ATTEMPT`; subsequent phases use
+   the returned immutable `sha256:` manifest digest. A conflicting reference
+   stops rather than overwrites. Staging is the narrowly scoped registry write
+   approved by the owner on 2026-11-30; it does not approve runtime publication.
+2. Review the image-bound corresponding sources and notices. Manually provide an
+   owner-uploaded GitHub release asset named
+   `reviewed-source-materials-VERSION.tar.gz`, containing flat regular reviewed
+   source files with `coverage.json` and `reference-coverage.json`. This intake
+   reuses GitHub release assets to avoid paid Actions storage. Uploading or
+   publishing that asset is a separate owner action; this workflow never creates
+   a release or uploads release assets. `operation=sources` takes its exact
+   `source_asset_id` and explicitly reviewed `source_asset_sha256`, checks owner,
+   size, hash and safe extraction, then returns a `sources-RUN-ATTEMPT` GHCR
+   digest. Merely importing evidence does not establish legal clearance.
+3. `operation=finalize`: provide exact `candidate_digest` and `sources_digest`.
+   Provenance must match successful owner-dispatched main workflow attempts in
+   this repository. Optional `baseline_digest` identifies a completed retained
+   GHCR candidate; otherwise the first run downloads the preceding stable
+   offline assets from this repository's release page. The baseline must match
+   the latest stable version and its published checksums, with full source
+   verification. Finalization loads existing archives, runs fresh and nonempty
+   upgrade acceptance, and stages `qualified-RUN-ATTEMPT`. Review its digest and
+   the reported SHA-256 of `downloads/publication-files.json`.
+4. `operation=publish`: explicitly approve that qualified `candidate_digest` and
+   `approved_inventory_sha256`. The trusted current-main code verifies the full
+   offline/source publication closure before any push. It preflights all five
+   version refs, accepts matching retries, rejects conflicts, and never rebuilds.
+   Each verified push is recorded, then the online archive and separate combined
+   inventory are generated and verified. All outputs remain GHCR review data.
+   The job emits a `publication-RUN-ATTEMPT` digest; no GitHub release is created.
+5. A separate fresh read-only job uses an empty Docker config and an anonymous
+   GHCR client for full digest pulls of all five roles. Private/missing packages,
+   unavailable registries and identity differences block the gate. After first
+   package creation, set visibility/linkage and repeat the same approved publish
+   dispatch if needed; matching image refs are reused. A successful anonymous
+   gate still leaves the full online operational qualification and owner release
+   authorization required below.
+
+Review envelopes preserve original file bytes and hashes, including complete
+source/offline assets. No extra giant wrapper image or archive is built. Download
+an envelope anonymously for inspection into a new directory:
+
+```bash
+python3 deploy/release/staging.py --digest sha256:EXACT_REVIEW_MANIFEST --output /new/path/review
+```
+
+The staging verifier checks bounded metadata, all blob sizes/hashes and safe
+paths. It never executes candidate tooling. Downloaded provenance is corroborated
+against GitHub run/attempt/repository/actor metadata by the hosted workflow; an
+embedded approval claim has no authority. Keep exact review digests and approved
+runtime versions. No automatic registry garbage collection is configured.
 
 ## Source-delivery evidence input
 

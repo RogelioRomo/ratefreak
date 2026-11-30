@@ -38,3 +38,63 @@ class FreeCandidateWorkflowTests(unittest.TestCase):
             changed=Path(temporary)/path.name
             changed.write_text(path.read_text().replace('if: ${{ false }}','if: ${{ true }}'))
             with self.assertRaises(ValueError):workflow_checks.check(changed)
+
+class RegistryTrustTests(unittest.TestCase):
+    def setUp(self):
+        self.context={'actor':'RogelioRomo','triggering_actor':'RogelioRomo','actor_id':'7','repository':'RogelioRomo/ratefreak','repository_id':'42','event_name':'workflow_dispatch','ref':'refs/heads/main','sha':'a'*40,'workflow_sha':'a'*40,'workflow_ref':'RogelioRomo/ratefreak/.github/workflows/release-registry.yml@refs/heads/main','run_id':'123','run_attempt':'1','billing_verified_until':'2026-12-01'}
+        self.repository={'id':42,'full_name':'RogelioRomo/ratefreak','visibility':'public','default_branch':'main'}
+        self.owner={'id':7,'login':'RogelioRomo'}
+        self.run={'id':123,'run_attempt':1,'path':'.github/workflows/release-registry.yml','event':'workflow_dispatch','head_branch':'main','head_sha':'a'*40,'status':'completed','conclusion':'success','repository':self.repository,'head_repository':self.repository,'actor':self.owner,'triggering_actor':self.owner}
+
+    def validate(self,**changes):
+        self.assertTrue(hasattr(workflow_checks,'validate_registry_dispatch'),'owner dispatch gate missing')
+        return workflow_checks.validate_registry_dispatch({**self.context,**changes},self.repository,self.owner,self.run,'a'*40,today='2026-11-30')
+
+    def test_owner_dispatch_binds_repository_ids_and_main_workflow_revision(self):
+        self.assertEqual(self.validate()['actor_id'],'7')
+
+    def test_actor_trigger_ref_repository_and_workflow_substitution_are_rejected(self):
+        for changes in [{'actor':'other'},{'triggering_actor':'other'},{'actor_id':'8'},{'repository_id':'43'},{'ref':'refs/tags/v0.1.2'},{'workflow_sha':'b'*40},{'workflow_ref':'other/repo/file@refs/heads/main'},{'event_name':'push'},{'run_id':'124'},{'run_attempt':'2'}]:
+            with self.subTest(changes=changes),self.assertRaises(ValueError):self.validate(**changes)
+
+    def test_free_attestation_expiry_private_repo_and_nonowner_run_are_rejected(self):
+        for until in ['2026-11-29','2027-12-01','invalid','']:
+            with self.subTest(until=until),self.assertRaises(ValueError):self.validate(billing_verified_until=until)
+        self.repository['visibility']='private'
+        with self.assertRaises(ValueError):self.validate()
+        self.repository['visibility']='public';self.run['triggering_actor']={'id':8,'login':'other'}
+        with self.assertRaises(ValueError):self.validate()
+
+    def test_staging_run_provenance_must_match_frozen_digest_metadata(self):
+        self.assertTrue(hasattr(workflow_checks,'validate_staged_run'),'staging run provenance gate missing')
+        proof={'repository':'RogelioRomo/ratefreak','repository_id':'42','run_id':'123','run_attempt':'1','actor_id':'7','workflow_revision':'a'*40,'revision':'b'*40,'version':'0.1.2','kind':'qualified'}
+        workflow_checks.validate_staged_run(proof,self.run,self.repository,self.owner)
+        for key,value in [('run_id','124'),('run_attempt','2'),('repository_id','43'),('workflow_revision','c'*40),('actor_id','8')]:
+            with self.subTest(key=key),self.assertRaises(ValueError):workflow_checks.validate_staged_run({**proof,key:value},self.run,self.repository,self.owner)
+        self.run['conclusion']='failure'
+        with self.assertRaises(ValueError):workflow_checks.validate_staged_run(proof,self.run,self.repository,self.owner)
+
+class RegistryWorkflowPolicyTests(unittest.TestCase):
+    def registry_file(self):return Path(__file__).resolve().parents[2]/'.github/workflows/release-registry.yml'
+
+    def test_registry_writes_require_the_explicit_named_policy(self):
+        path=self.registry_file();self.assertTrue(path.is_file(),'isolated registry workflow missing')
+        with self.assertRaises(ValueError):workflow_checks.check(path)
+        workflow_checks.check(path,policy='registry')
+
+    def test_write_exception_cannot_escape_to_another_job_file_or_permission(self):
+        path=self.registry_file();self.assertTrue(path.is_file(),'isolated registry workflow missing')
+        text=path.read_text()
+        with tempfile.TemporaryDirectory() as temporary:
+            directory=Path(temporary)/'.github/workflows';directory.mkdir(parents=True)
+            for name,body in [('other.yml',text),('release-registry.yml',text.replace('packages: write','contents: write')),('release-registry.yml',text.replace('  publish:\n','  other:\n')),('release-registry.yml',text.replace('runs-on: ubuntu-24.04','runs-on: self-hosted')),('release-registry.yml',text.replace('persist-credentials: false','persist-credentials: true'))]:
+                changed=directory/name;changed.write_text(body)
+                with self.subTest(name=name,body=body),self.assertRaises(ValueError):workflow_checks.check(changed,policy='registry')
+
+class PermissionEncodingTests(unittest.TestCase):
+    def test_read_only_policy_rejects_every_write_key_and_yaml_encoding(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            path=Path(temporary)/'other.yml'
+            for body in ['permissions:\n  statuses: write\n','permissions:\n  packages: &permission write\n','permissions: {packages: write}\n','permissions: *inherited\n']:
+                path.write_text(body)
+                with self.subTest(body=body),self.assertRaises(ValueError):workflow_checks.check(path)

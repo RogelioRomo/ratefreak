@@ -249,3 +249,59 @@ def validate_inspected_identity(qualified: dict, inspected: dict) -> None:
             or inspected.get('Config') != qualified['runtime_config']
             or inspected.get('RootFS') != {'Type': 'layers', 'Layers': qualified['diff_ids']}):
         raise ValueError('Pulled image platform/config/ordered layers differ from qualification.')
+
+
+def publish_candidate(directory: Path, expected_inventory_sha256: str, registry_client,
+                      *, downloads_directory: Path | None = None, approval: dict | None = None) -> dict:
+    """Push only reviewed archives; the trusted caller authenticates dispatch/run provenance.
+
+    ``record`` persists a portable receipt outside the frozen directory after each
+    verified role. Existing version refs are never overwritten on a retry.
+    """
+    from distribution import validate_publication, file_entry
+    from source_delivery import validate_release
+    if not isinstance(expected_inventory_sha256,str) or not re.fullmatch('[a-f0-9]{64}',expected_inventory_sha256):
+        raise ValueError('An explicitly approved inventory hash is required.')
+    if not isinstance(approval,dict) or approval.get('actor')!='RogelioRomo' or approval.get('triggering_actor')!='RogelioRomo' or approval.get('repository')!='RogelioRomo/ratefreak' or approval.get('approved_inventory_sha256')!=expected_inventory_sha256:
+        raise ValueError('Owner dispatch and approved inventory must match.')
+    for name in ('actor_id','repository_id','run_id','run_attempt'):
+        if not isinstance(approval.get(name),str) or not re.fullmatch('[1-9][0-9]*',approval[name]):raise ValueError('Missing approval provenance.')
+    _digest(approval.get('candidate_digest'))
+    if not isinstance(approval.get('workflow_revision'),str) or not re.fullmatch('[a-f0-9]{40}',approval['workflow_revision']):raise ValueError('Missing trusted workflow revision.')
+    downloads=downloads_directory or directory.parent/'downloads'
+    if file_entry(downloads/'publication-files.json')['sha256']!=expected_inventory_sha256:
+        raise ValueError('Downloaded inventory differs from owner approval.')
+    validate_publication(directory,downloads)
+    release=validate_release(directory)
+    if release['format']!=2 or any(approval.get(k)!=release[k] for k in ('version','revision')):
+        raise ValueError('Approved release identity differs from frozen candidate.')
+    identities={}
+    for group in ('images','reference_images'):
+        for role,image in release[group].items():identities[role]=qualified_identity(directory/image['file'],image,release)
+    order=('api','web','tools','postgres','caddy')
+    tag=release['version'].replace('+','_')
+    receipt={'format':1,'version':release['version'],'revision':release['revision'],'inventory_sha256':expected_inventory_sha256,
+             'approval':dict(approval),'images':{},'reference_images':{},'complete':False}
+    existing={}
+    # A conflict in the fifth role must stop before any image is loaded/pushed.
+    for role in order:
+        remote=registry_client.inspect(role,tag)
+        existing[role]=validate_registry_identity(identities[role],remote) if remote is not None else None
+    registry_client.record(receipt)
+    if any(value is None for value in existing.values()):registry_client.load(directory)
+    for role in order:
+        qualified=identities[role]
+        mapping=existing[role]
+        if mapping is None:
+            # Recheck mutable version refs immediately before a write.
+            remote=registry_client.inspect(role,tag)
+            if remote is None:
+                registry_client.push(role,qualified['tag'],qualified['repository']+':'+tag)
+                remote=registry_client.inspect(role,tag)
+            if remote is None:raise ValueError('Pushed version reference is missing.')
+            mapping=validate_registry_identity(qualified,remote)
+        receipt['images' if role in {'api','web','tools'} else 'reference_images'][role]=mapping
+        registry_client.record(receipt)
+    receipt['complete']=True
+    registry_client.record(receipt)
+    return receipt

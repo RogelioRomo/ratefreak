@@ -133,8 +133,11 @@ class PreparationTests(unittest.TestCase):
             (root/'docs/releases/0.1.0.md').write_text('# 0.1.0\n'+''.join('## '+heading+'\nReviewed fixture.\n' for heading in ['Changes','Upgrade','Migrations','Recovery','Known issues']))
             identity={'version':'0.1.0','revision':'a'*40,'official':True,'dirty':False}
             def inspect(command,**kwargs):return subprocess.CompletedProcess(command,0,stdout='sha256:'+'c'*64 if command[-1]=='reference=ratefreak-caddy:0.1.0' else '')
+            from runner_storage import CapacityPolicy
+            profile=root/'profile.json';profile.write_text(json.dumps({'format':1,'measurement':{'revision':'a'*40,'method':'controlled fixture','measured_at':'2026-11-30'},'candidate_bytes':100,'source_bytes':100,'baseline_bytes':100,'build_workspace_bytes':100}))
+            capacity=CapacityPolicy(profile,root/'capacity.json')
             with patch.object(prepare,'read_identity',return_value=identity),patch.object(prepare.subprocess,'run',side_effect=inspect),patch.object(prepare,'run',side_effect=AssertionError('Verification ran before all immutable tags were checked')):
-                with self.assertRaisesRegex(ValueError,'existing immutable'):prepare.prepare(root,'v0.1.0',output)
+                with self.assertRaisesRegex(ValueError,'existing immutable'):prepare.prepare(root,'v0.1.0',output,capacity=capacity,builder='ratefreak-release-123-1-abcdef123456')
             self.assertFalse(output.exists())
 
     def test_daemon_or_permission_error_cannot_claim_an_unused_candidate_tag(self):

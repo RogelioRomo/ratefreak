@@ -15,6 +15,23 @@ before enabling hosted delivery; retain only small review artifacts within the
 verified free allowance. This constraint supersedes conflicting storage details
 below. No paid or local-build fallback is authorized.
 
+**Approved staging revision (2026-11-30):** The owner explicitly approved GHCR
+candidate staging under separate review references to satisfy the $0 constraint.
+The legacy Actions-artifact candidate job is disabled. The only workflow write
+exception is `.github/workflows/release-registry.yml`: its owner-only `stage` job
+may store frozen review/source/qualified data in `ratefreak-review`, and its
+owner-approved `publish` job may push runtime images and stage combined outputs.
+All other workflows/jobs remain read-only. Both write jobs run current trusted
+main; initial build staging requires the selected tag to equal that revision.
+Finalization/publication execute trusted main code against candidate data, never
+candidate-supplied scripts. Digests replace Actions artifact IDs, with producer
+run/attempt/repository/actor/workflow revision corroborated against GitHub API.
+Reviewed sources enter through an exact owner-uploaded GitHub release asset ID
+and explicit SHA-256, then GHCR staging; that manual upload is separately owned,
+and no workflow publishes a GitHub release. Account-level zero-paid-usage blocking
+and a short-lived verification attestation are required before hosted execution.
+This revision supersedes the historical Actions storage/permission details below.
+
 ## Intent and chosen direction
 
 Provide a small online installation download, similar to Immich's approach,
