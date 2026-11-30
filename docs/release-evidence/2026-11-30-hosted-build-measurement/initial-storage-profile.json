@@ -1,0 +1,12 @@
+{
+  "format": 1,
+  "measurement": {
+    "revision": "44ce6d424cdbbc257aa67092f6f7c64113b74b5a",
+    "method": "Hosted run 46520690914 build peak plus qualified 0.1.1 footprints and explicit concurrent-copy accounting; see budget-derivation.json.",
+    "measured_at": "2026-11-30"
+  },
+  "candidate_bytes": 9393855301,
+  "source_bytes": 13164611432,
+  "baseline_bytes": 8447609250,
+  "build_workspace_bytes": 14342500352
+}

@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "purpose": "Conservative initial staging budget; not finalization or operational qualification.",
+  "candidate_bytes": "Historical candidate root files + expanded verified release files + download files; includes concurrent retained copies.",
+  "source_bytes": "Three historical flat-material sets (input/restoration, reviewed copy, packaging workspace) plus historical compressed source-pack bytes as intake storage allowance.",
+  "baseline_bytes": "Historical full download files + expanded verified release files.",
+  "build_workspace_bytes": "Observed hosted build growth including verification, image stores, context and archive export. Some archive bytes overlap other components; retained as additional conservatism.",
+  "required_bytes_with_twenty_percent_headroom": 54418291602,
+  "qualification_pending": [
+    "Actual reviewed source intake archive size and source-byte identity for new candidate.",
+    "Actual final packaging/transient and operational-acceptance storage peak.",
+    "Full online/offline operations and real nonempty 0.1.1 upgrade."
+  ],
+  "not_guaranteed": [
+    "Peaks between one-second samples.",
+    "Future package versions or larger source material sets.",
+    "Same free space on another runner; every dispatch checks actual available space."
+  ]
+}

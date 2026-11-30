@@ -1,0 +1,27 @@
+{
+  "format": 1,
+  "status": "build-measured_remaining-capacity-budget-pending",
+  "hosted_build": {
+    "revision": "44ce6d424cdbbc257aa67092f6f7c64113b74b5a",
+    "run_id": "46520690914",
+    "peak_growth_bytes": 14342500352,
+    "minimum_free_bytes": 76457721856,
+    "archive_bytes": 911682308
+  },
+  "historical_0_1_1": {
+    "revision": "bc9f28398d6314320a8fcfe2bfa59c26e57996f9",
+    "source_manifest_sha256": "7c2e30d840d878d8efdaab4fd7cab0368928b84b4ec2435596cbc282ab37d981",
+    "source_material_bytes_from_qualified_index": 3297504451,
+    "source_material_count": 410,
+    "source_pack_bytes_from_qualified_index": 3272098079,
+    "candidate_regular_file_bytes": 946246051,
+    "expanded_release_regular_file_bytes": 4218464313,
+    "downloads_regular_file_bytes": 4229144937
+  },
+  "limits": [
+    "Historical index sizes describe flat reviewed materials, not recursive extraction of archives within those materials.",
+    "Retained file totals do not measure transient finalization or operational peak.",
+    "Measurement images are unofficial and discarded; release images must come from a new frozen candidate.",
+    "No complete dispatchable capacity profile or release qualification is asserted."
+  ]
+}
