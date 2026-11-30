@@ -32,10 +32,28 @@ Open Library and MusicBrainz/CAA covers use direct browser delivery. The chosen
 IGDB interval is RateFreak policy, not a provider-approved deadline. Existing
 cover-processing/Archive interpretation and provenance limits remain explicit.
 
-## Published release
+## Published release: 0.1.1
+
+[RateFreak 0.1.1](https://github.com/RogelioRomo/ratefreak/releases/tag/v0.1.1)
+is the latest stable single-host Linux amd64 release, frozen at
+`bc9f28398d6314320a8fcfe2bfa59c26e57996f9`. Its 902.55 MiB main download is
+77.51% smaller than the complete indexed 0.1.0 payload. Dependency sources are
+separate: seven source packs, 12 total public assets, all below the cap.
+
+All 15 exact-tag verifier checks, image-bound source/security review, offline
+imports, downloaded-tooling fresh install, five-image 0.1.0 upgrade and recovery/
+current erasure/provider-policy replay passed. The owner authorized publication;
+all uploaded server hashes/sizes and subsequent full anonymous download hashes
+matched. Source/configuration/security limits remain explicit. See
+[qualification](release-evidence/2026-11-29-smaller-downloads-qualification/README.md)
+and [publication](release-evidence/2026-11-29-smaller-downloads-publication/README.md).
+Existing 0.1.0 tags/assets remain unchanged. There was no rebuild, persistent
+instance modification or additional Docker build cache during publication.
+
+## Previous release: 0.1.0
 
 Frozen source: `9eea2c76550fe03920dd999f1677565e4f43d12b`, version `0.1.0`, Linux
-amd64. The implementation branch has a separately frozen local `0.1.1` candidate;
+amd64. The implementation branch has a separately frozen published `0.1.1` identity;
 maintenance edits do not change or requalify published 0.1.0 artifacts.
 
 The recorded qualification passed 15 checks and 2,128 tests: 821 backend with
@@ -84,7 +102,7 @@ No first-release publication gates remain. Release subscriber notification deliv
 has not been independently observed. Documentation maintenance and next-release
 planning are tracked separately from the unchanged frozen release source/artifacts.
 
-## Next release implementation
+## Smaller-download successor
 
 0.1.1 tooling separates installation downloads from matching dependency sources:
 one runtime download, a small hash-bound source index and separately downloadable
@@ -105,9 +123,10 @@ and offline verification/imports. The main tar is 946,391,040 bytes (902.55 MiB)
 77.51% below the complete indexed 0.1.0 payload. Seven source packs are separate;
 all 12 upload assets fit the cap, and the runtime contains zero source-pack bytes.
 See [exact qualification and limits](release-evidence/2026-11-29-smaller-downloads-qualification/README.md).
-Independent artifact review is complete. Publication requires fresh explicit owner
-authorization followed by remote and anonymous full-download checks. No push or
-publication occurred; public 0.1.0 remains unchanged.
+Independent artifact review and owner-authorized publication are complete. All
+12 public assets passed server and full anonymous download verification. The
+implementation branch and exact tag are public; `main` was not merged or rewritten.
+Public 0.1.0 remains unchanged.
 
 ## Current maintenance and local state
 

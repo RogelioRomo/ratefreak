@@ -1,0 +1,93 @@
+{
+  "all_anonymous_downloads_verified": true,
+  "announcement_matches": true,
+  "anonymous_api_access": true,
+  "asset_count": 12,
+  "assets": [
+    {
+      "anonymous_download_verified": true,
+      "bytes": 1213,
+      "name": "DEPENDENCY-SOURCES.md",
+      "sha256": "601b34da02bf3ae9d4f504d3db17eaee71a27c2c3ef832a002273adc8b13bee0"
+    },
+    {
+      "anonymous_download_verified": true,
+      "bytes": 1032,
+      "name": "SHA256SUMS",
+      "sha256": "7a9b7ce42fe57bb374aaf1f395238e59b8bb122a8c921f0ce5c615438ce04892"
+    },
+    {
+      "anonymous_download_verified": true,
+      "bytes": 529894532,
+      "name": "dependency-sources-001.tar.gz",
+      "sha256": "d165c7b3a93e60993472e00fcbdb1ed9df1365ba89d828e8a72934951d3e6d77"
+    },
+    {
+      "anonymous_download_verified": true,
+      "bytes": 225572733,
+      "name": "dependency-sources-002.tar.gz",
+      "sha256": "847c91daf336f3d219584a93831af7ea21d2685989f261716dc0affccd036877"
+    },
+    {
+      "anonymous_download_verified": true,
+      "bytes": 1040211711,
+      "name": "dependency-sources-003.tar.gz",
+      "sha256": "fda8cd543a8f6363ff8691047ea2b5a95da378d16288bb995bf365a358ddce3c"
+    },
+    {
+      "anonymous_download_verified": true,
+      "bytes": 1910974,
+      "name": "dependency-sources-004.tar.gz",
+      "sha256": "91b5212035395d020a8bb2a3b764482ca94278874aa97987112981f39663b647"
+    },
+    {
+      "anonymous_download_verified": true,
+      "bytes": 679185236,
+      "name": "dependency-sources-005.tar.gz",
+      "sha256": "fcf476a7c5b5513d343fec297b1ab572d745a9c0adb1e9dc7c64aa316d40965d"
+    },
+    {
+      "anonymous_download_verified": true,
+      "bytes": 514866754,
+      "name": "dependency-sources-006.tar.gz",
+      "sha256": "1f44a62becafca3dad4895ea8947759e785409336613d9dd40b1d27d1be1c473"
+    },
+    {
+      "anonymous_download_verified": true,
+      "bytes": 280456139,
+      "name": "dependency-sources-007.tar.gz",
+      "sha256": "bdc25ac1006ca51e23e60581c311264dfdf5e2861ba0988f9dafbac467daf719"
+    },
+    {
+      "anonymous_download_verified": true,
+      "bytes": 10534359,
+      "name": "installation.tar.gz",
+      "sha256": "03cf999d08cb707f486406c4fc2f59b5235c380ef729d682bc958f746e40d225"
+    },
+    {
+      "anonymous_download_verified": true,
+      "bytes": 946391040,
+      "name": "ratefreak-0.1.1-linux-amd64.tar",
+      "sha256": "f0b94d8ccd5c45900b09c0263aa69ed731c702c5b55e9fee1c5c4a3922671036"
+    },
+    {
+      "anonymous_download_verified": true,
+      "bytes": 117377,
+      "name": "sources-manifest.json",
+      "sha256": "7c2e30d840d878d8efdaab4fd7cab0368928b84b4ec2435596cbc282ab37d981"
+    }
+  ],
+  "downloaded_bytes": 4229143100,
+  "draft": false,
+  "latest_stable": true,
+  "payloads_streamed_without_saving_download_copies": true,
+  "prerelease": false,
+  "prior_0_1_0_release_and_assets_unchanged": true,
+  "published_at": "2026-11-30T00:38:11Z",
+  "release_id": 462780281,
+  "revision": "bc9f28398d6314320a8fcfe2bfa59c26e57996f9",
+  "subscriber_notification_delivery": "Not independently observed; normal GitHub release publication was used.",
+  "tag": "v0.1.1",
+  "url": "https://github.com/RogelioRomo/ratefreak/releases/tag/v0.1.1",
+  "verified_at": "2026-11-30T00:40:12.552851+00:00"
+}

@@ -1,0 +1,10 @@
+{
+  "agent_socket_identified_via": "User ssh-agent.socket unit",
+  "awaiting_owner_local_key_unlock": false,
+  "existing_agent_authenticated_as": "RogelioRomo",
+  "explicit_user_authorization": "Yes, reuse my existing SSH agent",
+  "new_key_or_token_created": false,
+  "private_key_contents_read": false,
+  "scope": "Only approved repository release tag/qualification branch push",
+  "verified_at": "2026-11-30T00:30:49.871174+00:00"
+}

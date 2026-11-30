@@ -1,0 +1,12 @@
+{
+  "authority": "Repository owner instruction in this conversation following the exact 0.1.1 qualification/publication request",
+  "authorization": "Yeah please publish the release",
+  "authorized_at_recorded": "2026-11-30T00:20:15.226257+00:00",
+  "expected_assets": 12,
+  "frozen_revision": "bc9f28398d6314320a8fcfe2bfa59c26e57996f9",
+  "manifest_sha256": "09770a1582b4b68ebe0f90dff1fe22bbe6812775d209f2314f7030a3fc32d058",
+  "qualification_commit": "68c2d027cc86619fe3ad4d966f6b4ee15bdeb97e",
+  "scope": "Publish the exact qualified stable release and its complete 12-asset inventory, retain existing release bytes, then verify anonymous full downloads. No image rebuild or persistent instance change.",
+  "tag": "v0.1.1",
+  "version": "0.1.1"
+}

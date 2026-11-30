@@ -1,0 +1,44 @@
+{
+  "files": {
+    "README.md": {
+      "bytes": 3847,
+      "sha256": "80e6f34d30a3f4012a9333a6049e4186f7f192a45393ad968dbaffc9979d83e0"
+    },
+    "announcement.md": {
+      "bytes": 3540,
+      "sha256": "e70f1d747b374e4da5abcfeb5622d89d436295533b6a9f51cb5169b37eb5bac6"
+    },
+    "authorization.json": {
+      "bytes": 750,
+      "sha256": "d7a52abe8344e70b05db09e2bccb39411b420b6f2c532bdcbcec015fa3adab85"
+    },
+    "preflight.json": {
+      "bytes": 417,
+      "sha256": "ba5dc0eb026b34eb59cefc3f903cef5d724a93c8c52b7e0d30a3aae89fc179b1"
+    },
+    "prepublication-verification.json": {
+      "bytes": 1997,
+      "sha256": "ac6727234f2306b6fdea21e78d224af6fc7c21ac89818839decf2e0b8d74f7f5"
+    },
+    "public-verification.json": {
+      "bytes": 3233,
+      "sha256": "d8dca3b84cae566bf4ca920c41a8bf3a02c6b739cd21659897d92130d847990a"
+    },
+    "publication.json": {
+      "bytes": 382,
+      "sha256": "75165ade40d0e8cb0a978c4b5261e2647695517cc70e9d8bcb08103ec9a5c622"
+    },
+    "ssh-agent-authorization.json": {
+      "bytes": 436,
+      "sha256": "2eea3a339074fa52c2639000fb17e9d9dab7b7658ef3a12b21048b7ec1c92da4"
+    },
+    "storage.json": {
+      "bytes": 474,
+      "sha256": "1f11bfe7ecb87264003f06fddeb5d9354ff236b6df3476c2e9bbe06e611c5532"
+    },
+    "upload-verification.json": {
+      "bytes": 2993,
+      "sha256": "6d79ffdcafe0a453bac54f80203364d3196cf866c1418595b3088e79f5cbadbf"
+    }
+  }
+}

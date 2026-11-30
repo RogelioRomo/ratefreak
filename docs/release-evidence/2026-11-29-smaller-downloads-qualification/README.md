@@ -1,6 +1,6 @@
 # 0.1.1 smaller-download qualification
 
-Locally qualified on 2026-11-29. Frozen source/tag: `bc9f28398d6314320a8fcfe2bfa59c26e57996f9`, `v0.1.1`, single-host Linux amd64. **Not published.** Owner publication approval and subsequent remote/anonymous download checks remain pending. The published 0.1.0 release is unchanged.
+Locally qualified on 2026-11-29. Frozen source/tag: `bc9f28398d6314320a8fcfe2bfa59c26e57996f9`, `v0.1.1`, single-host Linux amd64. **Published after this qualification.** Owner authorization and remote/anonymous checks are recorded in the [publication evidence](../2026-11-29-smaller-downloads-publication/README.md). Machine receipts here retain their original prepublication scope. The published 0.1.0 release is unchanged.
 
 ## Measured downloads
 
@@ -30,8 +30,8 @@ All five builds used a dedicated disposable builder with `--no-cache`; only that
 
 [Independent artifact review](review.json) found no remaining blocking artifact issues. Evidence gaps were closed with the downloaded-tooling fresh install and exact scanner archive/config binding; public recovery scopes and advisory reference paths were corrected. The reviewer independently checked main-tar names/sizes, native deltas, advisory bindings and cache snapshots; the executor ran the full source/publication validators and live cleanup checks. [Evidence digests](qualification-evidence.json) bind public receipts and explicitly named private retained audit digests. Raw logs, scanner reports and file inventories remain private local evidence, not extra public release assets.
 
-## Operator instructions and remaining publication gate
+## Operator instructions and publication follow-up
 
 Follow the current [operator download/upgrade guide](../../self-hosting.md#downloaded-release-bundles) and [release notes](../../releases/0.1.1.md). After checking downloads and extracting `installation.tar.gz` into a tooling directory, the bundled operator guide is **`<tooling>/docs/self-hosting.md`**. The copied `RELEASE-NOTES.md` in the outer runtime root retains its freeze-time pending wording and source-tree relative links; open the guide within the extracted tooling tree. Current qualification is recorded here without changing any frozen bytes. The publication announcement must use working absolute links to the tagged operator guide and these actual measured results.
 
-The [read-only GitHub preflight](publication-preflight.json) confirmed repository push/admin permission and no existing remote 0.1.1 tag/release; it performed no writes. Only local qualification is complete. Obtain fresh explicit owner approval for this exact 0.1.1 release before pushing/publishing. Then upload all 12 indexed assets without replacement, compare remote hashes/sizes, publish and verify every asset through anonymous full downloads. No draft/public release, push, existing artifact replacement or persistent instance modification occurred in this qualification.
+The [read-only GitHub preflight](publication-preflight.json) confirmed repository push/admin permission and no existing remote 0.1.1 tag/release; it performed no writes. These local qualification gates were followed by explicit owner-authorized publication and successful server/anonymous checks of all 12 assets. See the publication record above. The original qualification phase performed no push/publication, existing artifact replacement or persistent instance modification.

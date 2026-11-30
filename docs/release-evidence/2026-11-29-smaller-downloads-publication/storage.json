@@ -1,0 +1,20 @@
+{
+  "anonymous_payload_copies_retained": false,
+  "build_cache_unchanged": true,
+  "cache_after": {
+    "Active": "0",
+    "Reclaimable": "6.572GB",
+    "Size": "8.688GB",
+    "TotalCount": "82",
+    "Type": "Build Cache"
+  },
+  "cache_before": {
+    "Active": "0",
+    "Reclaimable": "6.572GB",
+    "Size": "8.688GB",
+    "TotalCount": "82",
+    "Type": "Build Cache"
+  },
+  "no_builds_during_publication": true,
+  "release_images_and_qualified_artifacts_retained": true
+}

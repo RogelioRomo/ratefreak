@@ -1,0 +1,98 @@
+{
+  "all_server_sha256_and_sizes_match": true,
+  "announcement_matches": true,
+  "asset_count": 12,
+  "assets": [
+    {
+      "digest": "sha256:601b34da02bf3ae9d4f504d3db17eaee71a27c2c3ef832a002273adc8b13bee0",
+      "id": 810459916,
+      "name": "DEPENDENCY-SOURCES.md",
+      "size": 1213,
+      "state": "uploaded"
+    },
+    {
+      "digest": "sha256:7a9b7ce42fe57bb374aaf1f395238e59b8bb122a8c921f0ce5c615438ce04892",
+      "id": 810459982,
+      "name": "SHA256SUMS",
+      "size": 1032,
+      "state": "uploaded"
+    },
+    {
+      "digest": "sha256:d165c7b3a93e60993472e00fcbdb1ed9df1365ba89d828e8a72934951d3e6d77",
+      "id": 810460049,
+      "name": "dependency-sources-001.tar.gz",
+      "size": 529894532,
+      "state": "uploaded"
+    },
+    {
+      "digest": "sha256:847c91daf336f3d219584a93831af7ea21d2685989f261716dc0affccd036877",
+      "id": 810461437,
+      "name": "dependency-sources-002.tar.gz",
+      "size": 225572733,
+      "state": "uploaded"
+    },
+    {
+      "digest": "sha256:fda8cd543a8f6363ff8691047ea2b5a95da378d16288bb995bf365a358ddce3c",
+      "id": 810462029,
+      "name": "dependency-sources-003.tar.gz",
+      "size": 1040211711,
+      "state": "uploaded"
+    },
+    {
+      "digest": "sha256:91b5212035395d020a8bb2a3b764482ca94278874aa97987112981f39663b647",
+      "id": 810465551,
+      "name": "dependency-sources-004.tar.gz",
+      "size": 1910974,
+      "state": "uploaded"
+    },
+    {
+      "digest": "sha256:fcf476a7c5b5513d343fec297b1ab572d745a9c0adb1e9dc7c64aa316d40965d",
+      "id": 810465646,
+      "name": "dependency-sources-005.tar.gz",
+      "size": 679185236,
+      "state": "uploaded"
+    },
+    {
+      "digest": "sha256:1f44a62becafca3dad4895ea8947759e785409336613d9dd40b1d27d1be1c473",
+      "id": 810468353,
+      "name": "dependency-sources-006.tar.gz",
+      "size": 514866754,
+      "state": "uploaded"
+    },
+    {
+      "digest": "sha256:bdc25ac1006ca51e23e60581c311264dfdf5e2861ba0988f9dafbac467daf719",
+      "id": 810470151,
+      "name": "dependency-sources-007.tar.gz",
+      "size": 280456139,
+      "state": "uploaded"
+    },
+    {
+      "digest": "sha256:03cf999d08cb707f486406c4fc2f59b5235c380ef729d682bc958f746e40d225",
+      "id": 810470888,
+      "name": "installation.tar.gz",
+      "size": 10534359,
+      "state": "uploaded"
+    },
+    {
+      "digest": "sha256:f0b94d8ccd5c45900b09c0263aa69ed731c702c5b55e9fee1c5c4a3922671036",
+      "id": 810471011,
+      "name": "ratefreak-0.1.1-linux-amd64.tar",
+      "size": 946391040,
+      "state": "uploaded"
+    },
+    {
+      "digest": "sha256:7c2e30d840d878d8efdaab4fd7cab0368928b84b4ec2435596cbc282ab37d981",
+      "id": 810473942,
+      "name": "sources-manifest.json",
+      "size": 117377,
+      "state": "uploaded"
+    }
+  ],
+  "draft": true,
+  "prerelease": false,
+  "prior_release_unchanged": true,
+  "release_id": 462780281,
+  "revision": "bc9f28398d6314320a8fcfe2bfa59c26e57996f9",
+  "tag": "v0.1.1",
+  "verified_at": "2026-11-30T00:37:20.816154+00:00"
+}
