@@ -89,11 +89,12 @@ class ReferenceBundleTests(unittest.TestCase):
         self.oci_archive('postgres')
         result=bundle.load_bundle(self.root,self.inspect,lambda _:None)
         self.assertEqual(result['reference_images']['postgres']['id'],self.metadata['postgres']['Id'])
-    def test_oci_index_cannot_replace_selected_config_id_with_another_identity(self):
+    def test_classic_config_id_with_valid_oci_index_is_loaded(self):
         config_id=self.oci_archive('caddy');self.manifest['reference_images']['caddy']['id']=config_id;self.metadata['caddy']['Id']=config_id;self.save()
         loaded=[]
-        with self.assertRaises(ValueError):bundle.load_bundle(self.root,self.inspect,lambda p:loaded.append(p))
-        self.assertEqual(loaded,[])
+        result=bundle.load_bundle(self.root,self.inspect,lambda p:loaded.append(p))
+        self.assertEqual(len(loaded),5)
+        self.assertEqual(result['reference_images']['caddy']['id'],config_id)
 
 class ReferenceSelectionTests(unittest.TestCase):
     def setUp(self):

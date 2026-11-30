@@ -24,7 +24,9 @@ owner-approved `publish` job may push runtime images and stage combined outputs.
 All other workflows/jobs remain read-only. Both write jobs run current trusted
 main. Owner correction on 2026-11-30: initial staging may build an existing
 reviewed ancestor tag when differences from current main are confined to docs/,
-.github/workflows/ and deploy/release/. Application, dependency, version and
+.github/workflows/, deploy/release/ and the exact host-side validator
+`deploy/self-host/release_bundle.py` and its exact regression test
+`deploy/self-host/test_reference_selection.py` (neither copied into any image). Application, dependency, version and
 runtime build inputs must match. The trusted main driver uses a temporary
 detached tagged checkout and its own verification driver, preserving the tag
 and main. This replaces the earlier selected-tag-equals-main restriction.

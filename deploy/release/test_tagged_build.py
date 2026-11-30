@@ -50,6 +50,23 @@ class TaggedBuildTests(unittest.TestCase):
                 self.fail('unreviewed build source admitted')
         self.assertEqual(list(self.scratch.iterdir()), [])
 
+    def test_host_archive_validator_fix_is_allowed_but_runtime_inputs_are_rejected(self):
+        path = self.root/'deploy/self-host'; path.mkdir(parents=True)
+        (path/'release_bundle.py').write_text('# trusted host archive validator fix')
+        (path/'test_reference_selection.py').write_text('# host archive regression test')
+        self.git('add', '.'); self.git('commit', '-qm', 'host archive validator')
+        with driver.tagged_build_source(self.root, 'v0.1.2', self.git('rev-parse', 'HEAD'), self.scratch):
+            pass
+        for name in ['entrypoint.py', 'api.Dockerfile']:
+            with self.subTest(name=name):
+                (path/name).write_text('changed runtime input')
+                self.git('add', '.'); self.git('commit', '-qm', 'runtime change')
+                with self.assertRaisesRegex(ValueError, 'build inputs'):
+                    with driver.tagged_build_source(self.root, 'v0.1.2', self.git('rev-parse', 'HEAD'), self.scratch):
+                        self.fail('runtime change admitted')
+                (path/name).unlink()
+                self.git('add', '.'); self.git('commit', '-qm', 'restore runtime input')
+
     def test_checkout_is_removed_on_build_failure(self):
         self.assertTrue(hasattr(driver, 'tagged_build_source'), 'tagged source cleanup is missing')
         with self.assertRaisesRegex(RuntimeError,'build failed'):

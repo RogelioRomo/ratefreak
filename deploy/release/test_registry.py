@@ -106,6 +106,43 @@ class RegistryIdentityTests(unittest.TestCase):
         self.write_archive()
         self.remote['inspection']['Id'] = self.image['id']
 
+    def test_oci_export_with_classic_config_id_passes_both_archive_gates(self):
+        self.oci_archive()
+        self.image['id'] = self.config_digest
+        self.remote['inspection']['Id'] = self.config_digest
+        from release_bundle import archive_identity
+        archive_identity(self.archive, self.image, self.release)
+        self.assertEqual(self.validate()['local_id'], self.config_digest)
+
+    def test_oci_archive_rejects_unrelated_local_id_at_both_gates(self):
+        self.oci_archive()
+        self.image['id'] = 'sha256:' + 'f' * 64
+        from release_bundle import archive_identity
+        for gate in [lambda: archive_identity(self.archive, self.image, self.release), self.qualified]:
+            with self.assertRaises(ValueError): gate()
+
+    def test_config_id_still_requires_valid_oci_chain(self):
+        from release_bundle import archive_identity
+        for change in ['checksum', 'config']:
+            with self.subTest(change=change):
+                self.setUp(); self.oci_archive()
+                index = json.loads(self.members['index.json'])
+                descriptor = index['manifests'][0]
+                path = 'blobs/sha256/' + descriptor['digest'][7:]
+                if change == 'checksum':
+                    self.members[path] += b' '
+                else:
+                    node = json.loads(self.members[path])
+                    node['config']['digest'] = 'sha256:' + 'f' * 64
+                    raw = encoded(node)
+                    self.members['blobs/sha256/' + digest(raw)[7:]] = raw
+                    descriptor.update(digest=digest(raw), size=len(raw))
+                    self.members['index.json'] = encoded(index)
+                self.image['id'] = self.config_digest
+                self.write_archive()
+                for gate in [lambda: archive_identity(self.archive, self.image, self.release), self.qualified]:
+                    with self.assertRaises(ValueError): gate()
+
     def test_registry_digest_is_not_local_id(self):
         result = self.validate()
         self.assertNotEqual(self.remote['descriptor']['digest'], self.image['id'])

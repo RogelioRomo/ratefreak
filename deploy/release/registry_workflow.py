@@ -154,8 +154,11 @@ def tagged_build_source(root,tag,workflow_revision,scratch):
     revision=git(root,'rev-parse','--verify','refs/tags/'+tag+'^{commit}')
     subprocess.run(['git','-C',str(root),'merge-base','--is-ancestor',revision,workflow_revision],check=True)
     changed=git(root,'diff','--name-only','-z',revision,workflow_revision,'--').split('\0')
-    if any(name and not name.startswith(('docs/','.github/workflows/','deploy/release/')) for name in changed):
-        raise ValueError('Tagged release build inputs differ from current reviewed main; only maintainer docs/workflows/release tooling may differ.')
+    # This host-side archive validator is not copied by any image Dockerfile.
+    # Keep the exception exact: entrypoints, Dockerfiles and other runtime inputs
+    # still must match the tagged source.
+    if any(name and name not in {'deploy/self-host/release_bundle.py','deploy/self-host/test_reference_selection.py'} and not name.startswith(('docs/','.github/workflows/','deploy/release/')) for name in changed):
+        raise ValueError('Tagged release build inputs differ from current reviewed main; only maintainer docs/workflows/release tooling and the host archive validator/test may differ.')
     source=scratch/'tagged-source'
     if source.exists() or source.is_symlink():raise FileExistsError('Tagged build source already exists.')
     subprocess.run(['git','-C',str(root),'worktree','add','--detach',str(source),revision],check=True,stdout=subprocess.DEVNULL)

@@ -162,7 +162,7 @@ def _qualified_identity(archive: Path, image: dict, release: dict) -> dict:
         if 'index.json' in saved.getnames():
             index = _object(payload('index.json', MAX_DESCRIPTOR))
             descriptor = index['manifests'][0]
-            if descriptor.get('digest') != image['id']:
+            if image['id'] not in (config_digest, descriptor.get('digest')):
                 raise ValueError('Archived OCI identity does not match offline image ID.')
             _, node = _resolve(descriptor, read_blob)
             if _descriptor_bytes(node['config'], read_blob, MAX_METADATA) != raw:

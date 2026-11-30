@@ -139,8 +139,9 @@ download packaging and baseline/operational acceptance still need their own
 measurements. It deliberately sets `complete_capacity_profile=false`; do not
 paste this report into `storage_profile` or claim full runner qualification.
 Keep existing version tags immutable. The trusted main driver may build a
-reviewed ancestor tag when only `docs/`, `.github/workflows/` or `deploy/release/`
-differ; application, dependency, version and runtime build inputs must match.
+reviewed ancestor tag when only `docs/`, `.github/workflows/`, `deploy/release/`
+or the exact host archive validator `deploy/self-host/release_bundle.py` and
+its regression test `deploy/self-host/test_reference_selection.py` differ; application, dependency, version and runtime build inputs must match.
 It uses an isolated detached tagged checkout and the trusted main verification
 driver, then removes the temporary checkout. Later maintainer tooling changes
 do not by themselves require a new application version or moving a release tag.

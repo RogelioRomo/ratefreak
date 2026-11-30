@@ -159,7 +159,9 @@ defaults for the owner to review, not claims of previously approved choices.
 The owner confirmed that existing v0.1.2, with no GitHub release yet, is the next
 release. Preserve its exact commit. The prior 0.1.3 preparation is withdrawn.
 Trusted main may stage a reviewed ancestor tag only when differences are
-confined to docs/, .github/workflows/ and deploy/release/; reject any changed
+confined to docs/, .github/workflows/, deploy/release/ and the exact host archive
+validator deploy/self-host/release_bundle.py and its test_reference_selection.py
+regression test (neither an image build input); reject any changed
 application/dependency/version/runtime build input. Build in a clean temporary
 detached checkout, with the verification driver from trusted main explicitly
 targeting tagged source. Preserve current-main owner/public/billing dispatch

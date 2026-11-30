@@ -89,7 +89,12 @@ def archive_identity(path,image,manifest):
             return node.get('config',{}).get('digest')==digest
         if 'index.json' in archive.getnames():
             index=json.loads(payload('index.json'),object_pairs_hook=unique_object)
-            if not any(descriptor_matches(d) for d in index.get('manifests',[]) if d.get('digest')==image['id']):
+            descriptors=index.get('manifests',[])
+            if len(descriptors)!=1 or not descriptor_matches(descriptors[0]):
+                raise ValueError('Archived OCI chain does not match saved config.')
+            # Classic Docker exports OCI metadata but keeps the config as its
+            # local ID; the containerd store uses the top-level descriptor.
+            if image['id'] not in (digest,descriptors[0]['digest']):
                 raise ValueError('Archived image ID does not match release.')
         elif image['id']!=digest:raise ValueError('Archived image ID does not match release.')
 

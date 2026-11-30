@@ -47,7 +47,9 @@ and has been withdrawn; any existing Git refs remain unchanged.
 
 The workflow still runs from current trusted main. For initial staging, a
 selected tag may be an ancestor whose differences from main are confined to
-`docs/`, `.github/workflows/` and `deploy/release/`. Any application, dependency,
+`docs/`, `.github/workflows/`, `deploy/release/` and the exact host archive
+validator `deploy/self-host/release_bundle.py` and its exact regression test
+`deploy/self-host/test_reference_selection.py` (neither an image build input). Any application, dependency,
 version or runtime build-input difference blocks this path. The trusted driver
 creates a temporary detached worktree at the tag, checks clean official identity,
 uses the main verification driver against that source and exports/builds its
