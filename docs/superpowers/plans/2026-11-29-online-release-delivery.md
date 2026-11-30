@@ -9,17 +9,17 @@ registry pushes, cloud runs or release publication have been performed for this
 implementation.
 
 **Binding owner constraint:** No paid services or overages. Before hosted
-execution, verify account billing controls that block paid usage and resolve a
-free storage design for the frozen candidate/source closure. Large candidate
+execution, verify account billing controls that block paid usage and qualify the approved
+GHCR staging design for the frozen candidate/source closure. Large candidate
 uploads to Actions artifacts are not authorized by this plan; 14-day retention
-alone does not ensure zero cost. Tasks 4–5 must adapt storage and provenance to
-that constraint before their workflows can be enabled. Insufficient free
+alone does not ensure zero cost. Tasks 4–5 implement that storage/provenance adaptation; the account controls and
+live backend qualification remain required before execution. Insufficient free
 capacity stops delivery; no paid runner, paid storage or local-build fallback.
 The legacy candidate job is now disabled and its artifact upload removed; no workflow has been run. The owner approved narrowly scoped GHCR candidate staging on 2026-11-30, with exact-content approval required before release.
 
 **Goal:** Offer a small online installer backed by public GHCR images, preserving offline delivery and exact-image qualification while keeping release builds off the owner's PC.
 
-**Architecture:** Publish the five frozen candidate images without rebuilding. A separate online manifest binds registry digests to qualified config/layer identities; the existing operator pulls and validates the full set before activating it. Keep candidate workflows read-only and isolate registry writes behind explicit approval.
+**Architecture:** Publish the five frozen candidate images without rebuilding. A separate online manifest binds registry digests to qualified config/layer identities; the existing operator pulls and validates the full set before activating it. Keep ordinary CI read-only and confine owner-approved staging/runtime writes to the named registry workflow.
 
 **Tech Stack:** Existing Python standard-library tooling/unittest, Docker/BuildKit and Compose, GHCR, GitHub Actions and GitHub release assets.
 
