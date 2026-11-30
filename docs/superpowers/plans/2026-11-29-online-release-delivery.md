@@ -15,7 +15,7 @@ uploads to Actions artifacts are not authorized by this plan; 14-day retention
 alone does not ensure zero cost. Tasks 4–5 implement that storage/provenance adaptation; the account controls and
 live backend qualification remain required before execution. Insufficient free
 capacity stops delivery; no paid runner, paid storage or local-build fallback.
-The legacy candidate job is now disabled and its artifact upload removed; no workflow has been run. The owner approved narrowly scoped GHCR candidate staging on 2026-11-30, with exact-content approval required before release.
+The legacy candidate job is now disabled and its artifact upload removed; no workflow has been run. Independent review added a narrowly bounded producer-receipt artifact (at most 4 KiB JSON, 14 days), independently binding each GHCR digest to its run. Large image/source artifacts remain forbidden and $0 account stopping controls still apply. The owner approved narrowly scoped GHCR candidate staging on 2026-11-30, with exact-content approval required before release.
 
 **Goal:** Offer a small online installer backed by public GHCR images, preserving offline delivery and exact-image qualification while keeping release builds off the owner's PC.
 

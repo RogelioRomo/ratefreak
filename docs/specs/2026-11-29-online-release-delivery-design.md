@@ -24,8 +24,14 @@ owner-approved `publish` job may push runtime images and stage combined outputs.
 All other workflows/jobs remain read-only. Both write jobs run current trusted
 main; initial build staging requires the selected tag to equal that revision.
 Finalization/publication execute trusted main code against candidate data, never
-candidate-supplied scripts. Digests replace Actions artifact IDs, with producer
-run/attempt/repository/actor/workflow revision corroborated against GitHub API.
+candidate-supplied scripts. GHCR digests identify the payloads; a separate producer
+receipt of at most 4 KiB binds each digest/kind/source identity to its authenticated
+run/attempt/repository/actor/workflow revision. Only that receipt is retained as an
+Actions artifact for 14 days within the verified free allowance, never image or
+source payloads. Consumers independently retrieve it through GitHub; embedded
+provenance alone is not proof of production. Published baselines instead require
+complete publication validation against their exact published checksums, so their
+persistence does not depend on expiring review artifacts.
 Reviewed sources enter through an exact owner-uploaded GitHub release asset ID
 and explicit SHA-256, then GHCR staging; that manual upload is separately owned,
 and no workflow publishes a GitHub release. Account-level zero-paid-usage blocking

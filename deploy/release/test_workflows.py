@@ -91,6 +91,34 @@ class RegistryWorkflowPolicyTests(unittest.TestCase):
                 changed=directory/name;changed.write_text(body)
                 with self.subTest(name=name,body=body),self.assertRaises(ValueError):workflow_checks.check(changed,policy='registry')
 
+class WorkflowCoverageTests(unittest.TestCase):
+    def test_registry_policy_requires_both_job_level_admission_guards(self):
+        original=Path(__file__).resolve().parents[2]/'.github/workflows/release-registry.yml'
+        lines=original.read_text().splitlines(keepends=True)
+        guards=[line for line in lines if line.startswith('    if:') and 'github.actor' in line]
+        self.assertEqual(len(guards),2)
+        with tempfile.TemporaryDirectory() as temporary:
+            path=Path(temporary)/'.github/workflows/release-registry.yml';path.parent.mkdir(parents=True)
+            for guard in guards:
+                path.write_text(original.read_text().replace(guard,''))
+                with self.subTest(guard=guard),self.assertRaises(ValueError):workflow_checks.check(path,policy='registry')
+
+    def test_workflow_discovery_also_checks_yaml_suffix(self):
+        self.assertTrue(hasattr(workflow_checks,'check_all'),'workflow discovery must cover both supported suffixes')
+        with tempfile.TemporaryDirectory() as temporary:
+            root=Path(temporary);directory=root/'.github/workflows';directory.mkdir(parents=True)
+            (directory/'extra.yaml').write_text('permissions:\n  contents: write\n')
+            with self.assertRaises(ValueError):workflow_checks.check_all(root)
+
+    def test_receipt_upload_cannot_expand_to_candidate_payload_or_long_retention(self):
+        original=Path(__file__).resolve().parents[2]/'.github/workflows/release-registry.yml'
+        text=original.read_text();self.assertEqual(text.count('/producer-receipt.json'),2,'both producer jobs must retain only the bounded receipt')
+        with tempfile.TemporaryDirectory() as temporary:
+            path=Path(temporary)/'.github/workflows/release-registry.yml';path.parent.mkdir(parents=True)
+            for replacement in [('/producer-receipt.json','/**'),('retention-days: 14','retention-days: 90'),('overwrite: false','overwrite: true')]:
+                path.write_text(text.replace(*replacement))
+                with self.subTest(replacement=replacement),self.assertRaises(ValueError):workflow_checks.check(path,policy='registry')
+
 class PermissionEncodingTests(unittest.TestCase):
     def test_read_only_policy_rejects_every_write_key_and_yaml_encoding(self):
         with tempfile.TemporaryDirectory() as temporary:

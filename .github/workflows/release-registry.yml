@@ -81,6 +81,14 @@ jobs:
           DELIVERY_OPERATION: ${{ inputs.operation }}
           GITHUB_TOKEN: ${{ github.token }}
         run: python3 deploy/release/registry_workflow.py "$DELIVERY_OPERATION"
+      - name: Retain bounded producer receipt
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: delivery-receipt-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/ratefreak-delivery/producer-receipt.json
+          if-no-files-found: error
+          retention-days: 14
+          overwrite: false
       - name: Remove only this job's disposable builder and scratch
         if: always()
         run: python3 deploy/release/registry_workflow.py cleanup
@@ -109,6 +117,14 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: python3 deploy/release/registry_workflow.py publish
+      - name: Retain bounded producer receipt
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: delivery-receipt-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/ratefreak-delivery/producer-receipt.json
+          if-no-files-found: error
+          retention-days: 14
+          overwrite: false
   anonymous:
     needs: publish
     if: ${{ needs.publish.result == 'success' }}

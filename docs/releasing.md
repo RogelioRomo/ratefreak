@@ -78,7 +78,7 @@ maintainer verifies that this retained bundle matches the published release.
 Missing source material or failed acceptance returns nonzero and must remain an
 incomplete candidate. `built-images.json`, `candidate-manifest.json` and diagnostic archives are not an
 installable release; publish only the completed upload inventory in `downloads/`. Keep expanded `release/` staging for full verification. GHCR review envelopes are retained content, separate from approved runtime
-version references and GitHub releases. No release artifacts use Actions storage. Hosted workflow success must be verified on GitHub separately.
+version references and GitHub releases. Large release payloads never use Actions storage. Each successful producer retains only a JSON receipt of at most 4 KiB in a strictly bounded Actions artifact for 14 days. Hosted workflow success must be verified on GitHub separately.
 
 ## Hosted delivery without paid storage
 
@@ -132,6 +132,10 @@ disk/time qualification is still required before claiming the standard runner is
 adequate. GC is a target, not a peak guarantee. Failure stops the run; builder
 cleanup affects only its generated name and scratch, never the shared daemon or
 retained outputs. Portable capacity receipts go into job summaries.
+
+Each stage/source/finalize/publish producer writes a receipt binding its exact GHCR envelope digest, kind, version, revision and run provenance. The workflow uploads only `producer-receipt.json` (at most 4 KiB), named `delivery-receipt-RUN-ATTEMPT`, with 14-day retention. Consumers independently retrieve the unique artifact through the authenticated GitHub API and check run/repository/workflow identity plus exact receipt bytes; self-reported provenance in a different GHCR envelope is insufficient. Receipt downloads are capped at 64 KiB compressed and 4 KiB JSON. No image or source payload is an Actions artifact. These small receipts consume included Actions storage and remain subject to the account’s $0 stopping budget; an unavailable/expired receipt blocks review consumption rather than falling back to paid storage.
+
+A previously published baseline does not depend on those expiring review receipts: its retained complete offline/online publication closure must validate against the latest stable release’s exact published checksums. Keep the retained GHCR publication digest for successors after the first combined release; the asset bootstrap supports the preceding offline layout only.
 
 Run the workflow from current `main`, with both actor and rerun actor
 `RogelioRomo`, in this order:

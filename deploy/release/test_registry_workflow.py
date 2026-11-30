@@ -13,6 +13,29 @@ except ModuleNotFoundError:
 class RegistryWorkflowTests(unittest.TestCase):
     def setUp(self):self.assertIsNotNone(driver,'trusted registry workflow driver missing')
 
+    def test_github_client_accepts_only_canonical_project_and_owner_paths(self):
+        client=driver.GitHub('ephemeral')
+        for path in ['/repos/RogelioRomo/ratefreak','/repos/RogelioRomo/ratefreak/commits/main','/users/RogelioRomo']:
+            with self.subTest(path=path),patch.object(client.opener,'open',return_value=io.BytesIO(b'{}')) as opened:
+                self.assertEqual(client.get(path),{})
+                self.assertEqual(opened.call_args.args[0].full_url,'https://api.github.com'+path)
+        for path in ['/repos/RogelioRomo/ratefreak-other','/users/RogelioRomo-other','https://evil.test/']:
+            with self.subTest(path=path),patch.object(client.opener,'open') as opened,self.assertRaises(ValueError):client.get(path)
+            opened.assert_not_called()
+
+    def test_live_guard_reads_canonical_repository_root(self):
+        import os
+        client=driver.GitHub('ephemeral');paths=[]
+        def open_request(request,**kwargs):
+            paths.append(request.full_url)
+            if request.full_url=='https://api.github.com/repos/RogelioRomo/ratefreak/':
+                raise driver.urllib.error.HTTPError(request.full_url,404,'trailing slash',{},None)
+            if request.full_url.endswith('/commits/main'):return io.BytesIO(b'{"sha":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}')
+            return io.BytesIO(b'{}')
+        with patch.dict(os.environ,{'GITHUB_RUN_ID':'123','GITHUB_RUN_ATTEMPT':'1'}),patch.object(client.opener,'open',side_effect=open_request),patch.object(driver,'validate_registry_dispatch'):
+            driver.context(client)
+        self.assertEqual(paths[0],'https://api.github.com/repos/RogelioRomo/ratefreak')
+
     def tar(self,rows):
         raw=io.BytesIO()
         with tarfile.open(fileobj=raw,mode='w:gz') as archive:
@@ -109,6 +132,9 @@ class HostedPublishIntegrationTests(unittest.TestCase):
             owner={'id':7,'login':'RogelioRomo'};repository={'id':42,'full_name':'RogelioRomo/ratefreak'}
             ctx={'actor':'RogelioRomo','triggering_actor':'RogelioRomo','actor_id':'7','repository':'RogelioRomo/ratefreak','repository_id':'42','run_id':'123','run_attempt':'1','workflow_sha':'b'*40,'sha':'b'*40}
             class GitHub:
+                def producer_receipt(self,selected):
+                    if selected['kind']=='qualified':return {'format':1,'digest':frozen['digest'],'provenance':proof}
+                    return json.loads((publish_temp/'ratefreak-delivery/producer-receipt.json').read_text())
                 def get(self,path):
                     current='/123/' in path
                     return {'id':123 if current else 122,'run_attempt':1,'head_sha':'b'*40,'path':'.github/workflows/release-registry.yml','event':'workflow_dispatch','head_branch':'main','status':'in_progress' if current else 'completed','conclusion':None if current else 'success','repository':repository,'head_repository':repository,'actor':owner,'triggering_actor':owner}
@@ -135,6 +161,18 @@ class HostedPublishIntegrationTests(unittest.TestCase):
                 self.assertEqual(summaries[-1]['publication_digest'],digest)
                 self.assertEqual(store_factory.call_args.args,('ghcr.io/rogelioromo/ratefreak-review',))
                 self.assertEqual(store_factory.call_args.kwargs,{})
+                retained=publish_temp/'ratefreak-delivery/candidate'
+                published_proof=json.loads((publish_temp/'ratefreak-delivery/producer-receipt.json').read_text())['provenance']
+                stable_run={'id':123,'run_attempt':1,'head_sha':'b'*40,'path':'.github/workflows/release-registry.yml','event':'workflow_dispatch','head_branch':'main','status':'completed','conclusion':'success','repository':repository,'head_repository':repository,'actor':owner,'triggering_actor':owner}
+                class PublishedGitHub:
+                    def get(self,path):
+                        if path.endswith('/releases/latest'):return {'tag_name':'v0.1.0','draft':False,'prerelease':False,'assets':[{'id':9,'name':'SHA256SUMS','size':(retained/'combined-downloads/SHA256SUMS').stat().st_size}]}
+                        return stable_run
+                    def download(self,asset,path,maximum):path.write_bytes((retained/'combined-downloads/SHA256SUMS').read_bytes())
+                    def producer_receipt(self,selected):raise AssertionError('Published baseline must outlive the review artifact.')
+                driver.origin(published_proof,PublishedGitHub(),repository,owner,digest=digest,published_baseline=retained)
+                (retained/'online/image-configs/api.json').write_text('{}')
+                with self.assertRaises(ValueError):driver.origin(published_proof,PublishedGitHub(),repository,owner,digest=digest,published_baseline=retained)
 
 class NewReleaseVersionTests(unittest.TestCase):
     def test_initial_cloud_build_cannot_target_published_010_or_011_versions(self):
@@ -143,3 +181,57 @@ class NewReleaseVersionTests(unittest.TestCase):
         for version in ['0.1.0','0.1.1','0.1.1+online','0.1.1-rc.2']:
             with self.subTest(version=version),self.assertRaises(ValueError):driver.validate_new_release(version)
         for version in ['0.1.2','0.1.2-rc.1','0.2.0','1.0.0']:self.assertEqual(driver.validate_new_release(version),version)
+
+class ProducerReceiptTests(unittest.TestCase):
+    def test_origin_rejects_another_envelope_claiming_the_same_genuine_run(self):
+        import inspect
+        from test_workflows import RegistryTrustTests
+        trust=RegistryTrustTests();trust.setUp()
+        proof={'repository':'RogelioRomo/ratefreak','repository_id':'42','run_id':'123','run_attempt':'1','actor_id':'7','workflow_revision':'a'*40,'revision':'b'*40,'version':'0.1.2','kind':'qualified'}
+        genuine='sha256:'+'c'*64;substitution='sha256:'+'d'*64
+        class GitHub:
+            def get(self,path):return trust.run
+            def producer_receipt(self,selected):return {'format':1,'digest':genuine,'provenance':proof}
+        self.assertIn('digest',inspect.signature(driver.origin).parameters,'origin must bind the actual digest to an independent receipt')
+        driver.origin(proof,GitHub(),trust.repository,trust.owner,digest=genuine)
+        with self.assertRaises(ValueError):driver.origin(proof,GitHub(),trust.repository,trust.owner,digest=substitution)
+        with self.assertRaises(ValueError):driver.origin({**proof,'kind':'publication'},GitHub(),trust.repository,trust.owner,digest=genuine)
+
+    def test_producer_receipt_is_bounded_and_bound_to_the_authenticated_artifact(self):
+        import hashlib,zipfile
+        from test_staging import PROVENANCE
+        self.assertTrue(hasattr(driver.GitHub,'producer_receipt'),'independent producer receipt retrieval is missing')
+        value={'format':1,'digest':'sha256:'+'c'*64,'provenance':PROVENANCE}
+        raw=io.BytesIO()
+        with zipfile.ZipFile(raw,'w') as archive:archive.writestr('producer-receipt.json',json.dumps(value))
+        zipped=raw.getvalue()
+        artifact={'id':5,'name':'delivery-receipt-123-1','expired':False,'size_in_bytes':len(zipped),'digest':'sha256:'+hashlib.sha256(zipped).hexdigest(),'workflow_run':{'id':123,'repository_id':42,'head_repository_id':42,'head_branch':'main','head_sha':'a'*40}}
+        client=driver.GitHub('ephemeral')
+        def retrieve(row,body=zipped):
+            def open_request(request,**kwargs):
+                if '/actions/artifacts?' in request.full_url:return io.BytesIO(json.dumps({'total_count':1,'artifacts':[row]}).encode())
+                self.assertEqual(request.full_url,'https://api.github.com/repos/RogelioRomo/ratefreak/actions/artifacts/5/zip')
+                return io.BytesIO(body)
+            with patch.object(client.opener,'open',side_effect=open_request):return client.producer_receipt(PROVENANCE)
+        self.assertEqual(retrieve(artifact),value)
+        for changes in [{'expired':True},{'name':'delivery-receipt-123-2'},{'size_in_bytes':65537},{'workflow_run':{**artifact['workflow_run'],'id':124}},{'workflow_run':{**artifact['workflow_run'],'head_sha':'b'*40}},{'digest':'sha256:'+'d'*64}]:
+            with self.subTest(changes=changes),self.assertRaises(ValueError):retrieve({**artifact,**changes})
+        # No extraction: a huge compressed JSON or an unexpected archive member is refused.
+        for filename,data in [('producer-receipt.json','x'*4097),('../escape','{}')]:
+            raw=io.BytesIO()
+            with zipfile.ZipFile(raw,'w',compression=zipfile.ZIP_DEFLATED) as archive:archive.writestr(filename,data)
+            bad=raw.getvalue();row={**artifact,'size_in_bytes':len(bad),'digest':'sha256:'+hashlib.sha256(bad).hexdigest()}
+            with self.subTest(filename=filename),self.assertRaises(ValueError):retrieve(row,bad)
+
+    def test_published_baseline_does_not_depend_on_expired_review_artifacts(self):
+        import inspect
+        from test_workflows import RegistryTrustTests
+        trust=RegistryTrustTests();trust.setUp()
+        proof={'repository':'RogelioRomo/ratefreak','repository_id':'42','run_id':'123','run_attempt':'1','actor_id':'7','workflow_revision':'a'*40,'revision':'b'*40,'version':'0.1.2','kind':'publication'}
+        class GitHub:
+            def get(self,path):return trust.run
+            def producer_receipt(self,selected):raise AssertionError('A published baseline must use retained published bytes, not expiring review artifacts.')
+        self.assertIn('published_baseline',inspect.signature(driver.origin).parameters,'retained releases need independent published checksum validation')
+        with patch.object(driver,'verify_published_baseline') as published,patch.object(driver,'validate_online_publication') as closure,patch.object(Path,'is_dir',return_value=True):
+            driver.origin(proof,GitHub(),trust.repository,trust.owner,digest='sha256:'+'c'*64,published_baseline=Path('/retained'))
+        published.assert_called_once();closure.assert_called_once()

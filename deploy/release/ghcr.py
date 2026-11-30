@@ -93,10 +93,10 @@ class GhcrStore:
         if not isinstance(location,str) or not location:raise ValueError('Missing registry upload location.')
         # Validate before opening the file or sending authenticated bytes.
         target=urllib.parse.urljoin('https://ghcr.io/',location);parsed=urllib.parse.urlparse(target)
-        if parsed.scheme!='https' or parsed.netloc!='ghcr.io' or not parsed.path.startswith('/v2/'+self.path+'/blobs/uploads/'):raise ValueError('Unsafe registry upload location.')
+        if parsed.scheme!='https' or parsed.netloc!='ghcr.io' or not parsed.path.startswith('/v2/'+self.path+'/') or parsed.fragment:raise ValueError('Unsafe registry upload location.')
         query=urllib.parse.parse_qsl(parsed.query,keep_blank_values=True)
         if any(key=='digest' for key,value in query):raise ValueError('Unexpected completed upload URL.')
-        target=urllib.parse.urlunparse(parsed._replace(query=urllib.parse.urlencode([*query,('digest',identity)])))
+        target=urllib.parse.urlunparse(parsed._replace(query=parsed.query+('&' if parsed.query else '')+urllib.parse.urlencode({'digest':identity})))
         with path.open('rb') as stream,self._request(target,method='PUT',data=stream,headers={'Content-Type':'application/octet-stream','Content-Length':str(path.stat().st_size)}) as response:
             claimed=response.headers.get('Docker-Content-Digest')
             if claimed is not None and claimed!=identity:raise ValueError('Uploaded blob digest mismatch.')

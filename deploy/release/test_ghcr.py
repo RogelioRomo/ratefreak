@@ -65,6 +65,25 @@ class GhcrTests(unittest.TestCase):
             self.assertEqual(uploaded,[b'exact image'])
             with patch.object(store.opener,'open',return_value=Response()):self.assertEqual(store.put_blob(path),expected)
 
+    def test_ghcr_upload_session_location_and_opaque_query_are_preserved(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            path=Path(temporary)/'image';path.write_bytes(b'exact image')
+            expected='sha256:'+hashlib.sha256(path.read_bytes()).hexdigest()
+            location='/v2/rogelioromo/ratefreak-review/blobs/upload/session-id?state=opaque%2ftoken&empty=&part=one&part=two'
+            uploaded=[]
+            store=ghcr.GhcrStore('ghcr.io/rogelioromo/ratefreak-review',username='owner',password='secret')
+            def open_request(request,**kwargs):
+                if '/token?' in request.full_url:return Response(b'{"token":"write-token"}')
+                if request.method=='HEAD':raise urllib.error.HTTPError(request.full_url,404,'missing',{},None)
+                if request.method=='POST':return Response(headers={'Location':location})
+                if request.method=='PUT':
+                    self.assertTrue(request.full_url.startswith('https://ghcr.io'+location+'&digest='),request.full_url)
+                    uploaded.append(request.data.read())
+                    return Response(headers={'Docker-Content-Digest':expected})
+                raise AssertionError(request.method)
+            with patch.object(store.opener,'open',side_effect=open_request):self.assertEqual(store.put_blob(path),expected)
+            self.assertEqual(uploaded,[b'exact image'])
+
     def test_redirect_strips_authorization_on_blob_download(self):
         import urllib.request
         redirect=ghcr.CredentialSafeRedirect()

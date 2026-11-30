@@ -5,6 +5,7 @@ sys.dont_write_bytecode=True
 import argparse
 from contextlib import contextmanager
 import hashlib
+import io
 import json
 import os
 from pathlib import Path, PurePosixPath
@@ -14,11 +15,12 @@ import subprocess
 import tarfile
 import tempfile
 import urllib.request
+import zipfile
 from distribution import file_entry, installation_name, prepare_online_downloads, validate_online_publication, validate_publication
 from ghcr import GhcrStore, CredentialSafeRedirect, remote_image
 from online import package_online,validate_online
 from prepare import prepare,resume_candidate,safe_source
-from registry import publish_candidate,validate_inspected_identity,_config_identity
+from registry import publish_candidate,validate_inspected_identity,_config_identity,_object
 from release_bundle import load_bundle,read_manifest,validate_bundle
 from runner_storage import CapacityPolicy,disposable_builder,cleanup_owned_resources,OWNER_PATTERN
 from staging import stage_directory,restore_directory
@@ -32,7 +34,7 @@ class GitHub:
     def __init__(self,token):
         self.token=token;self.opener=urllib.request.build_opener(CredentialSafeRedirect())
     def request(self,path,accept='application/vnd.github+json'):
-        if not path.startswith(('/repos/RogelioRomo/ratefreak/','/users/RogelioRomo')):raise ValueError('Unexpected GitHub API path.')
+        if path not in {'/repos/RogelioRomo/ratefreak','/users/RogelioRomo'} and not path.startswith('/repos/RogelioRomo/ratefreak/'):raise ValueError('Unexpected GitHub API path.')
         return self.opener.open(urllib.request.Request('https://api.github.com'+path,headers={'Accept':accept,'Authorization':'Bearer '+self.token,'User-Agent':'RateFreak-release-delivery'}),timeout=120)
     def get(self,path):
         with self.request(path) as response:raw=response.read(4*1024*1024+1)
@@ -40,6 +42,30 @@ class GitHub:
         value=json.loads(raw)
         if not isinstance(value,dict):raise ValueError('Unexpected GitHub API response.')
         return value
+    def producer_receipt(self,proof):
+        name='delivery-receipt-'+proof['run_id']+'-'+proof['run_attempt']
+        listing=self.get('/repos/RogelioRomo/ratefreak/actions/artifacts?name='+name+'&per_page=2')
+        artifacts=listing.get('artifacts')
+        if listing.get('total_count')!=1 or not isinstance(artifacts,list) or len(artifacts)!=1:raise ValueError('A unique unexpired producer receipt is required.')
+        artifact=artifacts[0];run=artifact.get('workflow_run',{})
+        if (artifact.get('name')!=name or artifact.get('expired') is not False
+                or type(artifact.get('id')) is not int or artifact['id']<=0
+                or type(artifact.get('size_in_bytes')) is not int or not 0<artifact['size_in_bytes']<=65536
+                or str(run.get('id'))!=proof['run_id'] or run.get('head_sha')!=proof['workflow_revision']
+                or str(run.get('repository_id'))!=proof['repository_id'] or str(run.get('head_repository_id'))!=proof['repository_id']
+                or run.get('head_branch')!='main'):
+            raise ValueError('Producer receipt artifact does not match the authenticated run.')
+        with self.request('/repos/RogelioRomo/ratefreak/actions/artifacts/'+str(artifact['id'])+'/zip','application/octet-stream') as response:raw=response.read(65537)
+        if len(raw)>65536 or artifact.get('digest') is not None and artifact['digest']!='sha256:'+hashlib.sha256(raw).hexdigest():raise ValueError('Producer receipt archive checksum or size mismatch.')
+        try:
+            with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+                members=archive.infolist()
+                if len(members)!=1 or members[0].filename!='producer-receipt.json' or members[0].file_size>4096:raise ValueError('Invalid producer receipt archive closure.')
+                with archive.open(members[0]) as source:data=source.read(4097)
+                if len(data)>4096:raise ValueError('Oversized producer receipt.')
+        except (zipfile.BadZipFile,RuntimeError) as error:raise ValueError('Invalid producer receipt archive.') from error
+        return _object(data)
+
     def download(self,asset,path,maximum):
         size=asset.get('size')
         if type(size) is not int or not 0<size<=maximum or type(asset.get('id')) is not int:raise ValueError('Asset exceeds measured capacity.')
@@ -193,16 +219,32 @@ def inspect_pull(reference):
 def context(github):
     names=('actor','triggering_actor','actor_id','repository','repository_id','event_name','ref','sha','workflow_sha','workflow_ref','run_id','run_attempt')
     values={name:os.environ.get('GITHUB_'+name.upper(),'') for name in names};values['billing_verified_until']=os.environ.get('FREE_DELIVERY_VERIFIED_UNTIL','')
-    repository=github.get('/repos/RogelioRomo/ratefreak/');owner=github.get('/users/RogelioRomo')
+    repository=github.get('/repos/RogelioRomo/ratefreak');owner=github.get('/users/RogelioRomo')
     run=github.get('/repos/RogelioRomo/ratefreak/actions/runs/'+values['run_id']+'/attempts/'+values['run_attempt'])
     main=github.get('/repos/RogelioRomo/ratefreak/commits/main')['sha']
     validate_registry_dispatch(values,repository,owner,run,main)
     return values,repository,owner
 
 
-def origin(proof,github,repository,owner,*,current_run=None):
+def origin(proof,github,repository,owner,*,digest,current_run=None,published_baseline=None):
     run=github.get('/repos/RogelioRomo/ratefreak/actions/runs/'+proof['run_id']+'/attempts/'+proof['run_attempt'])
-    return validate_staged_run(proof,run,repository,owner,current_run=current_run)
+    validate_staged_run(proof,run,repository,owner,current_run=current_run)
+    if published_baseline is not None:
+        # Released bytes remain independently verifiable after review receipts expire.
+        verify_published_baseline(published_baseline,github)
+        if (published_baseline/'combined-downloads').is_dir():
+            validate_online_publication(published_baseline/'release',published_baseline/'combined-downloads',published_baseline/'online')
+        else:validate_publication(published_baseline/'release',published_baseline/'downloads')
+    elif github.producer_receipt(proof)!={'format':1,'digest':digest,'provenance':proof}:
+        raise ValueError('Staged envelope differs from its independently retrieved producer receipt.')
+    return proof
+
+
+def record_producer_receipt(work,receipt):
+    value={'format':1,'digest':receipt['digest'],'provenance':receipt['provenance']}
+    raw=json.dumps(value,sort_keys=True,separators=(',',':')).encode()+b'\n'
+    if len(raw)>4096:raise ValueError('Oversized producer receipt.')
+    (work/'producer-receipt.json').write_bytes(raw)
 
 
 def summary(value):
@@ -263,17 +305,17 @@ def main(operation):
         summary({'reviewed_source_asset_id':asset_id,'reviewed_source_asset_sha256':expected})
     elif operation in {'finalize','publish'}:
         candidate_digest=os.environ.get('CANDIDATE_DIGEST','')
-        candidate=work/'candidate';frozen=restore_directory(candidate_digest,candidate,store);origin(frozen,github,repository,owner)
+        candidate=work/'candidate';frozen=restore_directory(candidate_digest,candidate,store);origin(frozen,github,repository,owner,digest=candidate_digest)
         if frozen['kind']!=('candidate' if operation=='finalize' else 'qualified') or any(frozen[k]!=proof[k] for k in ('version','revision')):raise ValueError('Staged candidate identity does not match owner selection.')
         if operation=='finalize':
-            sources=work/'sources';material=restore_directory(os.environ.get('SOURCES_DIGEST',''),sources,store);origin(material,github,repository,owner)
+            sources=work/'sources';sources_digest=os.environ.get('SOURCES_DIGEST','');material=restore_directory(sources_digest,sources,store);origin(material,github,repository,owner,digest=sources_digest)
             if material['kind']!='sources' or any(material[k]!=proof[k] for k in ('version','revision')):raise ValueError('Source materials belong to another release.')
             capacity.check('baseline',work)
             baseline_digest=os.environ.get('BASELINE_DIGEST','')
             if baseline_digest:
-                baseline=work/'baseline';base=restore_directory(baseline_digest,baseline,store);origin(base,github,repository,owner)
+                baseline=work/'baseline';base=restore_directory(baseline_digest,baseline,store)
                 if base['kind'] not in {'qualified','publication'}:raise ValueError('Baseline must be a completed release candidate.')
-                verify_published_baseline(baseline,github);baseline=baseline/'release'
+                origin(base,github,repository,owner,digest=baseline_digest,published_baseline=baseline);baseline=baseline/'release'
             else:baseline=obtain_published_baseline(work/'baseline',github,capacity.record['measurements']['baseline_bytes'])
             resume_candidate(candidate,{'version':version,'revision':revision},sources,baseline,capacity=capacity)
             proof['kind']='qualified';receipt=stage_directory(candidate,proof,store)
@@ -294,7 +336,7 @@ def main(operation):
     elif operation=='anonymous':
         # Explicitly omit job credentials from the registry client and Docker config.
         public_store=GhcrStore(REVIEW_REPOSITORY)
-        candidate=work/'publication';frozen=restore_directory(os.environ.get('PUBLICATION_DIGEST',''),candidate,public_store);origin(frozen,github,repository,owner,current_run=ctx)
+        candidate=work/'publication';frozen=restore_directory(os.environ.get('PUBLICATION_DIGEST',''),candidate,public_store);origin(frozen,github,repository,owner,digest=os.environ.get('PUBLICATION_DIGEST',''),current_run=ctx)
         if frozen['kind']!='publication' or any(frozen[k]!=proof[k] for k in ('version','revision')):raise ValueError('Anonymous gate received a different publication.')
         validate_online_publication(candidate/'release',candidate/'combined-downloads',candidate/'online')
         document=validate_online(candidate/'online');offline=read_manifest(candidate/'online/release-manifest.json')
@@ -307,6 +349,7 @@ def main(operation):
         summary({'anonymous_full_digest_pulls':True,'roles':['api','web','tools','postgres','caddy'],'publication_digest':os.environ['PUBLICATION_DIGEST'],'operational_qualification':'pending Task 6; not release authorization'})
         return
     else:raise ValueError('Unknown registry delivery operation.')
+    record_producer_receipt(work,receipt)
     summary({k:receipt[k] for k in ('reference','digest','provenance','inventory_sha256') if k in receipt})
     summary(capacity.record)
 

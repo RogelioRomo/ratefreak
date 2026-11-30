@@ -5,6 +5,9 @@ import os
 import re
 from versioning import validate_version,git
 
+RECEIPT_UPLOAD_STEP = '      - name: Retain bounded producer receipt\n        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7\n        with:\n          name: delivery-receipt-${{ github.run_id }}-${{ github.run_attempt }}\n          path: ${{ runner.temp }}/ratefreak-delivery/producer-receipt.json\n          if-no-files-found: error\n          retention-days: 14\n          overwrite: false\n'
+
+
 def _permission_entries(text):
     level=None;job=None;in_jobs=False
     for line in text.splitlines():
@@ -32,7 +35,7 @@ def _check_registry_permissions(text):
     if 'workflow_dispatch:' not in text or 'ref: ${{ github.workflow_sha }}' not in text or 'cancel-in-progress: false' not in text:
         raise ValueError('Registry workflow requires trusted workflow revision and serialized writes.')
     if re.search(r'(?:permissions:|runs-on:)\s*[\[{&*]',text):raise ValueError('Registry permissions/runners must use explicit block syntax.')
-    job=None;in_jobs=False;permission_level=None
+    job=None;in_jobs=False;permission_level=None;guards=set();uploads={'stage':0,'publish':0}
     for line in text.splitlines():
         if line=='jobs:':in_jobs=True;continue
         match=re.fullmatch(r'  ([a-z][a-z0-9_-]*):',line)
@@ -43,16 +46,23 @@ def _check_registry_permissions(text):
         if re.search(r':\s*write\b',line):
             if line.strip()!='packages: write' or job not in {'stage','publish'} or permission_level!=4 or len(line)-len(line.lstrip())!=6:
                 raise ValueError('Only isolated staging and approved publishing jobs may write packages.')
-        if line.strip().startswith('if:') and job in {'stage','publish'} and 'always()' not in line:
-            for required in ("github.ref == 'refs/heads/main'", "github.actor == 'RogelioRomo'", "github.triggering_actor == 'RogelioRomo'", "github.event.repository.visibility == 'public'"):
+        if 'uses: actions/upload-artifact@' in line:
+            if job not in uploads:raise ValueError('Only the two producer jobs may retain bounded receipts.')
+            uploads[job]+=1
+        if line.startswith('    if:') and job in {'stage','publish'}:
+            guards.add(job)
+            for required in ("github.repository == 'RogelioRomo/ratefreak'", "vars.RATEFREAK_FREE_DELIVERY_VERIFIED_UNTIL != ''", "github.ref == 'refs/heads/main'", "github.actor == 'RogelioRomo'", "github.triggering_actor == 'RogelioRomo'", "github.event.repository.visibility == 'public'"):
                 if required not in line:raise ValueError('Registry write job lacks owner/public/main admission guard.')
 
+    if guards!={'stage','publish'}:raise ValueError('Both registry write jobs require job-level admission guards.')
+    if uploads!={'stage':1,'publish':1} or text.count(RECEIPT_UPLOAD_STEP)!=2:raise ValueError('Only one exact bounded producer receipt upload per write job is allowed.')
 
 def check(path, *, policy=None):
     text=path.read_text()
     if path.name in {'release-candidate.yml','release-registry.yml'}:
         if re.search(r'runs-on:\s*(?!ubuntu-24\.04\s*$)\S+',text,re.M):raise ValueError('Release jobs require the standard free Ubuntu runner.')
-        if any(value in text for value in ('actions/cache@','actions/upload-artifact@','--cache-to','--cache-from','docker system prune','docker builder prune','docker buildx prune')):
+        storage_text=text.replace(RECEIPT_UPLOAD_STEP,'') if policy=='registry' and path.name=='release-registry.yml' else text
+        if any(value in storage_text for value in ('actions/cache@','actions/upload-artifact@','--cache-to','--cache-from','docker system prune','docker builder prune','docker buildx prune')):
             raise ValueError('Release workflow forbids paid artifact staging, persistent caches and global cleanup.')
     if path.name=='release-candidate.yml' and 'if: ${{ false }}' not in text:
         raise ValueError('Legacy Actions-artifact candidate delivery is disabled; use approved GHCR staging.')
@@ -68,6 +78,10 @@ def check(path, *, policy=None):
         if re.search(r'\buses:',line) and not re.search(r'uses:\s+[\w.-]+/[\w./-]+@[a-f0-9]{40}(?:\s|$)',line):raise ValueError('Action must be pinned to a reviewed full SHA.')
         if re.search(r'\brun:',line) and '${{' in line:raise ValueError('Never interpolate expressions in shell commands.')
     if '${{ inputs.tag }}' in text and not re.search(r'^\s+CANDIDATE_TAG:\s*\$\{\{ inputs.tag \}\}',text,re.M):raise ValueError('Pass the tag through an environment boundary.')
+
+def check_all(root):
+    for file in sorted((root/'.github/workflows').iterdir()):
+        if file.is_file() and file.suffix in {'.yml','.yaml'}:check(file,policy='registry' if file.name=='release-registry.yml' else None)
 
 def validate_artifact_metadata(artifact,run,kind,repository):
     expected_name='candidate-review-' if kind=='candidate' else 'release-source-materials' if kind=='sources' else 'published-release-'
@@ -148,7 +162,7 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser();parser.add_argument('command',choices=['check','resolve','validate-artifact']);args=parser.parse_args()
     root=Path(__file__).resolve().parents[2]
     if args.command=='check':
-        for file in (root/'.github/workflows').glob('*.yml'):check(file,policy='registry' if file.name=='release-registry.yml' else None)
+        check_all(root)
     elif args.command=='validate-artifact':validate_artifact()
     else:
         tag=os.environ['CANDIDATE_TAG']
