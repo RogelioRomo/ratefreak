@@ -22,7 +22,12 @@ exception is `.github/workflows/release-registry.yml`: its owner-only `stage` jo
 may store frozen review/source/qualified data in `ratefreak-review`, and its
 owner-approved `publish` job may push runtime images and stage combined outputs.
 All other workflows/jobs remain read-only. Both write jobs run current trusted
-main; initial build staging requires the selected tag to equal that revision.
+main. Owner correction on 2026-11-30: initial staging may build an existing
+reviewed ancestor tag when differences from current main are confined to docs/,
+.github/workflows/ and deploy/release/. Application, dependency, version and
+runtime build inputs must match. The trusted main driver uses a temporary
+detached tagged checkout and its own verification driver, preserving the tag
+and main. This replaces the earlier selected-tag-equals-main restriction.
 Finalization/publication execute trusted main code against candidate data, never
 candidate-supplied scripts. GHCR digests identify the payloads; a separate producer
 receipt of at most 4 KiB binds each digest/kind/source identity to its authenticated

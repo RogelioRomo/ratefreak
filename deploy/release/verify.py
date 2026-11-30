@@ -61,6 +61,6 @@ def verify(root,reports,tag=None,public_reports=None):
     return results
 
 if __name__=='__main__':
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--report-directory',required=True,type=Path);parser.add_argument('--tag');parser.add_argument('--public-report-directory',type=Path);args=parser.parse_args()
-    try:verify(Path(__file__).resolve().parents[2],args.report_directory.resolve(),args.tag,args.public_report_directory)
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--report-directory',required=True,type=Path);parser.add_argument('--repository',type=Path,default=Path(__file__).resolve().parents[2]);parser.add_argument('--tag');parser.add_argument('--public-report-directory',type=Path);args=parser.parse_args()
+    try:verify(args.repository.resolve(),args.report_directory.resolve(),args.tag,args.public_report_directory)
     except (OSError,ValueError,subprocess.CalledProcessError) as error:parser.exit(1,str(error)+'\n')

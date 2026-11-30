@@ -144,6 +144,29 @@ def build_review_candidate(root,tag,output,capacity,builder,scratch):
     return validate_bundle(output,'candidate-manifest.json')
 
 
+@contextmanager
+def tagged_build_source(root,tag,workflow_revision,scratch):
+    """Build a reviewed ancestor tag without checking out or changing main."""
+    if not isinstance(tag,str) or not tag.startswith('v') or tag!='v'+validate_version(tag[1:]):
+        raise ValueError('An existing canonical version tag is required.')
+    if git(root,'rev-parse','HEAD')!=workflow_revision:
+        raise ValueError('Build driver is not the trusted workflow revision.')
+    revision=git(root,'rev-parse','--verify','refs/tags/'+tag+'^{commit}')
+    subprocess.run(['git','-C',str(root),'merge-base','--is-ancestor',revision,workflow_revision],check=True)
+    changed=git(root,'diff','--name-only','-z',revision,workflow_revision,'--').split('\0')
+    if any(name and not name.startswith(('docs/','.github/workflows/','deploy/release/')) for name in changed):
+        raise ValueError('Tagged release build inputs differ from current reviewed main; only maintainer docs/workflows/release tooling may differ.')
+    source=scratch/'tagged-source'
+    if source.exists() or source.is_symlink():raise FileExistsError('Tagged build source already exists.')
+    subprocess.run(['git','-C',str(root),'worktree','add','--detach',str(source),revision],check=True,stdout=subprocess.DEVNULL)
+    try:
+        from versioning import read_identity
+        read_identity(source,tag)
+        yield source
+    finally:
+        subprocess.run(['git','-C',str(root),'worktree','remove','--force',str(source)],check=True)
+
+
 def verify_published_baseline(root,github):
     release=github.get('/repos/RogelioRomo/ratefreak/releases/latest')
     manifest=read_manifest(root/'release/release-manifest.json')
@@ -289,8 +312,9 @@ def main(operation):
     store=GhcrStore(REVIEW_REPOSITORY,username=ctx['actor'],password=os.environ['GITHUB_TOKEN'])
     if operation=='stage':
         validate_new_release(version)
-        if revision!=ctx['workflow_sha']:raise ValueError('Build staging requires the owner-reviewed tag at current trusted main.')
-        with disposable_builder() as (builder,scratch):build_review_candidate(root,tag,work/'candidate',capacity,builder,scratch)
+        with disposable_builder() as (builder,scratch):
+            with tagged_build_source(root,tag,ctx['workflow_sha'],scratch) as source:
+                build_review_candidate(source,tag,work/'candidate',capacity,builder,scratch)
         receipt=stage_directory(work/'candidate',proof,store)
     elif operation=='sources':
         asset_id=os.environ.get('SOURCE_ASSET_ID','');expected=os.environ.get('SOURCE_ASSET_SHA256','')

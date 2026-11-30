@@ -138,8 +138,12 @@ the build/verification/export workload only: reviewed-source expansion, final
 download packaging and baseline/operational acceptance still need their own
 measurements. It deliberately sets `complete_capacity_profile=false`; do not
 paste this report into `storage_profile` or claim full runner qualification.
-Create the final candidate tag only after all delivery tooling changes are on
-main. Never move an already published tag to accommodate later tooling changes.
+Keep existing version tags immutable. The trusted main driver may build a
+reviewed ancestor tag when only `docs/`, `.github/workflows/` or `deploy/release/`
+differ; application, dependency, version and runtime build inputs must match.
+It uses an isolated detached tagged checkout and the trusted main verification
+driver, then removes the temporary checkout. Later maintainer tooling changes
+do not by themselves require a new application version or moving a release tag.
 
 Every registry delivery dispatch needs `storage_profile`, a format-1 JSON object with exactly:
 
@@ -168,7 +172,8 @@ A previously published baseline does not depend on those expiring review receipt
 Run the workflow from current `main`, with both actor and rerun actor
 `RogelioRomo`, in this order:
 
-1. `operation=stage`: select the reviewed existing tag at current main. This
+1. `operation=stage`: select the reviewed existing tag admitted by the ancestor/
+   maintainer-only difference rule above. This
    verifies source, builds the five images once, freezes the incomplete candidate
    and streams its existing files into `ghcr.io/rogelioromo/ratefreak-review` as OCI
    blobs. The review reference is `candidate-RUN-ATTEMPT`; subsequent phases use

@@ -297,7 +297,8 @@ def prepare(repository,tag,output,compliance=None,resume=False,baseline_bundle=N
     notes=repository/'docs/releases'/f'{identity["version"]}.md';validate_notes(notes,identity['version'])
     reports=output/'reports'
     with tempfile.TemporaryDirectory(prefix='ratefreak-private-verification-',dir=scratch) as temporary:
-        run([sys.executable,str(repository/'deploy/release/verify.py'),'--report-directory',str(Path(temporary)/'raw'),'--public-report-directory',str(reports),'--tag',tag],repository)
+        verifier=Path(__file__).resolve().with_name('verify.py')
+        run([sys.executable,str(verifier),'--repository',str(repository),'--report-directory',str(Path(temporary)/'raw'),'--public-report-directory',str(reports),'--tag',tag],repository)
     images={};reference_images={}
     manifest={'format':2,**identity,'stage':'review','platform':'linux/amd64','images':{},'reference_images':{},'files':{}}
     migrations=sorted((repository/'src/RateFreak.Infrastructure/Persistence/Migrations').glob('[0-9]*.cs'))

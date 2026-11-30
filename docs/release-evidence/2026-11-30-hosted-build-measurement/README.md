@@ -40,19 +40,28 @@ waived by this initial planning envelope.
 
 ## Candidate preparation
 
-The existing public `v0.1.2` tag identifies `b4d2dbc`, before the measurement
-workflow. Preserve it. The next candidate uses `0.1.3`; the latest published
-stable release and intended qualification baseline remain `0.1.1`. Create its
-new tag only after this preparation commit is integrated into main. No 0.1.3
-image, source asset, registry envelope or final download exists yet.
+The existing public `v0.1.2` tag identifies `b4d2dbcc753cd3b3e5c276b7c9d738a4c6b2e2e3`.
+No GitHub release or runtime images have been published for it. Use that tag as
+the next release without moving it. The prior 0.1.3 preparation was unnecessary
+and has been withdrawn; any existing Git refs remain unchanged.
 
-First dispatch **Stage and publish approved registry images**, from main,
-operation **stage**, tag **v0.1.3**, and paste the complete initial profile JSON.
-Leave digest, approval and source-asset inputs empty for this first stage.
-Retain the emitted immutable candidate digest and producer receipt. Review the
-exact source/security evidence before source intake/finalization. A green stage
-run alone does not produce qualified final downloads or authorize runtime image
-publication.
+The workflow still runs from current trusted main. For initial staging, a
+selected tag may be an ancestor whose differences from main are confined to
+`docs/`, `.github/workflows/` and `deploy/release/`. Any application, dependency,
+version or runtime build-input difference blocks this path. The trusted driver
+creates a temporary detached worktree at the tag, checks clean official identity,
+uses the main verification driver against that source and exports/builds its
+exact tagged content. It removes only that temporary checkout afterward. Main,
+the tag and already accepted candidate bytes are never changed by this step.
+Finalization/publication continue using trusted main against frozen data.
+
+First push the corrected main, let CI pass, then dispatch **Stage and publish
+approved registry images**, from main, operation **stage**, tag **v0.1.2**, and
+paste the complete initial profile JSON. Leave digest, approval and source-asset
+inputs empty for this first stage. Retain the emitted immutable candidate digest
+and producer receipt. Review the exact source/security evidence before source
+intake/finalization. A green stage run alone does not produce qualified final
+downloads or authorize runtime image publication.
 
 The reviewed source intake is a separate pending input. Historical source packs
 already total about 3.27 GB, while the current intake expects one tar.gz asset;

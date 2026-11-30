@@ -8,7 +8,7 @@ on:
         type: choice
         options: [stage, sources, finalize, publish]
       tag:
-        description: Existing reviewed version tag; initial stage must identify current main
+        description: Existing reviewed version tag; app/build inputs must match main; maintainer tooling may differ
         required: true
         type: string
       storage_profile:

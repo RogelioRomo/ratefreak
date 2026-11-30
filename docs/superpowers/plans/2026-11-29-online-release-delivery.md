@@ -153,3 +153,19 @@ Builder review identified and this draft resolves: separate pre-push/final gates
 an enforceable owner-only approval fallback, and mandatory same-release identity
 and backup compatibility across delivery modes. These are proposed engineering
 defaults for the owner to review, not claims of previously approved choices.
+
+## Existing tag correction (2026-11-30)
+
+The owner confirmed that existing v0.1.2, with no GitHub release yet, is the next
+release. Preserve its exact commit. The prior 0.1.3 preparation is withdrawn.
+Trusted main may stage a reviewed ancestor tag only when differences are
+confined to docs/, .github/workflows/ and deploy/release/; reject any changed
+application/dependency/version/runtime build input. Build in a clean temporary
+detached checkout, with the verification driver from trusted main explicitly
+targeting tagged source. Preserve current-main owner/public/billing dispatch
+guards, provenance and frozen-candidate finalization/publication rules.
+
+Regression proof: real Git fixtures preserve tag/main identity and exact source,
+reject unrelated/missing refs and changed build inputs, clean temporary Git
+metadata on success/failure, and prove verification uses the main driver with
+the tagged source path. No additional review agent or live cloud action.
