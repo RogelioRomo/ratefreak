@@ -193,7 +193,7 @@ Run the workflow from current `main`, with both actor and rerun actor
    `reviewed-source-materials-VERSION.tar.gz.part001`, `.part002`, etc.; each
    part must be below 1.9 GB. Supply up to 32 ordered comma-separated IDs and
    corresponding ordered SHA-256 values in those same two fields (no spaces).
-   Alternatively set `source_asset_id=draft`: the read-only lookup selects the
+   Alternatively set `source_asset_id=draft`: the read-only lookup searches the authenticated release listing and selects the
    exact versioned filenames from the owner-created unpublished draft for that
    tag. The same explicit SHA-256 list remains required. Published/wrong-owner/
    wrong-tag drafts, missing or duplicate names, and bad per-asset ownership
@@ -419,3 +419,15 @@ sees the server network address and product version; no account identifiers,
 instance origin or provider credentials are sent. There is no browser request to
 GitHub, automatic package download, installer or notification-inbox event. The
 operator follows the [manual upgrade procedure](self-hosting.md#upgrade).
+
+
+Private draft source intake can use a short-lived download capability secret
+`RATEFREAK_REVIEWED_SOURCE_DOWNLOADS`, supplied only to the sources step. The
+owner CLI verifies the uploaded asset metadata, obtains file-specific GitHub
+release-asset HTTPS links and stores a bounded manifest with at most2hours
+validity. The job receives no reusable owner token and keeps Contents read.
+Only fixed GitHub release-asset hosts and redirects are allowed; owner/version/
+asset size/state/IDs and explicit input hashes still gate all bytes. Expired or
+wrong manifests fail; there is no privileged-token or public-release fallback.
+Remove the temporary secret after the import run. The ordinary published-asset
+path remains unchanged when this secret is absent.

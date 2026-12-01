@@ -300,8 +300,51 @@ No new upload/publication permission or legal-review claim follows from importin
 parts. The exact saved candidate remains unchanged.
 
 For UI uploads, source_asset_id=draft may resolve those exact names via the
-read-only release-by-tag API. Require the exact tag, unpublished draft state and
+bounded authenticated read-only release listing. Require the exact tag, unpublished draft state and
 owner as release author; reject missing/duplicate filenames and still validate
 every asset uploader/state/size/ID and the explicit ordered SHA-256 list. Record
 the resolved numeric IDs. This creates or publishes no release and adds no
 Contents-write permission; explicit numeric selection remains available.
+
+
+## Portable identity and corrected tooling supplement (live qualification amendment)
+
+Independent review read all ten retained image metadata sets. Published0.1.1
+producer IDs are containerd descriptor digests; hosted0.1.2producer IDs are classic
+config digests. Those producer IDs cannot be one universal daemon identifier.
+The original0.1.2installation archive also retains the pre-fix validator, so
+current-main-only acceptance would ship an installer that rejects its own build.
+
+Engineering choice for the owner's preserved-tag/build-once packaging goal:
+retain all frozen runtime/source bytes and represent producer identity separately
+from observed execution identity. A shared proof must hash-check the exact raw
+config and descriptor chain and require ordered diffIDs, complete runtime config,
+platform and release labels. Accept only a config/descriptor ID proved by the
+exact archive or pulled digest. Execution selections use the actual validated
+daemon IDs; source/release evidence and stable backup maps retain producer IDs.
+The legacy online local_id field remains a recorded producer ID, not a universal
+Docker-store identifier. Online packages additionally carry small original
+archive descriptor proofs so both acquisition forms remain independently bound.
+
+At finalization, export an allowlisted corrected operator supplement from exact
+trusted main. Its manifest binds that distinct maintainer revision, original
+candidate/source identity and per-file hashes; the final release/source index
+bind the supplement bytes, without a circular final-manifest hash. Include its
+identical first-party source from trusted Git in source delivery. Keep original
+installation.tar.gz as frozen application source. Both downloads must expose and
+qualify the corrected supplement as their actual operator entry point. Runtime
+mounted files remain identical to the tagged build. No new candidate build or
+3GBsource intake upload is required; no new token permissions or publication
+approval are implied. Final exact qualified inventory remains owner-reviewed.
+
+
+Private draft source intake can use a short-lived download capability secret
+`RATEFREAK_REVIEWED_SOURCE_DOWNLOADS`, supplied only to the sources step. The
+owner CLI verifies the uploaded asset metadata, obtains file-specific GitHub
+release-asset HTTPS links and stores a bounded manifest with at most2hours
+validity. The job receives no reusable owner token and keeps Contents read.
+Only fixed GitHub release-asset hosts and redirects are allowed; owner/version/
+asset size/state/IDs and explicit input hashes still gate all bytes. Expired or
+wrong manifests fail; there is no privileged-token or public-release fallback.
+Remove the temporary secret after the import run. The ordinary published-asset
+path remains unchanged when this secret is absent.

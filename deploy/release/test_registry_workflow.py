@@ -23,6 +23,17 @@ class RegistryWorkflowTests(unittest.TestCase):
             with self.subTest(path=path),patch.object(client.opener,'open') as opened,self.assertRaises(ValueError):client.get(path)
             opened.assert_not_called()
 
+    def test_draft_lookup_uses_authenticated_release_listing(self):
+        client=driver.GitHub('ephemeral');release={'id':17,'draft':True,'tag_name':'v0.1.2'}
+        with patch.object(client.opener,'open',return_value=io.BytesIO(json.dumps([release]).encode())) as opened:
+            self.assertEqual(client.draft_release('0.1.2'),release)
+            self.assertEqual(opened.call_args.args[0].full_url,'https://api.github.com/repos/RogelioRomo/ratefreak/releases?per_page=100&page=1')
+
+    def test_draft_listing_rejects_missing_ambiguous_or_malformed_results(self):
+        client=driver.GitHub('ephemeral');release={'id':17,'draft':True,'tag_name':'v0.1.2'}
+        for rows in [[],[release,release],{},[None],[{**release,'draft':False}]]:
+            with self.subTest(rows=rows),patch.object(client.opener,'open',return_value=io.BytesIO(json.dumps(rows).encode())),self.assertRaises(ValueError):client.draft_release('0.1.2')
+
     def test_live_guard_reads_canonical_repository_root(self):
         import os
         client=driver.GitHub('ephemeral');paths=[]
@@ -125,6 +136,7 @@ class RegistryWorkflowTests(unittest.TestCase):
                     return {'draft':True,'tag_name':'v0.1.2','author':{'id':7},'assets':assets}
                 return lookup(path)
             github.get=get
+            github.draft_release=lambda version:get('/repos/RogelioRomo/ratefreak/releases/tags/v'+version)
             result=driver.import_source_assets(github,'draft',hashes,'0.1.2',{'id':7},10000,root)
             self.assertEqual([r['id'] for r in result],['11','12'])
             self.assertEqual((root/'materials.tar.gz').read_bytes(),raw)
@@ -142,6 +154,7 @@ class RegistryWorkflowTests(unittest.TestCase):
                 if change=='duplicate':release['assets']=assets+[assets[0]]
                 if change=='bad_hash':hashes='bad'
                 github.get=lambda path:release
+                github.draft_release=lambda version:release
                 with self.assertRaises(ValueError):driver.import_source_assets(github,'draft',hashes,'0.1.2',{'id':7},10000,root)
                 self.assertEqual(calls,[])
 

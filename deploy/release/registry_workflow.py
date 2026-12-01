@@ -42,6 +42,21 @@ class GitHub:
         value=json.loads(raw)
         if not isinstance(value,dict):raise ValueError('Unexpected GitHub API response.')
         return value
+    def draft_release(self,version):
+        validate_version(version)
+        for page in range(1,11):
+            with self.request('/repos/RogelioRomo/ratefreak/releases?per_page=100&page='+str(page)) as response:
+                raw=response.read(4*1024*1024+1)
+            if len(raw)>4*1024*1024:raise ValueError('Oversized GitHub release listing.')
+            rows=json.loads(raw)
+            if not isinstance(rows,list) or len(rows)>100 or any(not isinstance(row,dict) for row in rows):
+                raise ValueError('Invalid GitHub release listing.')
+            matches=[row for row in rows if row.get('tag_name')=='v'+version and row.get('draft') is True]
+            if len(matches)>1:raise ValueError('Ambiguous version draft.')
+            if matches:return matches[0]
+            if len(rows)<100:break
+        raise ValueError('Matching unpublished version draft was not found.')
+
     def producer_receipt(self,proof):
         name='delivery-receipt-'+proof['run_id']+'-'+proof['run_attempt']
         listing=self.get('/repos/RogelioRomo/ratefreak/actions/artifacts?name='+name+'&per_page=2')
@@ -140,7 +155,7 @@ def import_source_assets(github,identities,checksums,version,owner,maximum,work)
     if identities=='draft':
         count=len(checksums.split(','))
         source_asset_inputs(','.join(str(i) for i in range(1,count+1)),checksums)
-        release=github.get('/repos/RogelioRomo/ratefreak/releases/tags/v'+version)
+        release=github.draft_release(version)
         if (release.get('draft') is not True or release.get('tag_name')!='v'+version
                 or release.get('author',{}).get('id')!=owner.get('id')
                 or not isinstance(release.get('assets'),list) or len(release['assets'])>10000):
@@ -376,7 +391,11 @@ def main(operation):
                 build_review_candidate(source,tag,work/'candidate',capacity,builder,scratch)
         receipt=stage_directory(work/'candidate',proof,store)
     elif operation=='sources':
-        assets=import_source_assets(github,os.environ.get('SOURCE_ASSET_ID',''),os.environ.get('SOURCE_ASSET_SHA256',''),version,owner,capacity.record['measurements']['source_bytes'],work)
+        source_client=github
+        if os.environ.get('SOURCE_ASSET_DOWNLOADS'):
+            from source_downloads import SourceDownloads
+            source_client=SourceDownloads(os.environ['SOURCE_ASSET_DOWNLOADS'],version,owner)
+        assets=import_source_assets(source_client,os.environ.get('SOURCE_ASSET_ID',''),os.environ.get('SOURCE_ASSET_SHA256',''),version,owner,capacity.record['measurements']['source_bytes'],work)
         proof['kind']='sources';receipt=stage_directory(work/'sources',proof,store)
         summary({'reviewed_source_assets':assets})
     elif operation in {'finalize','publish'}:
