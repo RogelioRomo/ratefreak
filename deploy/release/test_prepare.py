@@ -172,7 +172,7 @@ class PreparationTests(unittest.TestCase):
             baseline={'version':'0.1.0','revision':'b'*40,'images':{k:'sha256:'+'f'*64 for k in images},'reference_images':{'postgres':'sha256:'+'e'*64,'caddy':'sha256:'+'d'*64}}
             def inspected(command,**kwargs):
                 name=command[-1].split(':')[0].removeprefix('ratefreak-')
-                return subprocess.CompletedProcess(command,0,stdout=json.dumps([{'Id':(images|refs)[name],'Os':'linux','Architecture':'amd64','Config':{'Labels':{'org.opencontainers.image.version':'0.1.0','org.opencontainers.image.revision':'a'*40}}}]))
+                return subprocess.CompletedProcess(command,0,stdout=json.dumps([f.inspect(command[-1])]))
             def materials(directory,actual,output,inventory,reference_inventory):
                 output.mkdir()
                 for name,data in f.materials.items():

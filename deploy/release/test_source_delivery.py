@@ -40,9 +40,7 @@ class RuntimeDeliveryTests(unittest.TestCase):
         with self.assertRaises(ValueError):validate_bundle(self.f.root)
     def test_loader_imports_five_images_and_rejects_tampering_before_imports(self):
         loaded=[]
-        def inspect(tag):
-            image=next(v for v in (self.f.manifest['images']|self.f.manifest['reference_images']).values() if v['tag']==tag)
-            return {'Id':image['id'],'Architecture':'amd64','Os':'linux','Config':{'Labels':{'org.opencontainers.image.version':'0.1.0','org.opencontainers.image.revision':'a'*40}}}
+        inspect=self.f.inspect
         load_bundle(self.f.root,inspect,lambda p:loaded.append(p.name))
         self.assertEqual(set(loaded),{'api.tar.gz','web.tar.gz','tools.tar.gz','postgres.tar.gz','caddy.tar.gz'})
         loaded.clear();(self.f.root/'sources-manifest.json').write_text('{}')

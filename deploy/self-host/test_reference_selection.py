@@ -29,7 +29,7 @@ class ReferenceBundleTests(unittest.TestCase):
         data=(self.root/(name+'.tar.gz')).read_bytes();self.manifest['files'][name+'.tar.gz']={'sha256':hashlib.sha256(data).hexdigest(),'bytes':len(data)}
         target='reference_images' if name in ('postgres','caddy') else 'images'
         self.manifest[target][name]={'id':'sha256:'+digest,'tag':tag,'file':name+'.tar.gz'}
-        self.metadata[name]={'Id':'sha256:'+digest,'Architecture':config['architecture'],'Os':config['os'],'Config':config['config']}
+        self.metadata[name]={'Id':'sha256:'+digest,'Architecture':config['architecture'],'Os':config['os'],'Config':config['config'],'RootFS':{'Type':'layers','Layers':[]}}
     def inspect(self,tag):return self.metadata[tag.split(':')[0].removeprefix('ratefreak-')]
     def test_all_five_archives_are_loaded_and_selected(self):
         loaded=[];result=bundle.load_bundle(self.root,self.inspect,lambda p:loaded.append(p.name))
@@ -85,6 +85,20 @@ class ReferenceBundleTests(unittest.TestCase):
         self.metadata[role]['Id']='sha256:'+digest
         self.save()
         return 'sha256:'+config_digest
+    def test_producer_descriptor_id_loads_on_classic_backend_without_rewriting_manifest(self):
+        config_id=self.oci_archive('caddy')
+        producer=self.manifest['reference_images']['caddy']['id']
+        self.metadata['caddy']['Id']=config_id
+        result=bundle.load_bundle(self.root,self.inspect,lambda _:None)
+        self.assertEqual(result['reference_images']['caddy']['id'],config_id)
+        self.assertEqual(result['producer_reference_images']['caddy'],producer)
+        self.assertEqual(json.loads((self.root/'release-manifest.json').read_text())['reference_images']['caddy']['id'],producer)
+
+    def test_fifth_tag_content_conflict_is_rejected_before_loading_any_image(self):
+        self.metadata['caddy']['Config']['Env']=['INJECTED=true'];loaded=[]
+        with self.assertRaises(ValueError):bundle.load_bundle(self.root,self.inspect,lambda p:loaded.append(p))
+        self.assertEqual(loaded,[])
+
     def test_oci_reference_identity_chain_is_checked_before_import(self):
         self.oci_archive('postgres')
         result=bundle.load_bundle(self.root,self.inspect,lambda _:None)

@@ -202,7 +202,9 @@ def _qualified_identity(archive: Path, image: dict, release: dict) -> dict:
                     raise ValueError('Invalid compressed image layer.') from error
             if 'sha256:' + actual != identity['diff_ids'][number]:
                 raise ValueError('Archived ordered layer diff IDs do not match config.')
-    return {**identity, 'qualified_archive_id': image['id'], 'tag': image['tag'],
+    from image_identity import archive_proof,validate_proof
+    proof=archive_proof(archive,image,release);portable=validate_proof(proof,release,image['id'])
+    return {**identity, 'archive_proof':proof,'archive_ids':portable['archive_ids'], 'qualified_archive_id': image['id'], 'tag': image['tag'],
         'repository': 'ghcr.io/rogelioromo/ratefreak-' + role}
 
 
@@ -234,21 +236,17 @@ def validate_registry_identity(qualified: dict, remote: dict) -> dict:
     if len(node['layers']) != len(qualified['diff_ids']):
         raise ValueError('Registry layer count differs from qualified content.')
     inspected = remote.get('inspection')
-    validate_inspected_identity(qualified, inspected)
+    validate_inspected_identity(qualified, inspected, additional_ids=[remote['descriptor']['digest'],descriptor['digest']])
     return {'repository': qualified['repository'], 'manifest_digest': descriptor['digest'],
         'config_digest': qualified['config_digest'], 'diff_ids': list(qualified['diff_ids']),
-        'qualified_archive_id': qualified['qualified_archive_id'], 'local_id': inspected['Id'],
+        'qualified_archive_id': qualified['qualified_archive_id'], 'local_id': qualified['qualified_archive_id'],
         'tag': qualified['tag']}
 
 
-def validate_inspected_identity(qualified: dict, inspected: dict) -> None:
-    """Require Docker's actual local identity/config/layers to match qualification."""
-    if not isinstance(inspected, dict) or inspected.get('Id') != qualified['qualified_archive_id']:
-        raise ValueError('Registry backend local identity differs from offline qualified ID.')
-    if (inspected.get('Architecture') != 'amd64' or inspected.get('Os') != 'linux'
-            or inspected.get('Config') != qualified['runtime_config']
-            or inspected.get('RootFS') != {'Type': 'layers', 'Layers': qualified['diff_ids']}):
-        raise ValueError('Pulled image platform/config/ordered layers differ from qualification.')
+def validate_inspected_identity(qualified: dict, inspected: dict, *, additional_ids=()) -> str:
+    """Resolve an observed ID only through the exact qualified object proof."""
+    from image_identity import resolve_local
+    return resolve_local(qualified,inspected,additional_ids=additional_ids)
 
 
 def publish_candidate(directory: Path, expected_inventory_sha256: str, registry_client,

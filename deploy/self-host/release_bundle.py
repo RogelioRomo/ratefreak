@@ -61,42 +61,11 @@ def bundled_images(manifest):
     return {**manifest['images'],**references}
 
 def archive_identity(path,image,manifest):
-    """Preflight serialized metadata before importing any five-image archive."""
-    with tarfile.open(path,'r:*') as archive:
-        def payload(name):
-            try:member=archive.getmember(name)
-            except KeyError:raise ValueError('Missing archived image identity.') from None
-            if not member.isfile() or member.size>4*1024*1024:raise ValueError('Invalid archived image identity.')
-            return archive.extractfile(member).read()
-        saved=json.loads(payload('manifest.json'),object_pairs_hook=unique_object)[0]
-        raw=payload(saved['Config']);config=json.loads(raw,object_pairs_hook=unique_object)
-        digest='sha256:'+hashlib.sha256(raw).hexdigest()
-        if saved['Config'] not in (digest[7:]+'.json','blobs/sha256/'+digest[7:]):
-            raise ValueError('Archived config checksum does not match its name.')
-        labels=config.get('config',{}).get('Labels',{}) or {}
-        if (config.get('architecture')!='amd64' or config.get('os')!='linux' or
-            labels.get('org.opencontainers.image.version')!=manifest['version'] or
-            labels.get('org.opencontainers.image.revision')!=manifest['revision']):
-            raise ValueError('Archived image labels/platform do not match release.')
-        def descriptor_matches(descriptor,depth=0):
-            if depth>8 or not isinstance(descriptor,dict):raise ValueError('Invalid OCI identity chain.')
-            value=descriptor.get('digest','')
-            if not isinstance(value,str) or not re.fullmatch('sha256:[a-f0-9]{64}',value):raise ValueError('Invalid OCI digest.')
-            raw=payload('blobs/sha256/'+value[7:])
-            if 'sha256:'+hashlib.sha256(raw).hexdigest()!=value:raise ValueError('OCI identity checksum mismatch.')
-            node=json.loads(raw,object_pairs_hook=unique_object)
-            if 'manifests' in node:return any(descriptor_matches(child,depth+1) for child in node['manifests'])
-            return node.get('config',{}).get('digest')==digest
-        if 'index.json' in archive.getnames():
-            index=json.loads(payload('index.json'),object_pairs_hook=unique_object)
-            descriptors=index.get('manifests',[])
-            if len(descriptors)!=1 or not descriptor_matches(descriptors[0]):
-                raise ValueError('Archived OCI chain does not match saved config.')
-            # Classic Docker exports OCI metadata but keeps the config as its
-            # local ID; the containerd store uses the top-level descriptor.
-            if image['id'] not in (digest,descriptors[0]['digest']):
-                raise ValueError('Archived image ID does not match release.')
-        elif image['id']!=digest:raise ValueError('Archived image ID does not match release.')
+    """Return the hash-bound proof; a producer ID need not be this daemon's ID."""
+    import sys
+    sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'release'))
+    from image_identity import archive_proof
+    return archive_proof(path,image,manifest)
 
 def validate_bundle(directory: Path, manifest_name="release-manifest.json") -> dict:
     if directory.is_symlink():raise ValueError('Linked bundle directory.')
@@ -128,6 +97,21 @@ def validate_bundle(directory: Path, manifest_name="release-manifest.json") -> d
 def load_bundle(directory: Path,inspect_image,load_image,manifest_name="release-manifest.json") -> dict:
     manifest=validate_bundle(directory,manifest_name)
     images=bundled_images(manifest)
+    if manifest.get('reference_images'):
+        from image_identity import validate_proof,resolve_local,execution_selection
+        proofs={role:archive_identity(regular_file(directory,image['file']),image,manifest) for role,image in images.items()}
+        identities={role:validate_proof(proofs[role],manifest,image['id']) for role,image in images.items()}
+        # All five canonical targets must match before importing any archive.
+        for role,image in images.items():
+            existing=inspect_image(image['tag'])
+            if existing is not None:resolve_local(identities[role],existing)
+        inspected={}
+        for role,image in images.items():
+            load_image(regular_file(directory,image['file']))
+            inspected[role]=inspect_image(image['tag'])
+            resolve_local(identities[role],inspected[role])
+        return execution_selection(manifest,proofs,inspected)
+    # Preserve published historical three-image layouts without inventing proofs.
     for image in images.values():
         existing=inspect_image(image['tag'])
         if existing is not None and existing.get('Id')!=image['id']:

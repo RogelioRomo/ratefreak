@@ -77,6 +77,14 @@ class DeliveryFixture:
             'coverage_file':'coverage.json','reference_coverage_file':'reference-coverage.json','files':{},'materials':{}}
         self.pack()
 
+    def inspect(self, tag):
+        image=next(v for v in (self.manifest['images']|self.manifest['reference_images']).values() if v['tag']==tag)
+        with tarfile.open(self.root/image['file']) as archive:
+            saved=json.load(archive.extractfile('manifest.json'))[0]
+            config=json.load(archive.extractfile(saved['Config']))
+        return {'Id':image['id'],'Architecture':config['architecture'],'Os':config['os'],
+                'Config':config['config'],'RootFS':{'Type':config['rootfs']['type'],'Layers':config['rootfs']['diff_ids']}}
+
     def artifact(self, name, data):self.fixture.artifact(name, data)
     def save(self): (self.root/'release-manifest.json').write_text(json.dumps(self.manifest))
     def pack(self):

@@ -143,6 +143,18 @@ class RegistryIdentityTests(unittest.TestCase):
                 for gate in [lambda: archive_identity(self.archive, self.image, self.release), self.qualified]:
                     with self.assertRaises(ValueError): gate()
 
+    def test_registry_observed_descriptor_id_preserves_classic_producer_evidence(self):
+        self.remote['inspection']['Id']=self.remote['descriptor']['digest']
+        result=self.validate()
+        self.assertEqual(result['local_id'],self.image['id'])
+        self.assertEqual(result['qualified_archive_id'],self.image['id'])
+
+    def test_registry_observed_config_id_preserves_containerd_producer_evidence(self):
+        self.oci_archive();self.remote['inspection']['Id']=self.config_digest
+        result=self.validate()
+        self.assertEqual(result['local_id'],self.image['id'])
+        self.assertNotEqual(result['local_id'],self.config_digest)
+
     def test_registry_digest_is_not_local_id(self):
         result = self.validate()
         self.assertNotEqual(self.remote['descriptor']['digest'], self.image['id'])
@@ -192,8 +204,8 @@ class RegistryIdentityTests(unittest.TestCase):
                 else:
                     with self.assertRaises(ValueError): self.validate()
 
-    def test_local_id_must_equal_offline_qualified_id(self):
-        self.remote['inspection']['Id'] = self.remote['descriptor']['digest']
+    def test_unproved_local_id_is_rejected(self):
+        self.remote['inspection']['Id'] = 'sha256:' + 'f'*64
         with self.assertRaisesRegex(ValueError, 'local|identity'): self.validate()
 
     def test_runtime_configuration_must_match(self):

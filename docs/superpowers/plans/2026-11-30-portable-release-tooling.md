@@ -29,9 +29,9 @@
 ### Task1: Shared portable identity proof
 
 Files: create deploy/release/image_identity.py and test_image_identity.py; adapt deploy/self-host/release_bundle.py, deploy/release/registry.py, and their tests.
-- [ ] RED real-format classic/containerd config/descriptor proofs, wrong-config/diff-ID/runtime/platform/unproved-ID and descriptor substitution cases.
-- [ ] Implement bounded JSON-serializable proof extraction/validation and exact observed-ID resolution; preserve frozen IDs.
-- [ ] Integrate offline load and registry inspection; GREEN affected tests; commit.
+- [x] RED real-format classic/containerd config/descriptor proofs, wrong-config/diff-ID/runtime/platform/unproved-ID and descriptor substitution cases.
+- [x] Implement bounded JSON-serializable proof extraction/validation and exact observed-ID resolution; preserve frozen IDs.
+- [x] Integrate offline load and registry inspection; GREEN affected tests; commit.
 
 ### Task2: Portable selection and backup protocol
 
