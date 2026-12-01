@@ -194,3 +194,90 @@ def execution_selection(manifest, proofs, inspections, *, mode='bundle', additio
             result[group][role]['id']=observed
             result['identity_bindings'][role]={'archive':copy.deepcopy(proofs[role]),'additional_ids':extra,'observed_id':observed}
     return result
+
+
+def previous_extra_ids(selection, manifest, proofs):
+    """Carry only compatible bindings from the protected current instance state."""
+    if not isinstance(selection,dict) or not selection.get('identity_bindings'):
+        return {}
+    if any(selection.get(k)!=manifest.get(k) for k in ('version','revision','platform')):
+        return {}
+    result={}
+    for group,producer_group in [('images','producer_images'),('reference_images','producer_reference_images')]:
+        for role,image in manifest.get(group,{}).items():
+            if selection.get(producer_group,{}).get(role)!=image['id']:
+                raise ValueError('Current selection producer binding differs from this release.')
+            binding=selection['identity_bindings'].get(role)
+            if not isinstance(binding,dict) or set(binding)!={'archive','additional_ids','observed_id'} or not isinstance(binding['additional_ids'],list):
+                raise ValueError('Invalid current image binding.')
+            prior=validate_proof(binding['archive'],manifest,image['id'])
+            incoming=validate_proof(proofs[role],manifest,image['id'])
+            if prior['config_digest']!=incoming['config_digest']:
+                raise ValueError('Current selection config differs from incoming release.')
+            extra=[checked_digest(x) for x in binding['additional_ids']]
+            selected=selection.get(group,{}).get(role,{})
+            if (selected.get('id')!=binding['observed_id']
+                    or binding['observed_id'] not in set(prior['archive_ids'])|set(extra)):
+                raise ValueError('Current execution ID is not proved by its stored binding.')
+            result[role]=sorted(set(extra)|set(prior['archive_ids']))
+    return result
+
+
+def verified_producer_images(selection, inspect_image):
+    """Stable backup protocol identities from the proved execution selection."""
+    if not isinstance(selection,dict) or not selection.get('identity_bindings'):
+        raise ValueError('Selection lacks verified producer bindings.')
+    result={}
+    for group,producer_group in [('images','producer_images'),('reference_images','producer_reference_images')]:
+        for role,image in selection.get(group,{}).items():
+            producer=selection.get(producer_group,{}).get(role)
+            binding=selection['identity_bindings'].get(role)
+            if not isinstance(binding,dict) or image.get('id')!=binding.get('observed_id'):
+                raise ValueError('Selected execution ID differs from its binding.')
+            identity=validate_proof(binding['archive'],selection,producer)
+            observed=resolve_local(identity,inspect_image(image['id']),additional_ids=binding.get('additional_ids',[]))
+            if observed!=image['id']:raise ValueError('Selected image identity changed.')
+            if group=='images':result[role]=producer
+    if set(result)!={'api','web','tools'}:raise ValueError('Incomplete stable backup image set.')
+    return result
+
+
+def verify_execution_record(record, expected=None, *, registry_digests=None):
+    """Verify a static offline qualification record without requiring Docker."""
+    if registry_digests is not None and (not isinstance(registry_digests,dict) or set(registry_digests)!={'api','web','tools','postgres','caddy'}):
+        raise ValueError('Incomplete verified registry identity map.')
+    if not isinstance(record,dict) or set(record.get('images',{}))!={'api','web','tools'} or set(record.get('reference_images',{}))!={'postgres','caddy'}:
+        raise ValueError('Incomplete five-image execution record.')
+    if expected is not None and any(record.get(k)!=expected.get(k) for k in ('version','revision','platform')):
+        raise ValueError('Execution record belongs to another release.')
+    for group,producer_group in [('images','producer_images'),('reference_images','producer_reference_images')]:
+        producers=record.get(producer_group)
+        if not isinstance(producers,dict) or set(producers)!=set(record[group]):raise ValueError('Incomplete producer map.')
+        for role,image in record[group].items():
+            producer=producers[role]
+            if expected is not None and producer!=expected[group][role]['id']:
+                raise ValueError('Execution record differs from frozen producer identity.')
+            binding=record.get('identity_bindings',{}).get(role)
+            if not isinstance(binding,dict) or set(binding)!={'archive','additional_ids','observed_id'} or not isinstance(binding['additional_ids'],list):
+                raise ValueError('Qualification requires exact archived descriptor/config proofs.')
+            identity=validate_proof(binding['archive'],record,producer)
+            extra=[checked_digest(x) for x in binding['additional_ids']]
+            permitted=set(identity['archive_ids'])
+            if registry_digests is not None:permitted.add(checked_digest(registry_digests[role]))
+            if (registry_digests is None and extra) or not set(extra)<=permitted:
+                raise ValueError('Execution record has an unproved registry identity.')
+            if binding['observed_id']!=image.get('id') or image.get('id') not in permitted:
+                raise ValueError('Execution record contains an unproved observed image ID.')
+    return record
+
+
+def refresh_execution_selection(record, inspections, *, registry_digests=None):
+    """Recheck actual Docker objects before using a saved qualification binding."""
+    import copy
+    verify_execution_record(record,registry_digests=registry_digests)
+    frozen=copy.deepcopy(record);proofs={}
+    for group,producer_group in [('images','producer_images'),('reference_images','producer_reference_images')]:
+        for role,image in frozen[group].items():
+            image['id']=record[producer_group][role]
+            proofs[role]=record['identity_bindings'][role]['archive']
+    return execution_selection(frozen,proofs,inspections,mode=record.get('mode','bundle'),additional_ids={r:[registry_digests[r]] for r in proofs} if registry_digests else None)

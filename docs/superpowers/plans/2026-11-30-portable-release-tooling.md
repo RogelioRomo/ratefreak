@@ -36,9 +36,9 @@ Files: create deploy/release/image_identity.py and test_image_identity.py; adapt
 ### Task2: Portable selection and backup protocol
 
 Files: deploy/self-host/online_release.py, ratefreak.py, deploy/release/online.py, acceptance.py, prepare.py, release_manifest.py, and focused tests.
-- [ ] RED five-role acquisition, existing-tag conflicts, producer versus runtime ID separation, stable backup maps and fresh/upgrade evidence binding.
-- [ ] Deliver small hash-checked original archive descriptor proofs online, resolve actual execution IDs, retain producer maps and verify backup maps from those proofs.
-- [ ] Feed observed IDs to acceptance while retaining independently checked producer/proof maps in receipts; GREEN; commit.
+- [x] RED five-role acquisition, existing-tag conflicts, producer versus runtime ID separation, stable backup maps and fresh/upgrade evidence binding.
+- [x] Deliver small hash-checked original archive descriptor proofs online, resolve actual execution IDs, retain producer maps and verify backup maps from those proofs.
+- [x] Feed observed IDs to acceptance while retaining independently checked producer/proof maps in receipts; GREEN; commit.
 
 ### Task3: Trusted operator supplement and matching source
 

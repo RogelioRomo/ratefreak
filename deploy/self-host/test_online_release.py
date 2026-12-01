@@ -65,7 +65,10 @@ class OnlineReleaseTests(unittest.TestCase):
         self.inspections.append(reference)
         if self.race and reference == self.records[self.race]['tag'] and len(self.pulls) == 5:
             return {'Id': 'sha256:' + '0' * 64}
-        return copy.deepcopy(self.loaded.get(reference))
+        value=self.loaded.get(reference)
+        if value is None and reference.startswith('sha256:'):
+            value=next((v for v in self.loaded.values() if v.get('Id')==reference),None)
+        return copy.deepcopy(value)
 
     def pull(self, reference):
         role = next(r for r, value in self.references.items() if value == reference)
@@ -77,6 +80,37 @@ class OnlineReleaseTests(unittest.TestCase):
         if self.fail_tag == target: raise KeyboardInterrupt()
         self.tags.append((source, target))
         self.loaded[target] = copy.deepcopy(self.loaded[source])
+
+    def test_registry_descriptor_ids_become_execution_selection_not_producer_evidence(self):
+        original=self.metadata
+        def descriptor_metadata(role):
+            value=original(role);value['Id']=self.records[role]['manifest_digest'];return value
+        self.metadata=descriptor_metadata
+        selection=self.acquire()
+        for role in ['api','web','tools']:
+            self.assertEqual(selection['images'][role]['id'],self.records[role]['manifest_digest'])
+            self.assertEqual(selection['producer_images'][role],self.records[role]['qualified_archive_id'])
+        cli.activate_selection(self.root,selection)
+        with patch.object(cli.subprocess,'run',side_effect=self.fake_run):
+            self.assertEqual(cli.backup_release_images(self.root),selection['producer_images'])
+
+    def test_online_to_offline_reuses_proved_canonical_tags_and_stable_backup_map(self):
+        original=self.metadata
+        def descriptor_metadata(role):
+            value=original(role);value['Id']=self.records[role]['manifest_digest'];return value
+        self.metadata=descriptor_metadata;online_selection=self.acquire()
+        from release_bundle import load_bundle
+        imports=[]
+        offline_selection=load_bundle(self.fixture.f.root,self.inspect,lambda path:imports.append(path),current_selection=online_selection)
+        self.assertEqual(imports,[])
+        self.assertEqual(offline_selection['images'],online_selection['images'])
+        self.assertEqual(offline_selection['producer_images'],online_selection['producer_images'])
+
+    def test_backup_identity_binding_rejects_tampered_producer_claim(self):
+        selection=self.acquire();cli.activate_selection(self.root,selection)
+        selection['producer_images']['api']='sha256:'+'f'*64
+        cli.write_state(self.root/'release-selection.json',selection)
+        with patch.object(cli.subprocess,'run',side_effect=self.fake_run),self.assertRaises(ValueError):cli.backup_release_images(self.root)
 
     def acquire(self):
         self.assertIsNotNone(acquisition, 'online acquisition is not implemented')
@@ -116,9 +150,14 @@ class OnlineReleaseTests(unittest.TestCase):
                 contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
             return cli.main()
 
-    def test_valid_five_image_acquisition_returns_existing_offline_selection(self):
+    def assert_same_release_selection(self,result):
+        self.assertEqual({key:result[key] for key in self.fixture.f.manifest},self.fixture.f.manifest)
+        self.assertEqual(result['mode'],'online')
+        self.assertEqual(result['producer_images'],{role:image['id'] for role,image in self.fixture.f.manifest['images'].items()})
+
+    def test_valid_five_image_acquisition_returns_verified_execution_selection(self):
         result = self.acquire()
-        self.assertEqual(result, self.fixture.f.manifest)
+        self.assert_same_release_selection(result)
         self.assertEqual(set(self.pulls), set(self.references.values()))
         self.assertEqual(len(self.tags), 5)
         self.assertEqual({target for _, target in self.tags}, {r['tag'] for r in self.records.values()})
@@ -165,14 +204,14 @@ class OnlineReleaseTests(unittest.TestCase):
         self.assertEqual(len(self.tags), 2)
         self.preserved()
         self.fail_tag = None
-        self.assertEqual(self.acquire(), self.fixture.f.manifest)
+        self.assert_same_release_selection(self.acquire())
         self.assertEqual(len(self.pulls), 5)
         self.assertEqual(len(self.tags), 5)
 
     def test_cli_activates_complete_selection_and_invalidates_migration_acceptance(self):
         self.assertEqual(self.run_cli(), 0)
         selected = json.loads((self.root / 'release-selection.json').read_text())
-        self.assertEqual(selected, self.fixture.f.manifest)
+        self.assert_same_release_selection(selected)
         self.assertFalse((self.root / 'migrated.json').exists())
         self.assertEqual(cli.selected_images(self.root), {r: v['id'] for r, v in selected['images'].items()})
         self.assertEqual(cli.selected_reference_images(self.root), {r: v['id'] for r, v in selected['reference_images'].items()})

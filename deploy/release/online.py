@@ -8,7 +8,8 @@ import shutil
 import tarfile
 
 from distribution import add_file, check_asset, file_entry, write_json
-from registry import DIGEST, qualified_identity, _config_identity
+from registry import DIGEST, qualified_identity, _config_identity, MAX_METADATA
+from image_identity import validate_proof
 from release_bundle import VERSION, read_manifest, unique_object
 from source_delivery import validate_release
 from release_manifest import validate_online_evidence
@@ -24,7 +25,7 @@ TOOL_FILES = {
         'release_manifest.py', 'online_release.py', 'entrypoint.py', 'maintenance.py', 'compose.yaml',
         'compose.caddy.yaml', 'compose.host-proxy.yaml', 'Caddyfile', 'database.sql', 'edge-entrypoint.sh']},
     *{'deploy/release/' + name for name in ['bundle.py', 'online.py', 'distribution.py',
-        'registry.py', 'source_delivery.py', 'source_inventory.py', 'reference_sources.py']},
+        'registry.py', 'image_identity.py', 'source_delivery.py', 'source_inventory.py', 'reference_sources.py']},
 }
 ONLINE_TARGET = 25 * 1024 * 1024
 
@@ -130,7 +131,7 @@ def validate_online(directory: Path) -> dict:
         raise ValueError('Unsupported online file inventory.')
     metadata = _metadata_files(offline)
     expected = metadata | TOOL_FILES | {'release-manifest.json', 'online-release.json'} | {
-        'image-configs/' + role + '.json' for roles in ROLES.values() for role in roles}
+        folder + '/' + role + '.json' for folder in ('image-configs','image-archives') for roles in ROLES.values() for role in roles}
     if set(inventory['files']) != expected:
         raise ValueError('Incomplete or unexpected online file inventory.')
     actual = set()
@@ -158,11 +159,17 @@ def validate_online(directory: Path) -> dict:
         raise ValueError('Online tooling belongs to another release.')
     for key, roles in ROLES.items():
         for role in roles:
-            raw = _path(root, 'image-configs/' + role + '.json').read_bytes()
+            config_path=_path(root, 'image-configs/' + role + '.json')
+            if config_path.stat().st_size>MAX_METADATA:raise ValueError('Oversized online image config.')
+            raw = config_path.read_bytes()
             identity = _config_identity(raw, document)
             image = document[key][role]
             if any(identity[k] != image[k] for k in ('config_digest', 'diff_ids')):
                 raise ValueError('Qualified config differs from online mapping.')
+            proof=read_manifest(_path(root,'image-archives/'+role+'.json'))
+            archived=validate_proof(proof,offline,offline[key][role]['id'])
+            if archived['config_digest']!=identity['config_digest']:
+                raise ValueError('Online archive proof differs from qualified config.')
     try:
         validate_online_evidence(offline, root, read_manifest)
     except (KeyError, TypeError, AttributeError, tarfile.TarError) as error:
@@ -183,11 +190,12 @@ def package_online(directory: Path, registry_receipt: dict, output: Path) -> dic
         'offline_manifest_sha256': file_entry(directory / 'release-manifest.json')['sha256'],
         **{key: registry_receipt.get(key) for key in ROLES}}
     _validate_documents(document, manifest)
-    configs = {}
+    configs = {};proofs = {}
     for key, roles in ROLES.items():
         for role in roles:
             image = manifest[key][role]
             qualified = qualified_identity(directory / image['file'], image, manifest)
+            proofs[role]=qualified['archive_proof']
             mapping = document[key][role]
             if any(mapping[k] != qualified[k] for k in ('config_digest', 'diff_ids', 'qualified_archive_id', 'tag', 'repository')):
                 raise ValueError('Registry receipt differs from frozen candidate identity.')
@@ -206,6 +214,9 @@ def package_online(directory: Path, registry_receipt: dict, output: Path) -> dic
         path = output / name
         path.parent.mkdir(parents=True, exist_ok=True)
         with path.open('xb') as stream: stream.write(raw)
+    for role,proof in proofs.items():
+        (output/'image-archives').mkdir(exist_ok=True)
+        write_json(output/'image-archives'/(role+'.json'),proof)
     write_json(output / 'online-release.json', document)
     inventory = {p.relative_to(output).as_posix(): file_entry(p) for p in sorted(output.rglob('*')) if p.is_file()}
     write_json(output / 'online-files.json', {'format': 1, 'files': inventory})

@@ -94,23 +94,30 @@ def validate_bundle(directory: Path, manifest_name="release-manifest.json") -> d
     except (KeyError,TypeError,tarfile.TarError,AttributeError) as error:raise ValueError('Malformed or incomplete release evidence.') from error
     return manifest
 
-def load_bundle(directory: Path,inspect_image,load_image,manifest_name="release-manifest.json") -> dict:
+def load_bundle(directory: Path,inspect_image,load_image,manifest_name="release-manifest.json",*,current_selection=None) -> dict:
     manifest=validate_bundle(directory,manifest_name)
     images=bundled_images(manifest)
     if manifest.get('reference_images'):
-        from image_identity import validate_proof,resolve_local,execution_selection
+        from image_identity import validate_proof,resolve_local,execution_selection,previous_extra_ids
         proofs={role:archive_identity(regular_file(directory,image['file']),image,manifest) for role,image in images.items()}
         identities={role:validate_proof(proofs[role],manifest,image['id']) for role,image in images.items()}
+        extra=previous_extra_ids(current_selection,manifest,proofs)
+        existing_targets={}
         # All five canonical targets must match before importing any archive.
         for role,image in images.items():
             existing=inspect_image(image['tag'])
-            if existing is not None:resolve_local(identities[role],existing)
+            if existing is not None:resolve_local(identities[role],existing,additional_ids=extra.get(role,[]))
+            existing_targets[role]=existing
         inspected={}
         for role,image in images.items():
-            load_image(regular_file(directory,image['file']))
+            previous=existing_targets[role]
+            # Keep a proved online representation instead of retagging it merely
+            # because the offline serialization has a different descriptor ID.
+            if previous is None or previous['Id'] in identities[role]['archive_ids']:
+                load_image(regular_file(directory,image['file']))
             inspected[role]=inspect_image(image['tag'])
-            resolve_local(identities[role],inspected[role])
-        return execution_selection(manifest,proofs,inspected)
+            resolve_local(identities[role],inspected[role],additional_ids=extra.get(role,[]))
+        return execution_selection(manifest,proofs,inspected,additional_ids=extra)
     # Preserve published historical three-image layouts without inventing proofs.
     for image in images.values():
         existing=inspect_image(image['tag'])

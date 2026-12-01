@@ -1,3 +1,4 @@
+import hashlib
 """An online package is a closed, offline-verifiable metadata/tooling closure."""
 import contextlib
 import copy
@@ -46,7 +47,7 @@ class OnlineTests(unittest.TestCase):
             for role, image in self.f.manifest[key].items():
                 qualified = registry.qualified_identity(self.f.root / image['file'], image, self.f.manifest)
                 self.receipt[key][role] = {'repository': qualified['repository'],
-                    'manifest_digest': 'sha256:' + str(len(role)) * 64,
+                    'manifest_digest': 'sha256:' + hashlib.sha256(('registry-'+role).encode()).hexdigest(),
                     'config_digest': qualified['config_digest'], 'diff_ids': qualified['diff_ids'],
                     'qualified_archive_id': image['id'], 'local_id': image['id'], 'tag': image['tag']}
 

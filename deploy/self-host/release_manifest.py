@@ -70,11 +70,34 @@ def validate_online_evidence(manifest,root,read_json):
     return _validate_evidence(manifest,root,'release-manifest.json',read_json)
 
 
+def validate_execution_evidence(root, manifest, baseline, fresh, upgrade):
+    from image_identity import verify_execution_record
+    from release_bundle import read_manifest
+    path=root/'execution-identities.json'
+    records=read_manifest(path)
+    if set(records)!={'format','candidate','baseline'} or type(records.get('format')) is not int or records['format']!=1:
+        raise ValueError('Invalid release execution evidence.')
+    candidate=verify_execution_record(records['candidate'],manifest)
+    prior=verify_execution_record(records['baseline'],baseline)
+    digest=hashlib.sha256(path.read_bytes()).hexdigest()
+    def images(record,group):return {r:v['id'] for r,v in record[group].items()}
+    for receipt in (fresh,upgrade):
+        if (receipt.get('execution_identities_sha256')!=digest
+                or receipt.get('observedCandidateImages')!=images(candidate,'images')
+                or receipt.get('observedReferenceImages')!=images(candidate,'reference_images')):
+            raise ValueError('Acceptance does not bind the exact candidate execution proof.')
+    if (upgrade.get('observedBaselineImages')!=images(prior,'images')
+            or upgrade.get('observedBaselineReferenceImages')!=images(prior,'reference_images')):
+        raise ValueError('Acceptance does not bind the exact baseline execution proof.')
+
+
 def _validate_evidence(manifest,root,manifest_name,read_json):
     expected='review' if manifest_name=='candidate-manifest.json' else 'verified'
     if manifest.get('stage')!=expected:raise ValueError('An incomplete review candidate is not an installable release.')
     final_files=FINAL_FILES if manifest['format']==1 else (FINAL_FILES-{'sources.tar.gz'})|{'sources-manifest.json','baseline-reference-images.json','baseline-identity.json'}
     required=BASE_FILES|(final_files if expected=='verified' else set())
+    if expected=='verified' and ('execution-identities.json' in manifest['files'] or tuple(map(int,manifest['version'].split('-')[0].split('+')[0].split('.'))) >= (0,1,2)):
+        required=required|{'execution-identities.json'}
     if not required<=set(manifest['files']):raise ValueError('Missing required installation, notes, notices, verification or source/acceptance artifacts.')
     if manifest['format']==2:
         allowed=required|REFERENCE_FILES|{row['file'] for row in [*manifest['images'].values(),*manifest['reference_images'].values()]}
@@ -138,6 +161,9 @@ def _validate_evidence(manifest,root,manifest_name,read_json):
                     or acceptance.get('baselineReferenceImages')!=baseline_references
                     or any(acceptance.get('upgradePreservation',{}).get(key) is not True for key in ['original_column_rows_preserved','originalArtworkAndKeysPreserved'])):
                 raise ValueError('Five-image upgrade baseline identity/preservation evidence is incomplete.')
+            if 'execution-identities.json' in manifest['files']:
+                baseline_manifest={**baseline_identity,'platform':manifest['platform'],'images':{r:{'id':v} for r,v in baseline.items()},'reference_images':{r:{'id':v} for r,v in baseline_references.items()}}
+                validate_execution_evidence(root,manifest,baseline_manifest,fresh,acceptance)
             validate_source_index(read_json(root/'sources-manifest.json'),manifest)
             return
         coverage=archived_json(root/'sources.tar.gz','sources/coverage.json')

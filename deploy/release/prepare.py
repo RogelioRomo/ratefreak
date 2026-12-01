@@ -153,10 +153,11 @@ def baseline_selection(repository,identity,bundle=None):
     def inspect(tag):
         result=subprocess.run(['docker','image','inspect',tag],text=True,capture_output=True)
         return json.loads(result.stdout)[0] if result.returncode==0 else None
-    load_bundle(bundle,inspect,lambda path:run(['docker','image','load','--input',str(path)]))
+    selected=load_bundle(bundle,inspect,lambda path:run(['docker','image','load','--input',str(path)]))
     return {'version':manifest['version'],'revision':manifest['revision'],
         'images':{name:entry['id'] for name,entry in manifest['images'].items()},
-        'reference_images':{name:entry['id'] for name,entry in manifest['reference_images'].items()}}
+        'reference_images':{name:entry['id'] for name,entry in manifest['reference_images'].items()},
+        **({'execution_selection':selected} if isinstance(selected,dict) and selected.get('identity_bindings') else {})}
 
 
 def baseline_images(repository,identity,bundle=None):
@@ -216,7 +217,7 @@ def resume_candidate(output,identity,compliance,baseline_bundle=None,*,capacity=
     def inspect(tag):
         result=subprocess.run(['docker','image','inspect',tag],text=True,capture_output=True)
         return json.loads(result.stdout)[0] if result.returncode==0 else None
-    load_bundle(output,inspect,lambda path:run(['docker','image','load','--input',str(path)]),'candidate-manifest.json')
+    candidate_selection=load_bundle(output,inspect,lambda path:run(['docker','image','load','--input',str(path)]),'candidate-manifest.json')
     staging=output/('.finalization-'+secrets.token_hex(8));staging.mkdir()
     for name in candidate['files']:shutil.copyfile(output/name,staging/name)
     images={name:entry['id'] for name,entry in candidate['images'].items()}
@@ -245,11 +246,16 @@ def resume_candidate(output,identity,compliance,baseline_bundle=None,*,capacity=
     baseline_file=staging/'baseline-images.json';baseline_file.write_text(json.dumps(baseline,sort_keys=True)+'\n')
     images_file=staging/'built-images.json'
     root=Path(__file__).resolve().parents[2]
+    execution_args=[]
+    if candidate['format']==2 and isinstance(candidate_selection,dict) and candidate_selection.get('identity_bindings') and selected_baseline.get('execution_selection'):
+        execution_path=staging/'execution-identities.json'
+        execution_path.write_text(json.dumps({'format':1,'candidate':candidate_selection,'baseline':selected_baseline['execution_selection']},sort_keys=True)+'\n')
+        execution_args=['--execution-identities-json',str(execution_path)]
     reference_args=['--reference-images-json',str(staging/'built-reference-images.json')] if reference_images else []
-    run([sys.executable,str(root/'deploy/release/acceptance.py'),'--confirm-disposable','--report-directory',str(staging/'fresh-acceptance'),'--images-json',str(images_file),*reference_args],root)
+    run([sys.executable,str(root/'deploy/release/acceptance.py'),'--confirm-disposable','--report-directory',str(staging/'fresh-acceptance'),'--images-json',str(images_file),*reference_args,*execution_args],root)
     freeze_directory(staging,'fresh-acceptance')
     baseline_args=['--baseline-reference-images-json',str(staging/'baseline-reference-images.json'),'--baseline-identity-json',str(staging/'baseline-identity.json')] if candidate['format']==2 else (['--legacy-three-image-baseline'] if reference_images else [])
-    run([sys.executable,str(root/'deploy/release/acceptance.py'),'--confirm-disposable','--report-directory',str(staging/'acceptance'),'--images-json',str(images_file),'--baseline-images-json',str(baseline_file),*reference_args,*baseline_args],root)
+    run([sys.executable,str(root/'deploy/release/acceptance.py'),'--confirm-disposable','--report-directory',str(staging/'acceptance'),'--images-json',str(images_file),'--baseline-images-json',str(baseline_file),*reference_args,*baseline_args,*execution_args],root)
     freeze_directory(staging,'acceptance')
     files=inventory(staging)
     if candidate['format']==2:

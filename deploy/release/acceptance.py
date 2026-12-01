@@ -19,14 +19,16 @@ import ratefreak as operator
 from acceptance import Client,seed
 
 
-def image_selection(identities,preferred=None,reference_images=None):
+def image_selection(identities,preferred=None,reference_images=None,execution_record=None,registry_digests=None):
     if set(identities)!={'api','web','tools'}:raise ValueError('Incomplete acceptance image set.')
     if reference_images is not None and set(reference_images)!={'postgres','caddy'}:
         raise ValueError('Incomplete acceptance reference image set.')
+    inspections={}
     def selected(values):
         result={}
         for name,image_id in values.items():
             metadata=json.loads(operator.execute(['docker','image','inspect',image_id],capture=True))[0]
+            inspections[name]=metadata
             tags=[tag for tag in metadata.get('RepoTags',[]) if tag.startswith('ratefreak-'+name+':')]
             if preferred:tags.sort(key=lambda tag:not tag.endswith(':'+preferred))
             if not tags or metadata['Id']!=image_id:raise ValueError('Missing acceptance image identity.')
@@ -34,7 +36,33 @@ def image_selection(identities,preferred=None,reference_images=None):
         return result
     result={'format':1,'images':selected(identities)}
     if reference_images is not None:result['reference_images']=selected(reference_images)
+    if execution_record is not None:
+        from image_identity import refresh_execution_selection
+        bound=refresh_execution_selection(execution_record,inspections,registry_digests=registry_digests)
+        if ({r:v['id'] for r,v in bound['images'].items()}!=identities
+                or {r:v['id'] for r,v in bound['reference_images'].items()}!=reference_images):
+            raise ValueError('Acceptance execution binding differs from requested images.')
+        return bound
     return result
+
+
+def execution_inputs(path, images, references, baseline=None, baseline_references=None):
+    from release_bundle import read_manifest
+    from image_identity import verify_execution_record
+    data=read_manifest(path)
+    if set(data)!={'format','candidate','baseline'} or type(data['format']) is not int or data['format']!=1:
+        raise ValueError('Unsupported execution identity input.')
+    candidate=verify_execution_record(data['candidate']);previous=verify_execution_record(data['baseline'])
+    if images is not None and images!=candidate['producer_images'] or references is not None and references!=candidate['producer_reference_images']:
+        raise ValueError('Candidate producer inputs differ from verified execution record.')
+    if baseline is not None and (baseline!=previous['producer_images'] or baseline_references!=previous['producer_reference_images']):
+        raise ValueError('Baseline producer inputs differ from verified execution record.')
+    values=lambda record,group:{r:v['id'] for r,v in record[group].items()}
+    with path.open('rb') as stream:sha=hashlib.file_digest(stream,'sha256').hexdigest()
+    return {'images':values(candidate,'images'),'references':values(candidate,'reference_images'),
+            'baseline':values(previous,'images') if baseline is not None else None,
+            'baseline_references':values(previous,'reference_images') if baseline is not None else None,
+            'execution_identities':data,'execution_sha256':sha}
 
 
 SONGS_ID='f11e0000-0000-0000-0000-000000000006'
@@ -160,19 +188,26 @@ def acquire_online(directory,inspect_image=None,pull_image=None,tag_image=None,*
     selection=pull_release(directory,inspect,pull,tag_image)
     return {'images':{role:image['id'] for role,image in selection['images'].items()},
             'reference_images':{role:image['id'] for role,image in selection['reference_images'].items()},
+            'selection':selection,
             'acquisition':{'mode':'online','anonymous':anonymous,'version':document['version'],'revision':document['revision'],
                 'offline_manifest_sha256':document['offline_manifest_sha256'],
                 'mapping':{group:document[group] for group in ('images','reference_images')}}}
 
 
 def run_online(directory,reports,*,baseline=None,keep=False,baseline_reference_images=None,baseline_identity=None,
-               anonymous=False,inspect_image=None,pull_image=None,tag_image=None):
+               anonymous=False,inspect_image=None,pull_image=None,tag_image=None,execution_identities=None,execution_sha256=None):
     selected=acquire_online(directory,inspect_image,pull_image,tag_image,anonymous=anonymous)
+    if execution_identities and (any(selected['selection'].get(k)!=execution_identities['candidate'].get(k) for k in ('version','revision','platform'))
+            or any(selected['selection'][k]!=execution_identities['candidate'][k] for k in ('producer_images','producer_reference_images'))):
+        raise ValueError('Online acquisition differs from frozen candidate execution proof.')
+    records={'candidate':selected['selection'],'baseline':execution_identities['baseline'] if execution_identities else None}
+    if execution_sha256:selected['acquisition']['offline_execution_proof_sha256']=execution_sha256
+    registry_digests={role:image['manifest_digest'] for values in selected['acquisition']['mapping'].values() for role,image in values.items()}
     return run(selected['images'],reports,baseline,keep,selected['reference_images'],baseline_reference_images,baseline_identity,
-               acquisition=selected['acquisition'])
+               acquisition=selected['acquisition'],execution_identities=records,registry_digests=registry_digests)
 
 
-def run(identities,reports,baseline=None,keep=False,reference_images=None,baseline_reference_images=None,baseline_identity=None,legacy_three_image_baseline=False,*,acquisition=None):
+def run(identities,reports,baseline=None,keep=False,reference_images=None,baseline_reference_images=None,baseline_identity=None,legacy_three_image_baseline=False,*,acquisition=None,execution_identities=None,execution_sha256=None,registry_digests=None):
     if baseline is not None and reference_images is not None and not legacy_three_image_baseline:
         if (not isinstance(baseline_reference_images,dict) or set(baseline_reference_images)!={'postgres','caddy'}
                 or not isinstance(baseline_identity,dict) or not isinstance(baseline_identity.get('version'),str)
@@ -185,7 +220,11 @@ def run(identities,reports,baseline=None,keep=False,reference_images=None,baseli
     with socket.socket() as listener:listener.bind(('127.0.0.1',0));port=listener.getsockname()[1]
     origin='https://localhost:'+str(port)
     config=operator.initialize(root,origin,True)
-    selection=image_selection(baseline or identities,'release-baseline' if baseline else 'release-proof',initial_references)
+    candidate_record=execution_identities['candidate'] if execution_identities else None
+    initial_record=(execution_identities.get('baseline') if baseline else candidate_record) if execution_identities else None
+    if baseline and initial_record and any(initial_record.get(k)!=baseline_identity.get(k) for k in ('version','revision')):
+        raise ValueError('Published baseline identity differs from execution proof.')
+    selection=image_selection(baseline or identities,'release-baseline' if baseline else 'release-proof',initial_references,initial_record,registry_digests if not baseline else None)
     operator.write_state(root/'release-selection.json',selection)
     # An isolated edge with its own CA/port; no host 80/443 or developer web port.
     caddy={'image':initial_references['caddy'] if initial_references is not None else 'caddy:2@sha256:ce773ec7a742ce15ee6bf2bb5f65882b9e2a4487b10733e6f1484f86e6b5d8bc','entrypoint':['/bin/sh','/etc/ratefreak/edge-entrypoint.sh'],
@@ -198,14 +237,21 @@ def run(identities,reports,baseline=None,keep=False,reference_images=None,baseli
         operator.dispatch(argparse.Namespace(command=action),root,config,command,env)
     result={'candidateImages':identities,'baselineImages':baseline,'https':False,'freshInstall':baseline is None,'upgrade':False}
     if acquisition is not None:result['acquisition']=acquisition
+    if execution_identities is not None:
+        result.update(candidateImages=candidate_record['producer_images'],referenceImages=candidate_record['producer_reference_images'],
+            observedCandidateImages=dict(identities),observedReferenceImages=dict(reference_images))
+        if execution_sha256:result['execution_identities_sha256']=execution_sha256
+        if baseline and execution_identities.get('baseline'):
+            result.update(baselineImages=execution_identities['baseline']['producer_images'],observedBaselineImages=dict(baseline),
+                observedBaselineReferenceImages=dict(baseline_reference_images))
     if reference_images is not None:
         assert operator.selected_reference_images(root)==initial_references,'Selected reference images differ from requested identities'
-        result['referenceImages']=dict(reference_images)
+        if execution_identities is None:result['referenceImages']=dict(reference_images)
         if baseline is not None and not legacy_three_image_baseline:
-            result.update(baselineReferenceImages=dict(baseline_reference_images),baselineVersion=baseline_identity['version'],baselineRevision=baseline_identity['revision'])
+            result.update(baselineReferenceImages=(execution_identities['baseline']['producer_reference_images'] if execution_identities and execution_identities.get('baseline') else dict(baseline_reference_images)),baselineVersion=baseline_identity['version'],baselineRevision=baseline_identity['revision'])
     if legacy_three_image_baseline:result['baselineScope']='historical-three-application-images'
     try:
-        if baseline and (reference_images is None or legacy_three_image_baseline):prepare_candidate_storage(command,env,image_selection(identities,'release-proof',reference_images))
+        if baseline and (reference_images is None or legacy_three_image_baseline):prepare_candidate_storage(command,env,image_selection(identities,'release-proof',reference_images,candidate_record,registry_digests))
         cli('prepare');cli('migrate');operator.require_release(root,operator.release_images(root))
         operator.execute(command+['up','-d','--wait','api','web','caddy'],env)
         ca=root/'ca.crt'
@@ -232,7 +278,7 @@ def run(identities,reports,baseline=None,keep=False,reference_images=None,baseli
                 override=json.loads((root/'compose.override.yaml').read_text())
                 override['services']['caddy']=caddy
                 operator.write_state(root/'compose.override.yaml',override)
-            operator.write_state(root/'release-selection.json',image_selection(identities,'release-proof',reference_images))
+            operator.write_state(root/'release-selection.json',image_selection(identities,'release-proof',reference_images,candidate_record,registry_digests))
             if reference_images is not None:
                 assert operator.selected_reference_images(root)==reference_images,'Upgrade changed reference selection'
             try:operator.require_release(root,operator.release_images(root))
@@ -267,6 +313,7 @@ def run(identities,reports,baseline=None,keep=False,reference_images=None,baseli
 
 def argument_parser():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--confirm-disposable',required=True,action='store_true');parser.add_argument('--report-directory',required=True,type=Path);source=parser.add_mutually_exclusive_group(required=True);source.add_argument('--images-json',type=Path);source.add_argument('--online-directory',type=Path);parser.add_argument('--anonymous-online',action='store_true');parser.add_argument('--baseline-images-json',type=Path);parser.add_argument('--reference-images-json',type=Path);parser.add_argument('--legacy-three-image-baseline',action='store_true',help='Retained format-1 synthetic baseline only; never qualifies a five-image transition.');parser.add_argument('--baseline-reference-images-json',type=Path);parser.add_argument('--baseline-identity-json',type=Path);parser.add_argument('--keep-disposable',action='store_true')
+    parser.add_argument('--execution-identities-json',type=Path)
     return parser
 
 if __name__=='__main__':
@@ -276,7 +323,10 @@ if __name__=='__main__':
     references=json.loads(args.reference_images_json.read_text()) if args.reference_images_json else None
     baseline_references=json.loads(args.baseline_reference_images_json.read_text()) if args.baseline_reference_images_json else None
     baseline_identity=json.loads(args.baseline_identity_json.read_text()) if args.baseline_identity_json else None
+    binding=execution_inputs(args.execution_identities_json,images,references,baseline,baseline_references) if args.execution_identities_json else None
+    if binding:
+        images=binding['images'];references=binding['references'];baseline=binding['baseline'];baseline_references=binding['baseline_references']
     if args.online_directory:
-        if references is not None or args.legacy_three_image_baseline:argument_parser().error('Online acquisition supplies the complete five-image set and requires a real five-image baseline.')
-        run_online(args.online_directory,args.report_directory,baseline=baseline,keep=args.keep_disposable,baseline_reference_images=baseline_references,baseline_identity=baseline_identity,anonymous=args.anonymous_online)
-    else:run(images,args.report_directory,baseline,args.keep_disposable,references,baseline_references,baseline_identity,args.legacy_three_image_baseline)
+        if args.reference_images_json is not None or args.legacy_three_image_baseline:argument_parser().error('Online acquisition supplies the complete five-image set and requires a real five-image baseline.')
+        run_online(args.online_directory,args.report_directory,baseline=baseline,keep=args.keep_disposable,baseline_reference_images=baseline_references,baseline_identity=baseline_identity,anonymous=args.anonymous_online,execution_identities=binding['execution_identities'] if binding else None,execution_sha256=binding['execution_sha256'] if binding else None)
+    else:run(images,args.report_directory,baseline,args.keep_disposable,references,baseline_references,baseline_identity,args.legacy_three_image_baseline,execution_identities=binding['execution_identities'] if binding else None,execution_sha256=binding['execution_sha256'] if binding else None)

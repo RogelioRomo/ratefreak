@@ -32,6 +32,81 @@ class ImageIdentityTests(unittest.TestCase):
         script='from image_identity import archive_proof; import json,sys; archive_proof(sys.argv[1],json.loads(sys.argv[2]),json.loads(sys.argv[3]))'
         subprocess.run([sys.executable,'-c',script,str(self.f.archive),json.dumps(self.f.image),json.dumps(self.f.release)],env={**os.environ,'PYTHONPATH':str(Path(__file__).resolve().parent)},check=True,capture_output=True,text=True)
 
+    def execution_fixture(self):
+        proof=self.proof(True);producer=self.f.image['id'];observed=self.f.config_digest
+        roles=['api','web','tools','postgres','caddy']
+        manifest={**self.f.release,'images':{},'reference_images':{}}
+        metadata=copy.deepcopy(self.f.remote['inspection']);metadata['Id']=observed
+        metadata['RepoTags']=['ratefreak-'+r+':0.1.2' for r in roles]
+        for role in roles:manifest['images' if role in roles[:3] else 'reference_images'][role]={'id':producer,'tag':'ratefreak-'+role+':0.1.2','file':role+'.tar.gz'}
+        record=identity.execution_selection(manifest,{r:proof for r in roles},{r:metadata for r in roles})
+        return manifest,record,metadata
+
+    def test_execution_record_keeps_producer_evidence_and_rejects_unproved_runtime_claim(self):
+        manifest,record,metadata=self.execution_fixture()
+        identity.verify_execution_record(record,manifest)
+        bad=copy.deepcopy(record);bad['images']['api']['id']='sha256:'+'f'*64;bad['identity_bindings']['api']['observed_id']=bad['images']['api']['id']
+        with self.assertRaises(ValueError):identity.verify_execution_record(bad,manifest)
+        bad['identity_bindings']['api']['additional_ids']=[bad['images']['api']['id']]
+        with self.assertRaises(ValueError):identity.verify_execution_record(bad,manifest)
+
+    def test_acceptance_uses_observed_ids_and_keeps_the_frozen_producer_binding(self):
+        import importlib.util
+        from pathlib import Path
+        from unittest.mock import patch
+        spec=importlib.util.spec_from_file_location('portable_acceptance',Path(__file__).with_name('acceptance.py'))
+        acceptance=importlib.util.module_from_spec(spec);spec.loader.exec_module(acceptance)
+        manifest,record,metadata=self.execution_fixture()
+        images={r:v['id'] for r,v in record['images'].items()};refs={r:v['id'] for r,v in record['reference_images'].items()}
+        with patch.object(acceptance.operator,'execute',return_value=json.dumps([metadata])):
+            selection=acceptance.image_selection(images,reference_images=refs,execution_record=record)
+        self.assertEqual(selection['producer_images'],record['producer_images'])
+        self.assertEqual({r:v['id'] for r,v in selection['images'].items()},images)
+
+    def test_acceptance_cli_resolves_frozen_inputs_from_bound_execution_file(self):
+        import importlib.util,tempfile
+        from pathlib import Path
+        spec=importlib.util.spec_from_file_location('portable_acceptance_cli',Path(__file__).with_name('acceptance.py'))
+        acceptance=importlib.util.module_from_spec(spec);spec.loader.exec_module(acceptance)
+        manifest,record,_=self.execution_fixture()
+        with tempfile.TemporaryDirectory() as temporary:
+            path=Path(temporary)/'execution.json';path.write_text(json.dumps({'format':1,'candidate':record,'baseline':record}))
+            values=acceptance.execution_inputs(path,record['producer_images'],record['producer_reference_images'])
+            self.assertEqual(values['images'],{r:v['id'] for r,v in record['images'].items()})
+            self.assertIsNone(values['baseline'])
+            self.assertEqual(len(values['execution_sha256']),64)
+            bad=record['producer_images'].copy();bad['api']='sha256:'+'f'*64
+            with self.assertRaises(ValueError):acceptance.execution_inputs(path,bad,record['producer_reference_images'])
+            args=acceptance.argument_parser().parse_args(['--confirm-disposable','--report-directory',str(Path(temporary)/'reports'),'--images-json',str(path),'--execution-identities-json',str(path)])
+            self.assertEqual(args.execution_identities_json,path)
+
+    def test_baseline_selection_retains_verified_producer_and_execution_records(self):
+        import prepare
+        from pathlib import Path
+        from unittest.mock import patch
+        manifest,record,_=self.execution_fixture()
+        with patch.object(prepare,'validate_bundle',return_value=manifest),patch.object(prepare,'load_bundle',return_value=record):
+            result=prepare.baseline_selection(Path('.'),{'version':'0.1.2'},Path('baseline'))
+        self.assertEqual(result['images'],record['producer_images'])
+        self.assertEqual(result['execution_selection'],record)
+
+    def test_final_receipts_bind_observed_ids_and_the_exact_execution_file(self):
+        import tempfile,hashlib
+        from pathlib import Path
+        from release_manifest import validate_execution_evidence
+        manifest,record,_=self.execution_fixture()
+        records={'format':1,'candidate':record,'baseline':record}
+        fresh={'observedCandidateImages':{r:v['id'] for r,v in record['images'].items()},'observedReferenceImages':{r:v['id'] for r,v in record['reference_images'].items()}}
+        upgrade={**fresh,'observedBaselineImages':fresh['observedCandidateImages'],'observedBaselineReferenceImages':fresh['observedReferenceImages']}
+        with tempfile.TemporaryDirectory() as temporary:
+            root=Path(temporary);raw=json.dumps(records).encode();(root/'execution-identities.json').write_bytes(raw)
+            fresh['execution_identities_sha256']=hashlib.sha256(raw).hexdigest();upgrade['execution_identities_sha256']=fresh['execution_identities_sha256']
+            validate_execution_evidence(root,manifest,manifest,fresh,upgrade)
+            upgrade['observedBaselineImages']={}
+            with self.assertRaises(ValueError):validate_execution_evidence(root,manifest,manifest,fresh,upgrade)
+            upgrade['observedBaselineImages']=fresh['observedCandidateImages'];fresh['execution_identities_sha256']='f'*64
+            with self.assertRaises(ValueError):validate_execution_evidence(root,manifest,manifest,fresh,upgrade)
+
     def test_observed_config_and_descriptor_ids_resolve_same_content(self):
         proof=self.proof(True)
         parsed=identity.validate_proof(proof,self.f.release,self.f.image['id'])

@@ -267,6 +267,21 @@ def release_images(root=None):
     if len(values)!=3 or not all(re.fullmatch(r'sha256:[a-f0-9]{64}',value) for value in values):raise OperatorError('Missing or invalid release image identities.')
     return dict(zip(names,values))
 
+def backup_release_images(root):
+    """Use proved producer IDs for the frozen maintenance-image backup protocol."""
+    path=root/'release-selection.json'
+    if path.exists():
+        from release_bundle import read_manifest
+        read_private(path);selection=read_manifest(path)
+        if selection.get('identity_bindings'):
+            sys.path.insert(0,str(PACKAGE.parent/'release'))
+            from image_identity import verified_producer_images
+            def inspect(reference):
+                result=subprocess.run(['docker','image','inspect',reference],text=True,capture_output=True)
+                return json.loads(result.stdout)[0] if result.returncode==0 else None
+            return verified_producer_images(selection,inspect)
+    return release_images(root)
+
 def require_release(root,images, allow_tmdb_pending=False, allow_igdb_pending=False):
     marker=require_ready(root, allow_tmdb_pending, allow_igdb_pending)
     if marker.get('images')!=images or marker.get('overrideSha','')!=override_signature(root):
@@ -404,7 +419,7 @@ def dispatch(args,root,config,command,env):
             result=subprocess.run(['docker','image','inspect',tag],text=True,capture_output=True)
             return json.loads(result.stdout)[0] if result.returncode==0 else None
         def load(path):execute(['docker','image','load','--input',str(path)])
-        try:selection=load_bundle(args.bundle,inspect,load)
+        try:selection=load_bundle(args.bundle,inspect,load,current_selection=(json.loads(read_private(root/'release-selection.json')) if (root/'release-selection.json').exists() else None))
         except (ValueError,KeyError,TypeError) as error:raise OperatorError('Release validation failed; previous selection is preserved.') from error
         # A new selection never carries migration acceptance from another candidate.
         activate_selection(root,selection)
@@ -433,7 +448,7 @@ def dispatch(args,root,config,command,env):
         destination=safe_path(args.output)
         if destination.exists():raise OperatorError('Use a new backup destination; existing paths are never overwritten.')
         private_directory(destination)
-        extra=['-e','RATEFREAK_RELEASE_IMAGES='+json.dumps(release_images(root),separators=(',',':')),'-e','RATEFREAK_OPERATOR_UID='+str(os.getuid()),'-e','RATEFREAK_OPERATOR_GID='+str(os.getgid())]
+        extra=['-e','RATEFREAK_RELEASE_IMAGES='+json.dumps(backup_release_images(root),separators=(',',':')),'-e','RATEFREAK_OPERATOR_UID='+str(os.getuid()),'-e','RATEFREAK_OPERATOR_GID='+str(os.getgid())]
         execute(command+['run','--rm','--user','0:0','-v',str(destination)+':/backup',*extra,'tools','backup'],env)
     elif operation=='restore':
         stopped_writers(command,env)
@@ -456,11 +471,11 @@ def dispatch(args,root,config,command,env):
         # Preflight integrity before creating/restoring any target database data.
         sys.path.insert(0,str(PACKAGE))
         from maintenance import validate_backup, MaintenanceError
-        try:validate_backup(source,release_images(root))
+        try:validate_backup(source,backup_release_images(root))
         except (MaintenanceError,ValueError,OSError):raise OperatorError('Backup integrity/release validation failed; target untouched.') from None
         exclusive_file(root/'restore-pending',b'Keep traffic stopped until replay succeeds.\n')
         execute(command+['up','-d','--wait','postgres'],env)
-        execute(command+['run','--rm','--user','0:0','-e','RATEFREAK_RELEASE_IMAGES='+json.dumps(release_images(root),separators=(',',':')),'-v',str(source)+':/backup:ro','-v',str(journal)+':/current-journal:ro','-v',str(policy)+':/current-tmdb-policy:ro','-v',str(igdb_policy)+':/current-igdb-policy:ro','tools','restore'],env)
+        execute(command+['run','--rm','--user','0:0','-e','RATEFREAK_RELEASE_IMAGES='+json.dumps(backup_release_images(root),separators=(',',':')),'-v',str(source)+':/backup:ro','-v',str(journal)+':/current-journal:ro','-v',str(policy)+':/current-tmdb-policy:ro','-v',str(igdb_policy)+':/current-igdb-policy:ro','tools','restore'],env)
         write_state(root/'restore-complete.json',{'images':release_images(root),'overrideSha':override_signature(root)})
     elif operation=='replay':
         stopped_writers(command,env)

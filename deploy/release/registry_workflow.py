@@ -438,9 +438,10 @@ def main(operation):
         with docker_credentials(anonymous=True):
             for group in ('images','reference_images'):
                 for role,image in document[group].items():
-                    raw=(candidate/'online/image-configs'/(role+'.json')).read_bytes()
-                    identity={**_config_identity(raw,offline),'qualified_archive_id':image['local_id']}
-                    validate_inspected_identity(identity,inspect_pull(image['repository']+'@'+image['manifest_digest']))
+                    from image_identity import validate_proof
+                    archive=read_manifest(candidate/'online/image-archives'/(role+'.json'))
+                    identity=validate_proof(archive,offline,image['local_id'])
+                    validate_inspected_identity(identity,inspect_pull(image['repository']+'@'+image['manifest_digest']),additional_ids=[image['manifest_digest']])
         summary({'anonymous_full_digest_pulls':True,'roles':['api','web','tools','postgres','caddy'],'publication_digest':os.environ['PUBLICATION_DIGEST'],'operational_qualification':'pending Task 6; not release authorization'})
         return
     else:raise ValueError('Unknown registry delivery operation.')

@@ -256,7 +256,9 @@ class OnlineAcquisitionTests(unittest.TestCase):
         def pull(reference):self.available[reference]=self.images[reference]
         def tag(source,target):self.available[target]=self.available[source]
         seen=[]
-        def acceptance(images,reports,baseline=None,keep=False,reference_images=None,baseline_reference_images=None,baseline_identity=None,legacy_three_image_baseline=False,*,acquisition=None):
+        def acceptance(images,reports,baseline=None,keep=False,reference_images=None,baseline_reference_images=None,baseline_identity=None,legacy_three_image_baseline=False,*,acquisition=None,execution_identities=None,registry_digests=None):
+            self.assertEqual(execution_identities['candidate']['producer_images'],self.f.f.index['images'])
+            self.assertEqual(set(registry_digests),{'api','web','tools','postgres','caddy'})
             seen.append((images,reference_images,baseline,baseline_reference_images,baseline_identity,acquisition))
             return 'fixture',{'acquisition':acquisition}
         with patch.object(a,'run',side_effect=acceptance):
