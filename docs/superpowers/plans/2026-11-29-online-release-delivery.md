@@ -171,3 +171,22 @@ Regression proof: real Git fixtures preserve tag/main identity and exact source,
 reject unrelated/missing refs and changed build inputs, clean temporary Git
 metadata on success/failure, and prove verification uses the main driver with
 the tagged source path. No additional review agent or live cloud action.
+
+
+## Live qualification follow-up: split reviewed-source intake
+
+1. Reproduce absent split support with ordered-input, reassembly, wrong owner/name/
+   size, aggregate capacity and checksum tests. Preserve single-file compatibility.
+2. Implement strict CSV input parsing (at most 32 parts), all-asset metadata
+   preflight, bounded hash-verified reassembly and existing safe extraction.
+3. Describe exact owner inputs in workflow/help; run source-intake and full release
+   tooling checks. Prepare actual reviewed files only after payload/source review
+   passes; record all part hashes/sizes. Do not upload, finalize or publish without
+   required source evidence and the existing owner workflow actions.
+
+UI source-upload follow-up: support explicit source_asset_id=draft as a read-only
+lookup of exact owner-uploaded names on the matching owner-created unpublished
+version draft. Still require ordered explicit hashes and full asset checks;
+record resolved IDs. RED valid owner-draft import, then GREEN including wrong
+author/tag/state, missing/duplicate parts and malformed hashes. No publishing
+or new token permission; this avoids asking the owner to extract opaque IDs.

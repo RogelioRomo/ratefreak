@@ -1,0 +1,42 @@
+{
+  "scope": "Scanner association delta only; conditional exclusions still require exact runtime/caller/configuration binding.",
+  "roles": {
+    "api": {
+      "prior": 43,
+      "candidate": 43,
+      "added": [],
+      "removed": []
+    },
+    "web": {
+      "prior": 347,
+      "candidate": 347,
+      "added": [],
+      "removed": []
+    },
+    "tools": {
+      "prior": 384,
+      "candidate": 384,
+      "added": [],
+      "removed": []
+    },
+    "postgres": {
+      "prior": 444,
+      "candidate": 443,
+      "added": [],
+      "removed": [
+        [
+          "CVE-2026-86139",
+          "libxml2",
+          "2.12.7+dfsg+really2.9.14-2.1+deb13u3"
+        ]
+      ]
+    },
+    "caddy": {
+      "prior": 234,
+      "candidate": 234,
+      "added": [],
+      "removed": []
+    }
+  },
+  "runtime_caller_source_changes": []
+}

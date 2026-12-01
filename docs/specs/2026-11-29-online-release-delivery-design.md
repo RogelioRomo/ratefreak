@@ -281,3 +281,27 @@ unlimited. Recheck policies when executing and bound artifact retention.
 - [GitHub Packages billing](https://docs.github.com/en/billing/concepts/product-billing/github-packages)
 - [GitHub Actions billing](https://docs.github.com/en/billing/concepts/product-billing/github-actions)
 - [Publishing images with Actions](https://docs.github.com/en/actions/tutorials/publish-packages/publish-docker-images)
+
+
+### Reviewed-source intake above a single release-asset limit
+
+The retained complete source set is about 3.3 GB; source input must support a
+byte-split gzip tar without requiring paid storage or a new candidate build.
+Keep the existing input fields and backward-compatible single-file path. For
+multiple parts, the owner supplies ordered comma-separated asset IDs and matching
+SHA-256 values. Require 2–32 unique canonical IDs and exactly matching hash counts;
+names must be reviewed-source-materials-VERSION.tar.gz.part001, part002, etc.
+Every part must be owner-uploaded, complete and below the existing 1.9 GB asset
+cap. Preflight every asset before downloading any, bound their summed size by the
+source capacity budget, verify each hash before appending to an exclusively
+created local archive, and remove temporary parts after each append. Then use
+the existing bounded safe extraction and mandatory five-image coverage checks.
+No new upload/publication permission or legal-review claim follows from importing
+parts. The exact saved candidate remains unchanged.
+
+For UI uploads, source_asset_id=draft may resolve those exact names via the
+read-only release-by-tag API. Require the exact tag, unpublished draft state and
+owner as release author; reject missing/duplicate filenames and still validate
+every asset uploader/state/size/ID and the explicit ordered SHA-256 list. Record
+the resolved numeric IDs. This creates or publishes no release and adds no
+Contents-write permission; explicit numeric selection remains available.

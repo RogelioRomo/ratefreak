@@ -1,0 +1,18 @@
+{
+  "format": 1,
+  "candidate_digest": "sha256:eb61ed43db16f548654c4f097fc8e78e82b9a8a134879333814f838aeb0ab8e5",
+  "revision": "b4d2dbcc753cd3b3e5c276b7c9d738a4c6b2e2e3",
+  "version": "0.1.2",
+  "image_ids": {
+    "api": "sha256:c2f5eb5741e9392cda015ce5a78c3c5bd11c652e93aecaf3a49bbfc1b07ac691",
+    "tools": "sha256:52c6962a829d81bec46825ce6fa4be74b94bacb6a2646c23fed4a503122a727f",
+    "web": "sha256:08549d0dc1566a4669c7c7a8a3e38a8d6f4051b16a826a383d7cd74cd2e1d374",
+    "caddy": "sha256:881b93cc157075177570b52508a533411e201a896b3e40a3c38afcf5c6011f36",
+    "postgres": "sha256:2769cde440d7642fa01b014b6bf7836087e14fda47eb7792b962a7b013a3e936"
+  },
+  "material_files": 419,
+  "retained_material_hashes_verified": 407,
+  "source_evidence_validator_passed": true,
+  "operational_acceptance": "pending",
+  "publication_approved": false
+}

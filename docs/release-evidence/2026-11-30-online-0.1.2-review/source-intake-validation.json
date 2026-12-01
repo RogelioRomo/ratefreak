@@ -1,0 +1,28 @@
+{
+  "format": 1,
+  "scope": "Actual prepared files through the real importer, local read-only asset adapter; no GitHub uploads/API authorization or hosted execution claimed.",
+  "candidate_digest": "sha256:eb61ed43db16f548654c4f097fc8e78e82b9a8a134879333814f838aeb0ab8e5",
+  "parts": [
+    {
+      "name": "reviewed-source-materials-0.1.2.tar.gz.part001",
+      "bytes": 1500000000,
+      "sha256": "26ae8a085d20a8107f447deb0c1795df24502e18f357c318d3bee6eeb73cd95e"
+    },
+    {
+      "name": "reviewed-source-materials-0.1.2.tar.gz.part002",
+      "bytes": 1500000000,
+      "sha256": "56f0ee6afa27b807915c36ec1a269043f79de8fa8ef309581b3c0a274811bb29"
+    },
+    {
+      "name": "reviewed-source-materials-0.1.2.tar.gz.part003",
+      "bytes": 274671107,
+      "sha256": "b3b4eaddfe8a68c28ae83a22dcb9f82c65533c9935f74ad4ea1aa3e0a10f6783"
+    }
+  ],
+  "part_count": 3,
+  "material_count": 421,
+  "all_material_hashes_match": true,
+  "elapsed_seconds": 22.264,
+  "upload_bytes": 3274671107,
+  "expanded_bytes": 3302041263
+}

@@ -1,0 +1,92 @@
+{
+  "format": 1,
+  "candidate_digest": "sha256:eb61ed43db16f548654c4f097fc8e78e82b9a8a134879333814f838aeb0ab8e5",
+  "revision": "b4d2dbcc753cd3b3e5c276b7c9d738a4c6b2e2e3",
+  "version": "0.1.2",
+  "baseline_revision": "bc9f28398d6314320a8fcfe2bfa59c26e57996f9",
+  "scope": "All serialized layers, including hidden/superseded payloads; does not reproduce upstream builds or establish operational/security acceptance.",
+  "images": {
+    "api": {
+      "image_id": "sha256:c2f5eb5741e9392cda015ce5a78c3c5bd11c652e93aecaf3a49bbfc1b07ac691",
+      "component_count": 162,
+      "retained_third_party_native_fingerprints": 1161,
+      "all_retained_native_fingerprints_match": true,
+      "all_layer_os_pairs_added": [
+        [
+          "ca-certificates",
+          "20261130ubuntu0.24.04.1",
+          null
+        ]
+      ],
+      "all_layer_os_pairs_removed": [],
+      "changed_or_added_file_records": 53,
+      "removed_or_changed_file_records": 19,
+      "credential_pattern_hits_retain_prior_bytes": true,
+      "configured_private_value_hits": 0,
+      "unexpected_private_paths": 0,
+      "font_fingerprints_unchanged": true,
+      "payload_delta_sha256": "84cb551c21b5f8870bed4997e8bbc3edabb15399276640b6a4097cd739ceae71"
+    },
+    "tools": {
+      "image_id": "sha256:52c6962a829d81bec46825ce6fa4be74b94bacb6a2646c23fed4a503122a727f",
+      "component_count": 152,
+      "retained_third_party_native_fingerprints": 1483,
+      "all_retained_native_fingerprints_match": true,
+      "all_layer_os_pairs_added": [],
+      "all_layer_os_pairs_removed": [],
+      "changed_or_added_file_records": 23,
+      "removed_or_changed_file_records": 23,
+      "credential_pattern_hits_retain_prior_bytes": true,
+      "configured_private_value_hits": 0,
+      "unexpected_private_paths": 0,
+      "font_fingerprints_unchanged": true,
+      "payload_delta_sha256": "94d4281c64cc51d415565abd07703b3283afa5527368a498b8acb87752d1772b"
+    },
+    "web": {
+      "image_id": "sha256:08549d0dc1566a4669c7c7a8a3e38a8d6f4051b16a826a383d7cd74cd2e1d374",
+      "component_count": 188,
+      "retained_third_party_native_fingerprints": 1031,
+      "all_retained_native_fingerprints_match": true,
+      "all_layer_os_pairs_added": [],
+      "all_layer_os_pairs_removed": [],
+      "changed_or_added_file_records": 189,
+      "removed_or_changed_file_records": 189,
+      "credential_pattern_hits_retain_prior_bytes": true,
+      "configured_private_value_hits": 0,
+      "unexpected_private_paths": 0,
+      "font_fingerprints_unchanged": true,
+      "payload_delta_sha256": "24d3ed000f8b9156e45882d3a74c87796ca3888e9b1e2adf9b6c105e11e669f3"
+    },
+    "caddy": {
+      "image_id": "sha256:881b93cc157075177570b52508a533411e201a896b3e40a3c38afcf5c6011f36",
+      "component_count": 229,
+      "retained_third_party_native_fingerprints": 971,
+      "all_retained_native_fingerprints_match": true,
+      "all_layer_os_pairs_added": [],
+      "all_layer_os_pairs_removed": [],
+      "changed_or_added_file_records": 5,
+      "removed_or_changed_file_records": 5,
+      "credential_pattern_hits_retain_prior_bytes": true,
+      "configured_private_value_hits": 0,
+      "unexpected_private_paths": 0,
+      "font_fingerprints_unchanged": true,
+      "payload_delta_sha256": "30d56f9689002710fc4e1940d4ea3fe0c9df35f8bf216d48b645cff035764b6b"
+    },
+    "postgres": {
+      "image_id": "sha256:2769cde440d7642fa01b014b6bf7836087e14fda47eb7792b962a7b013a3e936",
+      "component_count": 149,
+      "retained_third_party_native_fingerprints": 1032,
+      "all_retained_native_fingerprints_match": true,
+      "all_layer_os_pairs_added": [],
+      "all_layer_os_pairs_removed": [],
+      "changed_or_added_file_records": 5,
+      "removed_or_changed_file_records": 5,
+      "credential_pattern_hits_retain_prior_bytes": true,
+      "configured_private_value_hits": 0,
+      "unexpected_private_paths": 0,
+      "font_fingerprints_unchanged": true,
+      "payload_delta_sha256": "bd3729cf76aaf2be9f9a9241460cbc7e1befad47b31349494b6388971bdb3a3f"
+    }
+  },
+  "gaps": []
+}

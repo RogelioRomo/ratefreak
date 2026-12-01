@@ -1,0 +1,15 @@
+{
+  "digest": "sha256:eb61ed43db16f548654c4f097fc8e78e82b9a8a134879333814f838aeb0ab8e5",
+  "provenance": {
+    "actor_id": "65308067",
+    "kind": "candidate",
+    "repository": "RogelioRomo/ratefreak",
+    "repository_id": "1440191825",
+    "revision": "b4d2dbcc753cd3b3e5c276b7c9d738a4c6b2e2e3",
+    "run_attempt": "1",
+    "run_id": "46537253001",
+    "version": "0.1.2",
+    "workflow_revision": "db168c7dafa2eaff8cebd57ea3057b020c79aacc"
+  },
+  "reference": "candidate-46537253001-1"
+}

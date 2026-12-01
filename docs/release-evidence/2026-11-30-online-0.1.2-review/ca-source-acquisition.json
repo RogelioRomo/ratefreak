@@ -1,0 +1,18 @@
+{
+  "source_package": "ca-certificates",
+  "source_version": "20261130ubuntu0.24.04.1",
+  "archive_inrelease_signature_verified": true,
+  "sources_index_hash_verified": true,
+  "descriptor_and_source_hashes_verified": true,
+  "official_advisory": "https://ubuntu.com/security/notices/USN-9225-1",
+  "files": {
+    "ca-certificates_20261130ubuntu0.24.04.1.tar.xz": {
+      "sha256": "42e724f31f73046f24b21a225744c4668668e1a1bb17130528ad2731d5f84d83",
+      "bytes": 268256
+    },
+    "ca-certificates_20261130ubuntu0.24.04.1.dsc": {
+      "sha256": "e61cd3f29f50fa8d6819f1493640fc363c70242138888a78021289140904e9dd",
+      "bytes": 1876
+    }
+  }
+}

@@ -116,12 +116,68 @@ def extract_materials(archive,output,maximum,*,root_name=None):
             shutil.rmtree(output);raise
 
 
-def validate_source_asset(asset,identity,version,owner,maximum):
+def validate_source_asset(asset,identity,version,owner,maximum,*,part=None):
     if (not re.fullmatch('[1-9][0-9]*',identity) or str(asset.get('id'))!=identity
-            or asset.get('name')!='reviewed-source-materials-'+version+'.tar.gz'
+            or asset.get('name')!='reviewed-source-materials-'+version+'.tar.gz'+('' if part is None else f'.part{part:03d}')
             or asset.get('uploader',{}).get('id')!=owner.get('id') or asset.get('state')!='uploaded'
             or type(asset.get('size')) is not int or not 0<asset['size']<=maximum):
         raise ValueError('Source input must be the exact bounded owner-uploaded reviewed asset.')
+
+
+def source_asset_inputs(identities,checksums):
+    """Bind each ordered owner-selected asset to an explicit SHA-256."""
+    ids=identities.split(',');hashes=checksums.split(',')
+    if (not 1<=len(ids)<=32 or len(ids)!=len(hashes) or len(ids)!=len(set(ids))
+            or any(not re.fullmatch('[1-9][0-9]*',value) for value in ids)
+            or any(not re.fullmatch('[a-f0-9]{64}',value) for value in hashes)):
+        raise ValueError('Ordered unique source asset IDs and matching SHA-256 values are required (at most 32).')
+    return list(zip(ids,hashes))
+
+
+def import_source_assets(github,identities,checksums,version,owner,maximum,work):
+    from source_delivery import ASSET_CAP
+    selected=None
+    if identities=='draft':
+        count=len(checksums.split(','))
+        source_asset_inputs(','.join(str(i) for i in range(1,count+1)),checksums)
+        release=github.get('/repos/RogelioRomo/ratefreak/releases/tags/v'+version)
+        if (release.get('draft') is not True or release.get('tag_name')!='v'+version
+                or release.get('author',{}).get('id')!=owner.get('id')
+                or not isinstance(release.get('assets'),list) or len(release['assets'])>10000):
+            raise ValueError('Source discovery requires the exact owner-created unpublished draft for this version.')
+        selected={};ids=[]
+        for number in range(1,count+1):
+            name='reviewed-source-materials-'+version+'.tar.gz'+('' if count==1 else f'.part{number:03d}')
+            matches=[asset for asset in release['assets'] if isinstance(asset,dict) and asset.get('name')==name]
+            if len(matches)!=1:raise ValueError('A unique exact source part is required in the owner draft: '+name)
+            identity=str(matches[0].get('id',''));ids.append(identity);selected[identity]=matches[0]
+        identities=','.join(ids)
+    inputs=source_asset_inputs(identities,checksums);assets=[]
+    for number,(identity,expected) in enumerate(inputs,1):
+        asset=selected[identity] if selected is not None else github.get('/repos/RogelioRomo/ratefreak/releases/assets/'+identity)
+        validate_source_asset(asset,identity,version,owner,min(maximum,ASSET_CAP-1),part=number if len(inputs)>1 else None)
+        assets.append((asset,identity,expected))
+    if sum(asset['size'] for asset,_,_ in assets)>maximum:
+        raise ValueError('Combined source asset size exceeds measured capacity.')
+    archive=work/'materials.tar.gz'
+    # Exclusive creation protects any prior retained review input.
+    with archive.open('xb') as combined:
+        try:
+            for number,(asset,identity,expected) in enumerate(assets,1):
+                part=work/f'materials-part-{number:03d}'
+                if part.exists() or part.is_symlink():raise FileExistsError('Source part already exists.')
+                try:
+                    github.download(asset,part,min(maximum,ASSET_CAP-1))
+                    if file_entry(part)!={'bytes':asset['size'],'sha256':expected}:
+                        raise ValueError('Reviewed source asset hash or size mismatch.')
+                    with part.open('rb') as source:shutil.copyfileobj(source,combined)
+                finally:part.unlink(missing_ok=True)
+        except BaseException:
+            archive.unlink(missing_ok=True);raise
+    extract_materials(archive,work/'sources',maximum)
+    if not (work/'sources/coverage.json').is_file() or not (work/'sources/reference-coverage.json').is_file():
+        raise ValueError('Reviewed five-image source coverage is missing.')
+    return [{'id':identity,'sha256':expected,'bytes':asset['size'],'name':asset['name']} for asset,identity,expected in assets]
 
 
 @contextmanager
@@ -320,16 +376,9 @@ def main(operation):
                 build_review_candidate(source,tag,work/'candidate',capacity,builder,scratch)
         receipt=stage_directory(work/'candidate',proof,store)
     elif operation=='sources':
-        asset_id=os.environ.get('SOURCE_ASSET_ID','');expected=os.environ.get('SOURCE_ASSET_SHA256','')
-        if not re.fullmatch('[1-9][0-9]*',asset_id) or not re.fullmatch('[a-f0-9]{64}',expected):raise ValueError('Owner-approved source asset ID and SHA-256 are required.')
-        asset=github.get('/repos/RogelioRomo/ratefreak/releases/assets/'+asset_id)
-        maximum=capacity.record['measurements']['source_bytes'];validate_source_asset(asset,asset_id,version,owner,maximum)
-        archive=work/'materials.tar.gz';github.download(asset,archive,maximum)
-        if file_entry(archive)['sha256']!=expected:raise ValueError('Reviewed source asset hash mismatch.')
-        extract_materials(archive,work/'sources',maximum)
-        if not (work/'sources/coverage.json').is_file() or not (work/'sources/reference-coverage.json').is_file():raise ValueError('Reviewed five-image source coverage is missing.')
+        assets=import_source_assets(github,os.environ.get('SOURCE_ASSET_ID',''),os.environ.get('SOURCE_ASSET_SHA256',''),version,owner,capacity.record['measurements']['source_bytes'],work)
         proof['kind']='sources';receipt=stage_directory(work/'sources',proof,store)
-        summary({'reviewed_source_asset_id':asset_id,'reviewed_source_asset_sha256':expected})
+        summary({'reviewed_source_assets':assets})
     elif operation in {'finalize','publish'}:
         candidate_digest=os.environ.get('CANDIDATE_DIGEST','')
         candidate=work/'candidate';frozen=restore_directory(candidate_digest,candidate,store);origin(frozen,github,repository,owner,digest=candidate_digest)

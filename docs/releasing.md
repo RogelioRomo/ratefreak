@@ -188,7 +188,17 @@ Run the workflow from current `main`, with both actor and rerun actor
    reuses GitHub release assets to avoid paid Actions storage. Uploading or
    publishing that asset is a separate owner action; this workflow never creates
    a release or uploads release assets. `operation=sources` takes its exact
-   `source_asset_id` and explicitly reviewed `source_asset_sha256`, checks owner,
+   `source_asset_id` and explicitly reviewed `source_asset_sha256`. For a gzip tar
+   larger than the per-asset limit, split its bytes into parts named
+   `reviewed-source-materials-VERSION.tar.gz.part001`, `.part002`, etc.; each
+   part must be below 1.9 GB. Supply up to 32 ordered comma-separated IDs and
+   corresponding ordered SHA-256 values in those same two fields (no spaces).
+   Alternatively set `source_asset_id=draft`: the read-only lookup selects the
+   exact versioned filenames from the owner-created unpublished draft for that
+   tag. The same explicit SHA-256 list remains required. Published/wrong-owner/
+   wrong-tag drafts, missing or duplicate names, and bad per-asset ownership
+   still fail. The importer preflights all parts, checks each hash, reassembles the archive
+   and checks owner,
    size, hash and safe extraction, then returns a `sources-RUN-ATTEMPT` GHCR
    digest. Merely importing evidence does not establish legal clearance.
 3. `operation=finalize`: provide exact `candidate_digest` and `sources_digest`.

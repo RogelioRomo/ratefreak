@@ -1,0 +1,30 @@
+{
+  "scope": "Serialized runtime config comparison; null/empty Docker defaults normalized, release identity labels reported separately.",
+  "images": {
+    "api": {
+      "runtime_config_unchanged": true,
+      "config_sha256": "4dad0266b31665cb5c12021c28f8c816d1e91b7575338db1e96586a7f288c6d7",
+      "only_release_identity_labels_changed": true
+    },
+    "web": {
+      "runtime_config_unchanged": true,
+      "config_sha256": "bfc275794f39d8b1dbb03122774d11a28cc956cb39d35eaf3746c7ffe1d95ba9",
+      "only_release_identity_labels_changed": true
+    },
+    "tools": {
+      "runtime_config_unchanged": true,
+      "config_sha256": "5ddf80efec017617d31091ccd849764577b1a6febffe44b8c8b590a479c150d2",
+      "only_release_identity_labels_changed": true
+    },
+    "postgres": {
+      "runtime_config_unchanged": true,
+      "config_sha256": "e5667fe3e760d99010e6bcc504d50ffe233189c3c4714d6c1a4d57b142eef7dd",
+      "only_release_identity_labels_changed": true
+    },
+    "caddy": {
+      "runtime_config_unchanged": true,
+      "config_sha256": "36fa9066bbc0901c892d6fb28c3e79509cb97ba615e71fbe43a702516af113c5",
+      "only_release_identity_labels_changed": true
+    }
+  }
+}

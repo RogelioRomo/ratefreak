@@ -1,0 +1,364 @@
+[
+  {
+    "role": "api",
+    "association": [
+      "CVE-2026-18508",
+      "tar",
+      "1.35+dfsg-3ubuntu0.4"
+    ],
+    "changes": {
+      "CVSS": {
+        "old": {
+          "redhat": {
+            "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N",
+            "V3Score": 4.4
+          }
+        },
+        "new": {
+          "julia": {
+            "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N",
+            "V3Score": 4.4
+          },
+          "redhat": {
+            "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N",
+            "V3Score": 4.4
+          }
+        }
+      }
+    }
+  },
+  {
+    "role": "web",
+    "association": [
+      "CVE-2026-18508",
+      "tar",
+      "1.35+dfsg-3.1"
+    ],
+    "changes": {
+      "CVSS": {
+        "old": {
+          "redhat": {
+            "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N",
+            "V3Score": 4.4
+          }
+        },
+        "new": {
+          "julia": {
+            "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N",
+            "V3Score": 4.4
+          },
+          "redhat": {
+            "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N",
+            "V3Score": 4.4
+          }
+        }
+      }
+    }
+  },
+  {
+    "role": "web",
+    "association": [
+      "CVE-2026-40558",
+      "perl-base",
+      "5.40.1-6+deb13u1"
+    ],
+    "changes": {
+      "Description": {
+        "old": "Perl's libnet distribution (Net::FTP) that allows a malicious FTP server to redirect a client's passive-mode data connection to an arbitrary third-party host Net::FTP Perl module is shipped in src:perl https://github.com/steve-m-hay/perl-libnet/commit/4e5ce1cfa901a9bc2aad2b635b5434154983ff12 (v3.17)",
+        "new": "Net::FTP versions before 3.17 for Perl connect the passive data channel to the address named in the server's PASV reply.\n\nThe pasv method uses the IP address from the server's 227 reply for the data connection and never compares it with the control connection's peer.\n\nA malicious FTP server can make the client open TCP connections to arbitrary hosts and ports, including internal addresses reachable only from the client."
+      },
+      "Title": {
+        "old": "CVE-2026-40558",
+        "new": "Net::FTP versions before 3.17 for Perl connect the passive data c ..."
+      }
+    }
+  },
+  {
+    "role": "tools",
+    "association": [
+      "CVE-2026-18508",
+      "tar",
+      "1.35+dfsg-3.1"
+    ],
+    "changes": {
+      "CVSS": {
+        "old": {
+          "redhat": {
+            "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N",
+            "V3Score": 4.4
+          }
+        },
+        "new": {
+          "julia": {
+            "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N",
+            "V3Score": 4.4
+          },
+          "redhat": {
+            "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N",
+            "V3Score": 4.4
+          }
+        }
+      }
+    }
+  },
+  {
+    "role": "tools",
+    "association": [
+      "CVE-2026-40558",
+      "perl-modules-5.40",
+      "5.40.1-6+deb13u1"
+    ],
+    "changes": {
+      "Description": {
+        "old": "Perl's libnet distribution (Net::FTP) that allows a malicious FTP server to redirect a client's passive-mode data connection to an arbitrary third-party host Net::FTP Perl module is shipped in src:perl https://github.com/steve-m-hay/perl-libnet/commit/4e5ce1cfa901a9bc2aad2b635b5434154983ff12 (v3.17)",
+        "new": "Net::FTP versions before 3.17 for Perl connect the passive data channel to the address named in the server's PASV reply.\n\nThe pasv method uses the IP address from the server's 227 reply for the data connection and never compares it with the control connection's peer.\n\nA malicious FTP server can make the client open TCP connections to arbitrary hosts and ports, including internal addresses reachable only from the client."
+      },
+      "Title": {
+        "old": "CVE-2026-40558",
+        "new": "Net::FTP versions before 3.17 for Perl connect the passive data c ..."
+      }
+    }
+  },
+  {
+    "role": "tools",
+    "association": [
+      "CVE-2026-40558",
+      "libperl5.40",
+      "5.40.1-6+deb13u1"
+    ],
+    "changes": {
+      "Description": {
+        "old": "Perl's libnet distribution (Net::FTP) that allows a malicious FTP server to redirect a client's passive-mode data connection to an arbitrary third-party host Net::FTP Perl module is shipped in src:perl https://github.com/steve-m-hay/perl-libnet/commit/4e5ce1cfa901a9bc2aad2b635b5434154983ff12 (v3.17)",
+        "new": "Net::FTP versions before 3.17 for Perl connect the passive data channel to the address named in the server's PASV reply.\n\nThe pasv method uses the IP address from the server's 227 reply for the data connection and never compares it with the control connection's peer.\n\nA malicious FTP server can make the client open TCP connections to arbitrary hosts and ports, including internal addresses reachable only from the client."
+      },
+      "Title": {
+        "old": "CVE-2026-40558",
+        "new": "Net::FTP versions before 3.17 for Perl connect the passive data c ..."
+      }
+    }
+  },
+  {
+    "role": "tools",
+    "association": [
+      "CVE-2026-40558",
+      "perl",
+      "5.40.1-6+deb13u1"
+    ],
+    "changes": {
+      "Description": {
+        "old": "Perl's libnet distribution (Net::FTP) that allows a malicious FTP server to redirect a client's passive-mode data connection to an arbitrary third-party host Net::FTP Perl module is shipped in src:perl https://github.com/steve-m-hay/perl-libnet/commit/4e5ce1cfa901a9bc2aad2b635b5434154983ff12 (v3.17)",
+        "new": "Net::FTP versions before 3.17 for Perl connect the passive data channel to the address named in the server's PASV reply.\n\nThe pasv method uses the IP address from the server's 227 reply for the data connection and never compares it with the control connection's peer.\n\nA malicious FTP server can make the client open TCP connections to arbitrary hosts and ports, including internal addresses reachable only from the client."
+      },
+      "Title": {
+        "old": "CVE-2026-40558",
+        "new": "Net::FTP versions before 3.17 for Perl connect the passive data c ..."
+      }
+    }
+  },
+  {
+    "role": "tools",
+    "association": [
+      "CVE-2026-40558",
+      "perl-base",
+      "5.40.1-6+deb13u1"
+    ],
+    "changes": {
+      "Description": {
+        "old": "Perl's libnet distribution (Net::FTP) that allows a malicious FTP server to redirect a client's passive-mode data connection to an arbitrary third-party host Net::FTP Perl module is shipped in src:perl https://github.com/steve-m-hay/perl-libnet/commit/4e5ce1cfa901a9bc2aad2b635b5434154983ff12 (v3.17)",
+        "new": "Net::FTP versions before 3.17 for Perl connect the passive data channel to the address named in the server's PASV reply.\n\nThe pasv method uses the IP address from the server's 227 reply for the data connection and never compares it with the control connection's peer.\n\nA malicious FTP server can make the client open TCP connections to arbitrary hosts and ports, including internal addresses reachable only from the client."
+      },
+      "Title": {
+        "old": "CVE-2026-40558",
+        "new": "Net::FTP versions before 3.17 for Perl connect the passive data c ..."
+      }
+    }
+  },
+  {
+    "role": "postgres",
+    "association": [
+      "CVE-2026-18508",
+      "tar",
+      "1.35+dfsg-3.1"
+    ],
+    "changes": {
+      "CVSS": {
+        "old": {
+          "redhat": {
+            "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N",
+            "V3Score": 4.4
+          }
+        },
+        "new": {
+          "julia": {
+            "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N",
+            "V3Score": 4.4
+          },
+          "redhat": {
+            "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N",
+            "V3Score": 4.4
+          }
+        }
+      }
+    }
+  },
+  {
+    "role": "postgres",
+    "association": [
+      "CVE-2026-40558",
+      "perl-modules-5.40",
+      "5.40.1-6+deb13u1"
+    ],
+    "changes": {
+      "Description": {
+        "old": "Perl's libnet distribution (Net::FTP) that allows a malicious FTP server to redirect a client's passive-mode data connection to an arbitrary third-party host Net::FTP Perl module is shipped in src:perl https://github.com/steve-m-hay/perl-libnet/commit/4e5ce1cfa901a9bc2aad2b635b5434154983ff12 (v3.17)",
+        "new": "Net::FTP versions before 3.17 for Perl connect the passive data channel to the address named in the server's PASV reply.\n\nThe pasv method uses the IP address from the server's 227 reply for the data connection and never compares it with the control connection's peer.\n\nA malicious FTP server can make the client open TCP connections to arbitrary hosts and ports, including internal addresses reachable only from the client."
+      },
+      "Title": {
+        "old": "CVE-2026-40558",
+        "new": "Net::FTP versions before 3.17 for Perl connect the passive data c ..."
+      }
+    }
+  },
+  {
+    "role": "postgres",
+    "association": [
+      "CVE-2026-40558",
+      "libperl5.40",
+      "5.40.1-6+deb13u1"
+    ],
+    "changes": {
+      "Description": {
+        "old": "Perl's libnet distribution (Net::FTP) that allows a malicious FTP server to redirect a client's passive-mode data connection to an arbitrary third-party host Net::FTP Perl module is shipped in src:perl https://github.com/steve-m-hay/perl-libnet/commit/4e5ce1cfa901a9bc2aad2b635b5434154983ff12 (v3.17)",
+        "new": "Net::FTP versions before 3.17 for Perl connect the passive data channel to the address named in the server's PASV reply.\n\nThe pasv method uses the IP address from the server's 227 reply for the data connection and never compares it with the control connection's peer.\n\nA malicious FTP server can make the client open TCP connections to arbitrary hosts and ports, including internal addresses reachable only from the client."
+      },
+      "Title": {
+        "old": "CVE-2026-40558",
+        "new": "Net::FTP versions before 3.17 for Perl connect the passive data c ..."
+      }
+    }
+  },
+  {
+    "role": "postgres",
+    "association": [
+      "CVE-2026-40558",
+      "perl",
+      "5.40.1-6+deb13u1"
+    ],
+    "changes": {
+      "Description": {
+        "old": "Perl's libnet distribution (Net::FTP) that allows a malicious FTP server to redirect a client's passive-mode data connection to an arbitrary third-party host Net::FTP Perl module is shipped in src:perl https://github.com/steve-m-hay/perl-libnet/commit/4e5ce1cfa901a9bc2aad2b635b5434154983ff12 (v3.17)",
+        "new": "Net::FTP versions before 3.17 for Perl connect the passive data channel to the address named in the server's PASV reply.\n\nThe pasv method uses the IP address from the server's 227 reply for the data connection and never compares it with the control connection's peer.\n\nA malicious FTP server can make the client open TCP connections to arbitrary hosts and ports, including internal addresses reachable only from the client."
+      },
+      "Title": {
+        "old": "CVE-2026-40558",
+        "new": "Net::FTP versions before 3.17 for Perl connect the passive data c ..."
+      }
+    }
+  },
+  {
+    "role": "postgres",
+    "association": [
+      "CVE-2026-127040",
+      "libgnutls30t64",
+      "3.8.9-3+deb13u4"
+    ],
+    "changes": {
+      "Severity": {
+        "old": "UNKNOWN",
+        "new": "MEDIUM"
+      }
+    }
+  },
+  {
+    "role": "postgres",
+    "association": [
+      "CVE-2026-40558",
+      "perl-base",
+      "5.40.1-6+deb13u1"
+    ],
+    "changes": {
+      "Description": {
+        "old": "Perl's libnet distribution (Net::FTP) that allows a malicious FTP server to redirect a client's passive-mode data connection to an arbitrary third-party host Net::FTP Perl module is shipped in src:perl https://github.com/steve-m-hay/perl-libnet/commit/4e5ce1cfa901a9bc2aad2b635b5434154983ff12 (v3.17)",
+        "new": "Net::FTP versions before 3.17 for Perl connect the passive data channel to the address named in the server's PASV reply.\n\nThe pasv method uses the IP address from the server's 227 reply for the data connection and never compares it with the control connection's peer.\n\nA malicious FTP server can make the client open TCP connections to arbitrary hosts and ports, including internal addresses reachable only from the client."
+      },
+      "Title": {
+        "old": "CVE-2026-40558",
+        "new": "Net::FTP versions before 3.17 for Perl connect the passive data c ..."
+      }
+    }
+  },
+  {
+    "role": "postgres",
+    "association": [
+      "CVE-2026-127231",
+      "libgnutls30t64",
+      "3.8.9-3+deb13u4"
+    ],
+    "changes": {
+      "Severity": {
+        "old": "UNKNOWN",
+        "new": "MEDIUM"
+      }
+    }
+  },
+  {
+    "role": "postgres",
+    "association": [
+      "CVE-2026-127039",
+      "libgnutls30t64",
+      "3.8.9-3+deb13u4"
+    ],
+    "changes": {
+      "Severity": {
+        "old": "UNKNOWN",
+        "new": "MEDIUM"
+      }
+    }
+  },
+  {
+    "role": "caddy",
+    "association": [
+      "CVE-2026-40558",
+      "perl-base",
+      "5.40.1-6+deb13u1"
+    ],
+    "changes": {
+      "Description": {
+        "old": "Perl's libnet distribution (Net::FTP) that allows a malicious FTP server to redirect a client's passive-mode data connection to an arbitrary third-party host Net::FTP Perl module is shipped in src:perl https://github.com/steve-m-hay/perl-libnet/commit/4e5ce1cfa901a9bc2aad2b635b5434154983ff12 (v3.17)",
+        "new": "Net::FTP versions before 3.17 for Perl connect the passive data channel to the address named in the server's PASV reply.\n\nThe pasv method uses the IP address from the server's 227 reply for the data connection and never compares it with the control connection's peer.\n\nA malicious FTP server can make the client open TCP connections to arbitrary hosts and ports, including internal addresses reachable only from the client."
+      },
+      "Title": {
+        "old": "CVE-2026-40558",
+        "new": "Net::FTP versions before 3.17 for Perl connect the passive data c ..."
+      }
+    }
+  },
+  {
+    "role": "caddy",
+    "association": [
+      "CVE-2026-18508",
+      "tar",
+      "1.35+dfsg-3.1"
+    ],
+    "changes": {
+      "CVSS": {
+        "old": {
+          "redhat": {
+            "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N",
+            "V3Score": 4.4
+          }
+        },
+        "new": {
+          "julia": {
+            "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N",
+            "V3Score": 4.4
+          },
+          "redhat": {
+            "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N",
+            "V3Score": 4.4
+          }
+        }
+      }
+    }
+  }
+]

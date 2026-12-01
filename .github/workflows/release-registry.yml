@@ -28,10 +28,10 @@ on:
         description: Optional retained completed GHCR baseline; otherwise obtain preceding stable published offline assets
         type: string
       source_asset_id:
-        description: Exact owner-uploaded reviewed-source-materials-VERSION.tar.gz GitHub release asset ID; sources only
+        description: Source asset ID(s), or draft to find exact owner-uploaded parts on the unpublished version draft; sources only
         type: string
       source_asset_sha256:
-        description: Explicitly reviewed source asset SHA-256; sources only
+        description: Reviewed SHA-256, or ordered comma-separated split-part SHA-256 values; sources only
         type: string
 permissions:
   contents: read

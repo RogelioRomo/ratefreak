@@ -1,0 +1,37 @@
+{
+  "api": {
+    "image_id": "sha256:c2f5eb5741e9392cda015ce5a78c3c5bd11c652e93aecaf3a49bbfc1b07ac691",
+    "scanner_reported_config_id": "sha256:c2f5eb5741e9392cda015ce5a78c3c5bd11c652e93aecaf3a49bbfc1b07ac691",
+    "archive_sha256": "ae2b90cf9f45031c8db69228c70f455ea7296e8a319097ce288e28e897f5d016",
+    "scan_sha256": "7c26e88c059b567a5d0a31ab6dcf7b381357ef3b3caf177fb53a18b2bc98d7e2",
+    "execution_exit_code": 0
+  },
+  "tools": {
+    "image_id": "sha256:52c6962a829d81bec46825ce6fa4be74b94bacb6a2646c23fed4a503122a727f",
+    "scanner_reported_config_id": "sha256:52c6962a829d81bec46825ce6fa4be74b94bacb6a2646c23fed4a503122a727f",
+    "archive_sha256": "06260d25728141f74d00b8b6f87b7ac4b8c8a2bf161ff56c3e656a4d2dfd297e",
+    "scan_sha256": "d3c09f81aa4605d412014ecfbf6595c25c4857875011682f13a71a2ee7a141e4",
+    "execution_exit_code": 0
+  },
+  "web": {
+    "image_id": "sha256:08549d0dc1566a4669c7c7a8a3e38a8d6f4051b16a826a383d7cd74cd2e1d374",
+    "scanner_reported_config_id": "sha256:08549d0dc1566a4669c7c7a8a3e38a8d6f4051b16a826a383d7cd74cd2e1d374",
+    "archive_sha256": "963812697b656f0405401e5735a4034026c939f37fae245793a85a08e03a8de3",
+    "scan_sha256": "f6dd4e4c00c60617a55015d8018f6074398ed8a04c763af73060e283128950a9",
+    "execution_exit_code": 0
+  },
+  "caddy": {
+    "image_id": "sha256:881b93cc157075177570b52508a533411e201a896b3e40a3c38afcf5c6011f36",
+    "scanner_reported_config_id": "sha256:881b93cc157075177570b52508a533411e201a896b3e40a3c38afcf5c6011f36",
+    "archive_sha256": "9abd4bd73329d039bd90f343ebfc6b2bdafd6f40d188e055a8570ad0b9b9b5a6",
+    "scan_sha256": "a5e82965d08335b37ebef749e4e222e1a42999a323472008de0296244db99d39",
+    "execution_exit_code": 0
+  },
+  "postgres": {
+    "image_id": "sha256:2769cde440d7642fa01b014b6bf7836087e14fda47eb7792b962a7b013a3e936",
+    "scanner_reported_config_id": "sha256:2769cde440d7642fa01b014b6bf7836087e14fda47eb7792b962a7b013a3e936",
+    "archive_sha256": "63f48d9e169749929c88e1a111e8c22b19109c7166c3dce78665ed6cc9840f9c",
+    "scan_sha256": "dec8aebd8f0fddee3615c2ad45448a8afe649e29af8024cd0b73c5af8fc0bb8a",
+    "execution_exit_code": 0
+  }
+}

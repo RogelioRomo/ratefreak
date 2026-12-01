@@ -1,0 +1,15 @@
+{
+  "image_id": "sha256:52c6962a829d81bec46825ce6fa4be74b94bacb6a2646c23fed4a503122a727f",
+  "embedded_files": 104,
+  "changed_first_party_files": [
+    "efbundle.dll",
+    "RateFreak.Api.dll",
+    "RateFreak.Application.dll",
+    "RateFreak.Domain.dll",
+    "RateFreak.Infrastructure.dll",
+    "efbundle.deps.json"
+  ],
+  "all_third_party_embedded_bytes_unchanged": true,
+  "dependency_package_records_unchanged": true,
+  "embedded_apphost_sha256": "19095cd7dcb053976f33a64a17d32373b9c23f220f8d8fe7b19bbd77134ded80"
+}

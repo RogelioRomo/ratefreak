@@ -62,6 +62,103 @@ class RegistryWorkflowTests(unittest.TestCase):
         for changes in [{'uploader':{'id':8}},{'name':'other.tar.gz'},{'id':12},{'size':101},{'state':'new'}]:
             with self.subTest(changes=changes),self.assertRaises(ValueError):driver.validate_source_asset({**expected,**changes},'11','0.1.2',owner,100)
 
+    def test_split_source_asset_inputs_are_exact_ordered_and_bounded(self):
+        self.assertEqual(driver.source_asset_inputs('11,12', 'a'*64+','+'b'*64), [('11','a'*64),('12','b'*64)])
+        for ids,hashes in [('11,11','a'*64+','+'b'*64),('11,12','a'*64),('11,','a'*64+','+'b'*64),(' 11','a'*64),('11','A'*64),(','.join(str(i) for i in range(1,34)),','.join(['a'*64]*33))]:
+            with self.subTest(ids=ids),self.assertRaises(ValueError):driver.source_asset_inputs(ids,hashes)
+
+    def source_import(self, root, *, bad=None):
+        import hashlib
+        raw=self.tar([('coverage.json',b'{}',tarfile.REGTYPE),('reference-coverage.json',b'{}',tarfile.REGTYPE)])
+        pieces=[raw[:len(raw)//2],raw[len(raw)//2:]]
+        assets=[{'id':i+11,'name':f'reviewed-source-materials-0.1.2.tar.gz.part{i+1:03d}','uploader':{'id':7},'state':'uploaded','size':len(piece)} for i,piece in enumerate(pieces)]
+        if bad=='owner':assets[1]['uploader']={'id':8}
+        if bad=='name':assets[1]['name']='reviewed-source-materials-0.1.2.tar.gz.part003'
+        if bad=='size':assets[1]['size']=1_900_000_000
+        calls=[]
+        class GitHub:
+            def get(self,path):return assets[int(path.rsplit('/',1)[1])-11]
+            def download(self,asset,path,maximum):
+                calls.append(asset['id']);path.write_bytes(pieces[asset['id']-11])
+        hashes=','.join(hashlib.sha256(p).hexdigest() for p in pieces)
+        if bad=='hash':hashes='f'*64+','+hashes.split(',')[1]
+        return GitHub(),hashes,calls,raw
+
+    def test_split_sources_reassemble_hash_check_and_safely_extract(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root=Path(temporary);github,hashes,calls,raw=self.source_import(root)
+            receipts=driver.import_source_assets(github,'11,12',hashes,'0.1.2',{'id':7},10000,root)
+            self.assertEqual(calls,[11,12]);self.assertEqual((root/'materials.tar.gz').read_bytes(),raw)
+            self.assertEqual([r['id'] for r in receipts],['11','12'])
+            self.assertEqual((root/'sources/coverage.json').read_bytes(),b'{}')
+            self.assertFalse(list(root.glob('materials-part-*')))
+
+    def test_single_source_asset_remains_supported(self):
+        import hashlib
+        with tempfile.TemporaryDirectory() as temporary:
+            root=Path(temporary)
+            raw=self.tar([('coverage.json',b'{}',tarfile.REGTYPE),('reference-coverage.json',b'{}',tarfile.REGTYPE)])
+            asset={'id':11,'name':'reviewed-source-materials-0.1.2.tar.gz','uploader':{'id':7},'state':'uploaded','size':len(raw)}
+            class GitHub:
+                def get(self,path):return asset
+                def download(self,asset,path,maximum):path.write_bytes(raw)
+            result=driver.import_source_assets(GitHub(),'11',hashlib.sha256(raw).hexdigest(),'0.1.2',{'id':7},10000,root)
+            self.assertEqual(result[0]['name'],asset['name'])
+            self.assertEqual((root/'sources/reference-coverage.json').read_bytes(),b'{}')
+
+    def test_source_import_preserves_preexisting_archive_and_part(self):
+        for name in ['materials.tar.gz','materials-part-001']:
+            with self.subTest(name=name),tempfile.TemporaryDirectory() as temporary:
+                root=Path(temporary);github,hashes,calls,raw=self.source_import(root)
+                (root/name).write_bytes(b'preserve existing input')
+                with self.assertRaises(FileExistsError):driver.import_source_assets(github,'11,12',hashes,'0.1.2',{'id':7},10000,root)
+                self.assertEqual((root/name).read_bytes(),b'preserve existing input')
+                self.assertEqual(calls,[])
+
+    def test_owner_draft_resolves_only_exact_versioned_parts_with_explicit_hashes(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root=Path(temporary);github,hashes,calls,raw=self.source_import(root)
+            assets=[github.get('/assets/11'),github.get('/assets/12')]
+            lookup=github.get
+            def get(path):
+                if path=='/repos/RogelioRomo/ratefreak/releases/tags/v0.1.2':
+                    return {'draft':True,'tag_name':'v0.1.2','author':{'id':7},'assets':assets}
+                return lookup(path)
+            github.get=get
+            result=driver.import_source_assets(github,'draft',hashes,'0.1.2',{'id':7},10000,root)
+            self.assertEqual([r['id'] for r in result],['11','12'])
+            self.assertEqual((root/'materials.tar.gz').read_bytes(),raw)
+
+    def test_draft_lookup_rejects_wrong_author_tag_state_and_ambiguous_parts(self):
+        for change in ['author','tag','published','missing','duplicate','bad_hash']:
+            with self.subTest(change=change),tempfile.TemporaryDirectory() as temporary:
+                root=Path(temporary);github,hashes,calls,raw=self.source_import(root)
+                assets=[github.get('/assets/11'),github.get('/assets/12')]
+                release={'draft':True,'tag_name':'v0.1.2','author':{'id':7},'assets':assets}
+                if change=='author':release['author']={'id':8}
+                if change=='tag':release['tag_name']='v0.1.3'
+                if change=='published':release['draft']=False
+                if change=='missing':release['assets']=assets[:1]
+                if change=='duplicate':release['assets']=assets+[assets[0]]
+                if change=='bad_hash':hashes='bad'
+                github.get=lambda path:release
+                with self.assertRaises(ValueError):driver.import_source_assets(github,'draft',hashes,'0.1.2',{'id':7},10000,root)
+                self.assertEqual(calls,[])
+
+    def test_split_sources_preflight_all_metadata_before_any_download(self):
+        for bad in ['owner','name','size','capacity']:
+            with self.subTest(bad=bad),tempfile.TemporaryDirectory() as temporary:
+                root=Path(temporary);github,hashes,calls,raw=self.source_import(root,bad=bad)
+                with self.assertRaises(ValueError):driver.import_source_assets(github,'11,12',hashes,'0.1.2',{'id':7},len(raw)-1 if bad=='capacity' else 10000,root)
+                self.assertEqual(calls,[]);self.assertFalse((root/'sources').exists())
+
+    def test_split_sources_bad_hash_leaves_no_imported_sources(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root=Path(temporary);github,hashes,calls,_=self.source_import(root,bad='hash')
+            with self.assertRaisesRegex(ValueError,'hash'):driver.import_source_assets(github,'11,12',hashes,'0.1.2',{'id':7},10000,root)
+            self.assertFalse((root/'sources').exists());self.assertFalse((root/'materials.tar.gz').exists())
+            self.assertFalse(list(root.glob('materials-part-*')))
+
     def test_docker_login_uses_stdin_and_leaves_no_credentials(self):
         import os
         calls=[]
