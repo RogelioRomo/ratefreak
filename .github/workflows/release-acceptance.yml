@@ -26,7 +26,36 @@ env:
   APPROVED_INSTALLER_SHA256: ${{ inputs.installer_sha256 }}
   APPROVED_SOURCE_RECEIPT_SHA256: ${{ inputs.source_receipt_sha256 }}
 jobs:
+  draft-sources:
+    if: ${{ github.repository == 'RogelioRomo/ratefreak' && github.event.repository.visibility == 'public' && github.ref == 'refs/heads/main' && github.actor == 'RogelioRomo' && github.triggering_actor == 'RogelioRomo' && vars.RATEFREAK_FREE_DELIVERY_VERIFIED_UNTIL != '' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    permissions:
+      # Draft listings require push-capable access; this job performs GETs only.
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.workflow_sha }}
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Verify trusted owner dispatch and free-runner authorization
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 deploy/release/live_acceptance.py guard
+      - name: Verify authenticated draft source downloads without starting applications
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 deploy/release/live_acceptance.py sources
+      - name: Retain only bounded source result receipts in job summary
+        if: always()
+        run: python3 deploy/release/live_acceptance.py summary
   acceptance:
+    needs: draft-sources
+    permissions:
+      contents: read
+      actions: read
     if: ${{ github.repository == 'RogelioRomo/ratefreak' && github.event.repository.visibility == 'public' && github.ref == 'refs/heads/main' && github.actor == 'RogelioRomo' && github.triggering_actor == 'RogelioRomo' && vars.RATEFREAK_FREE_DELIVERY_VERIFIED_UNTIL != '' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 35
@@ -40,7 +69,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: python3 deploy/release/live_acceptance.py guard
-      - name: Run downloaded online CLI startup and authenticated draft source hash checks
+      - name: Run downloaded online CLI startup and HTTPS readiness checks
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: python3 deploy/release/live_acceptance.py run

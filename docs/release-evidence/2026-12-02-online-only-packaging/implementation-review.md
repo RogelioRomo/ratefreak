@@ -43,9 +43,12 @@ exported-operator commit binding. Upload preflight hashes prepared assets withou
 repeating the full source reconstruction; its regression failed before that fix.
 No-clobber draft uploads preflight all conflicts and reuse exact existing assets.
 
-Only the exact owner/public/main guarded sources job has contents-write access.
-Other producer jobs retain contents-read; read-only anonymous/runtime acceptance
-jobs cannot publish assets. Public release creation and tag mutation are absent.
+Only the exact owner/public/main guarded source uploader has contents-write in
+the registry workflow. Hosted testing found GitHub hides draft listings from a
+read-only token, so acceptance isolates draft-source GET verification in its own
+owner/public/main guarded job with ephemeral contents-write. Its policy allows
+only guard/source-read/summary commands. The following application-startup job,
+anonymous gate and other producers retain contents-read. Public release creation and tag mutation are absent.
 The native hosted gate approves exact installer/source hashes, extracts the
 actual installer and runs its CLI. Draft sources are streamed and hash-checked
 with account authentication; each payload is deleted afterward.
@@ -81,7 +84,9 @@ are deliberately unqualified until those jobs actually pass.
   replacing the reviewed image set.
 - Confine contents-write to the separate sources job because GitHub asset upload
   requires it. Trusted workflow code still has that API capability; exact
-  operation/owner/main admission must remain enforced.
+  operation/owner/main admission must remain enforced. The acceptance workflow
+  has a separately guarded source-read-only operation with the draft-visibility
+  capability; application startup keeps read permissions.
 - Qualify narrow fresh startup through operator-managed ephemeral-port HTTPS
   ingress. This covers external ingress and does not newly qualify built-in
   ports 80/443. Original broader app evidence retains its original scope.

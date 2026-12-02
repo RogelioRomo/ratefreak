@@ -62,9 +62,34 @@ def _check_registry_permissions(text):
     if guards!={'stage','sources','publish'}:raise ValueError('All registry write jobs require job-level admission guards.')
     if uploads!={'stage':1,'sources':1,'publish':1} or text.count(RECEIPT_UPLOAD_STEP)!=3:raise ValueError('Only one exact bounded producer receipt upload per write job is allowed.')
 
+def _check_acceptance_permissions(text):
+    if ('workflow_dispatch:' not in text or 'ref: ${{ github.workflow_sha }}' not in text
+            or 'cancel-in-progress: false' not in text or 'needs: draft-sources' not in text
+            or any(value in text for value in ('persist-credentials: true','pull_request:', 'push:', 'workflow_call:', 'secrets: inherit'))):
+        raise ValueError('Draft acceptance requires trusted serialized owner dispatch and isolated checkout.')
+    required=("github.repository == 'RogelioRomo/ratefreak'", "github.event.repository.visibility == 'public'",
+              "github.ref == 'refs/heads/main'", "github.actor == 'RogelioRomo'",
+              "github.triggering_actor == 'RogelioRomo'", "vars.RATEFREAK_FREE_DELIVERY_VERIFIED_UNTIL != ''")
+    guard='    if: ${{ '+' && '.join(required)+' }}'
+    job=None;in_jobs=False;guards=set();commands=[]
+    for line in text.splitlines():
+        if line=='jobs:':in_jobs=True;continue
+        match=re.fullmatch(r'  ([a-z][a-z0-9_-]*):',line)
+        if in_jobs and match:
+            job=match[1]
+            if job not in {'draft-sources','acceptance'}:raise ValueError('Unknown acceptance job.')
+        if line.startswith('    if:'):
+            if line!=guard:raise ValueError('Acceptance job lacks exact owner/public/main guard.')
+            guards.add(job)
+        if job=='draft-sources' and re.search(r'\brun:',line):commands.append(line.strip())
+    expected={'run: python3 deploy/release/live_acceptance.py '+operation for operation in ('guard','sources','summary')}
+    if guards!={'draft-sources','acceptance'} or set(commands)!=expected or len(commands)!=len(expected):
+        raise ValueError('Draft visibility job must perform only the guarded source read operation.')
+
+
 def check(path, *, policy=None):
     text=path.read_text()
-    if path.name in {'release-candidate.yml','release-registry.yml','release-measurement.yml'}:
+    if path.name in {'release-candidate.yml','release-registry.yml','release-measurement.yml','release-acceptance.yml'}:
         if re.search(r'runs-on:\s*(?!ubuntu-24\.04\s*$)\S+',text,re.M):raise ValueError('Release jobs require the standard free Ubuntu runner.')
         storage_text=text.replace(RECEIPT_UPLOAD_STEP,'') if policy=='registry' and path.name=='release-registry.yml' else text
         if any(value in storage_text for value in ('actions/cache@','actions/upload-artifact@','--cache-to','--cache-from','docker system prune','docker builder prune','docker buildx prune')):
@@ -78,12 +103,16 @@ def check(path, *, policy=None):
         if 'workflow_dispatch:' not in text or 'ref: ${{ github.workflow_sha }}' not in text or any(value in text for value in ('persist-credentials: true','pull_request:', 'push:', 'workflow_call:')):
             raise ValueError('Measurement requires trusted manual dispatch and isolated checkout.')
     for job,scope,value in _permission_entries(text):
-        if value=='write' and not (policy=='registry' and (scope=='packages' and job in {'stage','sources','publish'} or scope=='contents' and job=='sources')):raise ValueError('Write permission is outside the isolated registry jobs.')
+        if value=='write' and not (policy=='registry' and (scope=='packages' and job in {'stage','sources','publish'} or scope=='contents' and job=='sources')
+                                   or policy=='acceptance' and scope=='contents' and job=='draft-sources'):raise ValueError('Write permission is outside the isolated registry jobs.')
     for forbidden in ['pull_request_target','write-all','gh release create','docker push','git push']:
         if forbidden in text:raise ValueError('Workflow contains forbidden write/publication behavior.')
     if policy is not None:
-        if policy!='registry' or tuple(path.parts[-3:])!=('.github','workflows','release-registry.yml'):raise ValueError('Registry policy applies only to its named workflow.')
-        _check_registry_permissions(text)
+        expected_file={'registry':'release-registry.yml','acceptance':'release-acceptance.yml'}.get(policy)
+        if expected_file is None or tuple(path.parts[-3:])!=('.github','workflows',expected_file):
+            raise ValueError('Write policy applies only to its named workflow.')
+        if policy=='registry':_check_registry_permissions(text)
+        else:_check_acceptance_permissions(text)
     elif re.search(r'\b(?:contents|packages|actions|id-token)\s*:\s*write\b',text):raise ValueError('Workflow must be read-only.')
     for line in text.splitlines():
         if re.search(r'\buses:',line) and not re.search(r'uses:\s+[\w.-]+/[\w./-]+@[a-f0-9]{40}(?:\s|$)',line):raise ValueError('Action must be pinned to a reviewed full SHA.')
@@ -92,7 +121,7 @@ def check(path, *, policy=None):
 
 def check_all(root):
     for file in sorted((root/'.github/workflows').iterdir()):
-        if file.is_file() and file.suffix in {'.yml','.yaml'}:check(file,policy='registry' if file.name=='release-registry.yml' else None)
+        if file.is_file() and file.suffix in {'.yml','.yaml'}:check(file,policy={'release-registry.yml':'registry','release-acceptance.yml':'acceptance'}.get(file.name))
 
 def validate_artifact_metadata(artifact,run,kind,repository):
     expected_name='candidate-review-' if kind=='candidate' else 'release-source-materials' if kind=='sources' else 'published-release-'

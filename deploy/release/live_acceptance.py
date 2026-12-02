@@ -183,7 +183,7 @@ def main(operation):
     github=GitHub(os.environ['GITHUB_TOKEN'])
     ctx,repository,owner=context(github,workflow_path='.github/workflows/release-acceptance.yml')
     if operation=='guard':return
-    if operation!='run':raise ValueError('Unsupported live operation.')
+    if operation not in {'run','sources'}:raise ValueError('Unsupported live operation.')
     work.mkdir(mode=0o700);os.environ['TMPDIR']=str(work)
     import tempfile;tempfile.tempdir=str(work)
     from runner_storage import check_capacity
@@ -199,11 +199,16 @@ def main(operation):
         'complete':False,'capacity':capacity,
         'retained_app_evidence':'fresh/browser/recovery 46978773377; upgrade 46977979852; original operator scope only'}
     (work/'journey.json').write_text(json.dumps(receipt,indent=2)+'\n')
-    with docker_credentials(anonymous=True):result=startup(work,online,document,a)
-    (work/'startup.json').write_text(json.dumps(result,indent=2)+'\n')
-    source_receipt=json.loads((work/'publication/source-delivery-receipt.json').read_text())
-    source_result=verify_source_downloads(work,github,source_receipt)
-    (work/'source-download-verification.json').write_text(json.dumps(source_result,indent=2)+'\n')
+    if operation=='sources':
+        source_receipt=json.loads((work/'publication/source-delivery-receipt.json').read_text())
+        result=verify_source_downloads(work,github,source_receipt)
+        result.update({k:receipt[k] for k in ('publication_digest','installer_sha256','source_receipt_sha256','operator_sha256','source_reference_sha256')})
+        (work/'source-download-verification.json').write_text(json.dumps(result,indent=2)+'\n')
+        receipt['scope']='authenticated draft source downloads only; no application execution'
+    else:
+        with docker_credentials(anonymous=True):result=startup(work,online,document,a)
+        (work/'startup.json').write_text(json.dumps(result,indent=2)+'\n')
+        receipt['scope']='exact downloaded CLI fresh startup and HTTPS readiness'
     receipt.update(complete=True,seconds=round(time.monotonic()-started,3))
     (work/'journey.json').write_text(json.dumps(receipt,indent=2)+'\n')
     summary(public_results(work))

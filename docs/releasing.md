@@ -79,8 +79,8 @@ original qualified `candidate_digest` from the retention inventory. The operatio
 6. After uploads succeed, stages a small `sources` envelope containing the native
    online seed, source metadata/receipt and original qualification reference.
 
-Only this job has `contents: write`, guarded by exact `operation=sources` plus
-the owner/public/main admission. Stage and installer publication keep
+Only this registry-workflow job has `contents: write`, guarded by exact
+`operation=sources` plus the owner/public/main admission. Stage and installer publication keep
 `contents: read`. All three producer jobs may write their own GHCR envelopes.
 
 The separate draft assets are `sources-manifest.json`, all seven
@@ -156,9 +156,16 @@ endpoint using the documented external-ingress path. No local app containers,
 image rebuilds, browser/provider matrix or implicit previous-release upgrade run
 is part of this packaging gate.
 
-The same fresh runner authenticates as the owner through the ephemeral Actions
-token, downloads and hashes each final draft source asset once, deleting each
-payload afterward. It never unpacks/recompiles/repackages those sources or uploads
+A separate `draft-sources` job first downloads and hashes each final draft source
+asset once, deleting each payload afterward. GitHub limits draft release listings
+to push-capable access, so that job alone has ephemeral `contents: write` within
+this workflow. Its named policy requires the exact owner/public/main guard and
+allows only guard/source-read/summary commands; it performs GETs and cannot start
+applications through its selected operation. No persistent account-token secret
+is introduced. The following startup job has only read permissions and runs on a
+fresh standard runner after source verification succeeds. See GitHub's
+[draft listing permission](https://docs.github.com/en/rest/releases/releases#list-releases).
+The source check It never unpacks/recompiles/repackages those sources or uploads
 large test artifacts. A source download failure keeps qualification incomplete.
 Public summary receipts bind exact installer/operator/source hashes and record
 bytes, elapsed time and access mode. Anonymous source URL/hash verification

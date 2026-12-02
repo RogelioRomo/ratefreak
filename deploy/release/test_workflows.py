@@ -141,3 +141,25 @@ class SourceOperationPermissionTests(unittest.TestCase):
         self.assertIn('options: [stage, sources, publish-online]',text)
         for value in ('baseline_digest:','approved_inventory_sha256:','finalize','combined-downloads'):
             self.assertNotIn(value,text)
+
+class DraftAcceptancePolicyTests(unittest.TestCase):
+    def test_only_source_download_job_has_draft_visibility_permission(self):
+        path=Path(__file__).resolve().parents[2]/'.github/workflows/release-acceptance.yml'
+        text=path.read_text()
+        self.assertIn('  draft-sources:',text)
+        self.assertIn('run: python3 deploy/release/live_acceptance.py sources',text)
+        workflow_checks.check(path,policy='acceptance')
+        writes=[(job,scope) for job,scope,value in workflow_checks._permission_entries(text) if value=='write']
+        self.assertEqual(writes,[('draft-sources','contents')])
+        with self.assertRaises(ValueError):workflow_checks.check(path)
+
+    def test_draft_visibility_cannot_escape_its_owner_guarded_read_operation(self):
+        original=Path(__file__).resolve().parents[2]/'.github/workflows/release-acceptance.yml'
+        with tempfile.TemporaryDirectory() as temporary:
+            path=Path(temporary)/'.github/workflows/release-acceptance.yml';path.parent.mkdir(parents=True)
+            text=original.read_text()
+            for changed in [text.replace('live_acceptance.py sources','live_acceptance.py run'),
+                            text.replace("github.actor == 'RogelioRomo'","github.actor != ''"),
+                            text.replace('contents: write','packages: write')]:
+                path.write_text(changed)
+                with self.assertRaises(ValueError):workflow_checks.check(path,policy='acceptance')

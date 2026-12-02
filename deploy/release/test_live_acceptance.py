@@ -35,12 +35,12 @@ class LiveAcceptanceTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             validate_registry_dispatch(ctx,fixture.repository,fixture.owner,fixture.run,'a'*40,today='2026-11-30',workflow_path=path)
 
-    def test_hosted_workflow_has_no_registry_writes_builds_or_large_artifacts(self):
+    def test_hosted_workflow_separates_draft_reads_from_readonly_startup(self):
         import workflow_checks
         path=Path(__file__).resolve().parents[2]/'.github/workflows/release-acceptance.yml'
-        workflow_checks.check(path)
+        workflow_checks.check(path,policy='acceptance')
         text=path.read_text()
-        for forbidden in ('packages: write','contents: write','docker build','docker push','upload-artifact','actions/cache','self-hosted'):
+        for forbidden in ('packages: write','docker build','docker push','upload-artifact','actions/cache','self-hosted'):
             self.assertNotIn(forbidden,text)
         self.assertIn('runs-on: ubuntu-24.04',text)
         self.assertIn('if: always()',text)
@@ -140,3 +140,33 @@ class StartupIngressTests(unittest.TestCase):
             with patch.object(operator,'execute',return_value=json.dumps({'services':services})):
                 _,environment=operator.compose(root,config)
             self.assertEqual(environment['RATEFREAK_CADDY_IMAGE'],selection['reference_images']['caddy']['id'])
+
+class SplitSourceCheckTests(unittest.TestCase):
+    def test_source_check_never_starts_application_or_uses_docker_credentials(self):
+        import json,os
+        from unittest.mock import patch,Mock
+        import test_online
+        import online
+        fixture=test_online.OnlineTests();fixture.setUp();self.addCleanup(fixture.doCleanups);fixture.package()
+        a=driver();publication=fixture.root/'ratefreak-live-acceptance/publication'
+        def restore(*args):
+            publication.mkdir()
+            (publication/'source-delivery-receipt.json').write_text('{}')
+            return Mock(),fixture.out,online.validate_online(fixture.out)
+        env={'RUNNER_TEMP':str(fixture.root),'GITHUB_TOKEN':'fixture',
+             'PUBLICATION_DIGEST':'sha256:'+'a'*64,'APPROVED_INSTALLER_SHA256':'b'*64,
+             'APPROVED_SOURCE_RECEIPT_SHA256':'c'*64}
+        with patch.dict(os.environ,env),patch.object(tempfile,'tempdir',None), \
+                patch.object(a,'GitHub'),patch.object(a,'context',return_value=({},None,None)), \
+                patch('runner_storage.check_capacity',return_value={'available_bytes':40*1024**3}), \
+                patch.object(a,'restore_online',side_effect=restore), \
+                patch.object(a,'verify_source_downloads',return_value={'complete':True,'access_mode':'authenticated-draft','assets':{}}), \
+                patch.object(a,'startup',side_effect=AssertionError('source check started application')), \
+                patch.object(a,'docker_credentials',side_effect=AssertionError('source check accessed Docker credentials')), \
+                patch.object(a,'summary'):
+            a.main('sources')
+        work=publication.parent
+        self.assertFalse((work/'startup.json').exists())
+        receipt=json.loads((work/'source-download-verification.json').read_text())
+        self.assertEqual(receipt['publication_digest'],env['PUBLICATION_DIGEST'])
+        self.assertEqual(receipt['source_receipt_sha256'],env['APPROVED_SOURCE_RECEIPT_SHA256'])
