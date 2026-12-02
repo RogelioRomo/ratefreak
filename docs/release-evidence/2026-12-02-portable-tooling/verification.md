@@ -21,3 +21,7 @@ Focused transport/workflow/staging verification: 44 tests passed, including regr
 Run 46942778396 published API/web, then tools failed with `unknown blob`; run 46947422915 published tools, then PostgreSQL failed identically after layer upload. Live registry reads confirm unchanged API/web digests, tools digest `sha256:977618cedc4726a2ce8dabf78ba634c30a8397108c26a5887bf4e54d565816a7`, and absent PostgreSQL/Caddy version manifests.
 
 The trusted hosted publisher now retries only the exact terminal Docker `unknown blob` error, at most three pushes, with 5/10-second delays. Before a repeat push it checks the version manifest: a visible manifest returns to the existing full identity validator instead of being overwritten. Other failures stop immediately. Output is spooled to a temporary file and diagnostic matching reads only its bounded tail. Four recovery regressions observed RED then GREEN; affected workflow/registry/GHCR suites: 63 passed. No builds, broader repeated tests, or re-finalization; frozen operator and approved inventory unchanged.
+
+## Publication time budget
+
+Run 46952978505 was cancelled after 45 minutes. GitHub check annotation: `The job has exceeded the maximum execution time of 45m0s`. Its log reached digest pulls for PostgreSQL and Caddy after the three application roles. Increase only the publish job timeout from 45 to 90 minutes; use existing source/application/transport test results, with workflow policy validation for this configuration-only adjustment. No frozen bytes or approval inputs change.
