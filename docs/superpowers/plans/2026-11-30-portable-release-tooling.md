@@ -50,6 +50,6 @@ Files: create deploy/release/delivery_tools.py and tests; adapt prepare.py, dist
 
 ### Task4: Hosted qualification and owner review
 
-- [ ] Finish reviewed-source staging, then run finalization only with the above fixes and successful CI.
+- [x] Finish reviewed-source staging, then run finalization only with the above fixes and successful CI. Successful finalization: run 46934608988.
 - [ ] Exercise published0.1.1 baseline, fresh0.1.2, HTTPS/session/recovery/provider/erasure, both acquisition modes/orders and stable backup compatibility on clean classic/containerd stores. Record actual resource peaks/times and all remaining gaps honestly.
-- [ ] Present exact qualified inventory for owner approval before runtime publication; never treat source staging or independent review as publication approval.
+- [x] Present exact qualified inventory for owner approval before runtime publication; never treat source staging or independent review as publication approval. Owner approved on 2026-12-02; online-first publication and anonymous acquisition passed in run 46965823066.

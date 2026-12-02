@@ -19,5 +19,32 @@
     "application_ci": "reused unchanged application evidence from run 46933758831",
     "operator_tests": "reused; frozen shipped operator unchanged"
   },
-  "remaining": "hosted online publication and anonymous acquisition; full live operational matrix; usable separate source/offline links and final owner GitHub release approval"
+  "remaining": "Full live operational matrix, usable separate source/offline download links, and separate owner GitHub release approval. Hosted anonymous acquisition is not a substitute for operational acceptance.",
+  "hosted": {
+    "run_id": 46965823066,
+    "url": "https://github.com/RogelioRomo/ratefreak/actions/runs/46965823066",
+    "conclusion": "success",
+    "workflow_revision": "4ebcf1445158b96032dfb654cd0c34ac5af0eafc",
+    "publication_digest": "sha256:ceba8f3b4f069240db240d1626c795a7fb6a9b059bbd18078b99d581a2bc5b6d",
+    "publication_job_seconds": 88,
+    "anonymous_job_seconds": 77,
+    "publication_phases_seconds": {
+      "authenticate_qualified_metadata": 4.734,
+      "verify_runtime_descriptors": 1.303,
+      "package_online_installer": 5.573,
+      "retain_small_publication": 62.51
+    },
+    "anonymous_phases_seconds": {
+      "restore_publication": 21.552,
+      "packaged_five_image_acquisition": 44.107
+    },
+    "metadata_payload_bytes": 15270250,
+    "publication_payload_bytes": 30092695,
+    "installer_bytes": 14479258,
+    "anonymous_full_digest_pulls": true,
+    "packaged_operator_acquisition": true,
+    "separate_source_binding_verified": true,
+    "producer_artifact_independently_verified": true,
+    "github_release": "still draft"
+  }
 }
