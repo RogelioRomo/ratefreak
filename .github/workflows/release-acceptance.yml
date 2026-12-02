@@ -1,0 +1,61 @@
+name: Test frozen release application
+on:
+  workflow_dispatch:
+    inputs:
+      journey:
+        description: Select only the unfinished app journey; frozen v0.1.2 images are never rebuilt
+        required: true
+        type: choice
+        options: [fresh, upgrade]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: ratefreak-release-acceptance-${{ inputs.journey }}
+  cancel-in-progress: false
+env:
+  FREE_DELIVERY_VERIFIED_UNTIL: ${{ vars.RATEFREAK_FREE_DELIVERY_VERIFIED_UNTIL }}
+  ACCEPTANCE_JOURNEY: ${{ inputs.journey }}
+jobs:
+  acceptance:
+    if: ${{ github.repository == 'RogelioRomo/ratefreak' && github.event.repository.visibility == 'public' && github.ref == 'refs/heads/main' && github.actor == 'RogelioRomo' && github.triggering_actor == 'RogelioRomo' && vars.RATEFREAK_FREE_DELIVERY_VERIFIED_UNTIL != '' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.workflow_sha }}
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Verify trusted owner dispatch and free-runner authorization
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 deploy/release/live_acceptance.py guard
+      - name: Install and test exact frozen app images in disposable instances
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 deploy/release/live_acceptance.py run
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        if: inputs.journey == 'fresh'
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Install verification-only Chromium driver and trust disposable CA
+        if: inputs.journey == 'fresh'
+        run: |
+          npm install --prefix "$RUNNER_TEMP/ratefreak-browser" --ignore-scripts --no-audit --no-fund playwright-core@1.65.0
+          node "$RUNNER_TEMP/ratefreak-browser/node_modules/playwright-core/cli.js" install --with-deps chromium
+          sudo apt-get install -y libnss3-tools
+          mkdir -p "$HOME/.pki/nssdb"
+          certutil -N --empty-password -d "sql:$HOME/.pki/nssdb"
+          instance_root=$(cat "$RUNNER_TEMP/ratefreak-live-acceptance/active-root.txt")
+          certutil -A -d "sql:$HOME/.pki/nssdb" -t 'C,,' -n RateFreakDisposable -i "$instance_root/ca.crt"
+      - name: Test real browser login, library, catalog and administration
+        if: inputs.journey == 'fresh'
+        run: node deploy/release/live_browser.cjs
+      - name: Retain only bounded synthetic result receipts in job summary
+        if: always()
+        run: python3 deploy/release/live_acceptance.py summary
+      - name: Remove only this job's disposable application stacks
+        if: always()
+        run: python3 deploy/release/live_acceptance.py cleanup

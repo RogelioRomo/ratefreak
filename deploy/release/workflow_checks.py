@@ -119,7 +119,7 @@ def validate_artifact():
 def validate_registry_dispatch(context, repository, owner, run, main_revision, *, today=None, workflow_path='.github/workflows/release-registry.yml'):
     """Authenticate owner-only manual dispatch/rerun against live GitHub metadata."""
     from datetime import date
-    if workflow_path not in {'.github/workflows/release-registry.yml','.github/workflows/release-measurement.yml'}:
+    if workflow_path not in {'.github/workflows/release-registry.yml','.github/workflows/release-measurement.yml','.github/workflows/release-acceptance.yml'}:
         raise ValueError('Unexpected delivery workflow.')
     if (repository.get('full_name')!='RogelioRomo/ratefreak' or repository.get('visibility')!='public'
             or repository.get('default_branch')!='main' or owner.get('login')!='RogelioRomo'
