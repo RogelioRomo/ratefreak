@@ -72,7 +72,7 @@ def validate_online_evidence(manifest,root,read_json):
 
 def validate_execution_evidence(root, manifest, baseline, fresh, upgrade):
     from image_identity import verify_execution_record
-    from release_bundle import read_manifest
+    from release_metadata import read_manifest
     path=root/'execution-identities.json'
     records=read_manifest(path)
     if set(records)!={'format','candidate','baseline'} or type(records.get('format')) is not int or records['format']!=1:
@@ -157,7 +157,7 @@ def _validate_evidence(manifest,root,manifest_name,read_json):
             raise ValueError('Fresh/upgrade acceptance does not bind the selected reference images.')
         if manifest['format']==2:
             from source_delivery import validate_source_index
-            from release_bundle import VERSION
+            from release_metadata import VERSION
             baseline_identity=read_json(root/'baseline-identity.json')
             baseline_references=read_json(root/'baseline-reference-images.json')
             if (not isinstance(baseline_identity.get('version'),str) or not VERSION.fullmatch(baseline_identity['version'])

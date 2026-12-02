@@ -16,7 +16,8 @@ import tempfile
 import tarfile
 from versioning import read_identity, git
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'self-host'))
-from release_bundle import validate_bundle, load_bundle, regular_file, read_manifest
+from release_metadata import regular_file, read_manifest
+from release_bundle import validate_bundle, load_bundle
 
 SERVICES=('api','web','tools')
 REFERENCE_SERVICES=('postgres','caddy')

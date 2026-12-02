@@ -137,7 +137,7 @@ def extract_trusted(repository,revision,directory,manifest,target):
 
 def acquisition_record(directory):
     """Expected public proof; kept outside the manifest to avoid a hash cycle."""
-    from release_bundle import read_manifest
+    from release_metadata import read_manifest
     from image_identity import verify_execution_record
     manifest=read_manifest(directory/'release-manifest.json')
     records=read_manifest(directory/'execution-identities.json')
@@ -161,7 +161,7 @@ def qualify_acquisition(repository,revision,directory,output):
     import os
     import sys
     import tempfile
-    from release_bundle import read_manifest
+    from release_metadata import read_manifest
     from image_identity import verify_execution_record
     manifest=read_manifest(directory/'release-manifest.json')
     with tempfile.TemporaryDirectory(prefix='ratefreak-packaged-operator-') as temporary:
@@ -189,7 +189,7 @@ def qualify_online_acquisition(repository,directory):
     import sys
     import tempfile
     from online import validate_online
-    from release_bundle import read_manifest
+    from release_metadata import read_manifest
     from image_identity import verify_execution_record
     document=validate_online(directory)
     manifest=read_manifest(directory/'release-manifest.json')
@@ -213,3 +213,51 @@ def qualify_online_acquisition(repository,directory):
         'producer_images':selection['producer_images'],'producer_reference_images':selection['producer_reference_images'],
         'observed_images':{r:v['id'] for r,v in selection['images'].items()},
         'observed_reference_images':{r:v['id'] for r,v in selection['reference_images'].items()},'registry_digests':registry}
+
+# Online-native exports contain no installation archive loader or manifest verifier.
+ONLINE_FILES = TOOL_FILES - {
+    'deploy/self-host/release_bundle.py', 'deploy/self-host/release_manifest.py',
+    'deploy/release/distribution.py', 'deploy/release/registry.py',
+} | {'deploy/self-host/release_metadata.py'}
+
+
+def online_export(payload, candidate, maintainer_revision):
+    """Bind an already authenticated source export without requiring an image tar."""
+    files = {name: payload[name] for name in ONLINE_FILES if name in payload}
+    files.update(generated(candidate, maintainer_revision))
+    if set(files) != ONLINE_FILES:
+        raise ValueError('Incomplete online operator export.')
+    metadata = {'format': 2, 'kind': 'delivery-tools',
+        'maintainer_revision': maintainer_revision, 'candidate': identity(candidate),
+        'files': {name: {**entry(raw), **({'git_blob': blob(raw)} if name not in GENERATED else {})}
+                  for name, raw in sorted(files.items())},
+        'runtime_files': {name: entry(files[name]) for name in sorted(RUNTIME_FILES)}}
+    return metadata, files
+
+
+def validate_online_export(metadata, directory, candidate):
+    if (not isinstance(metadata, dict)
+            or set(metadata) != {'format', 'kind', 'maintainer_revision', 'candidate', 'files', 'runtime_files'}
+            or type(metadata.get('format')) is not int or metadata['format'] != 2
+            or metadata.get('kind') != 'delivery-tools'
+            or not isinstance(metadata.get('maintainer_revision'), str)
+            or not re.fullmatch('[a-f0-9]{40}', metadata['maintainer_revision'])
+            or metadata.get('candidate') != identity(candidate)
+            or not isinstance(metadata.get('files'), dict)
+            or set(metadata['files']) != ONLINE_FILES
+            or not isinstance(metadata.get('runtime_files'), dict)
+            or set(metadata['runtime_files']) != RUNTIME_FILES):
+        raise ValueError('Invalid online operator identity.')
+    expected = generated(candidate, metadata['maintainer_revision'])
+    for name, row in metadata['files'].items():
+        path = directory / name
+        if path.is_symlink() or not path.is_file() or path.stat().st_size > LIMIT:
+            raise ValueError('Missing or oversized online tool.')
+        raw = path.read_bytes()
+        if row != {**entry(raw), **({'git_blob': blob(raw)} if name not in GENERATED else {})}:
+            raise ValueError('Online operator source/hash differs: ' + name)
+        if name in expected and raw != expected[name]:
+            raise ValueError('Online operator release identity differs.')
+        if name in RUNTIME_FILES and metadata['runtime_files'][name] != entry(raw):
+            raise ValueError('Online runtime mount changed.')
+    return metadata

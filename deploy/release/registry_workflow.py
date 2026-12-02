@@ -22,7 +22,8 @@ from ghcr import GhcrStore, CredentialSafeRedirect, remote_image, open_request
 from online import package_online,validate_online
 from prepare import prepare,resume_candidate,safe_source
 from registry import publish_candidate,validate_inspected_identity,_config_identity,_object
-from release_bundle import load_bundle,read_manifest,validate_bundle
+from release_metadata import read_manifest
+from release_bundle import load_bundle, validate_bundle
 from runner_storage import CapacityPolicy,disposable_builder,cleanup_owned_resources,OWNER_PATTERN
 from staging import stage_directory,restore_directory
 from versioning import git,validate_version
@@ -548,7 +549,7 @@ def main(operation):
         candidate=work/'publication';frozen=restore_directory(os.environ.get('PUBLICATION_DIGEST',''),candidate,public_store);origin(frozen,github,repository,owner,digest=os.environ.get('PUBLICATION_DIGEST',''),current_run=ctx)
         if frozen['kind']!='publication' or any(frozen[k]!=proof[k] for k in ('version','revision')):raise ValueError('Anonymous gate received a different publication.')
         validate_online_publication(candidate/'release',candidate/'combined-downloads',candidate/'online')
-        document=validate_online(candidate/'online');offline=read_manifest(candidate/'online/release-manifest.json')
+        document=validate_online(candidate/'online');offline=read_manifest(candidate/'release/release-manifest.json')
         with docker_credentials(anonymous=True):
             acquisition=anonymous_acquisition(root,candidate/'online',document,offline)
         summary({'packaged_online_acquisition':acquisition,'anonymous_full_digest_pulls':True,'roles':['api','web','tools','postgres','caddy'],'publication_digest':os.environ['PUBLICATION_DIGEST'],'operational_qualification':'pending Task 6; not release authorization'})

@@ -7,7 +7,8 @@ import shutil
 import tarfile
 import tempfile
 from source_delivery import ASSET_CAP, NAME, RESERVED, validate_source_index, validate_sources, validate_release
-from release_bundle import read_manifest, regular_file, validate_bundle
+from release_metadata import read_manifest, regular_file
+from release_bundle import validate_bundle
 
 SOURCE_TARGET = 512 * 1024 * 1024
 
@@ -237,13 +238,20 @@ def _validate_offline_publication(directory: Path, downloads_directory: Path, *,
         'largest_asset':max(row['bytes'] for row in files.values()),'dependency_source_bytes_in_installation':0}
 
 
+def _match_online_producers(document, frozen):
+    if any(document[k] != frozen[k] for k in ('version', 'revision', 'platform', 'migration')):
+        raise ValueError('Publication release identities differ.')
+    for group in ('images', 'reference_images'):
+        if {r:i['qualified_archive_id'] for r,i in document[group].items()} != {r:i['id'] for r,i in frozen[group].items()}:
+            raise ValueError('Publication producer identities differ.')
+
+
 def prepare_online_downloads(directory: Path, downloads_directory: Path, online_directory: Path, output: Path) -> dict:
     """Stage a new combined closure; never alter the approved offline downloads."""
     original=validate_publication(directory,downloads_directory)
     from online import validate_online,validate_online_archive,archive_name
     document=validate_online(online_directory)
-    if (online_directory/'release-manifest.json').read_bytes()!=(directory/'release-manifest.json').read_bytes():
-        raise ValueError('Online package differs from staged offline release.')
+    _match_online_producers(document, read_manifest(directory/'release-manifest.json'))
     name=archive_name(document);source=online_directory.parent/name
     validate_online_archive(online_directory,source)
     output.mkdir(parents=True,exist_ok=False)
@@ -265,8 +273,7 @@ def validate_online_publication(directory: Path, downloads_directory: Path, onli
     original=_validate_offline_publication(directory,downloads_directory,combined=True)
     from online import validate_online,validate_online_archive,archive_name
     document=validate_online(online_directory)
-    if (online_directory/'release-manifest.json').read_bytes()!=(directory/'release-manifest.json').read_bytes():
-        raise ValueError('Combined publication mixes offline and online releases.')
+    _match_online_producers(document, read_manifest(directory/'release-manifest.json'))
     inventory=read_manifest(downloads_directory/'online-publication-files.json')
     name=archive_name(document)
     expected={*original['files'],name,'OFFLINE-SHA256SUMS'}

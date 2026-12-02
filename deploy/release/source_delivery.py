@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'self-host'))
-from release_bundle import VERSION
+from release_metadata import VERSION
 
 IDENTITY_KEYS = ('version', 'revision', 'platform', 'images', 'reference_images')
 RESERVED = {'coverage.json', 'reference-coverage.json', 'source-inventory.json', 'reference-inventory.json'}
@@ -72,7 +72,7 @@ import shutil
 import tarfile
 import tempfile
 from contextlib import contextmanager
-from release_bundle import read_manifest, regular_file, validate_bundle
+from release_metadata import read_manifest, regular_file
 
 
 def installation_identity(index):
@@ -158,6 +158,7 @@ def validate_sources(sources_directory: Path) -> dict:
 
 
 def validate_source_delivery(installation_directory: Path, sources_directory: Path) -> dict:
+    from release_bundle import validate_bundle
     manifest = validate_bundle(installation_directory)
     if manifest['format'] != 2:raise ValueError('Separate source delivery requires installation format 2.')
     try:
@@ -177,6 +178,7 @@ def validate_source_delivery(installation_directory: Path, sources_directory: Pa
 
 
 def validate_release(directory: Path, sources_directory: Path | None = None) -> dict:
+    from release_bundle import validate_bundle
     manifest = validate_bundle(directory)
     if manifest['format'] == 2:
         validate_source_delivery(directory, sources_directory if sources_directory is not None else directory)

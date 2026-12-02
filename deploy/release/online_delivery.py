@@ -3,7 +3,7 @@ from pathlib import Path
 import shutil
 from distribution import file_entry,write_json,checksums
 from online import archive_name,validate_online,validate_online_archive
-from release_bundle import read_manifest
+from release_metadata import read_manifest
 from staging import DIGEST,validate_provenance
 
 REPOSITORY='ghcr.io/rogelioromo/ratefreak-review'

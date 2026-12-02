@@ -90,7 +90,7 @@ def restore_online(work,github,ctx,repository,owner):
 
 
 def baseline(work,github):
-    from release_bundle import validate_bundle,load_bundle
+    from release_bundle import validate_bundle, load_bundle
     release=github.get('/repos/RogelioRomo/ratefreak/releases/tags/v0.1.1')
     selected=baseline_assets(release)
     downloads=work/'baseline-downloads';downloads.mkdir()

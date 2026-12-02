@@ -13,7 +13,8 @@ import sys
 import tarfile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'self-host'))
-from release_bundle import archive_members, unique_object
+from release_metadata import unique_object
+from release_bundle import archive_members
 
 DIGEST = re.compile(r'sha256:[a-f0-9]{64}')
 MANIFEST_TYPES = {

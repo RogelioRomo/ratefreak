@@ -4,8 +4,8 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'release'))
 from online import validate_online
-from registry import _config_identity, validate_inspected_identity
-from release_bundle import read_manifest
+from image_identity import config_identity as _config_identity, resolve_local as validate_inspected_identity
+from release_metadata import read_manifest
 from image_identity import validate_proof,resolve_local,execution_selection
 
 ROLE_ORDER = ('api', 'web', 'tools', 'postgres', 'caddy')
@@ -23,7 +23,13 @@ def pull_release(directory: Path, inspect_image, pull_image, tag_image) -> dict:
     selection and migration state belong exclusively to the locked operator.
     """
     document = validate_online(directory)
-    selection = read_manifest(directory / 'release-manifest.json')
+    selection = {'format': 3, 'kind': 'online-selection', 'mode': 'online',
+        **{key: document[key] for key in ('version', 'revision', 'platform', 'migration')},
+        **{group: {role: {'id': image['qualified_archive_id'], 'tag': image['tag']}
+                   for role, image in document[group].items()} for group in ('images', 'reference_images')},
+        'online_release_sha256': __import__('hashlib').sha256((directory/'online-release.json').read_bytes()).hexdigest(),
+        'operator_sha256': document['operator']['sha256'],
+        'source_reference_sha256': document['sources']['sha256']}
     images = {**document['images'], **document['reference_images']}
     identities = {};proofs = {}
     aliases={role:local_tag(role,images[role]) for role in ROLE_ORDER}

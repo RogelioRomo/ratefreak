@@ -38,6 +38,7 @@ class OnlineTests(unittest.TestCase):
             for folder in ['deploy/self-host', 'deploy/release']
             for p in (source / folder).iterdir()
             if p.is_file() and p.suffix in {'.py', '.yaml', '.sql', '.sh'} and not p.name.startswith('test_')}
+        tools['deploy/compliance/source_bundle.py'] = (source / 'deploy/compliance/source_bundle.py').read_bytes()
         tools.update({'deploy/self-host/Caddyfile': (source / 'deploy/self-host/Caddyfile').read_bytes(),
             'LICENSE': (source / 'LICENSE').read_bytes(), 'VERSION': b'0.1.0\n',
             'SOURCE_REVISION': b'a' * 40 + b'\n'})
@@ -61,6 +62,11 @@ class OnlineTests(unittest.TestCase):
     def save(self, name, value):
         (self.out / name).write_text(json.dumps(value))
         inventory = self.document('online-files.json')
+        if name != 'online-release.json':
+            document = self.document('online-release.json')
+            document['files'][name] = entry((self.out / name).read_bytes())
+            (self.out / 'online-release.json').write_text(json.dumps(document))
+            inventory['files']['online-release.json'] = entry((self.out / 'online-release.json').read_bytes())
         inventory['files'][name] = entry((self.out / name).read_bytes())
         (self.out / 'online-files.json').write_text(json.dumps(inventory))
 
@@ -75,23 +81,30 @@ class OnlineTests(unittest.TestCase):
                     self.assertTrue(mounted.is_file(),'online installation is missing a Compose file mount')
                     self.assertEqual(mounted.read_bytes(),frozen['deploy/self-host/'+name])
 
-    def test_exact_five_role_schema_and_offline_manifest_copy(self):
+    def test_online_native_format_has_no_offline_installation_prerequisite(self):
+        self.package()
+        doc = self.document('online-release.json')
+        self.assertEqual(doc.get('format'), 2)
+        self.assertEqual(doc.get('kind'), 'online-release')
+        self.assertNotIn('offline_manifest_sha256', doc)
+        self.assertFalse((self.out / 'release-manifest.json').exists())
+        self.assertFalse((self.out / 'deploy/self-host/release_bundle.py').exists())
+        self.assertEqual(online.validate_online(self.out)['version'], '0.1.0')
+
+    def test_exact_five_role_schema_and_native_manifest(self):
         result = self.package()
         doc = online.validate_online(self.out)
         self.assertEqual(set(doc['images']), {'api', 'web', 'tools'})
         self.assertEqual(set(doc['reference_images']), {'postgres', 'caddy'})
-        self.assertEqual(set(doc), {'format', 'version', 'revision', 'platform', 'migration',
-            'offline_manifest_sha256', 'images', 'reference_images'})
-        self.assertEqual((self.out / 'release-manifest.json').read_bytes(),
-            (self.f.root / 'release-manifest.json').read_bytes())
+        self.assertEqual(set(doc), {'format', 'kind', 'version', 'revision', 'platform', 'migration',
+            'operator', 'sources', 'notices', 'acceptance', 'files', 'images', 'reference_images'})
+        self.assertFalse((self.out / 'release-manifest.json').exists())
         self.assertLess(result['bytes'], 25 * 1024 * 1024)
-        with self.assertRaises(ValueError):
-            distribution.validate_release(self.out)
 
     def test_unknown_keys_formats_roles_and_cross_release_identity_are_rejected(self):
         self.package()
         original = self.document('online-release.json')
-        for change in [lambda d: d.update(format=2), lambda d: d.update(format=True),
+        for change in [lambda d: d.update(format=1), lambda d: d.update(format=True),
                 lambda d: d.update(unexpected=True), lambda d: d.update(version='0.2.0'),
                 lambda d: d.update(revision='b' * 40), lambda d: d['images'].pop('tools'),
                 lambda d: d['images'].update(extra=d['images']['api']),
@@ -123,13 +136,10 @@ class OnlineTests(unittest.TestCase):
         path.symlink_to(elsewhere)
         with self.assertRaises(ValueError): online.validate_online(self.out)
 
-    def test_malformed_offline_image_path_is_rejected_as_a_validation_error(self):
+    def test_retired_schema_is_rejected_even_when_inventory_is_rehashed(self):
         self.package()
-        offline = self.document('release-manifest.json')
-        offline['images']['api']['file'] = []
-        self.save('release-manifest.json', offline)
         doc = self.document('online-release.json')
-        doc['offline_manifest_sha256'] = entry((self.out / 'release-manifest.json').read_bytes())['sha256']
+        doc['offline_manifest_sha256'] = 'f'*64
         self.save('online-release.json', doc)
         with self.assertRaises(ValueError): online.validate_online(self.out)
 
@@ -173,12 +183,21 @@ class OnlineTests(unittest.TestCase):
                 patch('urllib.request.urlopen', side_effect=AssertionError('no network')):
             with contextlib.redirect_stdout(io.StringIO()): bundle.main(['verify-online', str(self.out)])
 
-    def test_bundled_verifier_runs_from_an_unrelated_working_directory(self):
+    def test_exact_export_runs_cli_and_validator_without_offline_modules(self):
         self.package()
-        result = subprocess.run([sys.executable, str(self.out / 'deploy/release/bundle.py'),
-            'verify-online', str(self.out)], cwd=self.root, capture_output=True, text=True)
+        for script, args in [('deploy/self-host/ratefreak.py', ['--help']),
+                ('deploy/release/bundle.py', ['--help']),
+                ('deploy/release/bundle.py', ['verify-online', str(self.out)])]:
+            result = subprocess.run([sys.executable, '-B', str(self.out / script), *args],
+                cwd=self.root, capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, result.stderr)
+        # Import acquisition in its shipped directory, with no checkout on sys.path.
+        result = subprocess.run([sys.executable, '-B', '-I', '-c',
+            'import sys; sys.path.insert(0, sys.argv[1]); import online_release',
+            str(self.out/'deploy/self-host')], cwd=self.root, capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertIn('qualification evidence verified', result.stdout)
+        self.assertFalse((self.out/'deploy/self-host/release_bundle.py').exists())
+        self.assertFalse((self.out/'deploy/release/registry.py').exists())
 
     def test_unverified_offline_sources_or_bad_mapping_block_packaging(self):
         self.receipt['images']['api']['local_id'] = 'sha256:' + 'f' * 64
@@ -189,34 +208,13 @@ class OnlineTests(unittest.TestCase):
         with self.assertRaises(ValueError): self.package()
         self.assertFalse(self.out.exists())
 
-    def test_final_publication_gate_requires_online_and_binds_original_inventory(self):
-        result = self.package()
-        downloads = self.root / 'downloads'
-        distribution.prepare_downloads(self.f.root, downloads)
-        original = (downloads / 'publication-files.json').read_bytes()
-        with self.assertRaises(ValueError):
-            distribution.validate_online_publication(self.f.root, downloads, self.out)
-        staged = self.root / 'combined'
-        distribution.prepare_online_downloads(self.f.root, downloads, self.out, staged)
-        checked = distribution.validate_online_publication(self.f.root, staged, self.out)
-        combined = json.loads((staged / 'online-publication-files.json').read_text())
-        self.assertEqual(combined['offline_inventory_sha256'], entry(original)['sha256'])
-        self.assertIn(result['name'], (staged / 'SHA256SUMS').read_text())
-        self.assertEqual((staged / 'OFFLINE-SHA256SUMS').read_bytes(), (downloads / 'SHA256SUMS').read_bytes())
-        self.assertEqual((downloads / 'publication-files.json').read_bytes(), original)
-        self.assertIn(result['name'], checked['files'])
-        with self.assertRaises(ValueError): distribution.validate_online_publication(self.f.root, downloads, None)
-        (staged / result['name']).unlink()
-        with self.assertRaises(ValueError): distribution.validate_online_publication(self.f.root, staged, self.out)
-
-
     def test_metadata_packaging_needs_no_image_or_dependency_source_archives(self):
         from image_identity import archive_proof
         proofs={role:archive_proof(self.f.root/image['file'],image,self.f.manifest) for key in self.receipt for role,image in self.f.manifest[key].items()}
         for key in self.receipt:
             for image in self.f.manifest[key].values():(self.f.root/image['file']).unlink()
         for path in self.f.root.glob('dependency-sources-*.tar.gz'):path.unlink()
-        with patch.object(online,'validate_release',side_effect=AssertionError('must not revalidate source payloads')):
+        with patch('source_delivery.validate_release',side_effect=AssertionError('must not revalidate source payloads')):
             result=online.package_online(self.f.root,self.receipt,self.out,archive_proofs=proofs)
         self.assertLess(result['bytes'],25*1024*1024)
         self.assertEqual(online.validate_online(self.out)['version'],self.f.manifest['version'])

@@ -141,7 +141,7 @@ def main():
     for name in ['build','prepare','migrate','start','stop','status']:
         action=sub.add_parser(name)
         if name=='start':action.add_argument('--ingress',choices=['caddy','external'],default='caddy')
-    for name in ['load-release','pull-release']:
+    for name in ['pull-release']:
         release=sub.add_parser(name);release.add_argument('--bundle',required=True,type=Path)
     deletion=sub.add_parser('enable-deletion');deletion.add_argument('--confirm-independent-journal',required=True,action='store_true')
     backup=sub.add_parser('backup');backup.add_argument('--output',required=True,type=Path)
@@ -230,7 +230,7 @@ def select_source(root):
 def selected_images(root):
     path=root/'release-selection.json'
     if not path.exists():return {name:'ratefreak-'+name+':local' for name in ['api','web','tools']}
-    from release_bundle import read_manifest
+    from release_metadata import read_manifest
     read_private(path)
     selection=read_manifest(path)
     if set(selection.get('images',{}))!={'api','web','tools'}:raise OperatorError('Invalid selected release.')
@@ -247,7 +247,7 @@ def selected_images(root):
 def selected_reference_images(root):
     path=root/'release-selection.json'
     if not path.exists():return {}
-    from release_bundle import read_manifest
+    from release_metadata import read_manifest
     read_private(path)
     selection=read_manifest(path)
     if 'reference_images' not in selection:return {}
@@ -271,7 +271,7 @@ def backup_release_images(root):
     """Use proved producer IDs for the frozen maintenance-image backup protocol."""
     path=root/'release-selection.json'
     if path.exists():
-        from release_bundle import read_manifest
+        from release_metadata import read_manifest
         read_private(path);selection=read_manifest(path)
         if selection.get('identity_bindings'):
             sys.path.insert(0,str(PACKAGE.parent/'release'))
@@ -412,18 +412,6 @@ def dispatch(args,root,config,command,env):
             raise OperatorError('Online release validation failed; previous selection is preserved.') from error
         activate_selection(root,selection)
         print('Release pulled and verified. Explicitly prepare and migrate before starting writers.')
-    elif operation=='load-release':
-        stopped_writers(command,env)
-        from release_bundle import load_bundle
-        def inspect(tag):
-            result=subprocess.run(['docker','image','inspect',tag],text=True,capture_output=True)
-            return json.loads(result.stdout)[0] if result.returncode==0 else None
-        def load(path):execute(['docker','image','load','--input',str(path)])
-        try:selection=load_bundle(args.bundle,inspect,load,current_selection=(json.loads(read_private(root/'release-selection.json')) if (root/'release-selection.json').exists() else None))
-        except (ValueError,KeyError,TypeError) as error:raise OperatorError('Release validation failed; previous selection is preserved.') from error
-        # A new selection never carries migration acceptance from another candidate.
-        activate_selection(root,selection)
-        print('Release loaded. Explicitly prepare and migrate before starting writers.')
     elif operation=='prepare':
         stopped_writers(command,env)
         execute(command+['run','--rm','--no-deps','storage-init'],env)

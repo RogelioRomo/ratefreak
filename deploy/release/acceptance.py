@@ -66,7 +66,7 @@ def image_selection(identities,preferred=None,reference_images=None,execution_re
 
 
 def execution_inputs(path, images, references, baseline=None, baseline_references=None):
-    from release_bundle import read_manifest
+    from release_metadata import read_manifest
     from image_identity import verify_execution_record
     data=read_manifest(path)
     if set(data)!={'format','candidate','baseline'} or type(data['format']) is not int or data['format']!=1:
@@ -209,7 +209,9 @@ def acquire_online(directory,inspect_image=None,pull_image=None,tag_image=None,*
             'reference_images':{role:image['id'] for role,image in selection['reference_images'].items()},
             'selection':selection,
             'acquisition':{'mode':'online','anonymous':anonymous,'version':document['version'],'revision':document['revision'],
-                'offline_manifest_sha256':document['offline_manifest_sha256'],
+                'online_release_sha256':selection['online_release_sha256'],
+                'operator_sha256':selection['operator_sha256'],
+                'source_reference_sha256':selection['source_reference_sha256'],
                 'mapping':{group:document[group] for group in ('images','reference_images')}}}
 
 

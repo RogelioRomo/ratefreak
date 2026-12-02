@@ -12,7 +12,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'self-host'))
-from release_bundle import unique_object
+from release_metadata import unique_object
 
 HOSTS = {'release-assets.githubusercontent.com', 'objects.githubusercontent.com'}
 

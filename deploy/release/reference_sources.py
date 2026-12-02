@@ -6,7 +6,7 @@ import shutil
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'self-host'))
-from release_bundle import read_manifest, regular_file
+from release_metadata import read_manifest, regular_file
 
 ROLES = {'postgres', 'caddy'}
 

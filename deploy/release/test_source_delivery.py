@@ -46,10 +46,6 @@ class RuntimeDeliveryTests(unittest.TestCase):
         loaded.clear();(self.f.root/'sources-manifest.json').write_text('{}')
         with self.assertRaises(ValueError):load_bundle(self.f.root,inspect,lambda p:loaded.append(p.name))
         self.assertEqual(loaded,[])
-    def test_verify_cli_describes_installation_boundary(self):
-        result=subprocess.run([sys.executable,str(Path(__file__).with_name('bundle.py')),'verify',str(self.f.root)],capture_output=True,text=True)
-        self.assertEqual(result.returncode,0,result.stderr)
-        self.assertIn('Installation',result.stdout)
 
 class FullDeliveryTests(unittest.TestCase):
     def setUp(self):
@@ -110,9 +106,9 @@ class FullDeliveryTests(unittest.TestCase):
                 self.f.materials['coverage.json']=b'{}';self.f.pack()
                 with self.assertRaises(ValueError):self.delivery.validate_sources(self.f.root)
             self.assertTrue(paths);self.assertTrue(all(not p.exists() for p in paths))
-    def test_source_only_cli_and_full_cli(self):
+    def test_source_only_cli(self):
         script=Path(__file__).with_name('bundle.py')
-        for command,text in [('verify-sources','declared inventories'),('verify-release','Full release')]:
+        for command,text in [('verify-sources','declared inventories')]:
             result=subprocess.run([sys.executable,str(script),command,str(self.f.root)],capture_output=True,text=True)
             self.assertEqual(result.returncode,0,result.stderr);self.assertIn(text,result.stdout)
 

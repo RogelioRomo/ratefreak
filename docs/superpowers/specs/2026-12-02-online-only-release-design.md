@@ -301,3 +301,15 @@ with an explicit reference to original qualification
 `sha256:80b91f12705b8671e1dd970b97f0d3e3d41178ef5e30c03474a75fc89a2fa330`.
 Its new envelope/receipt must not mutate that original identity or imply that
 old live acceptance tested the new export.
+
+### Owner clarification: draft testing and public source timing
+
+The owner clarified during implementation that the release remains draft for
+testing, and access through their account is sufficient at this stage. Keep
+installer and source assets in the existing `v0.1.2` draft, with final URLs under
+`https://github.com/RogelioRomo/ratefreak/releases/download/v0.1.2/`. Do not create
+or publish a separate source release. Use authenticated draft downloads during
+qualification and record that access mode explicitly. Anonymous availability is
+pending until the owner authorizes publication; it is not a gate requiring early
+source publication. This clarification supersedes the earlier requirement to prove
+anonymous source access before the final draft review.

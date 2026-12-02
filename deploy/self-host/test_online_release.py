@@ -94,25 +94,6 @@ class OnlineReleaseTests(unittest.TestCase):
         with patch.object(cli.subprocess,'run',side_effect=self.fake_run):
             self.assertEqual(cli.backup_release_images(self.root),selection['producer_images'])
 
-    def test_online_store_does_not_block_fresh_offline_instance_or_backup_identity(self):
-        original=self.metadata
-        def descriptor_metadata(role):
-            value=original(role);value['Id']=self.records[role]['manifest_digest'];return value
-        self.metadata=descriptor_metadata;online_selection=self.acquire()
-        from release_bundle import load_bundle
-        from image_identity import verified_producer_images
-        frozen=self.fixture.f.manifest
-        def load(path):
-            role=path.name.removesuffix('.tar.gz')
-            image=(frozen['images']|frozen['reference_images'])[role]
-            self.loaded[image['tag']]=self.fixture.f.inspect(image['tag'])
-        offline=load_bundle(self.fixture.f.root,self.inspect,load)
-        self.assertEqual(verified_producer_images(offline,self.inspect),online_selection['producer_images'])
-        for role,image in (frozen['images']|frozen['reference_images']).items():
-            self.assertNotEqual(online_selection['images' if role in frozen['images'] else 'reference_images'][role]['tag'],image['tag'])
-        again=self.acquire()
-        self.assertEqual(verified_producer_images(again,self.inspect),offline['producer_images'])
-
     def test_backup_identity_binding_rejects_tampered_producer_claim(self):
         selection=self.acquire();cli.activate_selection(self.root,selection)
         selection['producer_images']['api']='sha256:'+'f'*64
@@ -158,13 +139,18 @@ class OnlineReleaseTests(unittest.TestCase):
             return cli.main()
 
     def assert_same_release_selection(self,result):
-        for key,value in self.fixture.f.manifest.items():
-            if key in ('images','reference_images'):
-                self.assertEqual({r:{**image,'tag':value[r]['tag']} for r,image in result[key].items()},value)
-                for r,image in result[key].items():self.assertEqual(image['tag'],self.records[r]['tag'])
-            else:self.assertEqual(result[key],value)
-        self.assertEqual(result['mode'],'online')
-        self.assertEqual(result['producer_images'],{role:image['id'] for role,image in self.fixture.f.manifest['images'].items()})
+        self.assertEqual(result['format'], 3)
+        self.assertEqual(result['kind'], 'online-selection')
+        for key in ('version', 'revision', 'platform', 'migration'):
+            self.assertEqual(result[key], self.fixture.f.manifest[key])
+        for group in ('images', 'reference_images'):
+            for role, original in self.fixture.f.manifest[group].items():
+                self.assertEqual(result[group][role], {'id': original['id'], 'tag': self.records[role]['tag']})
+        self.assertEqual(result['mode'], 'online')
+        self.assertEqual(result['producer_images'], {role:image['id'] for role,image in self.fixture.f.manifest['images'].items()})
+        self.assertEqual(result['operator_sha256'], self.document['operator']['sha256'])
+        self.assertEqual(result['source_reference_sha256'], self.document['sources']['sha256'])
+        self.assertNotIn('files', result)
 
     def test_valid_five_image_acquisition_returns_verified_execution_selection(self):
         result = self.acquire()
