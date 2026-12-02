@@ -117,3 +117,26 @@ class NativeDeliveryAcceptanceTests(unittest.TestCase):
             acceptance.configure_operator.reset_mock()
             with self.assertRaises(ValueError):a.restore_online(other,None,{},None,None)
             acceptance.configure_operator.assert_not_called()
+
+class StartupIngressTests(unittest.TestCase):
+    def test_disposable_ingress_obeys_selected_immutable_image_contract(self):
+        import json
+        from unittest.mock import patch
+        import ratefreak as operator
+        a=driver()
+        with tempfile.TemporaryDirectory() as temporary:
+            root=Path(temporary)/'instance'
+            config=operator.initialize(root,'https://localhost:9443',True)
+            selection={'mode':'online','images':{},'reference_images':{}}
+            for i,role in enumerate(('api','web','tools','postgres','caddy'),1):
+                group='images' if role in {'api','web','tools'} else 'reference_images'
+                selection[group][role]={'id':'sha256:'+str(i)*64,'tag':'ratefreak-'+role+':online-'+'a'*64}
+            operator.write_state(root/'release-selection.json',selection)
+            override=a.startup_ingress(root,Path('/verified/online'),selection,9443)
+            operator.write_state(root/'compose.override.yaml',override)
+            services={role:{'image':image['id']} for group in ('images','reference_images') for role,image in selection[group].items()}
+            services.update(migrate={'image':selection['images']['tools']['id']},**{'storage-init':{'image':selection['images']['tools']['id']}})
+            services['caddy']['image']=override['services']['caddy']['image']
+            with patch.object(operator,'execute',return_value=json.dumps({'services':services})):
+                _,environment=operator.compose(root,config)
+            self.assertEqual(environment['RATEFREAK_CADDY_IMAGE'],selection['reference_images']['caddy']['id'])

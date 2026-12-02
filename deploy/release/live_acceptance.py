@@ -108,6 +108,17 @@ def verify_source_downloads(work,github,receipt):
             'seconds':round(time.monotonic()-started,3),'anonymous_public_access':'deferred until owner-approved publication'}
 
 
+def startup_ingress(root,online,selection,port):
+    origin='https://localhost:'+str(port)
+    return {'services':{'caddy':{'image':selection['reference_images']['caddy']['id'],
+        'entrypoint':['/bin/sh','/etc/ratefreak/edge-entrypoint.sh'],'ports':[f'127.0.0.1:{port}:{port}'],
+        'environment':{'RATEFREAK_PUBLIC_ORIGIN':origin,'RATEFREAK_CADDY_TLS':'tls internal'},
+        'volumes':[str(online/'deploy/self-host/Caddyfile')+':/etc/caddy/Caddyfile:ro',
+                   str(online/'deploy/self-host/edge-entrypoint.sh')+':/etc/ratefreak/edge-entrypoint.sh:ro',
+                   str(root/'runtime/web/ingress')+':/run/ratefreak/ingress:ro','release_ca:/data'],
+        'networks':['ingress'],'depends_on':{'web':{'condition':'service_healthy'}}}},'volumes':{'release_ca':{}}}
+
+
 def startup(work,online,document,a):
     """Narrow fresh startup through the exact downloaded CLI, without app matrix reruns."""
     import socket
@@ -121,13 +132,7 @@ def startup(work,online,document,a):
     cli('init','--origin',origin,'--local-tls')
     cli('pull-release','--bundle',str(online))
     selection=json.loads((root/'release-selection.json').read_text())
-    override={'services':{'caddy':{'image':selection['reference_images']['caddy']['tag'],
-        'entrypoint':['/bin/sh','/etc/ratefreak/edge-entrypoint.sh'],'ports':[f'127.0.0.1:{port}:{port}'],
-        'environment':{'RATEFREAK_PUBLIC_ORIGIN':origin,'RATEFREAK_CADDY_TLS':'tls internal'},
-        'volumes':[str(online/'deploy/self-host/Caddyfile')+':/etc/caddy/Caddyfile:ro',
-                   str(online/'deploy/self-host/edge-entrypoint.sh')+':/etc/ratefreak/edge-entrypoint.sh:ro',
-                   str(root/'runtime/web/ingress')+':/run/ratefreak/ingress:ro','release_ca:/data'],
-        'networks':['ingress'],'depends_on':{'web':{'condition':'service_healthy'}}}},'volumes':{'release_ca':{}}}
+    override=startup_ingress(root,online,selection,port)
     a.operator.write_state(root/'compose.override.yaml',override)
     cli('prepare');cli('migrate');cli('start','--ingress','external')
     config=json.loads((root/'instance.json').read_text());compose,environment=a.operator.compose(root,config)
