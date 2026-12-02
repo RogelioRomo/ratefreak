@@ -1,0 +1,26 @@
+{
+  "delivery_tools_bytes": 53173,
+  "docker_used": false,
+  "format": 1,
+  "installation": {
+    "bytes": 10624434,
+    "sha256": "75066537fdad3bf21121f39aaf1efee11c5a38957e1d0f2475cf1685db378f35"
+  },
+  "isolated_help": [
+    "ratefreak.py",
+    "bundle.py"
+  ],
+  "maintainer_revision": "bf99c8cd1cd0a91b367434852172da2703b103e2",
+  "revision": "b4d2dbcc753cd3b3e5c276b7c9d738a4c6b2e2e3",
+  "runtime_mounts": {
+    "deploy/self-host/Caddyfile": "bb66f3a5289e39a9ea275f33f57d5a7429e7f7d45a08fcf8cc01f796f59e50a1",
+    "deploy/self-host/compose.caddy.yaml": "417d98c62b41aa3863d4305772e92d557e5e3cf054b4ec665683db2c1d21f497",
+    "deploy/self-host/compose.host-proxy.yaml": "87b2e7c2b86b5192d20290481c06fa44f68e458258330173e4d5b44cd7c97fa5",
+    "deploy/self-host/compose.yaml": "eba3444a1aa42424fec1c68292c57e6c096dca1289ab29e9a8b5009864f50d4f",
+    "deploy/self-host/database.sql": "e5a6838312fc141f7b9c4436a328b087357b02e01a5fe71f0a38e6e023c2653b",
+    "deploy/self-host/edge-entrypoint.sh": "ff212587333e34d04cefe8d400ac36d3f5ef0c7fa3fe0d7363c42211806502ee",
+    "deploy/self-host/entrypoint.py": "38a7e245e517004d97cc0e5715e3d26edd9b2c22b2d45b635d7f28093801cfb4",
+    "deploy/self-host/maintenance.py": "658d54dd1b25fe5c63233462798aa197ae03959ea369e1807092df9993415c72"
+  },
+  "version": "0.1.2"
+}

@@ -46,7 +46,7 @@ Files: create deploy/release/delivery_tools.py and tests; adapt prepare.py, dist
 - [x] RED deterministic allowlist/source export, maintainer/app identity separation, tamper/extra/missing files, offline/online entry-point closure and cyclic-binding refusal.
 - [x] At finalization export only reviewed host/operator files from exact trusted Git commit; record maintainer revision plus original candidate/source/image identities. Generate canonical delivery-tools.tar.gz/json and identical first-party source material, without changing original installation.tar.gz.
 - [x] Bind supplemental tools and execution proofs into final inventory/source index; make corrected supplement the actual offline/online operator; preserve legacy layouts for published predecessors.
-- [ ] Qualify the exact exported operator using trusted-main acceptance, isolated paths and unchanged runtime-mounted files; GREEN regression/actual packaging checks; commit.
+- [x] Qualify the exact exported operator using trusted-main acceptance, isolated paths and unchanged runtime-mounted files; GREEN regression/actual packaging checks; commit.
 
 ### Task4: Hosted qualification and owner review
 
