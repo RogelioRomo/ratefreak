@@ -164,3 +164,140 @@ and hash-checked; no source reduction is proposed. The final GitHub
 release stays draft pending separate publication approval. No runtime rebuild is
 planned; if a necessary change enters a runtime-image file, stop and explain the
 new image/requalification scope rather than silently rebuilding v0.1.2.
+
+## Pinned implementation contract (Task 1)
+
+Implementation was authorized by the owner on 2026-12-02. This section pins the
+new contract; the historical formats remain evidence and are not accepted as
+installation inputs. JSON readers reject duplicate properties, unknown keys,
+boolean format numbers, linked files and noncanonical relative paths. Hashes are
+lowercase SHA-256 hex; image digests include `sha256:`. A file identity is exactly
+`{"sha256": hex64, "bytes": nonnegative_integer}`. Artifact references add exactly
+`name` (a safe basename). HTTPS source asset references additionally add `url`.
+No metadata object may contain a self-hash.
+
+### Online installation document
+
+`online-release.json` uses integer `format: 2`, `kind: "online-release"`, and
+exactly these other keys:
+
+- `version`, `revision`, `platform`, `migration`: the application identity;
+  Linux amd64 only. For this adoption: `0.1.2`,
+  `b4d2dbcc753cd3b3e5c276b7c9d738a4c6b2e2e3`, `linux/amd64`,
+  `20261127222703_AddSongs`.
+- `images`: exactly `api`, `web`, `tools`; `reference_images`: exactly
+  `postgres`, `caddy`. Each row has exactly `repository`, `manifest_digest`,
+  `config_digest`, `diff_ids`, `qualified_archive_id`, `local_id`, `tag`.
+  The rows retain the five immutable registry mappings in
+  `source-retention.json`. `qualified_archive_id` is the stable original
+  producer identity used by source coverage and the frozen backup protocol;
+  the name does not imply an image archive download. `local_id` is the original
+  producer observation, never an unchecked replacement for current inspection.
+  `repository` is `ghcr.io/rogelioromo/ratefreak-<role>` and `tag` is
+  `ratefreak-<role>:<version>` (build metadata `+` becomes `_`).
+- `operator`: artifact reference to `delivery-tools.json`, the exact exported
+  operator manifest. Its maintainer revision is separate from app revision.
+- `sources`: artifact reference to `source-reference.json`.
+- `notices`: nonempty list of indexed notice filenames, unique and sorted.
+- `acceptance`: exactly `provenance` and `packaging`, each a sorted unique list
+  of indexed evidence filenames. Historical receipts belong to `provenance`;
+  they never qualify changed operator bytes. `packaging` may be empty during
+  preparation; publication requires a new packaging receipt and final hosted
+  qualification that bind the document, operator and source identities.
+- `files`: exact map of every required package filename to its file identity,
+  excluding only `online-release.json` and `online-files.json`. Includes exported
+  tool files, operator metadata, source index/reference, notices, config/descriptor
+  proofs and referenced acceptance documents. Does not include runtime image
+  archives or dependency packs. No manifest for an offline installation exists.
+
+`online-files.json` retains integer `format: 1` and exactly `files`: the document's
+file map plus `online-release.json`. The downloaded installer contains exactly
+those files plus `online-files.json`; directories exist only for listed files.
+An externally checked installer checksum or immutable packaging envelope is the
+trust root. Inventory checks detect changes; a self-authored inventory is not
+proof of publisher authenticity.
+
+`image-configs/<role>.json` and `image-archives/<role>.json` retain the existing
+bounded config/descriptor proof schema and checks. These are metadata only:
+ordered layers, runtime config, labels, platform and proven producer ID must
+match the document. No Docker image tar is required to validate or install.
+
+### Selection and backup identities
+
+The acquisition API remains
+`pull_release(directory, inspect_image, pull_image, tag_image) -> dict`.
+It validates every existing target before pulling, validates all acquired images
+before assigning aliases, and rechecks every target before tagging any role.
+Operator selection/migration files change only after acquisition succeeds.
+
+The returned selection uses integer `format: 3`, `kind: "online-selection"`,
+`mode: "online"`, `version`, `revision`, `platform`, `migration`, `images`,
+`reference_images`, `producer_images`, `producer_reference_images`,
+`identity_bindings`, `online_release_sha256`, `operator_sha256`, and
+`source_reference_sha256`. Selected image rows contain exactly `id` and `tag`;
+`id` is the inspected, proved daemon identity. Producer maps and the existing
+`identity_bindings[role] = {archive, additional_ids, observed_id}` retain their
+existing meaning. Only the corresponding immutable registry digest is added to
+the proved config/descriptor identities. Backup/restore continues to authenticate
+and pass the three stable application producer IDs to frozen maintenance code;
+it never substitutes daemon descriptor IDs. The two reference roles are also
+proved. No legacy installation selection is an upgrade requirement.
+
+### Operator source and unchanged dependency sources
+
+`delivery-tools.json` uses integer `format: 2`, `kind: "delivery-tools"`, and
+exactly `maintainer_revision`, `candidate`, `files`, `runtime_files`.
+`candidate` contains exactly `version`, `revision`, `platform`, `images`,
+`reference_images`, with canonical producer digest maps. `files` indexes the
+exact exported allowlist; each row is a file identity with `git_blob` for Git
+source files only. Generated `VERSION`, `SOURCE_REVISION`, `MAINTAINER_REVISION`
+are bound to candidate/maintainer identities. `runtime_files` maps every frozen
+Compose-mounted runtime file to its original file identity; changed runtime
+bytes are refused. There is no original installation tar prerequisite.
+`delivery-tools-source.tar.gz` contains these exact files, deterministically
+archived, and must match the export byte for byte.
+
+`sources-manifest.json` retains its original format 1 and original bytes/hash:
+`47bfa52910108585edf674ed6bdfd8742f93018ee3254dc0b339dcb2dd18a030`,
+120866 bytes. All seven pack identities are fixed in `source-retention.json`;
+total 3274667218 bytes. This index still describes original first-party tooling
+inside the immutable dependency packs. It is preserved as historical source
+closure, not relabeled as source for a newly exported operator.
+
+`source-reference.json` uses integer `format: 1`, `kind: "online-sources"`, and
+exactly `candidate`, `dependency_index`, `packs`, `tooling`.
+`candidate` has the same canonical producer identity schema as the operator.
+`dependency_index` is an HTTPS asset reference to the unchanged
+`sources-manifest.json`; `packs` maps exactly its seven filenames to HTTPS asset
+references with unchanged byte sizes/hashes. `tooling` is either null (only when
+the exported operator is unchanged) or exactly `metadata` and `source`, HTTPS
+asset references to new `delivery-tools.json` and `delivery-tools-source.tar.gz`.
+For this implementation changed tooling makes `tooling` mandatory. Its metadata
+hash must equal `online-release.json.operator` and its source payload must match
+the exact export. The source verifier accepts this reference and the original
+index directly, without loading an installation manifest or runtime archive.
+
+`source-delivery-receipt.json` uses integer `format: 1`,
+`kind: "online-source-delivery"`, and exactly `candidate`,
+`source_reference_sha256`, `dependency_index_sha256`, `operator_sha256`,
+`assets`, `complete`. `assets` maps the index, seven packs and required tooling
+asset names to HTTPS asset references; `complete` must be true. The receipt is
+accepted only from an authenticated immutable source-operation envelope; its
+presence alone is not evidence. Anonymous checks stream the complete assets and
+compare hashes and byte counts. Routine stage/publish validates this small
+receipt/reference/index closure only; it cannot acquire any source payload.
+
+Separate source-operation assets are the seven unchanged dependency packs,
+`sources-manifest.json`, `DEPENDENCY-SOURCES.md`, `SOURCE-SHA256SUMS`,
+`source-reference.json`, `source-delivery-receipt.json`, `delivery-tools.json`,
+and `delivery-tools-source.tar.gz`. Permanent versioned public GitHub release
+URLs are required. Draft assets, expiring redirects and private OCI objects
+cannot fulfill anonymous delivery. The runtime `v0.1.2` release remains draft;
+the public source-release destination is recorded separately before uploading.
+
+New packaging qualification binds the document hash, exact operator hash,
+source-reference/index/receipt hashes and unchanged five-image identity map,
+with an explicit reference to original qualification
+`sha256:80b91f12705b8671e1dd970b97f0d3e3d41178ef5e30c03474a75fc89a2fa330`.
+Its new envelope/receipt must not mutate that original identity or imply that
+old live acceptance tested the new export.
