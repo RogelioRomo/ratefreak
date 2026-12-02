@@ -368,3 +368,34 @@ class ProducerReceiptTests(unittest.TestCase):
         with patch.object(driver,'verify_published_baseline') as published,patch.object(driver,'validate_online_publication') as closure,patch.object(Path,'is_dir',return_value=True):
             driver.origin(proof,GitHub(),trust.repository,trust.owner,digest='sha256:'+'c'*64,published_baseline=Path('/retained'))
         published.assert_called_once();closure.assert_called_once()
+
+
+class DockerPushRecoveryTests(unittest.TestCase):
+    def exercise(self,results,manifests):
+        import os,contextlib
+        events=[]
+        def run(command,**kwargs):
+            if command[2]=='tag':return driver.subprocess.CompletedProcess(command,0)
+            events.append('push');code,output=results.pop(0)
+            if kwargs.get('stdout') is not None:kwargs['stdout'].write(output.encode())
+            if kwargs.get('check') and code:raise driver.subprocess.CalledProcessError(code,command)
+            return driver.subprocess.CompletedProcess(command,code)
+        def manifest(tag):events.append('inspect');return manifests.pop(0)
+        from unittest.mock import Mock
+        store=Mock();store.manifest.side_effect=manifest
+        environment={'GITHUB_ACTOR':'RogelioRomo','GITHUB_TOKEN':'ephemeral'}
+        with patch.dict(os.environ,environment),patch.object(driver.subprocess,'run',side_effect=run),patch.object(driver,'GhcrStore',return_value=store),patch('time.sleep'),contextlib.redirect_stdout(io.StringIO()):
+            driver.DockerPublisher(Path('unused')).push('postgres','ratefreak-postgres:0.1.2','ghcr.io/rogelioromo/ratefreak-postgres:0.1.2')
+        return events
+
+    def test_unknown_blob_retries_only_after_confirming_absent_version(self):
+        self.assertEqual(self.exercise([(1,'unknown blob\n'),(0,'pushed\n')],[None]),['push','inspect','push'])
+
+    def test_visible_version_stops_push_replay_for_caller_identity_validation(self):
+        self.assertEqual(self.exercise([(1,'unknown blob\n')],[b'present manifest']),['push','inspect'])
+
+    def test_other_push_errors_fail_without_replay(self):
+        with self.assertRaises(driver.subprocess.CalledProcessError):self.exercise([(1,'denied\n')],[])
+
+    def test_missing_blob_recovery_is_bounded(self):
+        with self.assertRaises(driver.subprocess.CalledProcessError):self.exercise([(1,'unknown blob\n')]*3,[None,None])

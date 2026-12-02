@@ -14,6 +14,7 @@ import shutil
 import subprocess
 import tarfile
 import tempfile
+import time
 import urllib.request
 import zipfile
 from distribution import file_entry, installation_name, prepare_online_downloads, validate_online_publication, validate_publication
@@ -316,7 +317,23 @@ class DockerPublisher:
         load_bundle(directory,inspected,lambda path:subprocess.run(['docker','image','load','--input',str(path)],check=True,stdout=subprocess.DEVNULL))
     def push(self,role,image,target):
         subprocess.run(['docker','image','tag',image,target],check=True)
-        subprocess.run(['docker','image','push',target],check=True)
+        command=['docker','image','push',target]
+        for attempt in range(1,4):
+            # Keep push output on disk, retaining only a bounded diagnostic tail.
+            with tempfile.TemporaryFile() as log:
+                result=subprocess.run(command,stdout=log,stderr=subprocess.STDOUT)
+                end=log.tell();log.seek(0)
+                while chunk:=log.read(65536):sys.stdout.write(chunk.decode(errors='replace'))
+                log.seek(max(0,end-8192));tail=log.read()
+            if result.returncode==0:return
+            if attempt==3 or tail.strip().splitlines()[-1:]!=[b'unknown blob']:
+                raise subprocess.CalledProcessError(result.returncode,command)
+            time.sleep(5*attempt)
+            store=GhcrStore('ghcr.io/rogelioromo/ratefreak-'+role,username=os.environ['GITHUB_ACTOR'],password=os.environ['GITHUB_TOKEN'])
+            # An uncertain push may have committed. Let the caller verify any
+            # visible version; never replay a write over an existing manifest.
+            if store.manifest(target.rsplit(':',1)[1]) is not None:return
+            print(f'Retrying incomplete {role} upload after unknown blob ({attempt}/3).',flush=True)
     def record(self,receipt):
         temporary=self.receipt.with_suffix('.tmp');temporary.write_text(json.dumps(receipt,sort_keys=True,indent=2)+'\n');temporary.replace(self.receipt)
         summary({'inventory_sha256':receipt['inventory_sha256'],'complete':receipt['complete'],
