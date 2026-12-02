@@ -14,9 +14,6 @@ def main(argv=None):
     for command in ('verify-sources', 'verify-online', 'verify-online-publication'):
         sub = commands.add_parser(command)
         sub.add_argument('directory', type=Path)
-        if command == 'verify-online-publication':
-            sub.add_argument('--downloads-directory', required=True, type=Path)
-            sub.add_argument('--online-directory', required=True, type=Path)
     args = parser.parse_args(argv)
     try:
         if args.command == 'verify-sources':
@@ -26,11 +23,10 @@ def main(argv=None):
         elif args.command == 'verify-online':
             from online import validate_online
             validate_online(args.directory)
-            print('Online metadata, tooling and qualification evidence verified. Verify download provenance separately.')
+            print('Online metadata, tooling and image/source identities verified. Verify download provenance separately.')
         else:
-            from distribution import validate_online_publication
-            print(__import__('json').dumps(validate_online_publication(
-                args.directory, args.downloads_directory, args.online_directory), sort_keys=True, indent=2))
+            from online_delivery import validate
+            print(__import__('json').dumps(validate(args.directory), sort_keys=True, indent=2))
     except (ValueError, OSError, tarfile.TarError) as error:
         parser.exit(1, str(error) + '\n')
 

@@ -315,3 +315,25 @@ qualification and record that access mode explicitly. Anonymous availability is
 pending until the owner authorizes publication; it is not a gate requiring early
 source publication. This clarification supersedes the earlier requirement to prove
 anonymous source access before the final draft review.
+
+### Producer envelope and qualification sidecar
+
+The completed `sources` GHCR envelope contains exactly the prepared native tree
+under `online/`, five small files under `metadata/` (`source-reference.json`,
+`sources-manifest.json`, `delivery-tools.json`, `source-delivery-receipt.json`,
+`DEPENDENCY-SOURCES.md`), and `original-qualification.json`. It is staged only
+after full source verification and successful no-clobber upload to the existing
+draft. Dependency/tooling source payloads are separate release assets and are
+never in this envelope. Routine publication rejects payload names before transfer
+and imposes a 25 MiB total metadata budget.
+
+The new publication uses `online-publication.json` format 2 and a format-2 runtime
+receipt. `packaging-qualification.json` is an external format-1 sidecar, kind
+`online-packaging-qualification`, bound to the final online document, operator,
+source reference/index/receipt, exact image maps and original/source immutable
+proofs. Its scope is static packaging validation; hosted acceptance is explicitly
+pending. It is external because indexing the final document hash in that same
+document would create a hash cycle. The later hosted receipt binds exact
+publication/installer/operator/source hashes and records narrow fresh startup
+plus authenticated draft source downloads. Historical app results are retained
+at their original scope; no old receipt qualifies changed operator bytes.

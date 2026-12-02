@@ -17,11 +17,10 @@ import tarfile
 from versioning import read_identity, git
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'self-host'))
 from release_metadata import regular_file, read_manifest
-from release_bundle import validate_bundle, load_bundle
+from image_transport import validate_bundle
 
 SERVICES=('api','web','tools')
 REFERENCE_SERVICES=('postgres','caddy')
-PUBLISHED_010_MANIFEST_SHA256='a111f38944c21395bb3d7fd8303457aa066b276e3f853b9374f9d98ac58a1463'
 SOURCE_SCOPES={'api':{'os','dotnet','nuget','runtime'},'web':{'os','node','npm','native','runtime'},'tools':{'os','dotnet','nuget','postgres','runtime'}}
 
 def new_output(path):path.mkdir(parents=True,exist_ok=False)
@@ -141,46 +140,6 @@ def freeze_directory(output,name):
 def inventory(output):
     return {path.name:file_entry(path) for path in sorted(output.iterdir()) if path.is_file() and path.name not in {'candidate-manifest.json','release-manifest.json'}}
 
-def baseline_selection(repository,identity,bundle=None):
-    if bundle is None:
-        raise ValueError('Five-image successor acceptance requires the preceding published stable --baseline-bundle.')
-    if identity['version'].split('-')[0].split('+')[0]=='0.1.1' and file_entry(regular_file(bundle,'release-manifest.json'))['sha256']!=PUBLISHED_010_MANIFEST_SHA256:
-        raise ValueError('The 0.1.1 baseline must match the exact published 0.1.0 manifest and complete sources.')
-    manifest=validate_bundle(bundle)
-    if identity['version'].split('-')[0].split('+')[0]=='0.1.1' and manifest['version']!='0.1.0':
-        raise ValueError('The 0.1.1 upgrade baseline must be the published 0.1.0 release.')
-    if set(manifest.get('reference_images',{}))!={'postgres','caddy'}:
-        raise ValueError('Published upgrade baseline requires five exact image IDs.')
-    def inspect(tag):
-        result=subprocess.run(['docker','image','inspect',tag],text=True,capture_output=True)
-        return json.loads(result.stdout)[0] if result.returncode==0 else None
-    selected=load_bundle(bundle,inspect,lambda path:run(['docker','image','load','--input',str(path)]))
-    return {'version':manifest['version'],'revision':manifest['revision'],
-        'images':{name:entry['id'] for name,entry in manifest['images'].items()},
-        'reference_images':{name:entry['id'] for name,entry in manifest['reference_images'].items()},
-        **({'execution_selection':selected} if isinstance(selected,dict) and selected.get('identity_bindings') else {})}
-
-
-def baseline_images(repository,identity,bundle=None):
-    if bundle is not None:
-        manifest=validate_bundle(bundle)
-        def inspect(tag):
-            result=subprocess.run(['docker','image','inspect',tag],text=True,capture_output=True)
-            return json.loads(result.stdout)[0] if result.returncode==0 else None
-        load_bundle(bundle,inspect,lambda path:run(['docker','image','load','--input',str(path)]))
-        return {name:entry['id'] for name,entry in manifest['images'].items()}
-    if identity['version'].split('-')[0].split('+')[0]!='0.1.0':
-        raise ValueError('Successor releases require the preceding published stable --baseline-bundle.')
-    revision=git(repository,'rev-parse','9cc808aa86d6510802d9189d34df5e9bffe2d0b8^{commit}');images={}
-    with tempfile.TemporaryDirectory(prefix='ratefreak-upgrade-baseline-') as temporary:
-        context=Path(temporary)/'source';export_context(repository,revision,context)
-        for name in SERVICES:
-            tag='ratefreak-'+name+':baseline-'+revision[:12]
-            run(['docker','build','--platform','linux/amd64','-f',str(context/'deploy/self-host'/f'{name}.Dockerfile'),'-t',tag,str(context)],context)
-            images[name]=json.loads(run(['docker','image','inspect',tag]))[0]['Id']
-    return images
-
-
 
 def copy_snapshot(source,destination):
     if destination.exists() or destination.is_symlink():
@@ -188,109 +147,6 @@ def copy_snapshot(source,destination):
             raise ValueError('Conflicting reserved source inventory snapshot: '+destination.name)
     else:shutil.copyfile(source,destination)
 
-
-def resume_candidate(output,identity,compliance,baseline_bundle=None,*,capacity=None,tooling_repository=None):
-    if capacity is not None:capacity.check("finalization",output.parent)
-    candidate=read_manifest(output/'candidate-manifest.json')
-    if candidate.get('version')!=identity['version'] or candidate.get('revision')!=identity['revision']:
-        raise ValueError('Candidate differs from the selected tagged source.')
-    candidate=validate_bundle(output,'candidate-manifest.json')
-    from delivery_tools import modern
-    if modern(candidate) and tooling_repository is None:raise ValueError('Modern finalization requires the trusted tooling checkout.')
-    if (output/'release').exists() or (output/'release').is_symlink():raise FileExistsError('Final release artifacts already exist; never replace accepted bytes.')
-    if (output/'downloads').exists() or (output/'downloads').is_symlink():
-        # Recover only the completed transaction stranded between the two atomic renames.
-        from distribution import validate_publication
-        matches=[]
-        for path in sorted(output.glob('.finalization-*')):
-            if path.is_symlink() or not (path/'release-manifest.json').is_file():continue
-            try:
-                final=read_manifest(path/'release-manifest.json')
-                if final.get('version')!=identity['version'] or final.get('revision')!=identity['revision']:continue
-                if any(final.get(key)!=candidate.get(key) for key in ('images','reference_images','migration','format')) or any(final.get('files',{}).get(name)!=row for name,row in candidate['files'].items()):continue
-                validate_publication(path,output/'downloads')
-            except (ValueError,OSError,tarfile.TarError):continue
-            matches.append((path,final))
-        if not matches:raise ValueError('No validated interrupted finalization matches retained downloads and candidate.')
-        # Every match has byte-identical manifest closure, verified against the same outer tar.
-        staging,final=matches[0]
-        staging.rename(output/'release')
-        return final
-    # Load the exact reviewed archives, never rebuild while resolving source evidence.
-    def inspect(tag):
-        result=subprocess.run(['docker','image','inspect',tag],text=True,capture_output=True)
-        return json.loads(result.stdout)[0] if result.returncode==0 else None
-    candidate_selection=load_bundle(output,inspect,lambda path:run(['docker','image','load','--input',str(path)]),'candidate-manifest.json')
-    staging=output/('.finalization-'+secrets.token_hex(8));staging.mkdir()
-    for name in candidate['files']:shutil.copyfile(output/name,staging/name)
-    images={name:entry['id'] for name,entry in candidate['images'].items()}
-    reference_images={name:entry['id'] for name,entry in candidate.get('reference_images',{}).items()}
-    if reference_images:
-        source_evidence(compliance,images,staging/'sources',read_manifest(output/'source-inventory.json'),reference_inventory=read_manifest(output/'reference-inventory.json'))
-    else:
-        source_evidence(compliance,images,staging/'sources',read_manifest(output/'source-inventory.json'))
-    tool_args=[]
-    if tooling_repository is not None:
-        from delivery_tools import build,extract_trusted
-        tooling_revision=subprocess.check_output(['git','-C',str(tooling_repository),'rev-parse','HEAD'],text=True).strip()
-        build(tooling_repository,tooling_revision,candidate,staging)
-        operator_directory=extract_trusted(tooling_repository,tooling_revision,staging,candidate,staging/'qualified-operator')
-        tool_args=['--operator-directory',str(operator_directory),'--operator-metadata-json',str(staging/'delivery-tools.json')]
-        for name in ('delivery-tools-source.tar.gz','delivery-tools.json'):
-            copy_snapshot(staging/name,staging/'sources'/name)
-        (staging/'delivery-tools-source.tar.gz').unlink()
-    if candidate['format']==2:
-        from distribution import package_sources
-        for name in ('source-inventory.json','reference-inventory.json'):
-            copy_snapshot(staging/name,staging/'sources'/name)
-        delivery=staging/'source-delivery'
-        index=package_sources(staging/'sources',delivery,candidate,images,reference_images)
-        for name in ('sources-manifest.json',*index['files']):shutil.move(delivery/name,staging/name)
-        delivery.rmdir();shutil.rmtree(staging/'sources')
-        if capacity is not None:capacity.check('baseline',output.parent)
-        selected_baseline=baseline_selection(Path(__file__).resolve().parents[2],identity,baseline_bundle)
-        baseline=selected_baseline['images']
-        (staging/'baseline-reference-images.json').write_text(json.dumps(selected_baseline['reference_images'],sort_keys=True)+'\n')
-        (staging/'baseline-identity.json').write_text(json.dumps({k:selected_baseline[k] for k in ('version','revision')},sort_keys=True)+'\n')
-    else:
-        freeze_directory(staging,'sources')
-        if capacity is not None:capacity.check('baseline',output.parent)
-        baseline=baseline_images(Path(__file__).resolve().parents[2],identity,baseline_bundle)
-    baseline_file=staging/'baseline-images.json';baseline_file.write_text(json.dumps(baseline,sort_keys=True)+'\n')
-    images_file=staging/'built-images.json'
-    root=Path(__file__).resolve().parents[2]
-    execution_args=[]
-    if candidate['format']==2 and isinstance(candidate_selection,dict) and candidate_selection.get('identity_bindings') and selected_baseline.get('execution_selection'):
-        execution_path=staging/'execution-identities.json'
-        execution_path.write_text(json.dumps({'format':1,'candidate':candidate_selection,'baseline':selected_baseline['execution_selection']},sort_keys=True)+'\n')
-        execution_args=['--execution-identities-json',str(execution_path)]
-    reference_args=['--reference-images-json',str(staging/'built-reference-images.json')] if reference_images else []
-    run([sys.executable,str(root/'deploy/release/acceptance.py'),'--confirm-disposable','--report-directory',str(staging/'fresh-acceptance'),'--images-json',str(images_file),*reference_args,*execution_args,*tool_args],root)
-    freeze_directory(staging,'fresh-acceptance')
-    baseline_args=['--baseline-reference-images-json',str(staging/'baseline-reference-images.json'),'--baseline-identity-json',str(staging/'baseline-identity.json')] if candidate['format']==2 else (['--legacy-three-image-baseline'] if reference_images else [])
-    run([sys.executable,str(root/'deploy/release/acceptance.py'),'--confirm-disposable','--report-directory',str(staging/'acceptance'),'--images-json',str(images_file),'--baseline-images-json',str(baseline_file),*reference_args,*baseline_args,*execution_args,*tool_args],root)
-    freeze_directory(staging,'acceptance')
-    if tooling_repository is not None:shutil.rmtree(staging/'qualified-operator')
-    files=inventory(staging)
-    if candidate['format']==2:
-        files={name:row for name,row in files.items() if name not in index['files']}
-    final={**candidate,'stage':'verified','files':files}
-    (staging/'release-manifest.json').write_text(json.dumps(final,sort_keys=True,indent=2)+'\n')
-    from source_delivery import validate_release
-    validate_release(staging)
-    acquisition_receipt=None
-    if tooling_repository is not None:
-        from delivery_tools import qualify_acquisition
-        acquisition_receipt=output/('operator-acquisition-'+staging.name.removeprefix('.finalization-')+'.json')
-        qualify_acquisition(tooling_repository,tooling_revision,staging,acquisition_receipt)
-    if candidate['format']==2:
-        from distribution import prepare_downloads
-        downloads=output/('.downloads-'+secrets.token_hex(8))
-        prepare_downloads(staging,downloads,acquisition_receipt=acquisition_receipt)
-        if acquisition_receipt is not None:acquisition_receipt.unlink()
-        downloads.rename(output/'downloads')
-    staging.rename(output/'release')
-    return final
 
 def require_unused_image_tag(image):
     existing=subprocess.run(['docker','image','ls','--no-trunc','--quiet','--filter','reference='+image],text=True,capture_output=True)
@@ -306,16 +162,13 @@ def build_command(context,name,image,identity,builder=None):
     return [*command,'--build-arg','RATEFREAK_VERSION='+identity['version'],'--build-arg','RATEFREAK_REVISION='+identity['revision'],'--build-arg','RATEFREAK_OFFICIAL=true','-f',str(context/'deploy/self-host'/f'{name}.Dockerfile'),'-t',image,str(context)]
 
 
-def prepare(repository,tag,output,compliance=None,resume=False,baseline_bundle=None,*,capacity=None,builder=None,scratch=None):
+def prepare(repository,tag,output,*,capacity=None,builder=None,scratch=None):
     if os.environ.get('GITHUB_ACTIONS')=='true' and capacity is None:
         raise ValueError('Hosted releases require a measured capacity profile.')
-    if not resume and os.environ.get('GITHUB_ACTIONS')=='true' and builder is None:
+    if os.environ.get('GITHUB_ACTIONS')=='true' and builder is None:
         raise ValueError('Hosted builds require a disposable builder.')
-    if capacity is not None:capacity.check('finalization' if resume else 'build',output.parent)
+    if capacity is not None:capacity.check('build',output.parent)
     identity=read_identity(repository,tag)
-    if resume:
-        if compliance is None:raise ValueError('Finalization requires reviewed image-bound source materials.')
-        return resume_candidate(output,identity,compliance,baseline_bundle,capacity=capacity,tooling_repository=Path(__file__).resolve().parents[2])
     if output.exists() or output.is_symlink():raise FileExistsError('Candidate output already exists; never replace retained artifacts.')
     for name in (*SERVICES,*REFERENCE_SERVICES):
         require_unused_image_tag('ratefreak-'+name+':'+identity['version'].replace('+','_'))
@@ -361,19 +214,17 @@ def prepare(repository,tag,output,compliance=None,resume=False,baseline_bundle=N
     manifest['files']=inventory(output)
     (output/'candidate-manifest.json').write_text(json.dumps(manifest,sort_keys=True,indent=2)+'\n')
     validate_bundle(output,'candidate-manifest.json')
-    if compliance is None or not (compliance/'coverage.json').exists():
-        raise ValueError('Incomplete candidate: review the retained exact image archives and provide image-bound source materials, then rerun with --resume. No installable release manifest was produced.')
-    return resume_candidate(output,identity,compliance,baseline_bundle,capacity=capacity,tooling_repository=Path(__file__).resolve().parents[2])
+    return manifest
 
 if __name__=='__main__':
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--tag',required=True);parser.add_argument('--output',required=True,type=Path);parser.add_argument('--compliance',type=Path);parser.add_argument('--resume',action='store_true');parser.add_argument('--storage-profile',type=Path);parser.add_argument('--storage-receipt',type=Path);parser.add_argument('--baseline-bundle',type=Path,default=Path(os.environ['RATEFREAK_BASELINE_BUNDLE']) if os.environ.get('RATEFREAK_BASELINE_BUNDLE') else None);args=parser.parse_args()
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--tag',required=True);parser.add_argument('--output',required=True,type=Path);parser.add_argument('--storage-profile',type=Path);parser.add_argument('--storage-receipt',type=Path);args=parser.parse_args()
     try:
         from runner_storage import CapacityPolicy,disposable_builder
         from contextlib import nullcontext
         if bool(args.storage_profile)!=bool(args.storage_receipt):raise ValueError('Both storage profile and receipt are required.')
         capacity=CapacityPolicy(args.storage_profile,args.storage_receipt) if args.storage_profile else None
         if os.environ.get('GITHUB_ACTIONS')=='true' and capacity is None:raise ValueError('Hosted releases require a measured capacity profile.')
-        if capacity is not None:capacity.check('finalization' if args.resume else 'build',args.output.resolve().parent)
-        with disposable_builder() if capacity is not None and not args.resume else nullcontext((None,None)) as (builder,scratch):
-            prepare(Path(__file__).resolve().parents[2],args.tag,args.output.resolve(),args.compliance,args.resume,args.baseline_bundle,capacity=capacity,builder=builder,scratch=scratch)
+        if capacity is not None:capacity.check('build',args.output.resolve().parent)
+        with disposable_builder() if capacity is not None else nullcontext((None,None)) as (builder,scratch):
+            prepare(Path(__file__).resolve().parents[2],args.tag,args.output.resolve(),capacity=capacity,builder=builder,scratch=scratch)
     except (ValueError,OSError,subprocess.CalledProcessError) as error:parser.exit(1,str(error)+'\n')

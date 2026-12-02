@@ -81,6 +81,10 @@ class StagingTests(unittest.TestCase):
             with self.subTest(value=value),self.assertRaises(ValueError):staging.stage_directory(self.source,value,self.store)
         self.assertEqual(self.store.writes,[])
 
+    def test_provenance_preserves_canonical_build_metadata_and_rejects_prerelease_zeroes(self):
+        self.assertEqual(staging.validate_provenance({**PROVENANCE,'version':'0.1.2+source-01'})['version'],'0.1.2+source-01')
+        with self.assertRaises(ValueError):staging.validate_provenance({**PROVENANCE,'version':'0.1.2-01'})
+
     def test_selected_restore_reads_only_requested_payload_and_checks_budget(self):
         receipt=self.stage();calls=[];original=self.store.blob
         def blob(row,path):calls.append(row['digest']);original(row,path)

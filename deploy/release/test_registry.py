@@ -119,19 +119,19 @@ class RegistryIdentityTests(unittest.TestCase):
         self.oci_archive()
         self.image['id'] = self.config_digest
         self.remote['inspection']['Id'] = self.config_digest
-        from release_bundle import archive_identity
+        from image_transport import archive_identity
         archive_identity(self.archive, self.image, self.release)
         self.assertEqual(self.validate()['local_id'], self.config_digest)
 
     def test_oci_archive_rejects_unrelated_local_id_at_both_gates(self):
         self.oci_archive()
         self.image['id'] = 'sha256:' + 'f' * 64
-        from release_bundle import archive_identity
+        from image_transport import archive_identity
         for gate in [lambda: archive_identity(self.archive, self.image, self.release), self.qualified]:
             with self.assertRaises(ValueError): gate()
 
     def test_config_id_still_requires_valid_oci_chain(self):
-        from release_bundle import archive_identity
+        from image_transport import archive_identity
         for change in ['checksum', 'config']:
             with self.subTest(change=change):
                 self.setUp(); self.oci_archive()

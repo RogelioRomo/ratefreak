@@ -157,34 +157,6 @@ def _validate_dependency_sources(sources_directory: Path) -> dict:
         raise ValueError('Malformed or incomplete dependency source evidence.') from error
 
 
-def validate_source_delivery(installation_directory: Path, sources_directory: Path) -> dict:
-    from release_bundle import validate_bundle
-    manifest = validate_bundle(installation_directory)
-    if manifest['format'] != 2:raise ValueError('Separate source delivery requires installation format 2.')
-    try:
-        with reconstructed_sources(sources_directory) as (index, root):
-            validate_source_index(index,manifest); validate_materials(index,root)
-            if (installation_directory/'sources-manifest.json').read_bytes() != (sources_directory/'sources-manifest.json').read_bytes():
-                raise ValueError('Source index bytes differ from installation.')
-            for name in ('source-inventory.json','reference-inventory.json'):
-                if (installation_directory/name).read_bytes() != (root/name).read_bytes():
-                    raise ValueError('Source inventory snapshot differs from installation: '+name)
-            if 'delivery-tools.json' in manifest['files']:
-                for delivered,source in [('delivery-tools.json','delivery-tools.json'),('delivery-tools.tar.gz','delivery-tools-source.tar.gz')]:
-                    if (installation_directory/delivered).read_bytes()!=(root/source).read_bytes():raise ValueError('Delivered operator differs from indexed first-party source.')
-            return index
-    except (KeyError, TypeError, AttributeError, tarfile.TarError) as error:
-        raise ValueError('Malformed or incomplete dependency source evidence.') from error
-
-
-def validate_release(directory: Path, sources_directory: Path | None = None) -> dict:
-    from release_bundle import validate_bundle
-    manifest = validate_bundle(directory)
-    if manifest['format'] == 2:
-        validate_source_delivery(directory, sources_directory if sources_directory is not None else directory)
-    return manifest
-
-
 def _online_source_metadata(directory):
     """Read small declarations only; never open source payloads."""
     from urllib.parse import urlsplit
@@ -308,7 +280,7 @@ def prepare_online_sources(retained_directory: Path, online_directory: Path,
     guide = ['# Dependency and operator sources', '',
         'Version '+document['version']+'; application revision '+document['revision']+'.',
         'Dependency packs retain their original bytes. Current operator source is delivered separately.',
-        'During draft testing these URLs require owner-account access; public access is checked after publication.', '']
+        'During draft testing use the authenticated release-assets API; permanent public URLs are checked after publication.', '']
     guide += [name+' — '+row['url']+' — SHA-256 '+row['sha256'] for name,row in sorted(assets.items())]
     (output/'DEPENDENCY-SOURCES.md').write_text('\n'.join(guide)+'\n')
     receipt={'format':1,'kind':'online-source-delivery','candidate':identity(candidate),
@@ -320,4 +292,48 @@ def prepare_online_sources(retained_directory: Path, online_directory: Path,
     names=[*assets,'source-reference.json','source-delivery-receipt.json','DEPENDENCY-SOURCES.md']
     (output/'SOURCE-SHA256SUMS').write_text(''.join(file_entry(output/name)['sha256']+'  '+name+'\n' for name in sorted(names)))
     validate_source_receipt(output, online_directory)
+    return receipt
+
+
+def upload_online_sources(github, directory: Path, online_directory: Path) -> dict:
+    """Explicit draft-only upload; preflight every asset before the first write.
+
+    Matching retained assets are reused. Conflicts are never overwritten and
+    historical assets outside this operation are never removed.
+    """
+    from online import validate_online, file_entry
+    directory=Path(directory);online_directory=Path(online_directory)
+    document=validate_online(online_directory)
+    receipt=validate_source_receipt(directory,online_directory)
+    if receipt['access_mode']!='authenticated-draft':
+        raise ValueError('Draft upload requires authenticated draft source verification.')
+    names=set(receipt['assets'])|{'source-reference.json','source-delivery-receipt.json','DEPENDENCY-SOURCES.md','SOURCE-SHA256SUMS'}
+    expected={name:file_entry(regular_file(directory,name)) for name in names}
+    for name,row in receipt['assets'].items():
+        if expected[name]!={k:row[k] for k in ('sha256','bytes')}:
+            raise ValueError('Prepared source asset changed before upload: '+name)
+
+    def inventory():
+        draft=github.draft_release(document['version'])
+        if (draft.get('draft') is not True or draft.get('tag_name')!='v'+document['version']
+                or type(draft.get('id')) is not int or not isinstance(draft.get('assets'),list)):
+            raise ValueError('Expected the existing unpublished version draft.')
+        rows={}
+        for asset in draft['assets']:
+            name=asset.get('name')
+            if name in rows:raise ValueError('Ambiguous draft asset inventory.')
+            rows[name]=asset
+        for name,row in expected.items():
+            asset=rows.get(name)
+            if asset is not None and (asset.get('size')!=row['bytes'] or asset.get('digest')!='sha256:'+row['sha256']):
+                raise ValueError('Draft asset conflict; retained assets are immutable: '+name)
+        return draft['id'],rows
+
+    release_id,existing=inventory()
+    for name in sorted(names-existing.keys()):
+        current_id,current=inventory()
+        if current_id!=release_id:raise ValueError('Draft identity changed during source upload.')
+        if name not in current:github.upload(document['version'],directory/name)
+    current_id,current=inventory()
+    if current_id!=release_id or not names<=current.keys():raise ValueError('Incomplete draft source upload.')
     return receipt

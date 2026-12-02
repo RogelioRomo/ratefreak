@@ -8,10 +8,9 @@ Compose 5.7.0 and Python 3.13.5; older Compose v2 releases have not been verifie
 ARM, Windows-native containers, subpaths,
 CDN chains and multiple replicas are not yet verified release configurations.
 
-Use a checkout matching the application version. No Vercel account or shared
+Use the verified online installer matching the application version. No Vercel account or shared
 RateFreak credentials are required. OAuth and metadata providers default off;
-local accounts and custom catalog entries work independently. This package does
-not publish container images. Project code is MIT licensed; dependencies and
+local accounts and custom catalog entries work independently. Released installers acquire five immutable project images from GHCR. Project code is MIT licensed; dependencies and
 provider content retain separate terms. Read the [provider agreement checklist](provider-agreement-evidence.md)
 before enabling providers and the [release notice/source evidence](release-compliance-verification.md)
 before redistributing images. Application credits are available at `/credits`.
@@ -57,13 +56,14 @@ See the [security follow-up](security-followup-2026-11-25.md).
 
 ## Install
 
-Choose a private instance directory outside the repository. Keep the source
-checkout for updates; keep instance files and backup copies out of Git.
+First verify and extract the [online release download](#online-release-downloads).
+Run these commands inside that installer. Choose a private instance directory
+outside the installer; keep instance files and backup copies out of Git.
 
 ```bash
 export RATEFREAK_INSTANCE="$HOME/.local/share/ratefreak"
 python3 deploy/self-host/ratefreak.py --instance-dir "$RATEFREAK_INSTANCE" init --origin https://ratings.example.com
-python3 deploy/self-host/ratefreak.py --instance-dir "$RATEFREAK_INSTANCE" build
+python3 deploy/self-host/ratefreak.py --instance-dir "$RATEFREAK_INSTANCE" pull-release --bundle "$PWD"
 python3 deploy/self-host/ratefreak.py --instance-dir "$RATEFREAK_INSTANCE" prepare
 python3 deploy/self-host/ratefreak.py --instance-dir "$RATEFREAK_INSTANCE" migrate
 python3 deploy/self-host/ratefreak.py --instance-dir "$RATEFREAK_INSTANCE" start
@@ -281,109 +281,12 @@ before switching traffic, and retain the old stopped instance and backup for
 the reviewed recovery plan. Never run both instances as writers or roll back
 over newer user data.
 
-### Downloaded release bundles
-
-For format-2 releases starting with 0.1.1, download
-`ratefreak-0.1.1-linux-amd64.tar` and `SHA256SUMS` from the verified project release.
-Check publisher provenance before executing supplied tooling. Verify only the
-main download's checksum when the optional source assets are absent:
-
-```bash
-(
-set -eu
-sha256sum --check <(awk '$2 == "ratefreak-0.1.1-linux-amd64.tar"' SHA256SUMS)
-tar -xf ratefreak-0.1.1-linux-amd64.tar
-mkdir ratefreak-0.1.1-source
-tar -xzf ratefreak-0.1.1-linux-amd64/installation.tar.gz -C ratefreak-0.1.1-source
-cd ratefreak-0.1.1-source
-python3 deploy/release/bundle.py verify ../ratefreak-0.1.1-linux-amd64
-) && cd ratefreak-0.1.1-source
-```
-
-The uncompressed outer tar contains one versioned directory with the installation
-manifest and exactly its indexed files. Its inner `installation.tar.gz` contains
-the application source and operator tooling. The small `sources-manifest.json`
-binds matching dependency-source downloads to the same version, revision and all
-five image IDs. Installation verification checks that index and all runtime
-evidence offline. It does not read, fetch or extract dependency-source packs.
-
-For a new instance, initialize and configure a private directory outside both
-source and downloads. For an upgrade, stop writers with the installed operator
-and retain a coordinated backup and previous image selection first. Then use the
-new matching tooling:
-
-```bash
-export RATEFREAK_INSTANCE="$HOME/.local/share/ratefreak"
-# New installations only; retain the existing configuration when upgrading.
-python3 deploy/self-host/ratefreak.py --instance-dir "$RATEFREAK_INSTANCE" init --origin https://ratings.example.com
-python3 deploy/self-host/ratefreak.py --instance-dir "$RATEFREAK_INSTANCE" load-release --bundle ../ratefreak-0.1.1-linux-amd64
-python3 deploy/self-host/ratefreak.py --instance-dir "$RATEFREAK_INSTANCE" prepare
-python3 deploy/self-host/ratefreak.py --instance-dir "$RATEFREAK_INSTANCE" migrate
-python3 deploy/self-host/ratefreak.py --instance-dir "$RATEFREAK_INSTANCE" start
-```
-
-Configure ingress, durable storage and secrets as described under [Install](#install).
-Loading does not start services or apply migrations. Format-2 installations need
-no registry login or dependency-source downloads. Runtime notices remain included.
-
-For dependency inspection or rebuilding, optionally download the separately
-published `sources-manifest.json`, every `dependency-sources-NNN.tar.gz`,
-`DEPENDENCY-SOURCES.md`, `installation.tar.gz` and checksums into a separate
-source-download directory. Each source pack opens independently. The standalone
-`installation.tar.gz` supplies verifier tooling without downloading runtime images;
-extract it into a different tooling directory. From that tooling directory run:
-
-```bash
-python3 deploy/release/bundle.py verify-sources /path/to/source-downloads
-python3 deploy/release/bundle.py verify-release /path/to/installation --sources-directory /path/to/source-downloads
-```
-
-Check each downloaded asset against its entry in `SHA256SUMS` first. Source-only
-verification checks coverage against declared application/reference inventories;
-it does not independently inspect image binaries. Full verification also binds
-source snapshots and index bytes to the validated installation. Maintainers must
-verify the full publication inventory before publishing.
-
-#### Legacy 0.1.0 downloads
-
-Format 1 still requires every manifest-indexed file, including full dependency
-sources, before verification or loading. Download the published 0.1.0 assets and
-follow its `DOWNLOAD-INSTRUCTIONS.md`:
-
-```bash
-sha256sum -c SHA256SUMS
-cat sources.tar.gz.part-001 sources.tar.gz.part-002 > sources.tar.gz
-python3 deploy/release/bundle.py verify /path/to/complete-0.1.0-bundle
-```
-
-The reassembled archive must match the original `release-manifest.json`;
-`transport-manifest.json` records both part hashes and the complete identity.
-Retain this exact complete bundle for 0.1.1 upgrade qualification and coordinated
-recovery. Its published bytes and qualification receipts are unchanged.
-
-Loading validates all artifact hashes and image/archive identities before selecting
-one complete versioned image set. A failed/partial load preserves the previous
-selection; successful selection invalidates prior migration acceptance. Old images
-are retained. Bundle-selected services resolve immutable image IDs, so another
-instance cannot change their selection by moving a Docker tag. A subsequent
-source `build` explicitly selects the complete local image set only after all
-five builds succeed, and requires fresh migration acceptance. Image selection
-does not change implicitly on start. New bundles also select the patched PostgreSQL
-and Caddy identities; their package sources/licenses accompany the release. Do not
-substitute any selected image in an instance override. Review PostgreSQL collation
-compatibility and coordinated recovery before changing an installation. Retained
-legacy three-image bundles keep their original separately referenced service scope.
-
-See [release preparation and announcements](releasing.md) for versioning, required
-matching source materials and optional administrator update checks. Update checks
-are disabled by default; an available upstream release does not install itself.
-
 ### Online release downloads
 
-Online delivery is implemented on the `online-release-delivery` branch and still
-requires hosted qualification and a new authorized release. Published 0.1.0/0.1.1
-assets remain unchanged; do not assume they contain an online installer. Use this
-procedure only when the project's trusted release page supplies a qualified
+Release installation is online-only. The v0.1.2 candidate remains a draft for
+owner-account testing; its new packaging still needs hosted qualification.
+Published 0.1.0/0.1.1 assets and evidence remain historical. Use this procedure
+when the trusted release supplies a qualified
 `ratefreak-VERSION-linux-amd64-online.tar.gz` and matching `SHA256SUMS`.
 
 Download both from that same release page. A checksum proves the bytes match;
@@ -407,7 +310,20 @@ source index and image identity mapping without contacting Docker or a registry.
 The installer target is 25 MiB compressed. The five runtime images are additional
 network downloads and may require several gigabytes of transfer and installed
 space. Mandatory notices remain included; optional corresponding source packs
-stay available separately with the offline assets.
+are separate versioned release assets. The installer contains the small source
+index/reference and current operator metadata, while the seven dependency packs
+retain their original bytes. For source review, obtain every asset named by
+`source-reference.json`, including `delivery-tools-source.tar.gz`, and run:
+
+```bash
+python3 deploy/release/bundle.py verify-sources /path/to/source-downloads
+```
+
+Use the verifier from the matching extracted installer. Verify each source
+asset against `SOURCE-SHA256SUMS`; the dependency validator checks coverage,
+notices and build/relink materials against the declared original inventories.
+Draft assets require owner-account authentication; anonymous URLs are checked
+after separately authorized public publication.
 
 For a new instance, use a private directory outside the extracted installer and
 configure ingress, storage and secrets as described under [Install](#install):
@@ -439,16 +355,13 @@ Selecting a new release invalidates prior migration acceptance. There are no
 floating tags, automatic checks that install updates, background image pulls or
 automatic migrations.
 
-Online and offline delivery must resolve to the same qualified local IDs for the
-same release. Use `load-release` with its complete offline installation or
-`pull-release` with its online installer; both use the existing instance and
-Compose stack. Follow [Backup and isolated restore](#backup-and-isolated-restore)
-for recovery: acquire the exact compatible image set and retain keys, journals
-and provider-removal policies. Cross-mode selection and both backup/restore
-directions remain explicit live qualification gates for the first online release;
-fixture tests do not qualify a production restore. Project release digests are
-retained, but keep offline images/backups for recovery during registry outages.
-No automatic registry or Docker garbage collection is performed.
+Follow [Backup and isolated restore](#backup-and-isolated-restore) for recovery:
+retain the exact compatible image set, keys, journals and provider-removal
+policies. Backup compatibility uses the verified original producer IDs even when
+Docker represents the same content with different local IDs. Registry outages
+can block acquisition on a new host; retain the running host's images and tested
+coordinated backups for the recovery plan. No automatic registry or Docker
+garbage collection is performed.
 
 ## Provider configuration and image cache
 
@@ -813,23 +726,16 @@ of at most 1,000; database failures defer deletion. Restore/replay checks and th
 30-day backup expiration policy also apply to avatars. See
 [avatar verification](profile-avatars-verification.md).
 
-## Corrected installer for 0.1.2 and later
+## Operator and application identities
 
-For releases containing `delivery-tools.tar.gz` and `delivery-tools.json`, download
-both files and verify them with the release's `SHA256SUMS`. Extract the tools into
-a new directory and run the operator and verifier from that directory. Keep the
-outer offline installation tar in a separate directory for `load-release`.
-`installation.tar.gz` retains the original application source for these releases.
-The online installer already includes the corrected tools.
+The online installer contains its exact operator tools. `SOURCE_REVISION`
+identifies the unchanged app images; `MAINTAINER_REVISION` identifies the
+host-tool commit. `delivery-tools.json` binds every exported file and all frozen
+runtime mounts. Matching current tooling source is a separate release asset;
+unchanged dependency packs retain the original tooling sources as historical
+material. They are not repacked to update the operator.
 
-`SOURCE_REVISION` identifies the unchanged app images. `MAINTAINER_REVISION`
-identifies the host-tool commit. The source packs contain a byte-identical
-`delivery-tools-source.tar.gz` and its metadata; full release verification checks
-that binding. Both installation modes verify the original image configuration,
-layers, platform and release labels before resolving Docker's runtime IDs.
-Backup compatibility uses the verified original release IDs across both modes.
-
-Online acquisition assigns local aliases `ratefreak-ROLE:online-<registry digest>`;
-offline acquisition keeps its version tags. This prevents separate instances on
-the same Docker daemon from conflicting merely because image serialization
-changes the daemon ID. Compose still runs the verified immutable IDs.
+Online acquisition assigns local aliases `ratefreak-ROLE:online-<registry digest>`
+and Compose runs the verified immutable local IDs. Separate instances can share
+a Docker daemon without changing each other's selection. Image selection,
+migration acceptance and coordinated backup/restore remain explicit operations.

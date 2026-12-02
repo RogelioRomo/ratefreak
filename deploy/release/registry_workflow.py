@@ -17,13 +17,13 @@ import tempfile
 import time
 import urllib.request
 import zipfile
-from distribution import file_entry, installation_name, prepare_online_downloads, validate_online_publication, validate_publication
+from distribution import file_entry
 from ghcr import GhcrStore, CredentialSafeRedirect, remote_image, open_request
 from online import package_online,validate_online
-from prepare import prepare,resume_candidate,safe_source
-from registry import publish_candidate,validate_inspected_identity,_config_identity,_object
+from prepare import prepare,safe_source
+from registry import validate_inspected_identity,_config_identity,_object
 from release_metadata import read_manifest
-from release_bundle import load_bundle, validate_bundle
+from image_transport import validate_bundle
 from runner_storage import CapacityPolicy,disposable_builder,cleanup_owned_resources,OWNER_PATTERN
 from staging import stage_directory,restore_directory
 from versioning import git,validate_version
@@ -82,6 +82,16 @@ class GitHub:
                 if len(data)>4096:raise ValueError('Oversized producer receipt.')
         except (zipfile.BadZipFile,RuntimeError) as error:raise ValueError('Invalid producer receipt archive.') from error
         return _object(data)
+
+    def upload(self,version,path):
+        """Upload one absent asset to the existing draft without replacing bytes."""
+        validate_version(version)
+        if path.is_symlink() or not path.is_file() or not re.fullmatch('[A-Za-z0-9][A-Za-z0-9._-]*',path.name):
+            raise ValueError('Unsafe draft source asset.')
+        self.draft_release(version)
+        environment={**os.environ,'GH_TOKEN':self.token}
+        subprocess.run(['gh','release','upload','v'+version,str(path),
+            '--repo','RogelioRomo/ratefreak'],env=environment,check=True,stdout=subprocess.DEVNULL)
 
     def download(self,asset,path,maximum):
         size=asset.get('size')
@@ -197,17 +207,15 @@ def import_source_assets(github,identities,checksums,version,owner,maximum,work)
     return [{'id':identity,'sha256':expected,'bytes':asset['size'],'name':asset['name']} for asset,identity,expected in assets]
 
 
-def anonymous_acquisition(repository,directory,document,offline):
+def anonymous_acquisition(repository,directory,document):
     # Exercise the delivered pull path before independent pulls populate the store.
-    acquisition=None
-    if 'delivery-tools.json' in offline['files']:
-        from delivery_tools import qualify_online_acquisition
-        acquisition=qualify_online_acquisition(repository,directory)
+    from delivery_tools import qualify_online_acquisition
+    acquisition=qualify_online_acquisition(repository,directory)
     from image_identity import validate_proof
     for group in ('images','reference_images'):
         for role,image in document[group].items():
             archive=read_manifest(directory/'image-archives'/(role+'.json'))
-            identity=validate_proof(archive,offline,image['local_id'])
+            identity=validate_proof(archive,document,image['local_id'])
             validate_inspected_identity(identity,inspect_pull(image['repository']+'@'+image['manifest_digest']),additional_ids=[image['manifest_digest']])
     return acquisition
 
@@ -226,9 +234,7 @@ def docker_credentials(*,anonymous=False):
 
 
 def build_review_candidate(root,tag,output,capacity,builder,scratch):
-    try:prepare(root,tag,output,capacity=capacity,builder=builder,scratch=scratch)
-    except ValueError as error:
-        if not str(error).startswith('Incomplete candidate: review the retained exact image archives'):raise
+    prepare(root,tag,output,capacity=capacity,builder=builder,scratch=scratch)
     return validate_bundle(output,'candidate-manifest.json')
 
 
@@ -258,64 +264,11 @@ def tagged_build_source(root,tag,workflow_revision,scratch):
         subprocess.run(['git','-C',str(root),'worktree','remove','--force',str(source)],check=True)
 
 
-def verify_published_baseline(root,github):
-    release=github.get('/repos/RogelioRomo/ratefreak/releases/latest')
-    manifest=read_manifest(root/'release/release-manifest.json')
-    if release.get('draft') or release.get('prerelease') or release.get('tag_name')!='v'+manifest['version']:raise ValueError('Upgrade baseline is not the preceding published stable release.')
-    assets=[a for a in release.get('assets',[]) if a.get('name')=='SHA256SUMS']
-    if len(assets)!=1:raise ValueError('Published baseline checksums are missing or ambiguous.')
-    with tempfile.TemporaryDirectory(prefix='ratefreak-baseline-checksums-') as temporary:
-        path=Path(temporary)/'SHA256SUMS';github.download(assets[0],path,4*1024*1024)
-        retained=root/('combined-downloads' if (root/'combined-downloads').is_dir() else 'downloads')/'SHA256SUMS'
-        if path.read_bytes()!=retained.read_bytes():raise ValueError('Retained baseline differs from published release checksums.')
-
-
-def obtain_published_baseline(root,github,maximum):
-    """Bootstrap the first GHCR release from existing offline assets, with no build."""
-    from distribution import write_json
-    release=github.get('/repos/RogelioRomo/ratefreak/releases/latest')
-    tag=release.get('tag_name','')
-    if release.get('draft') or release.get('prerelease') or not tag.startswith('v'):raise ValueError('Published stable baseline is required.')
-    version=validate_version(tag[1:]);name='ratefreak-'+version+'-linux-amd64'
-    assets=release.get('assets',[])
-    selected={}
-    for asset in assets:
-        leaf=asset.get('name','')
-        if leaf in {name+'.tar','installation.tar.gz','sources-manifest.json','SHA256SUMS','DEPENDENCY-SOURCES.md'} or re.fullmatch(r'dependency-sources-[0-9]{3}\.tar\.gz',leaf):
-            if leaf in selected:raise ValueError('Duplicate published baseline asset.')
-            selected[leaf]=asset
-    if not {name+'.tar','SHA256SUMS','sources-manifest.json'}<=set(selected) or sum(a.get('size',maximum+1) for a in selected.values())>maximum:raise ValueError('Incomplete baseline or measured baseline capacity exceeded.')
-    downloads=root/'downloads';downloads.mkdir(parents=True,exist_ok=False)
-    for leaf,asset in selected.items():github.download(asset,downloads/leaf,maximum)
-    checksums={}
-    for line in (downloads/'SHA256SUMS').read_text().splitlines():
-        match=re.fullmatch(r'([a-f0-9]{64})  ([A-Za-z0-9_.+-]+)',line)
-        if not match or match[2] in checksums:raise ValueError('Invalid published baseline checksums.')
-        checksums[match[2]]=match[1]
-    if set(checksums)!=set(selected)-{'SHA256SUMS'}:raise ValueError('Published baseline checksum closure differs.')
-    for leaf,digest in checksums.items():
-        if file_entry(downloads/leaf)['sha256']!=digest:raise ValueError('Published baseline asset checksum differs.')
-    target=root/'release';extract_materials(downloads/(name+'.tar'),target,maximum,root_name=name)
-    for leaf in ['sources-manifest.json','installation.tar.gz',*[n for n in selected if n.startswith('dependency-sources-')]]:
-        source=downloads/leaf;destination=target/leaf
-        if destination.exists():
-            if file_entry(destination)!=file_entry(source):raise ValueError('Published baseline source/index disagreement.')
-        else:shutil.copyfile(source,destination)
-    write_json(downloads/'publication-files.json',{'format':1,'files':{leaf:file_entry(downloads/leaf) for leaf in sorted(selected)}})
-    validate_publication(target,downloads)
-    return target
-
-
 class DockerPublisher:
     def __init__(self,receipt):self.receipt=receipt
     def inspect(self,role,tag):
         store=GhcrStore('ghcr.io/rogelioromo/ratefreak-'+role,username=os.environ['GITHUB_ACTOR'],password=os.environ['GITHUB_TOKEN'])
         return remote_image(store,tag,inspect_pull)
-    def load(self,directory):
-        def inspected(reference):
-            result=subprocess.run(['docker','image','inspect',reference],text=True,capture_output=True)
-            return json.loads(result.stdout)[0] if result.returncode==0 else None
-        load_bundle(directory,inspected,lambda path:subprocess.run(['docker','image','load','--input',str(path)],check=True,stdout=subprocess.DEVNULL))
     def push(self,role,image,target):
         subprocess.run(['docker','image','tag',image,target],check=True)
         command=['docker','image','push',target]
@@ -356,16 +309,10 @@ def context(github, *, workflow_path='.github/workflows/release-registry.yml'):
     return values,repository,owner
 
 
-def origin(proof,github,repository,owner,*,digest,current_run=None,published_baseline=None):
+def origin(proof,github,repository,owner,*,digest,current_run=None):
     run=github.get('/repos/RogelioRomo/ratefreak/actions/runs/'+proof['run_id']+'/attempts/'+proof['run_attempt'])
     validate_staged_run(proof,run,repository,owner,current_run=current_run)
-    if published_baseline is not None:
-        # Released bytes remain independently verifiable after review receipts expire.
-        verify_published_baseline(published_baseline,github)
-        if (published_baseline/'combined-downloads').is_dir():
-            validate_online_publication(published_baseline/'release',published_baseline/'combined-downloads',published_baseline/'online')
-        else:validate_publication(published_baseline/'release',published_baseline/'downloads')
-    elif github.producer_receipt(proof)!={'format':1,'digest':digest,'provenance':proof}:
+    if github.producer_receipt(proof)!={'format':1,'digest':digest,'provenance':proof}:
         raise ValueError('Staged envelope differs from its independently retrieved producer receipt.')
     return proof
 
@@ -406,49 +353,128 @@ def timed_phase(name):
     finally:summary({'phase':name,'elapsed_seconds':round(time.monotonic()-started,3)})
 
 
+def prepare_online_source_delivery(work,root,store,github,ctx,repository,owner,proof):
+    """The sole operation that restores, verifies and uploads retained sources."""
+    from staging import read_inventory,restore_selected
+    from online_adoption import _metadata_files,adopt_qualified_online,qualified_inputs
+    from delivery_tools import RUNTIME_FILES,build_online_tools
+    from source_delivery import prepare_online_sources,upload_online_sources
+    import online_delivery
+    digest=os.environ.get('CANDIDATE_DIGEST','')
+    retained=read_manifest(root/'docs/release-evidence/2026-12-02-online-only-packaging/source-retention.json')
+    if (digest!=retained['original_qualification']['digest']
+            or any(proof[k]!=retained[k] for k in ('version','revision'))):
+        raise ValueError('Source adoption requires the exact retained qualified release.')
+    envelope=read_inventory(digest,store);frozen=envelope['provenance']
+    origin(frozen,github,repository,owner,digest=digest)
+    if frozen['kind']!='qualified' or any(frozen[k]!=proof[k] for k in ('version','revision')):
+        raise ValueError('Source adoption identity differs from qualified provenance.')
+    bootstrap=work/'qualified-index'
+    restore_selected(digest,bootstrap,store,{'release/release-manifest.json'})
+    manifest=read_manifest(bootstrap/'release/release-manifest.json')
+    names={'release/'+name for name in _metadata_files(manifest)}|{'release/release-manifest.json'}
+    selected=work/'qualified-metadata';restore_selected(digest,selected,store,names,maximum=25*1024*1024)
+    directory=selected/'release';manifest,proofs=qualified_inputs(directory)
+    if 'delivery-tools.json' in manifest['files']:
+        original_tools=read_manifest(directory/'delivery-tools.json')
+        runtime={name:{k:original_tools['files'][name][k] for k in ('sha256','bytes')} for name in RUNTIME_FILES}
+    else:
+        from online_adoption import _frozen_tools
+        from delivery_tools import entry
+        original_tools=_frozen_tools(directory/'installation.tar.gz')
+        runtime={name:entry(original_tools[name]) for name in RUNTIME_FILES}
+    tools=work/'tooling/operator'
+    build_online_tools(root,ctx['workflow_sha'],manifest,runtime,tools)
+    mappings={group:retained[group] for group in ('images','reference_images')}
+    online=work/'prepared/online'
+    adopt_qualified_online(directory,mappings,online,archive_proofs=proofs,
+        operator_directory=tools,tooling_source=tools.parent/'delivery-tools-source.tar.gz')
+    verify_online_images(validate_online(online),ctx,online)
+    index=read_manifest(online/'sources-manifest.json')
+    if file_entry(online/'sources-manifest.json')!={k:retained['dependency_index'][k] for k in ('sha256','bytes')}:
+        raise ValueError('Retained source index changed.')
+    if index['files']!={name:{k:row[k] for k in ('sha256','bytes')} for name,row in retained['packs'].items()}:
+        raise ValueError('Retained dependency pack identities changed.')
+    pack_names={'release/'+name for name in index['files']}
+    payloads=work/'retained-source-packs'
+    restore_selected(digest,payloads,store,pack_names,maximum=retained['total_pack_bytes'])
+    shutil.copyfile(online/'sources-manifest.json',payloads/'release/sources-manifest.json')
+    sources=work/'source-assets'
+    prepare_online_sources(payloads/'release',online,online.parent/'delivery-tools-source.tar.gz',sources,
+        access_mode='authenticated-draft')
+    # A small source envelope is staged only after every public draft asset exists.
+    upload_online_sources(github,sources,online)
+    seed=work/'sources';seed.mkdir();shutil.copytree(online,seed/'online');(seed/'metadata').mkdir()
+    for name in online_delivery.SOURCE_METADATA:shutil.copyfile(sources/name,seed/'metadata'/name)
+    from distribution import write_json
+    write_json(seed/'original-qualification.json',{'format':1,'digest':digest,'provenance':frozen})
+    return stage_directory(seed,{**proof,'kind':'sources'},store)
+
+
+def verify_online_images(document, ctx, directory):
+    """Read all five pinned descriptors; adoption never writes runtime images."""
+    from registry import validate_registry_metadata
+    from image_identity import validate_proof
+    mappings={'images':{},'reference_images':{}}
+    for group in mappings:
+        for role,image in document[group].items():
+            remote_store=GhcrStore(image['repository'],username=ctx.get('actor'),password=os.environ.get('GITHUB_TOKEN'))
+            remote=remote_image(remote_store,image['manifest_digest'],None)
+            if remote is None:raise ValueError('Frozen public image is absent: '+role)
+            proof=read_manifest(directory/'image-archives'/(role+'.json'))
+            expected={**validate_proof(proof,document,image['qualified_archive_id']),
+                'repository':image['repository'],'tag':image['tag']}
+            mapping=validate_registry_metadata(expected,remote)
+            if mapping!=image:raise ValueError('Frozen public image mapping changed: '+role)
+            mappings[group][role]=mapping
+    return mappings
+
+
 def publish_online_delivery(work,root,store,github,ctx,repository,owner,proof):
     from staging import read_inventory,restore_selected
-    from online import _metadata_files
     import online_delivery
-    from registry import qualified_identity
-    digest=os.environ.get('CANDIDATE_DIGEST','');approved=os.environ.get('APPROVED_INVENTORY_SHA256','')
-    if not re.fullmatch('[a-f0-9]{64}',approved):raise ValueError('Exact owner-approved inventory hash is required.')
-    with timed_phase('authenticate qualified metadata'):
+    from source_delivery import validate_source_receipt
+    digest=os.environ.get('SOURCES_DIGEST','')
+    approved=os.environ.get('APPROVED_SOURCE_RECEIPT_SHA256','')
+    if not re.fullmatch('[a-f0-9]{64}',approved):raise ValueError('Exact owner approval of the source receipt is required.')
+    with timed_phase('authenticate small source-operation envelope'):
         envelope=read_inventory(digest,store);frozen=envelope['provenance']
         origin(frozen,github,repository,owner,digest=digest)
-        if frozen['kind']!='qualified' or any(frozen[k]!=proof[k] for k in ('version','revision')):raise ValueError('Online delivery requires matching qualified content.')
-        bootstrap=work/'qualified-index'
-        restore_selected(digest,bootstrap,store,{'release/release-manifest.json','downloads/publication-files.json'})
-        if file_entry(bootstrap/'downloads/publication-files.json')['sha256']!=approved:raise ValueError('Downloaded inventory differs from owner approval.')
-        manifest=read_manifest(bootstrap/'release/release-manifest.json')
-        names={'release/'+name for name in _metadata_files(manifest)}|{'release/release-manifest.json'}
-        selected=work/'qualified-metadata';restore_selected(digest,selected,store,names)
-        directory=selected/'release';manifest,proofs=online_delivery.qualified_inputs(directory)
-        summary({'metadata_transfer_bytes':sum(envelope['files'][name]['size'] for name in names),'offline_source_payloads_restored':False})
-    with timed_phase('verify or publish runtime descriptors'):
-        tag=manifest['version'].replace('+','_')
-        def inspect(role):
-            remote_store=GhcrStore('ghcr.io/rogelioromo/ratefreak-'+role,username=ctx['actor'],password=os.environ['GITHUB_TOKEN'])
-            return remote_image(remote_store,tag,None)
-        def push(role,image):
-            with timed_phase('restore and push missing '+role):
-                name='release/'+image['file'];row=envelope['files'][name]
-                target=work/('missing-'+role);restore_selected(digest,target,store,{name},maximum=max(1,row['size']))
-                path=target/name
-                if file_entry(path)!=manifest['files'][image['file']]:raise ValueError('Missing image archive differs from qualified manifest.')
-                qualified=qualified_identity(path,image,manifest)
-                if qualified['archive_proof']!=proofs[role]:raise ValueError('Image archive differs from qualified execution proof.')
-                with docker_credentials():
-                    subprocess.run(['docker','image','load','--input',str(path)],check=True,stdout=subprocess.DEVNULL)
-                    DockerPublisher(work/'unused-receipt.json').push(role,image['tag'],qualified['repository']+':'+tag)
-        mappings=online_delivery.publish_images(manifest,proofs,inspect,push)
+        if frozen['kind']!='sources' or any(frozen[k]!=proof[k] for k in ('version','revision')):
+            raise ValueError('Online delivery requires a matching completed source operation.')
+        names=set(envelope['files'])
+        metadata={'metadata/'+name for name in online_delivery.SOURCE_METADATA}
+        if not metadata|{'original-qualification.json'} <= names:
+            raise ValueError('Incomplete source-operation metadata.')
+        for name in names:
+            if name in metadata or name=='original-qualification.json':continue
+            leaf=PurePosixPath(name).name
+            if (not name.startswith('online/') or leaf.startswith('dependency-sources-')
+                    or leaf in {'installation.tar.gz','sources.tar.gz','delivery-tools-source.tar.gz','delivery-tools.tar.gz','release-manifest.json'}
+                    or re.fullmatch(r'(api|web|tools|postgres|caddy)\.tar(?:\.gz)?',leaf)):
+                raise ValueError('Source envelope must contain metadata only.')
+        if sum(row['size'] for row in envelope['files'].values())>25*1024*1024:
+            raise ValueError('Source-operation metadata exceeds the small delivery budget.')
+        selected=work/'source-metadata'
+        restore_selected(digest,selected,store,names,maximum=25*1024*1024)
+        directory=selected/'online';sources=selected/'metadata'
+        document=validate_online(directory);validate_source_receipt(sources,directory)
+        if file_entry(sources/'source-delivery-receipt.json')['sha256']!=approved:
+            raise ValueError('Source receipt differs from owner approval.')
+        original=read_manifest(selected/'original-qualification.json')
+        online_delivery.packaging_receipt(document,directory,sources,original,
+            {'format':1,'digest':digest,'provenance':frozen})
+    with timed_phase('verify unchanged five runtime descriptors'):
+        mappings=verify_online_images(document,ctx,directory)
     with timed_phase('package small online installer'):
-        out=work/'online-package';package=package_online(directory,mappings,out,archive_proofs=proofs)
-        result=online_delivery.prepare(out,out.parent/package['name'],work/'online-publication',
-            qualification={'format':1,'digest':digest,'provenance':frozen},offline_inventory=bootstrap/'downloads/publication-files.json',approved=approved,mappings=mappings)
+        package=package_online(directory,work/'archive')
+        result=online_delivery.prepare(directory,work/'archive'/package['name'],work/'online-publication',
+            qualification=original,sources=sources,source_proof={'format':1,'digest':digest,'provenance':frozen},
+            approved_source_sha256=approved,mappings=mappings)
         summary(result)
     with timed_phase('retain small online publication'):
-        proof['kind']='publication';receipt=stage_directory(work/'online-publication',proof,store)
+        publication_proof={**proof,'kind':'publication'}
+        receipt=stage_directory(work/'online-publication',publication_proof,store)
         if os.environ.get('GITHUB_OUTPUT'):
             with open(os.environ['GITHUB_OUTPUT'],'a') as output:output.write('publication_digest='+receipt['digest']+'\n')
     return receipt
@@ -468,12 +494,14 @@ def anonymous_online_delivery(work,root,github,ctx,repository,owner,proof):
         summary({'publication_transfer_bytes':sum(row['size'] for row in envelope['files'].values())})
     with timed_phase('packaged anonymous five-image acquisition'):
         with docker_credentials(anonymous=True):
-            acquisition=anonymous_acquisition(root,target/'online',document,read_manifest(target/'online/release-manifest.json'))
+            acquisition=anonymous_acquisition(root,target/'online',document)
     summary({'packaged_online_acquisition':acquisition,'anonymous_full_digest_pulls':True,
-        'publication_digest':digest,'source_offline_delivery':'separate','operational_qualification':'remaining live matrix pending; not GitHub release authorization'})
+        'publication_digest':digest,'source_delivery':'separate authenticated draft operation','operational_qualification':'remaining live matrix pending; not GitHub release authorization'})
 
 
 def main(operation):
+    if operation not in {'guard','stage','sources','publish-online','anonymous-online','cleanup'}:
+        raise ValueError('Retired or unknown registry delivery operation.')
     root=Path(__file__).resolve().parents[2]
     if operation=='cleanup':cleanup_job();return
     github=GitHub(os.environ['GITHUB_TOKEN']);ctx,repository,owner=context(github)
@@ -506,54 +534,7 @@ def main(operation):
                 build_review_candidate(source,tag,work/'candidate',capacity,builder,scratch)
         receipt=stage_directory(work/'candidate',proof,store)
     elif operation=='sources':
-        source_client=github
-        if os.environ.get('SOURCE_ASSET_DOWNLOADS'):
-            from source_downloads import SourceDownloads
-            source_client=SourceDownloads(os.environ['SOURCE_ASSET_DOWNLOADS'],version,owner)
-        assets=import_source_assets(source_client,os.environ.get('SOURCE_ASSET_ID',''),os.environ.get('SOURCE_ASSET_SHA256',''),version,owner,capacity.record['measurements']['source_bytes'],work)
-        proof['kind']='sources';receipt=stage_directory(work/'sources',proof,store)
-        summary({'reviewed_source_assets':assets})
-    elif operation in {'finalize','publish'}:
-        candidate_digest=os.environ.get('CANDIDATE_DIGEST','')
-        candidate=work/'candidate';frozen=restore_directory(candidate_digest,candidate,store);origin(frozen,github,repository,owner,digest=candidate_digest)
-        if frozen['kind']!=('candidate' if operation=='finalize' else 'qualified') or any(frozen[k]!=proof[k] for k in ('version','revision')):raise ValueError('Staged candidate identity does not match owner selection.')
-        if operation=='finalize':
-            sources=work/'sources';sources_digest=os.environ.get('SOURCES_DIGEST','');material=restore_directory(sources_digest,sources,store);origin(material,github,repository,owner,digest=sources_digest)
-            if material['kind']!='sources' or any(material[k]!=proof[k] for k in ('version','revision')):raise ValueError('Source materials belong to another release.')
-            capacity.check('baseline',work)
-            baseline_digest=os.environ.get('BASELINE_DIGEST','')
-            if baseline_digest:
-                baseline=work/'baseline';base=restore_directory(baseline_digest,baseline,store)
-                if base['kind'] not in {'qualified','publication'}:raise ValueError('Baseline must be a completed release candidate.')
-                origin(base,github,repository,owner,digest=baseline_digest,published_baseline=baseline);baseline=baseline/'release'
-            else:baseline=obtain_published_baseline(work/'baseline',github,capacity.record['measurements']['baseline_bytes'])
-            resume_candidate(candidate,{'version':version,'revision':revision},sources,baseline,capacity=capacity,tooling_repository=root)
-            proof['kind']='qualified';receipt=stage_directory(candidate,proof,store)
-            receipt['inventory_sha256']=file_entry(candidate/'downloads/publication-files.json')['sha256']
-        else:
-            approved=os.environ.get('APPROVED_INVENTORY_SHA256','')
-            approval={key:ctx[key] for key in ('actor','triggering_actor','actor_id','repository','repository_id','run_id','run_attempt')}
-            approval.update(workflow_revision=ctx['workflow_sha'],candidate_digest=candidate_digest,approved_inventory_sha256=approved,version=version,revision=revision)
-            with docker_credentials():
-                mappings=publish_candidate(candidate/'release',approved,DockerPublisher(work/'registry-receipt.json'),downloads_directory=candidate/'downloads',approval=approval)
-            package_online(candidate/'release',mappings,candidate/'online')
-            prepare_online_downloads(candidate/'release',candidate/'downloads',candidate/'online',candidate/'combined-downloads')
-            validate_online_publication(candidate/'release',candidate/'combined-downloads',candidate/'online')
-            shutil.copyfile(work/'registry-receipt.json',candidate/'registry-receipt.json')
-            proof['kind']='publication';receipt=stage_directory(candidate,proof,store)
-            if os.environ.get('GITHUB_OUTPUT'):
-                with open(os.environ['GITHUB_OUTPUT'],'a') as output:output.write('publication_digest='+receipt['digest']+'\n')
-    elif operation=='anonymous':
-        # Explicitly omit job credentials from the registry client and Docker config.
-        public_store=GhcrStore(REVIEW_REPOSITORY)
-        candidate=work/'publication';frozen=restore_directory(os.environ.get('PUBLICATION_DIGEST',''),candidate,public_store);origin(frozen,github,repository,owner,digest=os.environ.get('PUBLICATION_DIGEST',''),current_run=ctx)
-        if frozen['kind']!='publication' or any(frozen[k]!=proof[k] for k in ('version','revision')):raise ValueError('Anonymous gate received a different publication.')
-        validate_online_publication(candidate/'release',candidate/'combined-downloads',candidate/'online')
-        document=validate_online(candidate/'online');offline=read_manifest(candidate/'release/release-manifest.json')
-        with docker_credentials(anonymous=True):
-            acquisition=anonymous_acquisition(root,candidate/'online',document,offline)
-        summary({'packaged_online_acquisition':acquisition,'anonymous_full_digest_pulls':True,'roles':['api','web','tools','postgres','caddy'],'publication_digest':os.environ['PUBLICATION_DIGEST'],'operational_qualification':'pending Task 6; not release authorization'})
-        return
+        receipt=prepare_online_source_delivery(work,root,store,github,ctx,repository,owner,proof)
     else:raise ValueError('Unknown registry delivery operation.')
     record_producer_receipt(work,receipt)
     summary({k:receipt[k] for k in ('reference','digest','provenance','inventory_sha256') if k in receipt})
@@ -561,6 +542,6 @@ def main(operation):
 
 
 if __name__=='__main__':
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('operation',choices=['guard','stage','sources','finalize','publish','publish-online','anonymous','anonymous-online','cleanup']);args=parser.parse_args()
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('operation',choices=['guard','stage','sources','publish-online','anonymous-online','cleanup']);args=parser.parse_args()
     try:main(args.operation)
     except (ValueError,OSError,subprocess.CalledProcessError,tarfile.TarError) as error:parser.exit(1,str(error)+'\n')

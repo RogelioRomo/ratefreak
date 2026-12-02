@@ -2,20 +2,29 @@ name: Test frozen release application
 on:
   workflow_dispatch:
     inputs:
-      journey:
-        description: Select only the unfinished app journey; frozen v0.1.2 images are never rebuilt
+      publication_digest:
+        description: Exact small online publication GHCR digest
         required: true
-        type: choice
-        options: [fresh, upgrade]
+        type: string
+      installer_sha256:
+        description: Owner-approved exact online installer SHA-256
+        required: true
+        type: string
+      source_receipt_sha256:
+        description: Owner-approved source-delivery-receipt.json SHA-256
+        required: true
+        type: string
 permissions:
   contents: read
   actions: read
 concurrency:
-  group: ratefreak-release-acceptance-${{ inputs.journey }}
+  group: ratefreak-release-acceptance
   cancel-in-progress: false
 env:
   FREE_DELIVERY_VERIFIED_UNTIL: ${{ vars.RATEFREAK_FREE_DELIVERY_VERIFIED_UNTIL }}
-  ACCEPTANCE_JOURNEY: ${{ inputs.journey }}
+  PUBLICATION_DIGEST: ${{ inputs.publication_digest }}
+  APPROVED_INSTALLER_SHA256: ${{ inputs.installer_sha256 }}
+  APPROVED_SOURCE_RECEIPT_SHA256: ${{ inputs.source_receipt_sha256 }}
 jobs:
   acceptance:
     if: ${{ github.repository == 'RogelioRomo/ratefreak' && github.event.repository.visibility == 'public' && github.ref == 'refs/heads/main' && github.actor == 'RogelioRomo' && github.triggering_actor == 'RogelioRomo' && vars.RATEFREAK_FREE_DELIVERY_VERIFIED_UNTIL != '' }}
@@ -31,28 +40,10 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: python3 deploy/release/live_acceptance.py guard
-      - name: Install and test exact frozen app images in disposable instances
+      - name: Run downloaded online CLI startup and authenticated draft source hash checks
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: python3 deploy/release/live_acceptance.py run
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
-        if: inputs.journey == 'fresh'
-        with:
-          node-version: '24'
-          package-manager-cache: false
-      - name: Install verification-only Chromium driver and trust disposable CA
-        if: inputs.journey == 'fresh'
-        run: |
-          npm install --prefix "$RUNNER_TEMP/ratefreak-browser" --ignore-scripts --no-audit --no-fund playwright-core@1.65.0
-          node "$RUNNER_TEMP/ratefreak-browser/node_modules/playwright-core/cli.js" install --with-deps chromium
-          sudo apt-get install -y libnss3-tools
-          mkdir -p "$HOME/.pki/nssdb"
-          certutil -N --empty-password -d "sql:$HOME/.pki/nssdb"
-          instance_root=$(cat "$RUNNER_TEMP/ratefreak-live-acceptance/active-root.txt")
-          certutil -A -d "sql:$HOME/.pki/nssdb" -t 'C,,' -n RateFreakDisposable -i "$instance_root/ca.crt"
-      - name: Test real browser login, library, catalog and administration
-        if: inputs.journey == 'fresh'
-        run: node deploy/release/live_browser.cjs
       - name: Retain only bounded synthetic result receipts in job summary
         if: always()
         run: python3 deploy/release/live_acceptance.py summary

@@ -20,37 +20,10 @@ from ghcr import GhcrStore
 from staging import read_inventory,restore_selected
 from distribution import file_entry
 
-# This workflow qualifies exactly the already-published, owner-approved candidate.
-PUBLICATION='sha256:ceba8f3b4f069240db240d1626c795a7fb6a9b059bbd18078b99d581a2bc5b6d'
-QUALIFICATION='sha256:80b91f12705b8671e1dd970b97f0d3e3d41178ef5e30c03474a75fc89a2fa330'
+# App-image identity stays frozen; packaging identity is selected explicitly.
+FROZEN_VERSION='0.1.2'
 REVISION='b4d2dbcc753cd3b3e5c276b7c9d738a4c6b2e2e3'
-BASELINE_REVISION='bc9f28398d6314320a8fcfe2bfa59c26e57996f9'
-PUBLIC_REPORTS=('fresh/acceptance.json','upgrade/acceptance.json','maintenance-acceptance.json','browser-results.json','journey.json')
-
-
-def baseline_assets(release):
-    if release.get('tag_name')!='v0.1.1' or release.get('draft') is not False or release.get('prerelease') is not False:
-        raise ValueError('Expected published stable v0.1.1 baseline.')
-    expected={'ratefreak-0.1.1-linux-amd64.tar','SHA256SUMS','sources-manifest.json'}
-    selected={}
-    for asset in release.get('assets',[]):
-        name=asset.get('name')
-        if name in expected:
-            if name in selected or type(asset.get('size')) is not int or not 0<asset['size']<=1024**3:
-                raise ValueError('Ambiguous or oversized baseline asset.')
-            selected[name]=asset
-    if set(selected)!=expected:raise ValueError('Missing published baseline installation/checksums.')
-    return selected
-
-
-def selected_checksums(text,names):
-    rows={}
-    for line in text.splitlines():
-        match=re.fullmatch(r'([a-f0-9]{64})  ([A-Za-z0-9_.+-]+)',line)
-        if not match or match[2] in rows:raise ValueError('Invalid published checksums.')
-        rows[match[2]]=match[1]
-    if not names<=set(rows):raise ValueError('Missing selected baseline checksum.')
-    return {name:rows[name] for name in names}
+PUBLIC_REPORTS=('startup.json','source-download-verification.json','journey.json')
 
 
 def public_results(work):
@@ -71,46 +44,115 @@ def acceptance_module():
 
 def restore_online(work,github,ctx,repository,owner):
     import online_delivery
-    from delivery_tools import TOOL_FILES
-    store=GhcrStore(REVIEW_REPOSITORY)  # Anonymous registry reads; never docker login.
-    envelope=read_inventory(PUBLICATION,store)
-    origin(envelope['provenance'],github,repository,owner,digest=PUBLICATION)
-    if any(envelope['provenance'][k]!=v for k,v in {'version':'0.1.2','revision':REVISION,'kind':'publication'}.items()):
+    from online import archive_name,validate_online
+    from delivery_tools import ONLINE_FILES
+    digest=os.environ.get('PUBLICATION_DIGEST','')
+    installer=os.environ.get('APPROVED_INSTALLER_SHA256','')
+    sources=os.environ.get('APPROVED_SOURCE_RECEIPT_SHA256','')
+    if (not re.fullmatch('sha256:[a-f0-9]{64}',digest)
+            or not re.fullmatch('[a-f0-9]{64}',installer) or not re.fullmatch('[a-f0-9]{64}',sources)):
+        raise ValueError('Exact publication digest, installer hash and source receipt approval are required.')
+    store=GhcrStore(REVIEW_REPOSITORY)
+    envelope=read_inventory(digest,store)
+    origin(envelope['provenance'],github,repository,owner,digest=digest)
+    if any(envelope['provenance'][k]!=v for k,v in {'version':FROZEN_VERSION,'revision':REVISION,'kind':'publication'}.items()):
         raise ValueError('Unexpected frozen publication.')
-    target=work/'publication';restore_selected(PUBLICATION,target,store,set(envelope['files']),maximum=64*1024**2)
+    target=work/'publication';restore_selected(digest,target,store,set(envelope['files']),maximum=25*1024**2)
     document=online_delivery.validate(target)
-    if json.loads((target/'source-downloads.json').read_text())['qualified_digest']!=QUALIFICATION:
-        raise ValueError('Unexpected qualified release.')
+    archive=target/archive_name(document)
+    if (file_entry(archive)['sha256']!=installer
+            or file_entry(target/'source-delivery-receipt.json')['sha256']!=sources):
+        raise ValueError('Selected publication differs from owner-approved installer/source bytes.')
+    # Qualification executes the extracted download, whose full closure was
+    # matched to the immutable publication above, rather than checkout tools.
+    downloaded=work/'downloaded'
+    extract_materials(archive,downloaded,25*1024**2,root_name=archive.name.removesuffix('.tar.gz'))
+    validate_online(downloaded)
     operator=work/'operator'
-    for name in TOOL_FILES:
+    for name in ONLINE_FILES:
         destination=operator/name;destination.parent.mkdir(parents=True,exist_ok=True)
-        shutil.copyfile(target/'online'/name,destination)
-    a=acceptance_module();a.configure_operator(operator,target/'online/delivery-tools.json')
-    return a,target/'online',document
+        shutil.copyfile(downloaded/name,destination)
+    a=acceptance_module();a.configure_operator(operator,downloaded/'delivery-tools.json')
+    return a,downloaded,document
 
 
-def baseline(work,github):
-    from release_bundle import validate_bundle, load_bundle
-    release=github.get('/repos/RogelioRomo/ratefreak/releases/tags/v0.1.1')
-    selected=baseline_assets(release)
-    downloads=work/'baseline-downloads';downloads.mkdir()
-    github.download(selected['SHA256SUMS'],downloads/'SHA256SUMS',65536)
-    hashes=selected_checksums((downloads/'SHA256SUMS').read_text(),set(selected)-{'SHA256SUMS'})
-    for name,digest in hashes.items():
-        github.download(selected[name],downloads/name,1024**3)
-        if file_entry(downloads/name)['sha256']!=digest:raise ValueError('Published baseline checksum differs.')
-    target=work/'baseline';extract_materials(downloads/'ratefreak-0.1.1-linux-amd64.tar',target,4*1024**3,root_name='ratefreak-0.1.1-linux-amd64')
-    source=target/'sources-manifest.json'
-    if source.exists():
-        if source.read_bytes()!=(downloads/'sources-manifest.json').read_bytes():raise ValueError('Baseline source index differs.')
-    else:shutil.copyfile(downloads/'sources-manifest.json',source)
-    manifest=validate_bundle(target)
-    if manifest['version']!='0.1.1' or manifest['revision']!=BASELINE_REVISION:raise ValueError('Unexpected baseline app identity.')
-    def inspect(reference):
-        found=subprocess.run(['docker','image','inspect',reference],capture_output=True,text=True)
-        return json.loads(found.stdout)[0] if found.returncode==0 else None
-    selected=load_bundle(target,inspect,lambda path:subprocess.run(['docker','image','load','--input',str(path)],check=True,stdout=subprocess.DEVNULL))
-    return selected,{'version':manifest['version'],'revision':manifest['revision']}
+def verify_source_downloads(work,github,receipt):
+    """Download/hash each final draft asset once with owner authentication.
+
+    No unpacking, repacking, recompilation or persistent source cache. Anonymous
+    public access remains a separate gate after owner-approved publication.
+    """
+    if receipt.get('access_mode')!='authenticated-draft' or receipt.get('complete') is not True:
+        raise ValueError('Expected completed authenticated draft source receipt.')
+    release=github.draft_release(receipt['candidate']['version'])
+    if release.get('draft') is not True:raise ValueError('Source testing must leave the release draft.')
+    assets={}
+    for row in release.get('assets',[]):
+        if row.get('name') in assets:raise ValueError('Duplicate source asset name.')
+        assets[row.get('name')]=row
+    for name,row in receipt['assets'].items():
+        if name not in assets or assets[name].get('size')!=row['bytes']:
+            raise ValueError('Missing or mismatched final draft source asset: '+name)
+    verified={};started=time.monotonic()
+    for name,row in sorted(receipt['assets'].items()):
+        path=work/name
+        if path.exists() or path.is_symlink():raise FileExistsError('Source verification destination exists.')
+        try:
+            github.download(assets[name],path,row['bytes'])
+            actual=file_entry(path)
+            if actual!={k:row[k] for k in ('sha256','bytes')}:raise ValueError('Downloaded source hash differs: '+name)
+            verified[name]=actual
+        finally:path.unlink(missing_ok=True)
+    return {'complete':True,'access_mode':'authenticated-draft','assets':verified,
+            'bytes':sum(row['bytes'] for row in verified.values()),
+            'seconds':round(time.monotonic()-started,3),'anonymous_public_access':'deferred until owner-approved publication'}
+
+
+def startup(work,online,document,a):
+    """Narrow fresh startup through the exact downloaded CLI, without app matrix reruns."""
+    import socket
+    from image_identity import verify_execution_record
+    root=work/'instance'
+    (work/'roots.json').write_text(json.dumps([str(root)]))
+    with socket.socket() as listener:listener.bind(('127.0.0.1',0));port=listener.getsockname()[1]
+    origin='https://localhost:'+str(port)
+    command=[sys.executable,'-E','-s',str(online/'deploy/self-host/ratefreak.py'),'--instance-dir',str(root)]
+    def cli(*args):subprocess.run([*command,*args],check=True,cwd=work)
+    cli('init','--origin',origin,'--local-tls')
+    cli('pull-release','--bundle',str(online))
+    selection=json.loads((root/'release-selection.json').read_text())
+    override={'services':{'caddy':{'image':selection['reference_images']['caddy']['tag'],
+        'entrypoint':['/bin/sh','/etc/ratefreak/edge-entrypoint.sh'],'ports':[f'127.0.0.1:{port}:{port}'],
+        'environment':{'RATEFREAK_PUBLIC_ORIGIN':origin,'RATEFREAK_CADDY_TLS':'tls internal'},
+        'volumes':[str(online/'deploy/self-host/Caddyfile')+':/etc/caddy/Caddyfile:ro',
+                   str(online/'deploy/self-host/edge-entrypoint.sh')+':/etc/ratefreak/edge-entrypoint.sh:ro',
+                   str(root/'runtime/web/ingress')+':/run/ratefreak/ingress:ro','release_ca:/data'],
+        'networks':['ingress'],'depends_on':{'web':{'condition':'service_healthy'}}}},'volumes':{'release_ca':{}}}
+    a.operator.write_state(root/'compose.override.yaml',override)
+    cli('prepare');cli('migrate');cli('start','--ingress','external')
+    config=json.loads((root/'instance.json').read_text());compose,environment=a.operator.compose(root,config)
+    subprocess.run(compose+['up','-d','--wait','caddy'],env=environment,check=True)
+    cli('status')
+    ca=root/'ca.crt'
+    for attempt in range(40):
+        copied=subprocess.run(compose+['cp','caddy:/data/caddy/pki/authorities/local/root.crt',str(ca)],env=environment,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+        if copied.returncode==0:break
+        time.sleep(.5)
+    else:raise ValueError('Disposable HTTPS certificate was not ready.')
+    for attempt in range(40):
+        try:a.Client(origin,ca).call('setup/status');break
+        except OSError:time.sleep(.5)
+    else:raise ValueError('Fresh HTTPS setup endpoint did not become ready.')
+    selection=json.loads((root/'release-selection.json').read_text())
+    candidate={**{k:document[k] for k in ('version','revision','platform')},
+        **{g:{r:{'id':i['qualified_archive_id']} for r,i in document[g].items()} for g in ('images','reference_images')}}
+    registry={r:i['manifest_digest'] for g in ('images','reference_images') for r,i in document[g].items()}
+    verify_execution_record(selection,candidate,registry_digests=registry)
+    return {'complete':True,'https':True,'exact_downloaded_cli':True,
+            'commands':['init','pull-release','prepare','migrate','start','status'],
+            'producer_images':selection['producer_images'],'producer_reference_images':selection['producer_reference_images'],
+            'observed_images':{r:i['id'] for r,i in selection['images'].items()},
+            'observed_reference_images':{r:i['id'] for r,i in selection['reference_images'].items()}}
 
 
 def cleanup(work):
@@ -142,25 +184,21 @@ def main(operation):
     from runner_storage import check_capacity
     capacity=check_capacity(work,24*1024**3)
     a,online,document=restore_online(work,github,ctx,repository,owner)
-    journey=os.environ['ACCEPTANCE_JOURNEY']
-    if journey not in {'fresh','upgrade'}:raise ValueError('Unsupported app journey.')
     started=time.monotonic()
-    receipt={'version':document['version'],'revision':document['revision'],'publication_digest':PUBLICATION,
-             'journey':journey,'complete':False,'capacity':capacity,'docker_info':json.loads(subprocess.check_output(['docker','info','--format','{{json .DriverStatus}}'],text=True))}
+    receipt={'version':document['version'],'revision':document['revision'],
+        'publication_digest':os.environ['PUBLICATION_DIGEST'],
+        'installer_sha256':os.environ['APPROVED_INSTALLER_SHA256'],
+        'source_receipt_sha256':os.environ['APPROVED_SOURCE_RECEIPT_SHA256'],
+        'online_release_sha256':file_entry(online/'online-release.json')['sha256'],
+        'operator_sha256':document['operator']['sha256'],'source_reference_sha256':document['sources']['sha256'],
+        'complete':False,'capacity':capacity,
+        'retained_app_evidence':'fresh/browser/recovery 46978773377; upgrade 46977979852; original operator scope only'}
     (work/'journey.json').write_text(json.dumps(receipt,indent=2)+'\n')
-    kwargs={}
-    if journey=='upgrade':
-        previous,identity=baseline(work,github)
-        candidate=json.loads((online/'execution-identities.json').read_text())['candidate']
-        kwargs={'baseline':{r:v['id'] for r,v in previous['images'].items()},
-                'baseline_reference_images':{r:v['id'] for r,v in previous['reference_images'].items()},
-                'baseline_identity':identity,'execution_identities':{'candidate':candidate,'baseline':previous}}
-    with docker_credentials(anonymous=True):
-        root,result=a.run_online(online,work/journey,keep=True,anonymous=True,**kwargs)
-    (work/'roots.json').write_text(json.dumps([str(root)]))
-    (work/'active-root.txt').write_text(str(root)+'\n')
-    if journey=='fresh':
-        maintenance(a,work,root)
+    with docker_credentials(anonymous=True):result=startup(work,online,document,a)
+    (work/'startup.json').write_text(json.dumps(result,indent=2)+'\n')
+    source_receipt=json.loads((work/'publication/source-delivery-receipt.json').read_text())
+    source_result=verify_source_downloads(work,github,source_receipt)
+    (work/'source-download-verification.json').write_text(json.dumps(source_result,indent=2)+'\n')
     receipt.update(complete=True,seconds=round(time.monotonic()-started,3))
     (work/'journey.json').write_text(json.dumps(receipt,indent=2)+'\n')
     summary(public_results(work))

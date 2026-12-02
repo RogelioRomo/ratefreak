@@ -12,34 +12,16 @@ def driver():
 
 
 class LiveAcceptanceTests(unittest.TestCase):
-    def test_baseline_uses_only_installation_and_manifest_with_published_checksum(self):
-        a=driver()
-        assets=[{'id':1,'name':'ratefreak-0.1.1-linux-amd64.tar','size':946391040},
-                {'id':2,'name':'SHA256SUMS','size':1032},
-                {'id':3,'name':'sources-manifest.json','size':117377},
-                {'id':4,'name':'dependency-sources-001.tar.gz','size':529894532}]
-        chosen=a.baseline_assets({'tag_name':'v0.1.1','draft':False,'prerelease':False,'assets':assets})
-        self.assertEqual(set(chosen),{'ratefreak-0.1.1-linux-amd64.tar','SHA256SUMS','sources-manifest.json'})
-        for changed in [{'draft':True},{'prerelease':True},{'tag_name':'v0.1.0'},
-                        {'assets':assets+assets[:1]},{'assets':assets[1:]}]:
-            with self.subTest(changed=changed),self.assertRaises(ValueError):
-                a.baseline_assets({'tag_name':'v0.1.1','draft':False,'prerelease':False,'assets':assets,**changed})
 
-    def test_checksum_parser_rejects_duplicate_or_missing_selected_assets(self):
-        a=driver()
-        text='a'*64+'  installation.tar\n'+'b'*64+'  ignored-source.tar.gz\n'
-        self.assertEqual(a.selected_checksums(text,{'installation.tar'}),{'installation.tar':'a'*64})
-        for invalid in [text+text,text.replace('installation.tar','missing.tar'),'oops']:
-            with self.subTest(invalid=invalid),self.assertRaises(ValueError):a.selected_checksums(invalid,{'installation.tar'})
 
     def test_summary_contains_only_allowlisted_receipts_not_private_fixture(self):
         a=driver()
         with tempfile.TemporaryDirectory() as temporary:
-            root=Path(temporary);(root/'fresh').mkdir();(root/'fresh/acceptance.json').write_text('{"https":true}')
+            root=Path(temporary);(root/'startup.json').write_text('{"https":true}')
             (root/'browser-fixture.json').write_text('{"password":"private"}')
-            (root/'maintenance-acceptance.json').write_text('{"complete":true}')
+            (root/'source-download-verification.json').write_text('{"complete":true}')
             result=a.public_results(root)
-            self.assertEqual(set(result),{'fresh/acceptance.json','maintenance-acceptance.json'})
+            self.assertEqual(set(result),{'startup.json','source-download-verification.json'})
             self.assertNotIn('private',str(result))
 
     def test_acceptance_dispatch_is_bound_to_its_own_workflow(self):
@@ -72,3 +54,66 @@ class LiveAcceptanceTests(unittest.TestCase):
         self.assertEqual(owner.call_args_list[1].args,('/audit/current-tmdb-policy.json',10001,10001))
         self.assertEqual(owner.call_args_list[2].args,('/audit/current-igdb-policy.json',10001,10001))
         self.assertEqual([c.args[1] for c in mode.call_args_list],[0o600]*3)
+
+class NativeDeliveryAcceptanceTests(unittest.TestCase):
+    def test_dispatch_requires_exact_installer_and_source_receipt_approval(self):
+        import os
+        from unittest.mock import patch
+        a=driver()
+        for env in [{},{'PUBLICATION_DIGEST':'sha256:'+'a'*64},
+                    {'PUBLICATION_DIGEST':'sha256:'+'a'*64,'APPROVED_INSTALLER_SHA256':'b'*64}]:
+            with patch.dict(os.environ,env,clear=True),patch.object(a,'read_inventory',side_effect=AssertionError('read before approval')):
+                with self.assertRaises(ValueError):a.restore_online(Path('/unused'),None,{},None,None)
+
+    def test_source_download_verification_hashes_each_draft_asset_and_removes_payload(self):
+        import json
+        import test_online
+        import source_delivery
+        from distribution import file_entry
+        a=driver();fixture=test_online.OnlineTests();fixture.setUp();self.addCleanup(fixture.doCleanups);fixture.package()
+        source=fixture.root/'sources'
+        source_delivery.prepare_online_sources(fixture.f.root,fixture.out,fixture.root/'delivery-tools-source.tar.gz',source,access_mode='authenticated-draft')
+        receipt=json.loads((source/'source-delivery-receipt.json').read_text());assets=[]
+        for i,(name,row) in enumerate(receipt['assets'].items()):assets.append({'id':i+1,'name':name,'size':row['bytes']})
+        downloaded=[]
+        class GitHub:
+            def draft_release(self,version):return {'id':17,'draft':True,'tag_name':'v'+version,'assets':assets}
+            def download(self,asset,path,maximum):
+                downloaded.append(asset['name']);path.write_bytes((source/asset['name']).read_bytes())
+        work=fixture.root/'download-check';work.mkdir()
+        result=a.verify_source_downloads(work,GitHub(),receipt)
+        self.assertEqual(set(downloaded),set(receipt['assets']))
+        self.assertEqual(list(work.iterdir()),[])
+        self.assertEqual(result['access_mode'],'authenticated-draft')
+        (source/'delivery-tools-source.tar.gz').write_bytes(b'changed')
+        with self.assertRaises(ValueError):a.verify_source_downloads(work,GitHub(),receipt)
+        self.assertEqual(list(work.iterdir()),[])
+
+    def test_restore_executes_only_extracted_owner_approved_installer(self):
+        import json,os
+        from unittest.mock import patch,Mock
+        import staging
+        from test_staging import MemoryStore
+        from test_online_pipeline import NativePublicationTests
+        from distribution import file_entry
+        from online import archive_name
+        fixture=NativePublicationTests();fixture.setUp();self.addCleanup(fixture.doCleanups);fixture.prepare()
+        store=MemoryStore()
+        envelope=staging.stage_directory(fixture.output,{**fixture.source_proof['provenance'],'kind':'publication'},store)
+        a=driver();acceptance=Mock()
+        env={'PUBLICATION_DIGEST':envelope['digest'],
+             'APPROVED_INSTALLER_SHA256':file_entry(fixture.output/archive_name(fixture.f.f.manifest))['sha256'],
+             'APPROVED_SOURCE_RECEIPT_SHA256':file_entry(fixture.sources/'source-delivery-receipt.json')['sha256']}
+        work=fixture.f.root/'hosted';work.mkdir()
+        with patch.dict(os.environ,env),patch.object(a,'FROZEN_VERSION','0.1.0'),patch.object(a,'REVISION','a'*40), \
+                patch.object(a,'GhcrStore',return_value=store),patch.object(a,'origin'), \
+                patch.object(a,'acceptance_module',return_value=acceptance):
+            selected,downloaded,document=a.restore_online(work,None,{},None,None)
+            self.assertEqual(downloaded,work/'downloaded')
+            self.assertEqual((downloaded/'online-release.json').read_bytes(),(fixture.f.out/'online-release.json').read_bytes())
+            acceptance.configure_operator.assert_called_once_with(work/'operator',downloaded/'delivery-tools.json')
+            # Reapproval cannot be bypassed using the unchanged outer envelope.
+            other=fixture.f.root/'wrong-approval';other.mkdir();os.environ['APPROVED_INSTALLER_SHA256']='f'*64
+            acceptance.configure_operator.reset_mock()
+            with self.assertRaises(ValueError):a.restore_online(other,None,{},None,None)
+            acceptance.configure_operator.assert_not_called()

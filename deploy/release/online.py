@@ -14,10 +14,6 @@ from release_metadata import VERSION, read_manifest, unique_object
 ROLES = {'images': {'api', 'web', 'tools'}, 'reference_images': {'postgres', 'caddy'}}
 IMAGE_KEYS = {'repository', 'manifest_digest', 'config_digest', 'diff_ids',
     'qualified_archive_id', 'local_id', 'tag'}
-DOCUMENT_KEYS = {'format', 'version', 'revision', 'platform', 'migration',
-    'offline_manifest_sha256', 'images', 'reference_images'}
-from delivery_tools import LEGACY_FILES as TOOL_FILES, TOOL_FILES as SUPPLEMENT_FILES
-
 ONLINE_TARGET = 25 * 1024 * 1024
 
 
@@ -38,79 +34,6 @@ def _path(root, name):
     if not result.is_file():
         raise ValueError('Missing online file: ' + name)
     return result
-
-
-def _metadata_files(manifest):
-    return set(manifest['files']) - {
-        image['file'] for key in ROLES for image in manifest[key].values()}
-
-
-def _frozen_tools(path):
-    """Read only the allowlisted tools; retain the original archive for hash proof."""
-    from delivery_tools import ONLINE_FILES
-    tools = {}
-    seen = set()
-    with tarfile.open(path, 'r:gz') as archive:
-        for member in archive:
-            name = member.name.rstrip('/')
-            part = PurePosixPath(name)
-            if (not name or part.is_absolute() or '..' in part.parts or '\\' in name
-                    or str(part) != name or name in seen or not (member.isfile() or member.isdir())):
-                raise ValueError('Unsafe frozen installation tooling archive.')
-            seen.add(name)
-            if name in TOOL_FILES | ONLINE_FILES:
-                if not member.isfile() or member.size > 4 * 1024 * 1024:
-                    raise ValueError('Missing or oversized frozen online tool.')
-                tools[name] = archive.extractfile(member).read()
-    if not TOOL_FILES <= tools.keys():
-        raise ValueError('Frozen installation is missing required online tooling.')
-    return tools
-
-
-def _delivery_tools(directory,manifest):
-    if 'delivery-tools.json' in manifest['files']:
-        from delivery_tools import validate
-        return validate(directory,manifest)
-    return _frozen_tools(directory/'installation.tar.gz')
-
-
-def _validate_documents(document, offline):
-    if (set(document) != DOCUMENT_KEYS or type(document.get('format')) is not int
-            or document['format'] != 1):
-        raise ValueError('Unsupported online release schema.')
-    version = offline.get('version')
-    if (type(offline.get('format')) is not int or offline['format'] != 2
-            or not isinstance(version, str) or not VERSION.fullmatch(version) or len(version) > 128
-            or not isinstance(offline.get('revision'), str) or not re.fullmatch('[a-f0-9]{40}', offline['revision'])
-            or offline.get('platform') != 'linux/amd64' or not offline.get('migration')
-            or not isinstance(offline.get('files'), dict)):
-        raise ValueError('Online delivery requires a qualified format-2 offline manifest.')
-    if any(document.get(key) != offline.get(key) for key in ('version', 'revision', 'platform', 'migration')):
-        raise ValueError('Online/offline release identities differ.')
-    archives = set()
-    for key, roles in ROLES.items():
-        if (not isinstance(document.get(key), dict) or set(document[key]) != roles
-                or not isinstance(offline.get(key), dict) or set(offline[key]) != roles):
-            raise ValueError('Online release requires exactly five roles.')
-        for role in roles:
-            image = document[key][role]
-            frozen = offline[key][role]
-            tag = 'ratefreak-' + role + ':' + version.replace('+', '_')
-            if (not isinstance(frozen, dict) or set(frozen) != {'id', 'tag', 'file'}
-                    or not isinstance(image, dict) or set(image) != IMAGE_KEYS
-                    or image.get('repository') != 'ghcr.io/rogelioromo/ratefreak-' + role
-                    or image.get('tag') != tag or frozen['tag'] != tag
-                    or image.get('local_id') != frozen['id']
-                    or image.get('qualified_archive_id') != frozen['id']
-                    or not isinstance(image.get('diff_ids'), list)
-                    or any(not isinstance(v, str) or not DIGEST.fullmatch(v)
-                        for v in [image.get('manifest_digest'), image.get('config_digest'),
-                            image.get('local_id'), *image['diff_ids']])):
-                raise ValueError('Invalid online image identity mapping.')
-            if (not isinstance(frozen['file'], str) or frozen['file'] in archives
-                    or frozen['file'] not in offline['files']):
-                raise ValueError('Incomplete offline archive identities.')
-            archives.add(frozen['file'])
 
 
 def file_entry(path):
@@ -161,7 +84,7 @@ def _validate_native(root):
         for folder in ('image-configs', 'image-archives')}
     if not required <= files.keys():
         raise ValueError('Incomplete online metadata/operator inventory.')
-    forbidden = {'release-manifest.json', 'installation.tar.gz', 'delivery-tools.tar.gz',
+    forbidden = {'release-manifest.json', 'installation.tar.gz', 'sources.tar.gz', 'delivery-tools.tar.gz',
                  'deploy/self-host/release_bundle.py', 'deploy/self-host/release_manifest.py'}
     if forbidden & files.keys() or any(name.startswith('dependency-sources-') or
             re.fullmatch(r'(api|web|tools|postgres|caddy)\.tar(?:\.gz)?', name) for name in files):
@@ -253,92 +176,21 @@ def _validate_native(root):
     return document
 
 
-def package_online(directory: Path, registry_receipt: dict, output: Path, *, archive_proofs=None) -> dict:
-    """Package a fully verified offline/source release and verified role mappings.
+def package_online(directory: Path, output: Path) -> dict:
+    """Archive a prepared native installer, reading only its bounded file closure.
 
-    Output is a new extracted directory; its deterministic archive is written
-    beside it using the canonical release filename. Existing paths are immutable.
+    Source preparation and historical-image adoption are explicit earlier steps.
+    This operation neither creates tooling source nor reads dependency payloads.
     """
     from distribution import add_file, check_asset
-    from registry import qualified_identity
-    from source_delivery import validate_release
-    from release_manifest import validate_online_evidence
-    if archive_proofs is None:
-        manifest = validate_release(directory)
-    else:
-        manifest=read_manifest(directory/'release-manifest.json')
-        if set(archive_proofs)!={r for roles in ROLES.values() for r in roles}:raise ValueError('Incomplete qualified archive proofs.')
-        for name in _metadata_files(manifest):
-            if file_entry(_path(directory,name))!=manifest['files'][name]:raise ValueError('Qualified metadata checksum differs: '+name)
-        validate_online_evidence(manifest,directory,read_manifest)
-    if manifest['format'] != 2:
-        raise ValueError('Online packaging requires format 2.')
-    document = {'format': 1, **{k: manifest[k] for k in ('version', 'revision', 'platform', 'migration')},
-        'offline_manifest_sha256': file_entry(directory / 'release-manifest.json')['sha256'],
-        **{key: registry_receipt.get(key) for key in ROLES}}
-    _validate_documents(document, manifest)
-    configs = {};proofs = {}
-    for key, roles in ROLES.items():
-        for role in roles:
-            image = manifest[key][role]
-            if archive_proofs is None:
-                qualified = qualified_identity(directory / image['file'], image, manifest)
-            else:
-                proof=archive_proofs[role]
-                qualified={**validate_proof(proof,manifest,image['id']),'archive_proof':proof,
-                    'tag':image['tag'],'repository':'ghcr.io/rogelioromo/ratefreak-'+role}
-            proofs[role]=qualified['archive_proof']
-            mapping = document[key][role]
-            if any(mapping[k] != qualified[k] for k in ('config_digest', 'diff_ids', 'qualified_archive_id', 'tag', 'repository')):
-                raise ValueError('Registry receipt differs from frozen candidate identity.')
-            configs[role]=proofs[role]['config'].encode()
-    tools = _delivery_tools(directory,manifest)
-    from delivery_tools import online_export
-    maintainer = tools.get('MAINTAINER_REVISION', tools['SOURCE_REVISION']).decode().strip()
-    operator, tools = online_export(tools, manifest, maintainer)
+    directory = Path(directory)
+    document = validate_online(directory)
     output = Path(output)
-    archive_path = output.parent / archive_name(manifest)
-    if output.exists() or output.is_symlink() or archive_path.exists() or archive_path.is_symlink():
-        raise FileExistsError('Online output already exists.')
-    output.mkdir(parents=True, exist_ok=False)
-    retired = {'installation.tar.gz', 'delivery-tools.json', 'delivery-tools.tar.gz'}
-    for name in sorted(_metadata_files(manifest) - retired):
-        shutil.copyfile(directory / name, output / name)
-    for name, raw in {**tools, **{'image-configs/' + role + '.json': raw for role, raw in configs.items()}}.items():
-        path = output / name
-        path.parent.mkdir(parents=True, exist_ok=True)
-        with path.open('xb') as stream: stream.write(raw)
-    for role,proof in proofs.items():
-        (output/'image-archives').mkdir(exist_ok=True)
-        write_json(output/'image-archives'/(role+'.json'),proof)
-    write_json(output/'delivery-tools.json', operator)
-    index = read_manifest(directory/'sources-manifest.json')
-    from delivery_tools import deterministic_source
-    raw_source = deterministic_source(tools)
-    source_path = output.parent/'delivery-tools-source.tar.gz'
-    with source_path.open('xb') as stream: stream.write(raw_source)
-    from delivery_tools import identity as producer_identity
-    def asset(name, row):
-        return {'name': name, **row, 'url': 'https://github.com/RogelioRomo/ratefreak/releases/download/v'+manifest['version']+'/'+name}
-    reference = {'format': 1, 'kind': 'online-sources', 'candidate': producer_identity(manifest),
-        'dependency_index': asset('sources-manifest.json', file_entry(output/'sources-manifest.json')),
-        'packs': {name: asset(name, row) for name, row in index['files'].items()},
-        'tooling': {'metadata': asset('delivery-tools.json', file_entry(output/'delivery-tools.json')),
-                    'source': asset(source_path.name, file_entry(source_path))}}
-    write_json(output/'source-reference.json', reference)
-    files = {p.relative_to(output).as_posix(): file_entry(p) for p in sorted(output.rglob('*')) if p.is_file()}
-    document = {'format': 2, 'kind': 'online-release',
-        **{k: manifest[k] for k in ('version', 'revision', 'platform', 'migration')},
-        **{key: registry_receipt[key] for key in ROLES},
-        'operator': {'name': 'delivery-tools.json', **files['delivery-tools.json']},
-        'sources': {'name': 'source-reference.json', **files['source-reference.json']},
-        'notices': sorted(name for name in files if 'notices' in name),
-        'acceptance': {'provenance': sorted(name for name in files if 'acceptance' in name), 'packaging': []},
-        'files': files}
-    write_json(output / 'online-release.json', document)
-    inventory = {p.relative_to(output).as_posix(): file_entry(p) for p in sorted(output.rglob('*')) if p.is_file()}
-    write_json(output / 'online-files.json', {'format': 1, 'files': inventory})
-    validate_online(output)
+    archive_path = output / archive_name(document)
+    if archive_path.exists() or archive_path.is_symlink():
+        raise FileExistsError('Online archive already exists.')
+    inventory = read_manifest(directory / 'online-files.json')['files']
+    output.mkdir(parents=True, exist_ok=True)
     prefix = archive_path.name.removesuffix('.tar.gz')
     with archive_path.open('xb') as stream, gzip.GzipFile(filename='', fileobj=stream, mode='wb', mtime=0) as zipped:
         with tarfile.open(fileobj=zipped, mode='w|', format=tarfile.PAX_FORMAT) as archive:
@@ -347,7 +199,7 @@ def package_online(directory: Path, registry_receipt: dict, output: Path, *, arc
             member.mode = 0o755
             archive.addfile(member)
             for name in sorted({*inventory, 'online-files.json'}):
-                add_file(archive, output / name, prefix + '/' + name)
+                add_file(archive, directory / name, prefix + '/' + name)
     check_asset(archive_path)
     row = file_entry(archive_path)
     return {'name': archive_path.name, **row, 'target_bytes': ONLINE_TARGET,

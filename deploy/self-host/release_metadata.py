@@ -27,3 +27,23 @@ def regular_file(root,name):
     if file.is_symlink() or not file.is_file():raise ValueError('Missing or linked artifact.')
     return file
 
+
+
+def checksums(files):
+    return ''.join(row['sha256']+'  '+name+'\n' for name,row in sorted(files.items()) if name!='SHA256SUMS')
+
+
+def validate_provenance(value):
+    """Check the bounded owner-run identity shared by delivery receipts/envelopes."""
+    fields={'repository','repository_id','run_id','run_attempt','actor_id','workflow_revision','revision','version','kind'}
+    if not isinstance(value,dict) or set(value)!=fields or value['repository']!='RogelioRomo/ratefreak' or value['kind'] not in {'candidate','sources','qualified','publication'}:
+        raise ValueError('Invalid staging provenance.')
+    for key in ('repository_id','run_id','run_attempt','actor_id'):
+        if not isinstance(value[key],str) or not re.fullmatch('[1-9][0-9]*',value[key]):raise ValueError('Invalid staging run identity.')
+    for key in ('workflow_revision','revision'):
+        if not isinstance(value[key],str) or not re.fullmatch('[a-f0-9]{40}',value[key]):raise ValueError('Invalid staging source identity.')
+    version=value['version']
+    if (not isinstance(version,str) or len(version)>128 or not VERSION.fullmatch(version)
+            or any(p.isdigit() and len(p)>1 and p[0]=='0' for p in version.split('+',1)[0].partition('-')[2].split('.'))):
+        raise ValueError('Expected canonical SemVer (at most 128 characters).')
+    return value

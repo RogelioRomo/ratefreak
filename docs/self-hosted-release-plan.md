@@ -46,47 +46,37 @@ Use the [release tooling guide](releasing.md) for commands and artifact contract
 [self-hosting](self-hosting.md) for installation/upgrade instructions. Workflows
 prepare/verify artifacts; they do not authorize publication or install updates.
 
-## 0.1.1 implementation and remaining qualification
+## Current online-only v0.1.2 packaging
 
-Format-2 tooling separates the one installation download from independently
-usable dependency-source packs. [ADR 0024](adr/0024-separate-installation-and-dependency-sources.md)
-records the verification boundary. Preparation produces expanded `release/` and
-validated `downloads/`; `verify-publication` is required before any upload.
+Updated 2026-12-02. Published 0.1.0/0.1.1 evidence above remains historical.
+The current candidate keeps its original tag, app revision, migration, five
+published image digests and seven dependency-source packs. It remains a draft;
+owner-account authentication is sufficient during testing.
 
-A new exact 0.1.1 candidate must still pass full verification, current source and
-security review, isolated offline fresh installation and five-image upgrade from
-the complete published 0.1.0 bundle, recovery/policy replay and measured download
-limits. Retain evidence under a new dated release-evidence directory. Old 0.1.0
-receipts do not qualify rebuilt images. Fresh owner authorization is required for
-publication; implementation does not authorize it.
+- [x] Native online operator and all-five conflict/identity preflight; original
+  backup producer identities preserved. Offline CLI/loader and finalization,
+  combined publication and previous-experimental-release baseline gates retired.
+- [x] Separate full source operation and tooling-source export; routine installer
+  publication consumes only small authenticated metadata and a completed receipt.
+- [x] Owner/main/public guarded workflows and focused unit checks for exact
+  installer/source approval, source upload conflicts and changed-tooling binding.
+- [ ] Complete the separate real source validation/upload operation and retain
+  its exact source envelope/receipt. All original pack hashes must match.
+- [ ] Run the small publication and fresh anonymous five-digest acquisition gate.
+- [ ] Qualify the downloaded exact CLI's fresh startup and authenticated draft
+  source downloads on a disposable standard Ubuntu runner. Retain bytes/timing
+  and exact new installer/operator/source hashes.
+- [ ] Review final draft asset inventory and retained/new evidence with the owner.
+  Public release publication requires separate authorization.
+- [ ] After authorized publication, verify final source URLs anonymously.
+- [ ] At a genuine future release, qualify online-to-online upgrade with two
+  real versions. Other store/provider coverage retains its recorded limits.
 
-## First online release: pending hosted qualification
-
-Implementation now includes frozen identity binding, online packaging/acquisition,
-measured disposable builders and owner-approved GHCR review staging/publication.
-The legacy Actions-artifact candidate job is disabled. No live build, registry
-push or release publication was performed while implementing this path.
-
-- [ ] Verify public standard-runner/GHCR pricing and account controls blocking
-  paid usage; set the short-lived free-delivery attestation only after review.
-- [ ] Configure public/linkage/access settings for the review and five runtime
-  packages, provide real measured capacity and reviewed source evidence.
-- [ ] Obtain explicit scope authorization before hosted staging/runtime pushes;
-  select a new version greater than 0.1.1 without replacing published artifacts.
-- [ ] Pass actual anonymous five-digest pulls and full online fresh/nonempty
-  published-0.1.1 upgrade acceptance, including HTTPS, sessions and recovery.
-- [ ] Prove offline no-network loading, same-release switching both ways and
-  coordinated backup/restore across delivery modes with policy/erasure replay.
-- [ ] Measure online/offline archive bytes, cold/warm transfer where supported,
-  installed disk use and hosted runner peak disk/time; preserve source/security gates.
-- [ ] Review exact approval/inventory/provenance and combined publication closure;
-  obtain separate owner authorization before GitHub release publication.
-- [ ] At the next genuine release, qualify online-to-online upgrade using two
-  real versions. This remains unproven until then.
-
-See [the hosted workflow and setup](releasing.md#hosted-delivery-without-paid-storage)
-and [online operator steps](self-hosting.md#online-release-downloads). Tooling test
-results are implementation evidence only and do not close any live gate above.
+Prior browser/recovery run `46978773377` and upgrade run `46977979852` remain
+unchanged app evidence; they do not qualify changed installer bytes. New
+packaging qualification does not automatically repeat that complete matrix.
+See [release tooling](releasing.md), [online operator steps](self-hosting.md#online-release-downloads),
+and the [implementation plan](superpowers/plans/2026-12-02-online-only-release.md).
 
 ## Duties for each operator
 

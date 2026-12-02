@@ -6,7 +6,6 @@ acquired archive or immutable registry object may become execution selections.
 import hashlib
 import json
 import re
-import tarfile
 
 DIGEST = re.compile(r'sha256:[a-f0-9]{64}')
 MAX_METADATA = 4 * 1024 * 1024
@@ -120,55 +119,6 @@ def _validate_proof(proof, release, producer_id):
     if visited != set(proof['nodes']): raise ValueError('Unreferenced archived proof nodes.')
     if producer_id not in ids: raise ValueError('Producer ID is not proved by the archived config/descriptor chain.')
     return {**identity, 'qualified_archive_id': producer_id, 'archive_ids': sorted(ids)}
-
-
-def archive_proof(path, image, release):
-    try:
-        return _archive_proof(path,image,release)
-    except (KeyError,TypeError,AttributeError,tarfile.TarError) as error:
-        raise ValueError('Malformed archived image proof.') from error
-
-
-def _archive_proof(path, image, release):
-    # Import lazily to share the existing path/tag/duplicate-member boundary.
-    import sys
-    from pathlib import Path
-    sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'self-host'))
-    from release_bundle import archive_members
-    archive_members(path, image['tag'])
-    with tarfile.open(path, 'r:*') as archive:
-        def payload(name):
-            member = archive.getmember(name)
-            if not member.isfile() or member.size > MAX_METADATA: raise ValueError('Invalid archived identity metadata.')
-            return archive.extractfile(member).read()
-        saved = json.loads(payload('manifest.json'))[0]
-        config = payload(saved['Config']); config_digest = digest(config)
-        if saved['Config'] not in (config_digest[7:] + '.json', 'blobs/sha256/' + config_digest[7:]):
-            raise ValueError('Archived config checksum does not match its name.')
-        identity = config_identity(config, release)
-        if not isinstance(saved.get('Layers'), list) or len(saved['Layers']) != len(identity['diff_ids']):
-            raise ValueError('Archived layers differ from config.')
-        proof = {'format': 1, 'producer_id': image['id'], 'config': config.decode(), 'root': None, 'nodes': {}}
-        if 'index.json' in archive.getnames():
-            index = object_json(payload('index.json')); roots = index.get('manifests')
-            if not isinstance(roots, list) or len(roots) != 1: raise ValueError('Archived index must select one image.')
-            proof['root'] = roots[0]
-            def collect(descriptor, depth=0):
-                if depth > 8 or not isinstance(descriptor, dict): raise ValueError('Invalid archived descriptor chain.')
-                key = checked_digest(descriptor.get('digest')); raw = payload('blobs/sha256/' + key[7:])
-                if digest(raw) != key: raise ValueError('Archived descriptor checksum mismatch.')
-                proof['nodes'][key] = raw.decode(); node = object_json(raw)
-                if 'manifests' in node:
-                    children = node['manifests']
-                    if not isinstance(children, list) or not children or not all(isinstance(c, dict) for c in children):
-                        raise ValueError('Invalid archived index.')
-                    chosen = [c for c in children if c.get('platform') == {'architecture': 'amd64', 'os': 'linux'}
-                              or len(children) == 1 and 'platform' not in c]
-                    if len(chosen) != 1: raise ValueError('Archived index must select one linux/amd64 image.')
-                    collect(chosen[0], depth + 1)
-            collect(proof['root'])
-        validate_proof(proof, release, image['id'])
-        return proof
 
 
 def resolve_local(identity, inspected, *, additional_ids=()):

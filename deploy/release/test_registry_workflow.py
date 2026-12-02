@@ -64,7 +64,7 @@ class RegistryWorkflowTests(unittest.TestCase):
             role=next(r for group in ('images','reference_images') for r,image in document[group].items() if reference==image['repository']+'@'+image['manifest_digest'])
             events.append(role);return fixture.f.inspect((fixture.f.manifest['images']|fixture.f.manifest['reference_images'])[role]['tag'])
         with patch.object(delivery_tools,'qualify_online_acquisition',side_effect=lambda *args:events.append('packaged-cli') or {'verified':True}),patch.object(driver,'inspect_pull',side_effect=pull):
-            result=driver.anonymous_acquisition(Path('.'),fixture.out,document,offline)
+            result=driver.anonymous_acquisition(Path('.'),fixture.out,document)
         self.assertEqual(events,['packaged-cli','api','tools','web','caddy','postgres'])
         self.assertEqual(result,{'verified':True})
 
@@ -215,95 +215,6 @@ class RegistryWorkflowTests(unittest.TestCase):
             with patch('registry_workflow.prepare',side_effect=ValueError('Verification failed: backend')):
                 with self.assertRaisesRegex(ValueError,'Verification failed'):driver.build_review_candidate(root,'v0.1.2',root/'candidate',object(),'builder',root)
 
-    def test_published_baseline_requires_exact_release_checksums_and_version(self):
-        with tempfile.TemporaryDirectory() as temporary:
-            root=Path(temporary);(root/'release').mkdir();(root/'downloads').mkdir();(root/'release/release-manifest.json').write_text(json.dumps({'version':'0.1.1'}));(root/'downloads/SHA256SUMS').write_bytes(b'published exact checksum bytes\n')
-            class GitHub:
-                def get(self,path):return {'tag_name':'v0.1.1','draft':False,'prerelease':False,'assets':[{'id':9,'name':'SHA256SUMS','size':31}]}
-                def download(self,asset,path,maximum):path.write_bytes(b'published exact checksum bytes\n')
-            driver.verify_published_baseline(root,GitHub())
-            (root/'downloads/SHA256SUMS').write_text('substitution')
-            with self.assertRaises(ValueError):driver.verify_published_baseline(root,GitHub())
-            (root/'release/release-manifest.json').write_text(json.dumps({'version':'0.1.0'}))
-            with self.assertRaises(ValueError):driver.verify_published_baseline(root,GitHub())
-
-class PublishedBaselineBootstrapTests(unittest.TestCase):
-    def test_bootstrap_uses_published_bytes_and_verifies_complete_sources(self):
-        self.assertIsNotNone(driver,'published baseline bootstrap missing')
-        from source_delivery_fixture import DeliveryFixture
-        from distribution import prepare_downloads,file_entry
-        f=DeliveryFixture();self.addCleanup(f.cleanup)
-        with tempfile.TemporaryDirectory() as temporary:
-            root=Path(temporary);downloads=root/'published';prepare_downloads(f.root,downloads)
-            assets=[{'id':i+1,'name':p.name,'size':p.stat().st_size} for i,p in enumerate(downloads.iterdir()) if p.name!='publication-files.json']
-            class GitHub:
-                def get(self,path):return {'tag_name':'v0.1.0','draft':False,'prerelease':False,'assets':assets}
-                def download(self,asset,path,maximum):path.write_bytes((downloads/asset['name']).read_bytes())
-            result=driver.obtain_published_baseline(root/'baseline',GitHub(),10*1024*1024)
-            self.assertEqual((result/'release-manifest.json').read_bytes(),(f.root/'release-manifest.json').read_bytes())
-            for name in f.index['files']:self.assertEqual(file_entry(result/name),file_entry(f.root/name))
-            path=downloads/'SHA256SUMS';path.write_text('forged checksums\n')
-            with self.assertRaises(ValueError):driver.obtain_published_baseline(root/'substituted',GitHub(),10*1024*1024)
-
-class HostedPublishIntegrationTests(unittest.TestCase):
-    def test_publish_then_same_run_anonymous_gate_uses_exact_frozen_closure(self):
-        self.assertIsNotNone(driver)
-        import contextlib,hashlib,os,shutil
-        from test_online import OnlineTests
-        from test_publish import Client
-        from test_staging import MemoryStore
-        from source_delivery_fixture import entry
-        import distribution,staging
-        fixture=OnlineTests();fixture.setUp();self.addCleanup(fixture.doCleanups)
-        with tempfile.TemporaryDirectory() as temporary:
-            root=Path(temporary);candidate=root/'candidate';candidate.mkdir();shutil.copytree(fixture.f.root,candidate/'release');distribution.prepare_downloads(candidate/'release',candidate/'downloads')
-            store=MemoryStore();proof={'repository':'RogelioRomo/ratefreak','repository_id':'42','run_id':'122','run_attempt':'1','actor_id':'7','workflow_revision':'b'*40,'revision':'a'*40,'version':'0.1.0','kind':'qualified'}
-            frozen=staging.stage_directory(candidate,proof,store)
-            approved=entry((candidate/'downloads/publication-files.json').read_bytes())['sha256']
-            owner={'id':7,'login':'RogelioRomo'};repository={'id':42,'full_name':'RogelioRomo/ratefreak'}
-            ctx={'actor':'RogelioRomo','triggering_actor':'RogelioRomo','actor_id':'7','repository':'RogelioRomo/ratefreak','repository_id':'42','run_id':'123','run_attempt':'1','workflow_sha':'b'*40,'sha':'b'*40}
-            class GitHub:
-                def producer_receipt(self,selected):
-                    if selected['kind']=='qualified':return {'format':1,'digest':frozen['digest'],'provenance':proof}
-                    return json.loads((publish_temp/'ratefreak-delivery/producer-receipt.json').read_text())
-                def get(self,path):
-                    current='/123/' in path
-                    return {'id':123 if current else 122,'run_attempt':1,'head_sha':'b'*40,'path':'.github/workflows/release-registry.yml','event':'workflow_dispatch','head_branch':'main','status':'in_progress' if current else 'completed','conclusion':None if current else 'success','repository':repository,'head_repository':repository,'actor':owner,'triggering_actor':owner}
-            class Publisher(Client):
-                def __init__(self,path):super().__init__(candidate/'release',fixture.f.manifest);self.path=path
-                def record(self,value):super().record(value);self.path.write_text(json.dumps(value))
-            publisher=[]
-            def make_publisher(path):value=Publisher(path);publisher.append(value);return value
-            def resolve(root,*args):
-                if args[0]=='show':return '0.1.0'
-                return 'a'*40
-            profile={'format':1,'measurement':{'revision':'a'*40,'method':'fixture controlled peak','measured_at':'2026-11-30'},'candidate_bytes':10000000,'source_bytes':10000000,'baseline_bytes':10000000,'build_workspace_bytes':10000000}
-            publish_temp=root/'publish';publish_temp.mkdir();anon_temp=root/'anon';anon_temp.mkdir();output=root/'output'
-            environment={'GITHUB_TOKEN':'ephemeral','GITHUB_ACTOR':'RogelioRomo','RUNNER_TEMP':str(publish_temp),'STORAGE_PROFILE':json.dumps(profile),'CANDIDATE_TAG':'v0.1.0','CANDIDATE_DIGEST':frozen['digest'],'APPROVED_INVENTORY_SHA256':approved,'GITHUB_OUTPUT':str(output)}
-            summaries=[]
-            with patch.dict(os.environ,environment),patch.object(driver,'context',return_value=(ctx,repository,owner)),patch.object(driver,'GitHub',return_value=GitHub()),patch.object(driver,'GhcrStore',return_value=store) as store_factory,patch.object(driver,'git',side_effect=resolve),patch.object(driver.subprocess,'run'),patch.object(driver,'docker_credentials',return_value=contextlib.nullcontext()),patch.object(driver,'DockerPublisher',side_effect=make_publisher),patch.object(driver,'summary',side_effect=summaries.append):
-                driver.main('publish')
-                digest=output.read_text().strip().split('=',1)[1]
-                os.environ['RUNNER_TEMP']=str(anon_temp);os.environ['PUBLICATION_DIGEST']=digest
-                images={v['descriptor']['digest']:v['inspection'] for v in publisher[0].remotes.values()}
-                def inspect(reference):return images[reference.partition('@')[2]]
-                with patch.object(driver,'inspect_pull',side_effect=inspect):driver.main('anonymous')
-                self.assertTrue(summaries[-1]['anonymous_full_digest_pulls'])
-                self.assertEqual(summaries[-1]['publication_digest'],digest)
-                self.assertEqual(store_factory.call_args.args,('ghcr.io/rogelioromo/ratefreak-review',))
-                self.assertEqual(store_factory.call_args.kwargs,{})
-                retained=publish_temp/'ratefreak-delivery/candidate'
-                published_proof=json.loads((publish_temp/'ratefreak-delivery/producer-receipt.json').read_text())['provenance']
-                stable_run={'id':123,'run_attempt':1,'head_sha':'b'*40,'path':'.github/workflows/release-registry.yml','event':'workflow_dispatch','head_branch':'main','status':'completed','conclusion':'success','repository':repository,'head_repository':repository,'actor':owner,'triggering_actor':owner}
-                class PublishedGitHub:
-                    def get(self,path):
-                        if path.endswith('/releases/latest'):return {'tag_name':'v0.1.0','draft':False,'prerelease':False,'assets':[{'id':9,'name':'SHA256SUMS','size':(retained/'combined-downloads/SHA256SUMS').stat().st_size}]}
-                        return stable_run
-                    def download(self,asset,path,maximum):path.write_bytes((retained/'combined-downloads/SHA256SUMS').read_bytes())
-                    def producer_receipt(self,selected):raise AssertionError('Published baseline must outlive the review artifact.')
-                driver.origin(published_proof,PublishedGitHub(),repository,owner,digest=digest,published_baseline=retained)
-                (retained/'online/image-configs/api.json').write_text('{}')
-                with self.assertRaises(ValueError):driver.origin(published_proof,PublishedGitHub(),repository,owner,digest=digest,published_baseline=retained)
 
 class NewReleaseVersionTests(unittest.TestCase):
     def test_initial_cloud_build_cannot_target_published_010_or_011_versions(self):
@@ -355,19 +266,6 @@ class ProducerReceiptTests(unittest.TestCase):
             with zipfile.ZipFile(raw,'w',compression=zipfile.ZIP_DEFLATED) as archive:archive.writestr(filename,data)
             bad=raw.getvalue();row={**artifact,'size_in_bytes':len(bad),'digest':'sha256:'+hashlib.sha256(bad).hexdigest()}
             with self.subTest(filename=filename),self.assertRaises(ValueError):retrieve(row,bad)
-
-    def test_published_baseline_does_not_depend_on_expired_review_artifacts(self):
-        import inspect
-        from test_workflows import RegistryTrustTests
-        trust=RegistryTrustTests();trust.setUp()
-        proof={'repository':'RogelioRomo/ratefreak','repository_id':'42','run_id':'123','run_attempt':'1','actor_id':'7','workflow_revision':'a'*40,'revision':'b'*40,'version':'0.1.2','kind':'publication'}
-        class GitHub:
-            def get(self,path):return trust.run
-            def producer_receipt(self,selected):raise AssertionError('A published baseline must use retained published bytes, not expiring review artifacts.')
-        self.assertIn('published_baseline',inspect.signature(driver.origin).parameters,'retained releases need independent published checksum validation')
-        with patch.object(driver,'verify_published_baseline') as published,patch.object(driver,'validate_online_publication') as closure,patch.object(Path,'is_dir',return_value=True):
-            driver.origin(proof,GitHub(),trust.repository,trust.owner,digest='sha256:'+'c'*64,published_baseline=Path('/retained'))
-        published.assert_called_once();closure.assert_called_once()
 
 
 class DockerPushRecoveryTests(unittest.TestCase):

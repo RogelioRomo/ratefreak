@@ -11,11 +11,7 @@ class WorkflowTests(unittest.TestCase):
                 with self.subTest(content=content),self.assertRaises(ValueError):workflow_checks.check(p)
     def test_repository_workflows_are_read_only_and_pinned(self):
         root=Path(__file__).resolve().parents[2]
-        for name in ['ci.yml','release-candidate.yml']:workflow_checks.check(root/'.github/workflows'/name)
-    def test_candidate_resume_requires_exact_artifact_selection(self):
-        text=(Path(__file__).resolve().parents[2]/'.github/workflows/release-candidate.yml').read_text()
-        self.assertNotIn('pattern: candidate-review-*',text)
-        self.assertIn('artifact-ids: ${{ steps.candidate_source.outputs.artifact_id }}',text)
+        for name in ['ci.yml']:workflow_checks.check(root/'.github/workflows'/name)
     def test_artifact_provenance_rejects_fork_or_wrong_workflow_or_ref(self):
         artifact={'id':10,'name':'candidate-review-3-1','expired':False,'workflow_run':{'id':3}}
         run={'id':3,'path':'.github/workflows/release-candidate.yml','event':'workflow_dispatch','status':'completed','head_branch':'main','head_repository':{'full_name':'owner/repo'}}
@@ -31,13 +27,6 @@ class FreeCandidateWorkflowTests(unittest.TestCase):
                 path.write_text(content)
                 with self.subTest(content=content),self.assertRaises(ValueError):workflow_checks.check(path)
 
-    def test_legacy_candidate_workflow_stops_before_allocating_a_runner(self):
-        path=Path(__file__).resolve().parents[2]/'.github/workflows/release-candidate.yml'
-        workflow_checks.check(path)
-        with tempfile.TemporaryDirectory() as temporary:
-            changed=Path(temporary)/path.name
-            changed.write_text(path.read_text().replace('if: ${{ false }}','if: ${{ true }}'))
-            with self.assertRaises(ValueError):workflow_checks.check(changed)
 
 class RegistryTrustTests(unittest.TestCase):
     def setUp(self):
@@ -96,7 +85,7 @@ class WorkflowCoverageTests(unittest.TestCase):
         original=Path(__file__).resolve().parents[2]/'.github/workflows/release-registry.yml'
         lines=original.read_text().splitlines(keepends=True)
         guards=[line for line in lines if line.startswith('    if:') and 'github.actor' in line]
-        self.assertEqual(len(guards),2)
+        self.assertEqual(len(guards),3)
         with tempfile.TemporaryDirectory() as temporary:
             path=Path(temporary)/'.github/workflows/release-registry.yml';path.parent.mkdir(parents=True)
             for guard in guards:
@@ -112,7 +101,7 @@ class WorkflowCoverageTests(unittest.TestCase):
 
     def test_receipt_upload_cannot_expand_to_candidate_payload_or_long_retention(self):
         original=Path(__file__).resolve().parents[2]/'.github/workflows/release-registry.yml'
-        text=original.read_text();self.assertEqual(text.count('/producer-receipt.json'),2,'both producer jobs must retain only the bounded receipt')
+        text=original.read_text();self.assertEqual(text.count('/producer-receipt.json'),3,'all producer jobs must retain only the bounded receipt')
         with tempfile.TemporaryDirectory() as temporary:
             path=Path(temporary)/'.github/workflows/release-registry.yml';path.parent.mkdir(parents=True)
             for replacement in [('/producer-receipt.json','/**'),('retention-days: 14','retention-days: 90'),('overwrite: false','overwrite: true')]:
@@ -136,3 +125,19 @@ class OnlineFirstWorkflowTests(unittest.TestCase):
         self.assertIn('DELIVERY_OPERATION: ${{ inputs.operation }}',text)
         self.assertIn('anonymous-online',text)
         workflow_checks.check(path,policy='registry')
+
+
+class SourceOperationPermissionTests(unittest.TestCase):
+    def test_source_write_permission_requires_exact_source_operation_admission(self):
+        original=Path(__file__).resolve().parents[2]/'.github/workflows/release-registry.yml'
+        with tempfile.TemporaryDirectory() as temporary:
+            path=Path(temporary)/'.github/workflows/release-registry.yml';path.parent.mkdir(parents=True)
+            path.write_text(original.read_text().replace("inputs.operation == 'sources'", "inputs.operation != 'publish-online'"))
+            with self.assertRaises(ValueError):workflow_checks.check(path,policy='registry')
+
+    def test_dispatch_has_no_offline_or_combined_operations(self):
+        original=Path(__file__).resolve().parents[2]/'.github/workflows/release-registry.yml'
+        text=original.read_text()
+        self.assertIn('options: [stage, sources, publish-online]',text)
+        for value in ('baseline_digest:','approved_inventory_sha256:','finalize','combined-downloads'):
+            self.assertNotIn(value,text)

@@ -77,22 +77,6 @@ def git_files(repository,revision,*,names=None):
     return result
 
 
-def build(repository,revision,manifest,directory):
-    payload={**git_files(repository,revision),**generated(manifest,revision)}
-    frozen=archive_files(directory/'installation.tar.gz',RUNTIME_FILES,exact=False)
-    if any(payload[name]!=raw for name,raw in frozen.items()):raise ValueError('Tool supplement changes a frozen runtime mount.')
-    metadata={'format':1,'kind':'delivery-tools','maintainer_revision':revision,'candidate':identity(manifest),
-        'installation':manifest['files']['installation.tar.gz'],'files':{name:{**entry(raw),**({'git_blob':blob(raw)} if name in GIT_FILES else {})} for name,raw in sorted(payload.items())}}
-    with (directory/'delivery-tools.tar.gz').open('xb') as stream,gzip.GzipFile(filename='',fileobj=stream,mode='wb',mtime=0) as zipped:
-        with tarfile.open(fileobj=zipped,mode='w|',format=tarfile.PAX_FORMAT) as archive:
-            for name,raw in sorted(payload.items()):
-                member=tarfile.TarInfo(name);member.size=len(raw);member.mode=0o644;archive.addfile(member,io.BytesIO(raw))
-    (directory/'delivery-tools.json').write_text(json.dumps(metadata,sort_keys=True,indent=2)+'\n')
-    (directory/'delivery-tools-source.tar.gz').write_bytes((directory/'delivery-tools.tar.gz').read_bytes())
-    validate(directory,manifest)
-    return metadata
-
-
 def validate_payload(metadata,path,manifest=None):
     if (not isinstance(metadata,dict) or set(metadata)!={'format','kind','maintainer_revision','candidate','installation','files'}
             or type(metadata['format']) is not int or metadata['format']!=1 or metadata['kind']!='delivery-tools'
@@ -120,69 +104,6 @@ def validate(directory,manifest):
     return payload
 
 
-def verify_trusted_export(repository,revision,directory,manifest):
-    payload=validate(directory,manifest)
-    if read_json(directory/'delivery-tools.json')['maintainer_revision']!=revision or payload!={**git_files(repository,revision),**generated(manifest,revision)}:
-        raise ValueError('Packaged operator differs from trusted finalizer commit.')
-    return payload
-
-
-def extract_trusted(repository,revision,directory,manifest,target):
-    payload=verify_trusted_export(repository,revision,directory,manifest)
-    target.mkdir(parents=True,exist_ok=False)
-    for name,raw in payload.items():
-        path=target/name;path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(raw)
-    return target
-
-
-def acquisition_record(directory):
-    """Expected public proof; kept outside the manifest to avoid a hash cycle."""
-    from release_metadata import read_manifest
-    from image_identity import verify_execution_record
-    manifest=read_manifest(directory/'release-manifest.json')
-    records=read_manifest(directory/'execution-identities.json')
-    selected=verify_execution_record(records['candidate'],manifest)
-    return {'format':1,'kind':'offline-operator-acquisition',**{k:manifest[k] for k in ('version','revision','platform')},
-        'release_manifest_sha256':entry((directory/'release-manifest.json').read_bytes())['sha256'],
-        'tool_metadata_sha256':entry((directory/'delivery-tools.json').read_bytes())['sha256'],
-        'execution_identities_sha256':entry((directory/'execution-identities.json').read_bytes())['sha256'],
-        'producer_images':selected['producer_images'],'producer_reference_images':selected['producer_reference_images'],
-        'observed_images':{r:v['id'] for r,v in selected['images'].items()},
-        'observed_reference_images':{r:v['id'] for r,v in selected['reference_images'].items()},
-        'packaged_verify':True,'packaged_load_release':True}
-
-
-def validate_acquisition(directory,path):
-    if read_json(path)!=acquisition_record(directory):raise ValueError('Missing or mismatched packaged installer acquisition proof.')
-
-
-def qualify_acquisition(repository,revision,directory,output):
-    """Exercise the actual delivered CLI on a disposable, stopped instance."""
-    import os
-    import sys
-    import tempfile
-    from release_metadata import read_manifest
-    from image_identity import verify_execution_record
-    manifest=read_manifest(directory/'release-manifest.json')
-    with tempfile.TemporaryDirectory(prefix='ratefreak-packaged-operator-') as temporary:
-        root=Path(temporary)
-        package=extract_trusted(repository,revision,directory,manifest,root/'tools')
-        env={k:v for k,v in os.environ.items() if k not in {'PYTHONPATH','PYTHONHOME'}}
-        subprocess.run([sys.executable,'-E','-s',str(package/'deploy/release/bundle.py'),'verify',str(directory)],env=env,cwd=root,check=True)
-        command=[sys.executable,'-E','-s',str(package/'deploy/self-host/ratefreak.py'),'--instance-dir',str(root/'instance')]
-        subprocess.run([*command,'init','--origin','https://localhost','--local-tls'],env=env,cwd=root,check=True)
-        subprocess.run([*command,'load-release','--bundle',str(directory)],env=env,cwd=root,check=True)
-        selected=read_manifest(root/'instance/release-selection.json')
-        verify_execution_record(selected,manifest)
-        record=acquisition_record(directory)
-        if (selected['producer_images']!=record['producer_images'] or selected['producer_reference_images']!=record['producer_reference_images']
-                or {r:v['id'] for r,v in selected['images'].items()}!=record['observed_images']
-                or {r:v['id'] for r,v in selected['reference_images'].items()}!=record['observed_reference_images']):
-            raise ValueError('Packaged load-release selected different execution identities.')
-    with output.open('x') as stream:json.dump(record,stream,sort_keys=True,indent=2);stream.write('\n')
-    validate_acquisition(directory,output)
-
-
 def qualify_online_acquisition(repository,directory):
     """Run the distributed online CLI with a fresh credential-free Docker config."""
     import os
@@ -192,9 +113,11 @@ def qualify_online_acquisition(repository,directory):
     from release_metadata import read_manifest
     from image_identity import verify_execution_record
     document=validate_online(directory)
-    manifest=read_manifest(directory/'release-manifest.json')
+    manifest={**{k:document[k] for k in ('version','revision','platform')},
+        **{g:{r:{'id':i['qualified_archive_id']} for r,i in document[g].items()} for g in ('images','reference_images')}}
     revision=read_json(directory/'delivery-tools.json')['maintainer_revision']
-    payload=verify_trusted_export(repository,revision,directory,manifest)
+    payload={**git_files(repository,revision,names=ONLINE_FILES-GENERATED),**generated(manifest,revision)}
+    validate_online_export(read_json(directory/'delivery-tools.json'),directory,manifest)
     if any((directory/name).read_bytes()!=raw for name,raw in payload.items()):raise ValueError('Distributed online operator differs from trusted export.')
     registry={r:image['manifest_digest'] for group in ('images','reference_images') for r,image in document[group].items()}
     with tempfile.TemporaryDirectory(prefix='ratefreak-online-operator-') as temporary:
@@ -207,7 +130,7 @@ def qualify_online_acquisition(repository,directory):
         subprocess.run([*command,'pull-release','--bundle',str(directory)],env=env,cwd=root,check=True)
         selection=read_manifest(root/'instance/release-selection.json');verify_execution_record(selection,manifest,registry_digests=registry)
     return {'format':1,'kind':'online-operator-acquisition','version':manifest['version'],'revision':manifest['revision'],
-        'release_manifest_sha256':entry((directory/'release-manifest.json').read_bytes())['sha256'],
+        'online_release_sha256':entry((directory/'online-release.json').read_bytes())['sha256'],
         'tool_metadata_sha256':entry((directory/'delivery-tools.json').read_bytes())['sha256'],
         'anonymous':True,'packaged_verify_online':True,'packaged_pull_release':True,
         'producer_images':selection['producer_images'],'producer_reference_images':selection['producer_reference_images'],
@@ -218,7 +141,7 @@ def qualify_online_acquisition(repository,directory):
 ONLINE_FILES = TOOL_FILES - {
     'deploy/self-host/release_bundle.py', 'deploy/self-host/release_manifest.py',
     'deploy/release/distribution.py', 'deploy/release/registry.py',
-} | {'deploy/self-host/release_metadata.py'}
+} | {'deploy/self-host/release_metadata.py','deploy/release/online_delivery.py'}
 
 
 def online_export(payload, candidate, maintainer_revision):

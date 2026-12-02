@@ -1,6 +1,7 @@
 # ADR 0024: Separate installation downloads and dependency sources
 
-Date: 2026-11-29. Status: implementation requested by the owner; new release qualification pending.
+Date: 2026-11-29. Updated: 2026-12-02. Status: original download contract
+superseded by the online-only decision below; historical evidence retained.
 
 ## Context
 
@@ -47,3 +48,25 @@ versioned image set needs fresh qualification. No published 0.1.0 bytes change.
 
 See the [design](../specs/2026-11-28-smaller-release-downloads-design.md) and
 [plan](../superpowers/plans/2026-11-28-smaller-release-downloads.md).
+
+## Online-only supersession, 2026-12-02
+
+The current release contract supersedes offline installation and legacy loader
+support. A small native online installer binds the five immutable public images,
+operator, source reference and original provenance. It has no image archive or
+legacy installation-manifest prerequisite. The seven existing dependency-source
+packs and index remain byte-identical; changed operator source is a separate
+asset bound to the exact exported tooling.
+
+Full source validation/uploads are a separate explicit operation. Routine
+publication consumes only small authenticated metadata and a completed
+source/image/hash-bound receipt. GitHub source and installer assets stay in the
+existing v0.1.2 draft for owner-account testing; anonymous source checks follow
+separately authorized public publication. New packaging qualification binds the
+changed operator bytes; original app evidence remains provenance at its original
+scope. Coordinated backups, protected erasure/provider-policy replay and
+immutable producer/local identity verification remain required.
+
+See the [online-only design](../superpowers/specs/2026-12-02-online-only-release-design.md)
+and [current release procedure](../releasing.md). The original decision above
+records the historical contract, not a supported installation procedure.

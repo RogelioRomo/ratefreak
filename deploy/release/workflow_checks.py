@@ -35,27 +35,32 @@ def _check_registry_permissions(text):
     if 'workflow_dispatch:' not in text or 'ref: ${{ github.workflow_sha }}' not in text or 'cancel-in-progress: false' not in text:
         raise ValueError('Registry workflow requires trusted workflow revision and serialized writes.')
     if re.search(r'(?:permissions:|runs-on:)\s*[\[{&*]',text):raise ValueError('Registry permissions/runners must use explicit block syntax.')
-    job=None;in_jobs=False;permission_level=None;guards=set();uploads={'stage':0,'publish':0}
+    job=None;in_jobs=False;permission_level=None;guards=set();uploads={'stage':0,'sources':0,'publish':0}
     for line in text.splitlines():
         if line=='jobs:':in_jobs=True;continue
         match=re.fullmatch(r'  ([a-z][a-z0-9_-]*):',line)
         if in_jobs and match:
             job=match[1]
-            if job not in {'stage','publish','anonymous'}:raise ValueError('Unknown registry workflow job.')
+            if job not in {'stage','sources','publish','anonymous'}:raise ValueError('Unknown registry workflow job.')
         if re.search(r'\bpermissions:',line):permission_level=len(line)-len(line.lstrip());continue
         if re.search(r':\s*write\b',line):
-            if line.strip()!='packages: write' or job not in {'stage','publish'} or permission_level!=4 or len(line)-len(line.lstrip())!=6:
-                raise ValueError('Only isolated staging and approved publishing jobs may write packages.')
+            allowed=(line.strip()=='packages: write' and job in {'stage','sources','publish'}
+                     or line.strip()=='contents: write' and job=='sources')
+            if not allowed or permission_level!=4 or len(line)-len(line.lstrip())!=6:
+                raise ValueError('Only isolated producer jobs may write packages; only sources may upload draft assets.')
         if 'uses: actions/upload-artifact@' in line:
-            if job not in uploads:raise ValueError('Only the two producer jobs may retain bounded receipts.')
+            if job not in uploads:raise ValueError('Only the producer jobs may retain bounded receipts.')
             uploads[job]+=1
-        if line.startswith('    if:') and job in {'stage','publish'}:
+        if line.startswith('    if:') and job in {'stage','sources','publish'}:
             guards.add(job)
+            operation={'stage':'stage','sources':'sources','publish':'publish-online'}[job]
+            if "inputs.operation == '"+operation+"'" not in line:
+                raise ValueError('Producer permissions require an exact operation guard.')
             for required in ("github.repository == 'RogelioRomo/ratefreak'", "vars.RATEFREAK_FREE_DELIVERY_VERIFIED_UNTIL != ''", "github.ref == 'refs/heads/main'", "github.actor == 'RogelioRomo'", "github.triggering_actor == 'RogelioRomo'", "github.event.repository.visibility == 'public'"):
                 if required not in line:raise ValueError('Registry write job lacks owner/public/main admission guard.')
 
-    if guards!={'stage','publish'}:raise ValueError('Both registry write jobs require job-level admission guards.')
-    if uploads!={'stage':1,'publish':1} or text.count(RECEIPT_UPLOAD_STEP)!=2:raise ValueError('Only one exact bounded producer receipt upload per write job is allowed.')
+    if guards!={'stage','sources','publish'}:raise ValueError('All registry write jobs require job-level admission guards.')
+    if uploads!={'stage':1,'sources':1,'publish':1} or text.count(RECEIPT_UPLOAD_STEP)!=3:raise ValueError('Only one exact bounded producer receipt upload per write job is allowed.')
 
 def check(path, *, policy=None):
     text=path.read_text()
@@ -73,7 +78,7 @@ def check(path, *, policy=None):
         if 'workflow_dispatch:' not in text or 'ref: ${{ github.workflow_sha }}' not in text or any(value in text for value in ('persist-credentials: true','pull_request:', 'push:', 'workflow_call:')):
             raise ValueError('Measurement requires trusted manual dispatch and isolated checkout.')
     for job,scope,value in _permission_entries(text):
-        if value=='write' and not (policy=='registry' and scope=='packages' and job in {'stage','publish'}):raise ValueError('Write permission is outside the isolated registry jobs.')
+        if value=='write' and not (policy=='registry' and (scope=='packages' and job in {'stage','sources','publish'} or scope=='contents' and job=='sources')):raise ValueError('Write permission is outside the isolated registry jobs.')
     for forbidden in ['pull_request_target','write-all','gh release create','docker push','git push']:
         if forbidden in text:raise ValueError('Workflow contains forbidden write/publication behavior.')
     if policy is not None:

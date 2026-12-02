@@ -7,7 +7,7 @@ import sys
 import tempfile
 import unittest
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'self-host'))
-from release_bundle import validate_bundle, load_bundle
+from image_transport import validate_bundle
 from source_delivery_fixture import DeliveryFixture
 
 
@@ -38,14 +38,6 @@ class RuntimeDeliveryTests(unittest.TestCase):
     def test_format_two_review_candidate_is_not_installable(self):
         self.f.manifest['stage']='review';self.f.save()
         with self.assertRaises(ValueError):validate_bundle(self.f.root)
-    def test_loader_imports_five_images_and_rejects_tampering_before_imports(self):
-        loaded=[]
-        inspect=self.f.inspect
-        load_bundle(self.f.root,inspect,lambda p:loaded.append(p.name))
-        self.assertEqual(set(loaded),{'api.tar.gz','web.tar.gz','tools.tar.gz','postgres.tar.gz','caddy.tar.gz'})
-        loaded.clear();(self.f.root/'sources-manifest.json').write_text('{}')
-        with self.assertRaises(ValueError):load_bundle(self.f.root,inspect,lambda p:loaded.append(p.name))
-        self.assertEqual(loaded,[])
 
 class FullDeliveryTests(unittest.TestCase):
     def setUp(self):
@@ -54,23 +46,12 @@ class FullDeliveryTests(unittest.TestCase):
     def test_full_verification_requires_all_sources_while_runtime_does_not(self):
         (self.f.root/'dependency-sources-001.tar.gz').unlink()
         validate_bundle(self.f.root)
-        with self.assertRaises(ValueError):self.delivery.validate_release(self.f.root)
+        with self.assertRaises(ValueError):self.delivery.validate_sources(self.f.root)
     def test_sources_verify_without_runtime_and_bind_to_separate_installation(self):
         with tempfile.TemporaryDirectory() as temporary:
             sources=Path(temporary)
             for name in ['sources-manifest.json','dependency-sources-001.tar.gz']:shutil.copyfile(self.f.root/name,sources/name)
             self.assertEqual(self.delivery.validate_sources(sources)['kind'],'dependency-sources')
-            self.assertEqual(self.delivery.validate_release(self.f.root,sources)['format'],2)
-    def test_snapshot_and_index_bytes_must_equal_installation(self):
-        with tempfile.TemporaryDirectory() as temporary:
-            sources=Path(temporary)
-            for name in ['sources-manifest.json','dependency-sources-001.tar.gz']:shutil.copyfile(self.f.root/name,sources/name)
-            (sources/'sources-manifest.json').write_text(json.dumps(self.f.index,indent=2))
-            with self.assertRaises(ValueError):self.delivery.validate_source_delivery(self.f.root,sources)
-        inventory=json.loads(self.f.materials['source-inventory.json'])
-        inventory['extra']='different snapshot';self.f.materials['source-inventory.json']=json.dumps(inventory).encode();self.f.pack()
-        self.delivery.validate_sources(self.f.root)
-        with self.assertRaises(ValueError):self.delivery.validate_release(self.f.root)
     def test_changed_material_coverage_and_native_sidecar_fail(self):
         original=dict(self.f.materials)
         for name,data in [('review.md',b'wrong'),('coverage.json',b'{}'),('reference-coverage.json',b'{}'),('native.tar.gz',b'wrong')]:

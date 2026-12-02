@@ -15,7 +15,7 @@ class ImageIdentityTests(unittest.TestCase):
     def proof(self,oci=False,classic=False):
         if oci:self.f.oci_archive()
         if classic:self.f.image['id']=self.f.config_digest
-        return identity.archive_proof(self.f.archive,self.f.image,self.f.release)
+        return __import__('image_transport').archive_proof(self.f.archive,self.f.image,self.f.release)
 
     def test_plain_docker_and_both_oci_producer_id_forms_roundtrip(self):
         for oci,classic in [(False,False),(True,False),(True,True)]:
@@ -26,10 +26,10 @@ class ImageIdentityTests(unittest.TestCase):
                 self.assertIn(self.f.image['id'],parsed['archive_ids'])
                 self.assertEqual(parsed['diff_ids'],self.f.config['rootfs']['diff_ids'])
 
-    def test_archive_resolver_imports_standalone_from_delivered_release_folder(self):
+    def test_private_archive_resolver_imports_standalone_from_release_tooling(self):
         import subprocess,sys,os
         from pathlib import Path
-        script='from image_identity import archive_proof; import json,sys; archive_proof(sys.argv[1],json.loads(sys.argv[2]),json.loads(sys.argv[3]))'
+        script='from image_transport import archive_proof; import json,sys; archive_proof(sys.argv[1],json.loads(sys.argv[2]),json.loads(sys.argv[3]))'
         subprocess.run([sys.executable,'-c',script,str(self.f.archive),json.dumps(self.f.image),json.dumps(self.f.release)],env={**os.environ,'PYTHONPATH':str(Path(__file__).resolve().parent)},check=True,capture_output=True,text=True)
 
     def execution_fixture(self):
@@ -80,15 +80,6 @@ class ImageIdentityTests(unittest.TestCase):
             args=acceptance.argument_parser().parse_args(['--confirm-disposable','--report-directory',str(Path(temporary)/'reports'),'--images-json',str(path),'--execution-identities-json',str(path)])
             self.assertEqual(args.execution_identities_json,path)
 
-    def test_baseline_selection_retains_verified_producer_and_execution_records(self):
-        import prepare
-        from pathlib import Path
-        from unittest.mock import patch
-        manifest,record,_=self.execution_fixture()
-        with patch.object(prepare,'validate_bundle',return_value=manifest),patch.object(prepare,'load_bundle',return_value=record):
-            result=prepare.baseline_selection(Path('.'),{'version':'0.1.2'},Path('baseline'))
-        self.assertEqual(result['images'],record['producer_images'])
-        self.assertEqual(result['execution_selection'],record)
 
     def test_final_receipts_bind_observed_ids_and_the_exact_execution_file(self):
         import tempfile,hashlib

@@ -8,6 +8,7 @@ import tempfile
 from prepare import safe_source
 from registry import DIGEST, _object
 from runner_storage import check_capacity
+from release_metadata import validate_provenance
 from versioning import validate_version
 
 MEDIA='application/vnd.oci.image.manifest.v1+json'
@@ -29,18 +30,6 @@ def _path(name):
     if not isinstance(name,str) or not name or len(name)>512 or str(PurePosixPath(name))!=name or not safe_source(name) or any(p in {'.',''} for p in name.split('/')):
         raise ValueError('Unsafe staging file path.')
     return name
-
-
-def validate_provenance(value):
-    fields={'repository','repository_id','run_id','run_attempt','actor_id','workflow_revision','revision','version','kind'}
-    if not isinstance(value,dict) or set(value)!=fields or value['repository']!='RogelioRomo/ratefreak' or value['kind'] not in {'candidate','sources','qualified','publication'}:
-        raise ValueError('Invalid staging provenance.')
-    for key in ('repository_id','run_id','run_attempt','actor_id'):
-        if not isinstance(value[key],str) or not re.fullmatch('[1-9][0-9]*',value[key]):raise ValueError('Invalid staging run identity.')
-    for key in ('workflow_revision','revision'):
-        if not isinstance(value[key],str) or not re.fullmatch('[a-f0-9]{40}',value[key]):raise ValueError('Invalid staging source identity.')
-    validate_version(value['version'])
-    return value
 
 
 def stage_directory(directory: Path, provenance: dict, store) -> dict:

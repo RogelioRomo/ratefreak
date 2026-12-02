@@ -1,41 +1,71 @@
-"""Small online release closure with separately retained source/offline downloads."""
+"""Small online publication bound to a separately completed source operation."""
 from pathlib import Path
 import shutil
-from distribution import file_entry,write_json,checksums
-from online import archive_name,validate_online,validate_online_archive
+from online import file_entry, write_json
+from release_metadata import checksums, validate_provenance
+import re
+from online import archive_name, validate_online, validate_online_archive
 from release_metadata import read_manifest
-from staging import DIGEST,validate_provenance
+DIGEST=re.compile(r'sha256:[a-f0-9]{64}')
+from source_delivery import validate_source_receipt
 
-REPOSITORY='ghcr.io/rogelioromo/ratefreak-review'
-BASE={'registry-receipt.json','source-downloads.json','offline-publication-files.json','SHA256SUMS'}
+SOURCE_METADATA = {'source-reference.json','sources-manifest.json','delivery-tools.json',
+                   'source-delivery-receipt.json','DEPENDENCY-SOURCES.md'}
+BASE = SOURCE_METADATA | {'registry-receipt.json','packaging-qualification.json','SHA256SUMS'}
 
 
-def prepare(online,archive,output,*,qualification,offline_inventory,approved,mappings):
+def _proof(value, kind, document):
+    if (not isinstance(value,dict) or set(value)!={'format','digest','provenance'}
+            or type(value.get('format')) is not int or value['format']!=1
+            or not isinstance(value.get('digest'),str) or not DIGEST.fullmatch(value['digest'])):
+        raise ValueError('Invalid immutable '+kind+' proof.')
+    provenance=validate_provenance(value['provenance'])
+    if provenance['kind']!=kind or any(provenance[k]!=document[k] for k in ('version','revision')):
+        raise ValueError('Publication '+kind+' proof belongs to another release.')
+    return value
+
+
+def packaging_receipt(document, online, sources, qualification, source_proof):
+    _proof(qualification,'qualified',document); _proof(source_proof,'sources',document)
+    if read_manifest(online/'delivery-tools.json')['maintainer_revision']!=source_proof['provenance']['workflow_revision']:
+        raise ValueError('Source producer operator commit differs from the exported tooling.')
+    return {'format':1,'kind':'online-packaging-qualification',
+        'version':document['version'],'revision':document['revision'],'platform':document['platform'],
+        'online_release_sha256':file_entry(online/'online-release.json')['sha256'],
+        'operator_sha256':document['operator']['sha256'],
+        'source_reference_sha256':document['sources']['sha256'],
+        'dependency_index_sha256':file_entry(online/'sources-manifest.json')['sha256'],
+        'source_receipt_sha256':file_entry(sources/'source-delivery-receipt.json')['sha256'],
+        **{g:document[g] for g in ('images','reference_images')},
+        'original_qualification':qualification,'source_proof':source_proof,
+        'verified_scope':'online metadata, exact tooling and completed source receipt',
+        'hosted_acceptance':'pending separate exact-installer qualification'}
+
+
+def prepare(online, archive, output, *, qualification, sources, source_proof,
+            approved_source_sha256, mappings):
+    online=Path(online);sources=Path(sources);output=Path(output)
     document=validate_online(online);validate_online_archive(online,archive)
-    proof=validate_provenance(qualification['provenance'])
-    if (qualification.get('format')!=1 or not DIGEST.fullmatch(qualification.get('digest','')) or proof.get('kind')!='qualified'
-            or any(proof.get(k)!=document[k] for k in ('version','revision'))):raise ValueError('Online release requires matching qualified provenance.')
-    if file_entry(offline_inventory)['sha256']!=approved:raise ValueError('Changed approved offline inventory.')
-    offline=read_manifest(offline_inventory)
-    if offline.get('format')!=1 or offline.get('files',{}).get('sources-manifest.json')!=file_entry(online/'sources-manifest.json'):
-        raise ValueError('Separate source inventory differs from qualified online metadata.')
-    if any(mappings.get(group)!=document[group] for group in ('images','reference_images')):raise ValueError('Runtime receipt differs from online images.')
+    validate_source_receipt(sources,online)
+    if file_entry(sources/'source-delivery-receipt.json')['sha256']!=approved_source_sha256:
+        raise ValueError('Source receipt differs from owner approval.')
+    receipt=packaging_receipt(document,online,sources,qualification,source_proof)
+    if any(mappings.get(group)!=document[group] for group in ('images','reference_images')):
+        raise ValueError('Runtime receipt differs from prepared online images.')
     output.mkdir(parents=True,exist_ok=False)
-    shutil.copytree(online,output/'online')
-    shutil.copyfile(archive,output/archive_name(document))
-    shutil.copyfile(offline_inventory,output/'offline-publication-files.json')
-    write_json(output/'registry-receipt.json',{'format':1,'complete':True,'version':document['version'],'revision':document['revision'],
-        'inventory_sha256':approved,**{g:mappings[g] for g in ('images','reference_images')}})
-    write_json(output/'source-downloads.json',{'format':1,'kind':'separate-source-and-offline-downloads',
-        'repository':REPOSITORY,'qualified_digest':qualification['digest'],'approved_inventory_sha256':approved,
+    shutil.copytree(online,output/'online');shutil.copyfile(archive,output/archive_name(document))
+    for name in SOURCE_METADATA:shutil.copyfile(sources/name,output/name)
+    write_json(output/'packaging-qualification.json',receipt)
+    write_json(output/'registry-receipt.json',{'format':2,'complete':True,
         'version':document['version'],'revision':document['revision'],
-        'inventory_path':'downloads/publication-files.json','qualification':proof})
-    public={name:file_entry(output/name) for name in [archive_name(document),'source-downloads.json']}
+        **{g:mappings[g] for g in ('images','reference_images')}})
+    public={name:file_entry(output/name) for name in [archive_name(document),*sorted(SOURCE_METADATA), 'packaging-qualification.json']}
     (output/'SHA256SUMS').write_text(checksums(public))
     files={p.relative_to(output).as_posix():file_entry(p) for p in sorted(output.rglob('*')) if p.is_file()}
-    write_json(output/'online-publication.json',{'format':1,'files':files})
+    write_json(output/'online-publication.json',{'format':2,'files':files})
     validate(output)
-    return {'bytes':sum(r['bytes'] for r in files.values()),'installer':public[archive_name(document)],'source_downloads':'separately retained; not restored or repackaged'}
+    return {'bytes':sum(r['bytes'] for r in files.values()),'installer':public[archive_name(document)],
+        'source_payloads_processed':False,'hosted_acceptance':'pending'}
 
 
 def validate(root):
@@ -43,81 +73,34 @@ def validate(root):
     if root.is_symlink():raise ValueError('Linked online publication.')
     document=validate_online(root/'online');name=archive_name(document)
     online_files=read_manifest(root/'online/online-files.json')
-    expected=BASE|{name}
-    expected|={'online/'+n for n in online_files['files']}|{'online/online-files.json'}
+    expected=BASE|{name}|{'online/'+n for n in online_files['files']}|{'online/online-files.json'}
     index=read_manifest(root/'online-publication.json')
-    if set(index)!={'format','files'} or type(index['format']) is not int or index['format']!=1 or set(index['files'])!=expected:
+    if (set(index)!={'format','files'} or type(index['format']) is not int or index['format']!=2
+            or not isinstance(index['files'],dict) or set(index['files'])!=expected):
         raise ValueError('Incomplete online publication inventory.')
     directories={str(parent) for leaf in expected for parent in Path(leaf).parents if str(parent)!='.'}
     actual=set()
     for path in root.rglob('*'):
-        if path.is_symlink() or not(path.is_file() or path.is_dir() and path.relative_to(root).as_posix() in directories):raise ValueError('Linked or special online publication member.')
+        if path.is_symlink() or not(path.is_file() or path.is_dir() and path.relative_to(root).as_posix() in directories):
+            raise ValueError('Linked, special or unexpected online publication member.')
         if path.is_file():actual.add(path.relative_to(root).as_posix())
     if actual!=expected|{'online-publication.json'}:raise ValueError('Unexpected online publication member.')
     for leaf,row in index['files'].items():
         if file_entry(root/leaf)!=row:raise ValueError('Online publication checksum mismatch.')
-    reference=read_manifest(root/'source-downloads.json');receipt=read_manifest(root/'registry-receipt.json')
-    keys={'format','kind','repository','qualified_digest','approved_inventory_sha256','version','revision','inventory_path','qualification'}
-    if (set(reference)!=keys or type(reference['format']) is not int or reference['format']!=1
-            or reference['kind']!='separate-source-and-offline-downloads' or reference['repository']!=REPOSITORY
-            or not DIGEST.fullmatch(reference['qualified_digest']) or reference['inventory_path']!='downloads/publication-files.json'
-            or reference['approved_inventory_sha256']!=file_entry(root/'offline-publication-files.json')['sha256']
-            or any(reference[k]!=document[k] for k in ('version','revision'))
-            or reference['qualification'].get('kind')!='qualified'
-            or any(reference['qualification'].get(k)!=document[k] for k in ('version','revision'))):raise ValueError('Unbound separate source/offline distribution.')
-    validate_provenance(reference['qualification'])
-    offline=read_manifest(root/'offline-publication-files.json')
-    if offline.get('format')!=1 or offline.get('files',{}).get('sources-manifest.json')!=file_entry(root/'online/sources-manifest.json'):
-        raise ValueError('Source download index differs from online release.')
-    if (set(receipt)!={'format','complete','version','revision','inventory_sha256','images','reference_images'} or type(receipt.get('format')) is not int or receipt.get('format')!=1 or receipt.get('complete') is not True
-            or receipt.get('inventory_sha256')!=reference['approved_inventory_sha256']
-            or any(receipt.get(k)!=document[k] for k in ('version','revision','images','reference_images'))):raise ValueError('Invalid online runtime receipt.')
-    public={n:file_entry(root/n) for n in [name,'source-downloads.json']}
+    validate_source_receipt(root,root/'online')
+    receipt=read_manifest(root/'packaging-qualification.json')
+    if receipt!=packaging_receipt(document,root/'online',root,
+            receipt.get('original_qualification'),receipt.get('source_proof')):
+        raise ValueError('Packaging qualification does not bind current operator/source bytes.')
+    runtime=read_manifest(root/'registry-receipt.json')
+    if (runtime!={'format':2,'complete':True,'version':document['version'],'revision':document['revision'],
+                  **{g:document[g] for g in ('images','reference_images')}}
+            or type(runtime.get('format')) is not int or runtime.get('complete') is not True):
+        raise ValueError('Invalid online runtime receipt.')
+    public={n:file_entry(root/n) for n in [name,*sorted(SOURCE_METADATA),'packaging-qualification.json']}
     if (root/'SHA256SUMS').read_text()!=checksums(public):raise ValueError('Online public checksums differ.')
     validate_online_archive(root/'online',root/name)
     return document
-
-
-def qualified_inputs(directory):
-    """Recheck selected qualification bytes and their five archived identities."""
-    from online import _metadata_files,_path
-    from release_manifest import validate_online_evidence
-    from image_identity import verify_execution_record,validate_proof
-    manifest=read_manifest(directory/'release-manifest.json')
-    for name in _metadata_files(manifest):
-        if file_entry(_path(directory,name))!=manifest['files'][name]:raise ValueError('Qualified metadata changed: '+name)
-    validate_online_evidence(manifest,directory,read_manifest)
-    record=verify_execution_record(read_manifest(directory/'execution-identities.json')['candidate'],manifest)
-    proofs={role:binding['archive'] for role,binding in record['identity_bindings'].items()}
-    for group in ('images','reference_images'):
-        for role,image in manifest[group].items():validate_proof(proofs[role],manifest,image['id'])
-    return manifest,proofs
-
-
-def publish_images(manifest,proofs,inspect,push):
-    """Check all remote roles before fetching/writing only absent image archives."""
-    from image_identity import validate_proof
-    from registry import validate_registry_metadata
-    expected={};existing={};roles=('api','web','tools','postgres','caddy')
-    images=manifest['images']|manifest['reference_images']
-    if set(proofs)!=set(roles) or set(images)!=set(roles):raise ValueError('Incomplete qualified image role map.')
-    for role in roles:
-        image=images[role]
-        expected[role]={**validate_proof(proofs[role],manifest,image['id']),
-            'tag':image['tag'],'repository':'ghcr.io/rogelioromo/ratefreak-'+role}
-        remote=inspect(role)
-        existing[role]=validate_registry_metadata(expected[role],remote) if remote is not None else None
-    mappings={'images':{},'reference_images':{}}
-    for role in roles:
-        mapping=existing[role]
-        if mapping is None:
-            remote=inspect(role)
-            if remote is None:
-                push(role,images[role]);remote=inspect(role)
-            if remote is None:raise ValueError('Published runtime manifest is absent: '+role)
-            mapping=validate_registry_metadata(expected[role],remote)
-        mappings['images' if role in manifest['images'] else 'reference_images'][role]=mapping
-    return mappings
 
 
 if __name__=='__main__':

@@ -16,6 +16,7 @@ from unittest.mock import patch
 from source_delivery_fixture import DeliveryFixture, entry, tar_bytes, unpack
 import distribution
 import registry
+import online_adoption
 try:
     import online
 except ModuleNotFoundError:
@@ -42,6 +43,7 @@ class OnlineTests(unittest.TestCase):
         tools.update({'deploy/self-host/Caddyfile': (source / 'deploy/self-host/Caddyfile').read_bytes(),
             'LICENSE': (source / 'LICENSE').read_bytes(), 'VERSION': b'0.1.0\n',
             'SOURCE_REVISION': b'a' * 40 + b'\n'})
+        tools['deploy/self-host/release_bundle.py']=b'# Historical fixture source; never executed.\n'
         self.f.artifact('installation.tar.gz', tar_bytes(tools))
         self.f.save()
         for key in self.receipt:
@@ -52,9 +54,23 @@ class OnlineTests(unittest.TestCase):
                     'config_digest': qualified['config_digest'], 'diff_ids': qualified['diff_ids'],
                     'qualified_archive_id': image['id'], 'local_id': image['id'], 'tag': image['tag']}
 
-    def package(self, target=None):
-        self.assertIsNotNone(online, 'online packaging is not implemented')
-        return online.package_online(self.f.root, self.receipt, target or self.out)
+    def package(self, target=None, proofs=None):
+        from image_transport import archive_proof
+        from delivery_tools import online_export, deterministic_source
+        if proofs is None:
+            proofs={role:archive_proof(self.f.root/image['file'],image,self.f.manifest)
+                for key in self.receipt for role,image in self.f.manifest[key].items()}
+        target=target or self.out
+        operator=target.parent/'prepared-operator'
+        if not operator.exists():
+            operator.mkdir(parents=True)
+            metadata,payload=online_export(unpack((self.f.root/'installation.tar.gz').read_bytes()),self.f.manifest,'a'*40)
+            for name,raw in payload.items():
+                path=operator/name;path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(raw)
+            (operator/'delivery-tools.json').write_text(json.dumps(metadata))
+            (operator.parent/'prepared-tooling-source.tar.gz').write_bytes(deterministic_source(payload))
+        return online_adoption.adopt_qualified_online(self.f.root,self.receipt,target,archive_proofs=proofs,
+            operator_directory=operator,tooling_source=operator.parent/'prepared-tooling-source.tar.gz')
 
     def document(self, name):
         return json.loads((self.out / name).read_text())
@@ -199,33 +215,33 @@ class OnlineTests(unittest.TestCase):
         self.assertFalse((self.out/'deploy/self-host/release_bundle.py').exists())
         self.assertFalse((self.out/'deploy/release/registry.py').exists())
 
-    def test_unverified_offline_sources_or_bad_mapping_block_packaging(self):
+    def test_bad_mapping_blocks_adoption_and_sources_remain_separate(self):
         self.receipt['images']['api']['local_id'] = 'sha256:' + 'f' * 64
         with self.assertRaises(ValueError): self.package()
         self.assertFalse(self.out.exists())
         self.receipt['images']['api']['local_id'] = self.f.manifest['images']['api']['id']
         (self.f.root / 'dependency-sources-001.tar.gz').unlink()
-        with self.assertRaises(ValueError): self.package()
-        self.assertFalse(self.out.exists())
+        self.package()
+        self.assertTrue(self.out.exists())
 
     def test_metadata_packaging_needs_no_image_or_dependency_source_archives(self):
-        from image_identity import archive_proof
+        from image_transport import archive_proof
         proofs={role:archive_proof(self.f.root/image['file'],image,self.f.manifest) for key in self.receipt for role,image in self.f.manifest[key].items()}
         for key in self.receipt:
             for image in self.f.manifest[key].values():(self.f.root/image['file']).unlink()
         for path in self.f.root.glob('dependency-sources-*.tar.gz'):path.unlink()
-        with patch('source_delivery.validate_release',side_effect=AssertionError('must not revalidate source payloads')):
-            result=online.package_online(self.f.root,self.receipt,self.out,archive_proofs=proofs)
+        with patch('source_delivery.reconstructed_sources',side_effect=AssertionError('must not revalidate source payloads')):
+            result=self.package(proofs=proofs)
         self.assertLess(result['bytes'],25*1024*1024)
         self.assertEqual(online.validate_online(self.out)['version'],self.f.manifest['version'])
 
     def test_metadata_packaging_rejects_changed_proof_and_evidence(self):
-        from image_identity import archive_proof
+        from image_transport import archive_proof
         proofs={role:archive_proof(self.f.root/image['file'],image,self.f.manifest) for key in self.receipt for role,image in self.f.manifest[key].items()}
         bad=copy.deepcopy(proofs);bad['api']['config']='{}'
-        with self.assertRaises(ValueError):online.package_online(self.f.root,self.receipt,self.out,archive_proofs=bad)
+        with self.assertRaises(ValueError):self.package(proofs=bad)
         (self.f.root/'RELEASE-NOTES.md').write_text('changed')
-        with self.assertRaises(ValueError):online.package_online(self.f.root,self.receipt,self.out,archive_proofs=proofs)
+        with self.assertRaises(ValueError):self.package(proofs=proofs)
 
 
 if __name__ == '__main__': unittest.main()

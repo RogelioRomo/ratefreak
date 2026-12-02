@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Status:** Implementation started with owner authorization on 2026-12-02. Task 1 is complete; online-native operator and separate-source implementation slices are committed. Producer-path retirement, workflow integration, completed source uploads and hosted qualification remain. GitHub release publication is not authorized.
+**Status:** Local online-only operator, producer/workflow migration and documentation are implemented and unit-tested. A read-only rehearsal uses the real frozen metadata. Completed real source uploads/receipt and hosted exact-installer qualification remain pending trusted-main integration. GitHub release publication is not authorized.
 
 **Goal:** Remove offline installation support and deliver an online installer with the existing verified dependency-source bundles.
 
@@ -16,7 +16,7 @@
 
 - Remove offline support, not merely its public download links. No legacy installation support is required.
 - Keep application-data backup/restore, recovery and protected erasure/provider-policy replay.
-- Publish dependency sources as separate versioned public GitHub release assets. Full source preparation/verification/uploads are a separate explicit operation; routine stage/publish reads only small source metadata/receipts and never processes the dependency payloads. Preserve the current fast small-installer publish path.
+- Keep source and installer assets in the existing v0.1.2 draft during owner-account testing; anonymous source checks follow separately authorized public publication. Publish dependency sources as separate versioned GitHub release assets. Full source preparation/verification/uploads are a separate explicit operation; routine stage/publish reads only small source metadata/receipts and never processes the dependency payloads. Preserve the current fast small-installer publish path.
 - Preserve v0.1.2 tag, app revision `b4d2dbcc753cd3b3e5c276b7c9d738a4c6b2e2e3` and the five published image digests. Create new packaging identities; never alter frozen receipts/envelopes.
 - Keep the GitHub release in draft. Do not delete historical remote assets, public images or retained source/evidence.
 - Preserve all seven dependency-source packs and their hashes; no source reduction, license-obligation audit or material filtering is in scope. Deliver updated first-party tooling source when the exported operator changes.
@@ -50,7 +50,7 @@
 
 - [x] Add failing checks: `load-release`/offline verification commands unavailable; exact export imports/runs `--help` and online validation without offline modules; all-five conflict/unknown schema/tamper refusals; online acquisition and backup image-map verification remain valid.
 - [x] Run only the new/failing cases to establish the missing behavior.
-- [ ] Extract shared helpers, implement the pinned online-native format, remove archive import commands/dispatch, and narrow the exported allowlist. Retain bounded descriptor proofs required by the frozen images. Avoid changing image-contained `entrypoint.py`, `maintenance.py`, Compose runtime behavior or Dockerfiles.
+- [x] Extract shared helpers, implement the pinned online-native format, remove archive import commands/dispatch, and narrow the exported allowlist. Retain bounded descriptor proofs required by the frozen images. Avoid changing image-contained `entrypoint.py`, `maintenance.py`, Compose runtime behavior or Dockerfiles.
 - [x] Run affected operator/acquisition/identity/export tests and isolated export verification. Expected: all applicable checks pass; no offline command or missing-module fallback in the shipped tree.
 - [x] Commit the operator/schema change with its proof. Do not run hosted app journeys yet.
 
@@ -71,9 +71,9 @@
 
 **Interfaces:** Consumes Task 2 operator/new format and Task 3 source references. Produces a new immutable online packaging qualification and publication inventory bound to the unchanged five images and their original provenance.
 
-- [ ] Add failing checks: routine stage/publish accesses only the small source index/receipt and cannot fetch, unpack, repack or upload any dependency-source payload; absent/mismatched source receipts fail before publication; source validation/publication does not require offline installation output; retired workflow operations cannot dispatch; altered operator/source hashes invalidate old packaging acceptance; unpublished runtime conflict checks remain fail-closed.
-- [ ] Implement one normal online-only flow, keeping full source processing and GitHub asset uploads in the separate explicit source operation. Remove offline finalization, combined publication and offline download inventory generation. Adopt the existing qualified image metadata rather than rebuilding. Do not require previous experimental releases as an official upgrade baseline.
-- [ ] Retain private image transport only where the existing candidate build/review process still needs it; it must have no operator-facing archive loader or public download contract. Document any remaining internal archive purpose.
+- [x] Add failing checks: routine stage/publish accesses only the small source index/receipt and cannot fetch, unpack, repack or upload any dependency-source payload; absent/mismatched source receipts fail before publication; source validation/publication does not require offline installation output; retired workflow operations cannot dispatch; altered operator/source hashes invalidate old packaging acceptance; unpublished runtime conflict checks remain fail-closed.
+- [x] Implement one normal online-only flow, keeping full source processing and GitHub asset uploads in the separate explicit source operation. Remove offline finalization, combined publication and offline download inventory generation. Adopt the existing qualified image metadata rather than rebuilding. Do not require previous experimental releases as an official upgrade baseline.
+- [x] Retain private image transport only where the existing candidate build/review process still needs it; it must have no operator-facing archive loader or public download contract. Document any remaining internal archive purpose.
 - [ ] Run affected workflow/preparation/metadata tests and a read-only rehearsal on the real frozen inputs. Expected: new exported installer/source hashes validate; no offline product outputs; original image digests unchanged; no stale acceptance silently attached to new tooling.
 - [ ] Commit code and exact rehearsal evidence. No broad frontend/backend CI rerun.
 
@@ -83,8 +83,8 @@
 
 **Interfaces:** Consumes Task 4 immutable packaging and Task 3 public source inventory. Produces the exact owner-reviewable final GitHub asset inventory, qualified online installer and accessible source mapping. No release publication occurs in this task.
 
-- [ ] Remove offline installation instructions, offline support promises and cross-mode gates. Preserve historical evidence with a clear historical scope; preserve online Docker-store compatibility, backup/restore and recovery requirements.
-- [ ] Add focused checks for the new dispatch/input binding and anonymous source-download/hash verification. Do not upload multi-gigabyte test artifacts or introduce persistent Actions caches.
+- [x] Remove offline installation instructions, offline support promises and cross-mode gates. Preserve historical evidence with a clear historical scope; preserve online Docker-store compatibility, backup/restore and recovery requirements.
+- [x] Add focused checks for exact dispatch/input binding and authenticated draft source-download/hash verification; anonymous checks are deferred per owner clarification. Do not upload multi-gigabyte test artifacts or introduce persistent Actions caches.
 - [ ] On a disposable public standard Ubuntu runner, download the final installer, run its exact exported CLI, pull all five digest-pinned images and perform fresh startup. Verify source assets anonymously from their final retained URLs with inventory/hash closure. No local application containers.
 - [ ] Exercise upgrade or backup/restore again only if Tasks 2–4 changed the relevant selection/migration/backup behavior. If helpers moved without behavior change, reuse prior broader app results and run the narrower changed-boundary proof; record the rationale and exact tested operator hashes. No automatic repeat of the complete browser/recovery/provider suite.
 - [ ] Record evidence retained versus newly generated, remaining live-provider/store coverage, final byte/timing measurements and unchanged source-pack identities. Confirm draft status and present final assets for the owner's separate release-publication decision.

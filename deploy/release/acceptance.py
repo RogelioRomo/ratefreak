@@ -24,12 +24,15 @@ OPERATOR_PROOF={}
 def configure_operator(directory,metadata_path):
     """Execute only the exact supplement already verified against trusted Git."""
     import importlib.util
-    from delivery_tools import read_json,validate_payload,TOOL_FILES
+    from delivery_tools import read_json,validate_online_export,ONLINE_FILES
     metadata=read_json(metadata_path)
-    payload=validate_payload(metadata,metadata_path.with_name('delivery-tools.tar.gz'))
+    candidate=metadata.get('candidate',{})
+    candidate={**candidate,**{group:{r:{'id':value} for r,value in candidate.get(group,{}).items()}
+                            for group in ('images','reference_images')}}
+    validate_online_export(metadata,directory,candidate)
     actual={p.relative_to(directory).as_posix() for p in directory.rglob('*') if p.is_file()}
-    if directory.is_symlink() or any(p.is_symlink() for p in directory.rglob('*')) or actual!=TOOL_FILES or any((directory/name).is_symlink() or (directory/name).read_bytes()!=raw for name,raw in payload.items()):
-        raise ValueError('Qualification operator differs from exported supplement.')
+    if directory.is_symlink() or any(p.is_symlink() for p in directory.rglob('*')) or actual!=ONLINE_FILES:
+        raise ValueError('Qualification operator differs from exact online export.')
     sys.path[:0]=[str(directory/'deploy/self-host'),str(directory/'deploy/release')]
     spec=importlib.util.spec_from_file_location('qualified_operator',directory/'deploy/self-host/ratefreak.py')
     selected=importlib.util.module_from_spec(spec);spec.loader.exec_module(selected)

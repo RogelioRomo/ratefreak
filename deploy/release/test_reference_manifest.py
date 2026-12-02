@@ -11,12 +11,12 @@ import sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'self-host'))
 
 import release_manifest
-from release_bundle import read_manifest
+from release_metadata import read_manifest
 
 
 class ReferenceManifestTests(unittest.TestCase):
     def setUp(self):
-        spec=importlib.util.spec_from_file_location('reference_manifest_fixture',Path(__file__).resolve().parents[1]/'self-host/test_release_bundle.py')
+        spec=importlib.util.spec_from_file_location('reference_manifest_fixture',Path(__file__).with_name('retained_fixture.py'))
         module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
         self.fixture=module.BundleTests();self.fixture.setUp()
         self.root=self.fixture.root;self.manifest=self.fixture.manifest

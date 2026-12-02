@@ -161,3 +161,21 @@ secure sessions, durable storage/keys, backup expiration, current erasure/provid
 policy replay, staff attribution, monitoring, abuse budgets and provider terms.
 Use [self-hosting](self-hosting.md), [account operations](account-data-operations.md)
 and [staff operations](staff-access-operations.md).
+
+## Online-only packaging update, 2026-12-02
+
+Current work supersedes the historical offline/combined delivery requirements
+above. The isolated `online-only-release` branch removes the operator archive
+loader, offline finalization and combined publication, and separates complete
+source processing from routine small-installer publication. Native tooling and
+metadata checks preserve frozen runtime mounts, original producer/backup IDs,
+five public image digests and all seven dependency-source pack identities.
+
+The existing v0.1.2 release remains draft. Real source uploads/completed receipt,
+new small publication and exact-installer hosted startup/source-download evidence
+are still pending; local implementation checks do not close those gates. Owner
+account authentication is sufficient during draft testing. Anonymous source
+verification follows separately authorized public publication. No app images
+were rebuilt and no local application containers were run for this change.
+See [the current checklist](self-hosted-release-plan.md#current-online-only-v012-packaging)
+and [release procedure](releasing.md).
