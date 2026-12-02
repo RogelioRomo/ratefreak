@@ -74,8 +74,8 @@
 - [x] Add failing checks: routine stage/publish accesses only the small source index/receipt and cannot fetch, unpack, repack or upload any dependency-source payload; absent/mismatched source receipts fail before publication; source validation/publication does not require offline installation output; retired workflow operations cannot dispatch; altered operator/source hashes invalidate old packaging acceptance; unpublished runtime conflict checks remain fail-closed.
 - [x] Implement one normal online-only flow, keeping full source processing and GitHub asset uploads in the separate explicit source operation. Remove offline finalization, combined publication and offline download inventory generation. Adopt the existing qualified image metadata rather than rebuilding. Do not require previous experimental releases as an official upgrade baseline.
 - [x] Retain private image transport only where the existing candidate build/review process still needs it; it must have no operator-facing archive loader or public download contract. Document any remaining internal archive purpose.
-- [ ] Run affected workflow/preparation/metadata tests and a read-only rehearsal on the real frozen inputs. Expected: new exported installer/source hashes validate; no offline product outputs; original image digests unchanged; no stale acceptance silently attached to new tooling.
-- [ ] Commit code and exact rehearsal evidence. No broad frontend/backend CI rerun.
+- [x] Run affected workflow/preparation/metadata tests and a read-only rehearsal on the real frozen inputs. Expected: new exported installer/source hashes validate; no offline product outputs; original image digests unchanged; no stale acceptance silently attached to new tooling.
+- [x] Commit code and exact rehearsal evidence. No broad frontend/backend CI rerun.
 
 ## Task 5: Qualify final delivery, remove obsolete gates and document support
 
