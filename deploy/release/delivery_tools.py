@@ -65,10 +65,10 @@ def generated(manifest,revision):
     return {'VERSION':(manifest['version']+'\n').encode(),'SOURCE_REVISION':(manifest['revision']+'\n').encode(),'MAINTAINER_REVISION':(revision+'\n').encode()}
 
 
-def git_files(repository,revision):
+def git_files(repository,revision,*,names=None):
     if not isinstance(revision,str) or not re.fullmatch('[a-f0-9]{40}',revision):raise ValueError('Exact tooling commit required.')
     result={}
-    for name in sorted(GIT_FILES):
+    for name in sorted(GIT_FILES if names is None else names):
         row=subprocess.check_output(['git','-C',str(repository),'ls-tree',revision,'--',name],text=True).strip().split()
         if len(row)!=4 or row[0] not in ('100644','100755') or row[1]!='blob' or row[3]!=name:raise ValueError('Missing regular Git tooling source: '+name)
         raw=subprocess.check_output(['git','-C',str(repository),'cat-file','blob',row[2]])
@@ -260,4 +260,38 @@ def validate_online_export(metadata, directory, candidate):
             raise ValueError('Online operator release identity differs.')
         if name in RUNTIME_FILES and metadata['runtime_files'][name] != entry(raw):
             raise ValueError('Online runtime mount changed.')
+    return metadata
+
+
+def deterministic_source(payload):
+    stream=io.BytesIO()
+    with gzip.GzipFile(filename='', fileobj=stream, mode='wb', mtime=0) as zipped:
+        with tarfile.open(fileobj=zipped, mode='w|', format=tarfile.PAX_FORMAT) as archive:
+            for name,raw in sorted(payload.items()):
+                member=tarfile.TarInfo(name);member.size=len(raw);member.mode=0o644
+                archive.addfile(member,io.BytesIO(raw))
+    return stream.getvalue()
+
+
+def build_online_tools(repository, revision, candidate, frozen_runtime_files, output):
+    """Explicit source preparation from exact Git bytes and qualified runtime hashes.
+
+    frozen_runtime_files must come from authenticated original qualification.
+    No image archive, source pack or Docker process is used.
+    """
+    payload=git_files(repository,revision,names=ONLINE_FILES-GENERATED)
+    payload.update(generated(candidate,revision))
+    if (not isinstance(frozen_runtime_files,dict) or set(frozen_runtime_files)!=RUNTIME_FILES
+            or any(entry(payload[name])!=row for name,row in frozen_runtime_files.items())):
+        raise ValueError('Online operator changes frozen runtime bytes; new image qualification is required.')
+    metadata,payload=online_export(payload,candidate,revision)
+    output=Path(output);source=output.parent/'delivery-tools-source.tar.gz'
+    if output.exists() or output.is_symlink() or source.exists() or source.is_symlink():
+        raise FileExistsError('Online source/operator output already exists.')
+    output.mkdir(parents=True,exist_ok=False)
+    for name,raw in payload.items():
+        path=output/name;path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(raw)
+    (output/'delivery-tools.json').write_text(json.dumps(metadata,sort_keys=True,indent=2)+'\n')
+    with source.open('xb') as stream:stream.write(deterministic_source(payload))
+    validate_online_export(metadata,output,candidate)
     return metadata

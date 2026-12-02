@@ -280,7 +280,9 @@ index directly, without loading an installation manifest or runtime archive.
 `source-delivery-receipt.json` uses integer `format: 1`,
 `kind: "online-source-delivery"`, and exactly `candidate`,
 `source_reference_sha256`, `dependency_index_sha256`, `operator_sha256`,
-`assets`, `complete`. `assets` maps the index, seven packs and required tooling
+`assets`, `complete`, `access_mode`. `access_mode` is exactly
+`authenticated-draft` during owner-account testing or `anonymous-public` after
+credential-free public verification. `assets` maps the index, seven packs and required tooling
 asset names to HTTPS asset references; `complete` must be true. The receipt is
 accepted only from an authenticated immutable source-operation envelope; its
 presence alone is not evidence. Anonymous checks stream the complete assets and

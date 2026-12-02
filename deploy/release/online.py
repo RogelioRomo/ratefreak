@@ -313,15 +313,8 @@ def package_online(directory: Path, registry_receipt: dict, output: Path, *, arc
         write_json(output/'image-archives'/(role+'.json'),proof)
     write_json(output/'delivery-tools.json', operator)
     index = read_manifest(directory/'sources-manifest.json')
-    # Deterministic tooling bytes are small and separate from immutable dependency packs.
-    import io
-    source_buffer = io.BytesIO()
-    with gzip.GzipFile(filename='', fileobj=source_buffer, mode='wb', mtime=0) as zipped:
-        with tarfile.open(fileobj=zipped, mode='w|', format=tarfile.PAX_FORMAT) as archive:
-            for name, raw in sorted(tools.items()):
-                member = tarfile.TarInfo(name); member.size = len(raw); member.mode = 0o644
-                archive.addfile(member, io.BytesIO(raw))
-    raw_source = source_buffer.getvalue()
+    from delivery_tools import deterministic_source
+    raw_source = deterministic_source(tools)
     source_path = output.parent/'delivery-tools-source.tar.gz'
     with source_path.open('xb') as stream: stream.write(raw_source)
     from delivery_tools import identity as producer_identity

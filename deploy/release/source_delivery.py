@@ -147,7 +147,7 @@ def validate_materials(index, root):
     validate_native(verify(root/native),inventory)
 
 
-def validate_sources(sources_directory: Path) -> dict:
+def _validate_dependency_sources(sources_directory: Path) -> dict:
     """Check source coverage against declared inventories, not image binaries."""
     try:
         with reconstructed_sources(sources_directory) as (index, root):
@@ -183,3 +183,141 @@ def validate_release(directory: Path, sources_directory: Path | None = None) -> 
     if manifest['format'] == 2:
         validate_source_delivery(directory, sources_directory if sources_directory is not None else directory)
     return manifest
+
+
+def _online_source_metadata(directory):
+    """Read small declarations only; never open source payloads."""
+    from urllib.parse import urlsplit
+    reference = read_manifest(directory/'source-reference.json')
+    index = read_manifest(directory/'sources-manifest.json')
+    candidate = installation_identity(index)
+    validate_source_index(index, candidate)
+    from delivery_tools import identity
+    if (set(reference) != {'format', 'kind', 'candidate', 'dependency_index', 'packs', 'tooling'}
+            or type(reference.get('format')) is not int or reference['format'] != 1
+            or reference.get('kind') != 'online-sources' or reference.get('candidate') != identity(candidate)):
+        raise ValueError('Invalid source reference or mismatched source/image identity.')
+    def asset(value, name, row=None):
+        if not isinstance(value, dict) or set(value) != {'name', 'sha256', 'bytes', 'url'}:
+            raise ValueError('Invalid source asset reference.')
+        file_identity(value)
+        url = urlsplit(value['url'])
+        if (value['name'] != name or url.scheme != 'https' or url.netloc != 'github.com'
+                or url.path != '/RogelioRomo/ratefreak/releases/download/v'+index['version']+'/'+name
+                or url.query or url.fragment or row is not None and any(value[k] != row[k] for k in ('sha256', 'bytes'))):
+            raise ValueError('Source asset hash, size or permanent URL differs.')
+    from delivery_tools import entry
+    asset(reference['dependency_index'], 'sources-manifest.json', entry((directory/'sources-manifest.json').read_bytes()))
+    if not isinstance(reference['packs'], dict) or set(reference['packs']) != set(index['files']):
+        raise ValueError('Missing or changed retained dependency packs.')
+    for name, row in index['files'].items(): asset(reference['packs'][name], name, row)
+    tooling = reference['tooling']
+    if not isinstance(tooling, dict) or set(tooling) != {'metadata', 'source'}:
+        raise ValueError('Missing corresponding first-party tooling source.')
+    asset(tooling['metadata'], 'delivery-tools.json', entry((directory/'delivery-tools.json').read_bytes()))
+    asset(tooling['source'], 'delivery-tools-source.tar.gz')
+    return reference, index, candidate
+
+
+def _validate_online_tool_source(directory, reference, candidate):
+    from delivery_tools import ONLINE_FILES, archive_files, read_json, validate_online_export
+    source = regular_file(directory, 'delivery-tools-source.tar.gz')
+    check_file(source, reference['tooling']['source'])
+    payload = archive_files(source, ONLINE_FILES)
+    with tempfile.TemporaryDirectory(prefix='ratefreak-online-tool-source-') as temporary:
+        root = Path(temporary)
+        for name, raw in payload.items():
+            path=root/name; path.parent.mkdir(parents=True, exist_ok=True); path.write_bytes(raw)
+        validate_online_export(read_json(directory/'delivery-tools.json'), root, candidate)
+
+
+def validate_sources(sources_directory: Path) -> dict:
+    """Verify dependency materials and separately indexed current operator source."""
+    directory = Path(sources_directory)
+    index = _validate_dependency_sources(directory)
+    if (directory/'source-reference.json').exists():
+        reference, declared, candidate = _online_source_metadata(directory)
+        if declared != index: raise ValueError('Source declarations changed during validation.')
+        _validate_online_tool_source(directory, reference, candidate)
+    return index
+
+
+def validate_source_receipt(directory: Path, online_directory: Path) -> dict:
+    """Check a trusted receipt's exact small hash closure without reading payloads.
+
+    The caller must authenticate the immutable envelope containing this receipt.
+    This function cannot establish producer authenticity from local files alone.
+    """
+    from delivery_tools import entry, identity
+    directory = Path(directory); online_directory = Path(online_directory)
+    reference, index, candidate = _online_source_metadata(directory)
+    document = read_manifest(online_directory/'online-release.json')
+    if (document.get('format') != 2 or document.get('kind') != 'online-release'
+            or any(document.get(k) != candidate[k] for k in ('version','revision','platform'))):
+        raise ValueError('Source receipt belongs to another online release.')
+    for group in ('images','reference_images'):
+        if {r:i['qualified_archive_id'] for r,i in document[group].items()} != index[group]:
+            raise ValueError('Source receipt image identities differ.')
+    for name in ('source-reference.json', 'sources-manifest.json', 'delivery-tools.json'):
+        if (directory/name).read_bytes() != (online_directory/name).read_bytes():
+            raise ValueError('Source receipt metadata differs from installer: '+name)
+    receipt = read_manifest(directory/'source-delivery-receipt.json')
+    assets = {'sources-manifest.json': reference['dependency_index'], **reference['packs'],
+              'delivery-tools.json': reference['tooling']['metadata'],
+              'delivery-tools-source.tar.gz': reference['tooling']['source']}
+    expected = {'format': 1, 'kind': 'online-source-delivery', 'candidate': identity(candidate),
+        'source_reference_sha256': entry((directory/'source-reference.json').read_bytes())['sha256'],
+        'dependency_index_sha256': reference['dependency_index']['sha256'],
+        'operator_sha256': reference['tooling']['metadata']['sha256'],
+        'assets': assets, 'complete': True, 'access_mode': receipt.get('access_mode')}
+    if (receipt != expected or type(receipt.get('format')) is not int or receipt.get('complete') is not True
+            or receipt.get('access_mode') not in {'authenticated-draft', 'anonymous-public'}):
+        raise ValueError('Missing, incomplete or mismatched online source receipt.')
+    return receipt
+
+
+def prepare_online_sources(retained_directory: Path, online_directory: Path,
+                           tooling_source: Path, output: Path, *, access_mode: str) -> dict:
+    """Explicit full source operation: unchanged packs plus current tooling source.
+
+    The caller uploads only this operation's completed output to the version draft.
+    No dependency pack is rebuilt, repacked, filtered or reacquired here.
+    """
+    from online import validate_online, file_entry, write_json
+    from delivery_tools import identity
+    if access_mode not in {'authenticated-draft', 'anonymous-public'}:
+        raise ValueError('Source acquisition mode must be explicit.')
+    retained_directory=Path(retained_directory);online_directory=Path(online_directory);output=Path(output)
+    document = validate_online(online_directory)
+    index = read_manifest(online_directory/'sources-manifest.json')
+    if (retained_directory/'sources-manifest.json').read_bytes() != (online_directory/'sources-manifest.json').read_bytes():
+        raise ValueError('Retained source index differs from installer.')
+    output.mkdir(parents=True, exist_ok=False)
+    for name in ['sources-manifest.json', *index['files']]:
+        shutil.copyfile(regular_file(retained_directory, name), output/name)
+    for name in ('delivery-tools.json','source-reference.json'):
+        shutil.copyfile(regular_file(online_directory, name), output/name)
+    if tooling_source.is_symlink() or not tooling_source.is_file():
+        raise ValueError('Missing or linked current tooling source.')
+    shutil.copyfile(tooling_source, output/'delivery-tools-source.tar.gz')
+    validate_sources(output)
+    reference, _, candidate = _online_source_metadata(output)
+    assets={'sources-manifest.json':reference['dependency_index'], **reference['packs'],
+        'delivery-tools.json':reference['tooling']['metadata'],
+        'delivery-tools-source.tar.gz':reference['tooling']['source']}
+    guide = ['# Dependency and operator sources', '',
+        'Version '+document['version']+'; application revision '+document['revision']+'.',
+        'Dependency packs retain their original bytes. Current operator source is delivered separately.',
+        'During draft testing these URLs require owner-account access; public access is checked after publication.', '']
+    guide += [name+' — '+row['url']+' — SHA-256 '+row['sha256'] for name,row in sorted(assets.items())]
+    (output/'DEPENDENCY-SOURCES.md').write_text('\n'.join(guide)+'\n')
+    receipt={'format':1,'kind':'online-source-delivery','candidate':identity(candidate),
+        'source_reference_sha256':file_entry(output/'source-reference.json')['sha256'],
+        'dependency_index_sha256':reference['dependency_index']['sha256'],
+        'operator_sha256':reference['tooling']['metadata']['sha256'],
+        'assets':assets,'complete':True,'access_mode':access_mode}
+    write_json(output/'source-delivery-receipt.json',receipt)
+    names=[*assets,'source-reference.json','source-delivery-receipt.json','DEPENDENCY-SOURCES.md']
+    (output/'SOURCE-SHA256SUMS').write_text(''.join(file_entry(output/name)['sha256']+'  '+name+'\n' for name in sorted(names)))
+    validate_source_receipt(output, online_directory)
+    return receipt
