@@ -1,16 +1,35 @@
 """Bounded GHCR metadata and streaming blobs using ephemeral job credentials."""
 import base64
 import hashlib
+import http.client
 import json
 from pathlib import Path
 import re
 import subprocess
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
 from registry import DIGEST, INDEX_TYPES, MANIFEST_TYPES, MAX_DEPTH, MAX_DESCRIPTOR, MAX_METADATA, _object
 
 REPOSITORIES={'ghcr.io/rogelioromo/ratefreak-'+role for role in ('review','api','web','tools','postgres','caddy')}
+
+
+def open_request(opener,request,*,timeout):
+    """Retry response-opening disconnects only for idempotent reads.
+
+    Never replay writes or an interrupted response body. Omit query strings and
+    credentials from diagnostics because registry upload URLs can contain secrets.
+    """
+    method=request.get_method()
+    attempts=3 if method in {'GET','HEAD'} else 1
+    for attempt in range(1,attempts+1):
+        try:return opener.open(request,timeout=timeout)
+        except http.client.RemoteDisconnected as error:
+            if attempt==attempts:
+                target=urllib.parse.urlparse(request.full_url)
+                raise OSError(f'{method} {target.hostname}{target.path} failed after {attempts} attempts: remote closed connection before response.') from error
+            time.sleep(attempt)
 
 
 class CredentialSafeRedirect(urllib.request.HTTPRedirectHandler):
@@ -37,7 +56,7 @@ class GhcrStore:
             headers={'User-Agent':'RateFreak-release-delivery'}
             if self.password:headers['Authorization']='Basic '+base64.b64encode((self.username+':'+self.password).encode()).decode()
             request=urllib.request.Request('https://ghcr.io/token?'+query,headers=headers)
-            with self.opener.open(request,timeout=60) as response:raw=response.read(MAX_DESCRIPTOR+1)
+            with open_request(self.opener,request,timeout=60) as response:raw=response.read(MAX_DESCRIPTOR+1)
             if len(raw)>MAX_DESCRIPTOR:raise ValueError('Oversized GHCR authentication response.')
             node=_object(raw);self.token=node.get('token') or node.get('access_token')
             if not isinstance(self.token,str) or not self.token or len(self.token)>16384:raise ValueError('Missing GHCR bearer token.')
@@ -48,7 +67,7 @@ class GhcrStore:
         parsed=urllib.parse.urlparse(url)
         if parsed.scheme!='https' or parsed.netloc!='ghcr.io' or not parsed.path.startswith('/v2/'+self.path+'/') or parsed.fragment:raise ValueError('Unsafe registry upload location.')
         request=urllib.request.Request(url,method=method,data=data,headers={'Authorization':'Bearer '+self._token(),'User-Agent':'RateFreak-release-delivery',**(headers or {})})
-        return self.opener.open(request,timeout=120)
+        return open_request(self.opener,request,timeout=120)
 
     def manifest(self,reference):
         if not isinstance(reference,str) or not (DIGEST.fullmatch(reference) or re.fullmatch('[A-Za-z0-9_][A-Za-z0-9_.-]{0,127}',reference)):raise ValueError('Invalid registry reference.')

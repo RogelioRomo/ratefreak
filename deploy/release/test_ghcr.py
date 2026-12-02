@@ -1,5 +1,6 @@
 """Exercise registry HTTP boundaries without credentials or network access."""
 import hashlib
+import http.client
 import io
 import json
 from pathlib import Path
@@ -36,6 +37,37 @@ class GhcrTests(unittest.TestCase):
             with patch.object(store.opener,'open',return_value=Response(b'12345')):
                 with self.assertRaises(ValueError):store.blob({'digest':identity,'size':4},path)
             self.assertFalse(path.exists())
+
+    def test_manifest_retries_disconnected_token_and_metadata_reads(self):
+        raw=b'exact manifest';identity='sha256:'+hashlib.sha256(raw).hexdigest()
+        store=ghcr.GhcrStore('ghcr.io/rogelioromo/ratefreak-review')
+        with patch.object(store.opener,'open',side_effect=[http.client.RemoteDisconnected(),Response(b'{"token":"token"}'),http.client.RemoteDisconnected(),Response(raw)]) as opened,patch('time.sleep') as sleep:
+            self.assertEqual(store.manifest(identity),raw)
+        self.assertEqual(opened.call_count,4)
+        self.assertEqual(sleep.call_count,2)
+
+    def test_disconnected_read_has_bounded_retries_and_safe_context(self):
+        store=ghcr.GhcrStore('ghcr.io/rogelioromo/ratefreak-review')
+        with patch.object(store.opener,'open',side_effect=http.client.RemoteDisconnected()) as opened,patch('time.sleep') as sleep:
+            with self.assertRaisesRegex(OSError,'GET ghcr.io/token failed after 3 attempts') as caught:store.manifest('candidate')
+        self.assertEqual(opened.call_count,3)
+        self.assertEqual(sleep.call_count,2)
+        self.assertNotIn('scope=',str(caught.exception))
+
+    def test_disconnect_never_retries_registry_writes(self):
+        store=ghcr.GhcrStore('ghcr.io/rogelioromo/ratefreak-review');store.token='token'
+        for method in ['POST','PUT']:
+            with self.subTest(method=method),patch.object(store.opener,'open',side_effect=http.client.RemoteDisconnected()) as opened,patch('time.sleep') as sleep:
+                with self.assertRaisesRegex(OSError,method+' ghcr.io/v2/rogelioromo/ratefreak-review/blobs/uploads/session failed after 1 attempt') as caught:
+                    store._request('blobs/uploads/session?state=secret',method=method,data=b'')
+                opened.assert_called_once();sleep.assert_not_called()
+                self.assertNotIn('secret',str(caught.exception))
+
+    def test_http_errors_are_not_retried(self):
+        store=ghcr.GhcrStore('ghcr.io/rogelioromo/ratefreak-review');store.token='token'
+        with patch.object(store.opener,'open',side_effect=urllib.error.HTTPError('https://ghcr.io',403,'denied',{},None)) as opened,patch('time.sleep') as sleep:
+            with self.assertRaises(urllib.error.HTTPError):store.manifest('candidate')
+            opened.assert_called_once();sleep.assert_not_called()
 
     def test_upload_streams_file_and_rejects_cross_host_upload_location(self):
         with tempfile.TemporaryDirectory() as temporary:

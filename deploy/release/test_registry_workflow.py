@@ -23,6 +23,13 @@ class RegistryWorkflowTests(unittest.TestCase):
             with self.subTest(path=path),patch.object(client.opener,'open') as opened,self.assertRaises(ValueError):client.get(path)
             opened.assert_not_called()
 
+    def test_github_metadata_retries_connection_closure(self):
+        import http.client
+        client=driver.GitHub('ephemeral')
+        with patch.object(client.opener,'open',side_effect=[http.client.RemoteDisconnected(),io.BytesIO(b'{}')]) as opened,patch('time.sleep'):
+            self.assertEqual(client.get('/repos/RogelioRomo/ratefreak'),{})
+        self.assertEqual(opened.call_count,2)
+
     def test_draft_lookup_uses_authenticated_release_listing(self):
         client=driver.GitHub('ephemeral');release={'id':17,'draft':True,'tag_name':'v0.1.2'}
         with patch.object(client.opener,'open',return_value=io.BytesIO(json.dumps([release]).encode())) as opened:

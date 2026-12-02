@@ -17,7 +17,7 @@ import tempfile
 import urllib.request
 import zipfile
 from distribution import file_entry, installation_name, prepare_online_downloads, validate_online_publication, validate_publication
-from ghcr import GhcrStore, CredentialSafeRedirect, remote_image
+from ghcr import GhcrStore, CredentialSafeRedirect, remote_image, open_request
 from online import package_online,validate_online
 from prepare import prepare,resume_candidate,safe_source
 from registry import publish_candidate,validate_inspected_identity,_config_identity,_object
@@ -35,7 +35,7 @@ class GitHub:
         self.token=token;self.opener=urllib.request.build_opener(CredentialSafeRedirect())
     def request(self,path,accept='application/vnd.github+json'):
         if path not in {'/repos/RogelioRomo/ratefreak','/users/RogelioRomo'} and not path.startswith('/repos/RogelioRomo/ratefreak/'):raise ValueError('Unexpected GitHub API path.')
-        return self.opener.open(urllib.request.Request('https://api.github.com'+path,headers={'Accept':accept,'Authorization':'Bearer '+self.token,'User-Agent':'RateFreak-release-delivery'}),timeout=120)
+        return open_request(self.opener,urllib.request.Request('https://api.github.com'+path,headers={'Accept':accept,'Authorization':'Bearer '+self.token,'User-Agent':'RateFreak-release-delivery'}),timeout=120)
     def get(self,path):
         with self.request(path) as response:raw=response.read(4*1024*1024+1)
         if len(raw)>4*1024*1024:raise ValueError('Oversized GitHub API response.')
