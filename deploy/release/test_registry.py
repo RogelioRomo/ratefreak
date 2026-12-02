@@ -62,6 +62,15 @@ class RegistryIdentityTests(unittest.TestCase):
                 'digest': digest(raw), 'size': len(raw)} for raw in self.layers]}
         self.remote['descriptor'] = self.blob(self.remote_manifest)
 
+    def test_metadata_gate_preserves_config_checks_without_daemon_pull(self):
+        qualified=registry.qualified_identity(self.archive,self.image,self.release)
+        remote=copy.deepcopy(self.remote);remote.pop('inspection')
+        mapping=registry.validate_registry_metadata(qualified,remote)
+        self.assertEqual(mapping['config_digest'],self.config_digest)
+        bad=copy.deepcopy(qualified);bad['runtime_config']={'Cmd':['evil']}
+        with self.assertRaises(ValueError):registry.validate_registry_metadata(bad,remote)
+        with self.assertRaises(ValueError):registry.validate_registry_identity(qualified,remote)
+
     def blob(self, value):
         raw = encoded(value)
         self.remote['blobs'][digest(raw)] = raw

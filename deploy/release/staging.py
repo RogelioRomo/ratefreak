@@ -89,9 +89,9 @@ def _verified_blob(store,row,target):
         raise ValueError('Staged blob checksum or size mismatch.')
 
 
-def restore_directory(identity: str, output: Path, store) -> dict:
+def read_inventory(identity: str, store) -> dict:
+    """Verify the complete envelope index without restoring its payloads."""
     if not isinstance(identity,str) or not DIGEST.fullmatch(identity):raise ValueError('Staging requires an immutable manifest digest.')
-    if output.exists() or output.is_symlink():raise FileExistsError('Never replace retained candidate bytes.')
     raw=store.manifest(identity)
     if not isinstance(raw,bytes) or len(raw)>MAX_METADATA or _digest(raw)!=identity:raise ValueError('Staging manifest checksum mismatch.')
     node=_object(raw)
@@ -106,19 +106,35 @@ def restore_directory(identity: str, output: Path, store) -> dict:
         name=_path(layer['annotations']['org.opencontainers.image.title'])
         if name in files or any(name.startswith(old+'/') or old.startswith(name+'/') for old in files):raise ValueError('Conflicting staging paths.')
         files[name]={k:layer[k] for k in ('digest','size')}
-    check_capacity(output.parent,max(1,(sum(row['size'] for row in files.values())*6+4)//5+MAX_METADATA))
-    with tempfile.TemporaryDirectory(prefix='ratefreak-staging-read-',dir=output.parent) as temporary:
+    with tempfile.TemporaryDirectory(prefix='ratefreak-staging-read-') as temporary:
         config=Path(temporary)/'config.json';_verified_blob(store,node['config'],config);metadata=_object(config.read_bytes())
         if set(metadata)!={'format','provenance','files'} or type(metadata['format']) is not int or metadata['format']!=1 or metadata['files']!=files:raise ValueError('Staging inventory differs from manifest.')
         validate_provenance(metadata['provenance'])
+    return metadata
+
+
+def restore_selected(identity: str, output: Path, store, names, *, maximum=64*1024*1024) -> dict:
+    """Restore an explicit bounded subset of an independently hash-bound envelope."""
+    if output.exists() or output.is_symlink():raise FileExistsError('Never replace retained candidate bytes.')
+    metadata=read_inventory(identity,store);files=metadata['files'];names=set(names)
+    if not names or any(_path(name) not in files for name in names):raise ValueError('Unknown selected envelope file.')
+    size=sum(files[name]['size'] for name in names)
+    if type(maximum) is not int or maximum<1 or size>maximum:raise ValueError('Selected envelope exceeds transfer budget.')
+    check_capacity(output.parent,max(1,(size*6+4)//5+MAX_METADATA))
     output.mkdir()
     try:
-        for name,row in files.items():
-            path=output/name;path.parent.mkdir(parents=True,exist_ok=True);_verified_blob(store,row,path)
+        for name in sorted(names):
+            path=output/name;path.parent.mkdir(parents=True,exist_ok=True);_verified_blob(store,files[name],path)
     except BaseException:
         shutil.rmtree(output)
         raise
     return metadata['provenance']
+
+
+def restore_directory(identity: str, output: Path, store) -> dict:
+    if output.exists() or output.is_symlink():raise FileExistsError('Never replace retained candidate bytes.')
+    metadata=read_inventory(identity,store)
+    return restore_selected(identity,output,store,metadata['files'],maximum=max(1,sum(row['size'] for row in metadata['files'].values())))
 
 
 if __name__=='__main__':

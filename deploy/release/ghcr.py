@@ -132,7 +132,7 @@ class GhcrStore:
 
 
 def remote_image(store,reference,inspect):
-    """Fetch bounded descriptor/config bytes and inspect a complete digest pull."""
+    """Fetch bounded metadata; an optional inspector performs a complete digest pull."""
     import tempfile
     raw=store.manifest(reference)
     if raw is None:return None
@@ -153,5 +153,5 @@ def remote_image(store,reference,inspect):
         if type(config.get('size')) is not int or config['size']>MAX_METADATA:raise ValueError('Oversized registry config.')
         path=Path(temporary)/'config';store.blob(config,path);blobs[config['digest']]=path.read_bytes()
         _descriptor_bytes(config,lambda d,m:blobs[d],MAX_METADATA)
-    inspection=inspect(store.repository+'@'+selected['digest'])
+    inspection=inspect(store.repository+'@'+selected['digest']) if inspect is not None else None
     return {'repository':store.repository,'descriptor':descriptor,'blobs':blobs,'inspection':inspection}

@@ -1,0 +1,23 @@
+{
+  "format": 1,
+  "qualified_digest": "sha256:80b91f12705b8671e1dd970b97f0d3e3d41178ef5e30c03474a75fc89a2fa330",
+  "approved_inventory_sha256": "a85109bacc6e0c74de4884f14f0f97ed2d01613584ebfb686a407a171bb3e9ef",
+  "rehearsal": {
+    "elapsed_seconds": 27.51,
+    "metadata_payload_bytes": 15270250,
+    "installer_bytes": 14479258,
+    "installer_sha256": "595c3fe8c762912c7c127f21a4daa0ad23f4db3a9a147469b90ad9a95274acfb",
+    "online_envelope_bytes": 30092695,
+    "previous_envelope_logical_bytes": 9340743863,
+    "docker_operations": 0,
+    "registry_writes": 0,
+    "scope": "real frozen metadata and registry descriptors; in-memory staging adapter; excludes hosted upload and anonymous runtime pulls"
+  },
+  "verification": {
+    "release_tooling_tests": 281,
+    "workflow_policy": "passed",
+    "application_ci": "reused unchanged application evidence from run 46933758831",
+    "operator_tests": "reused; frozen shipped operator unchanged"
+  },
+  "remaining": "hosted online publication and anonymous acquisition; full live operational matrix; usable separate source/offline links and final owner GitHub release approval"
+}

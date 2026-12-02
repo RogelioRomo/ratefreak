@@ -208,13 +208,11 @@ def _qualified_identity(archive: Path, image: dict, release: dict) -> dict:
         'repository': 'ghcr.io/rogelioromo/ratefreak-' + role}
 
 
-def validate_registry_identity(qualified: dict, remote: dict) -> dict:
-    """Validate descriptor bytes and actual pull inspection; return online fields.
+def validate_registry_metadata(qualified: dict, remote: dict) -> dict:
+    """Validate descriptor/config bytes against prior qualified archive evidence.
 
-    ``remote`` contains ``repository``, ``descriptor``, a ``blobs`` digest-to-bytes
-    mapping for manifest/index/config documents, and Docker ``inspection``.
-    Image layers are validated through the pulled image's ordered RootFS IDs;
-    callers must inspect the digest they pulled, never an unrelated local tag.
+    This checks metadata only. Complete layer acquisition and actual daemon
+    identity remain mandatory in the separate anonymous delivery gate.
     """
     if remote.get('repository') != qualified['repository']:
         raise ValueError('Registry repository does not match qualified role.')
@@ -235,12 +233,18 @@ def validate_registry_identity(qualified: dict, remote: dict) -> dict:
         raise ValueError('Registry config/layer identity differs from qualified content.')
     if len(node['layers']) != len(qualified['diff_ids']):
         raise ValueError('Registry layer count differs from qualified content.')
-    inspected = remote.get('inspection')
-    validate_inspected_identity(qualified, inspected, additional_ids=[remote['descriptor']['digest'],descriptor['digest']])
     return {'repository': qualified['repository'], 'manifest_digest': descriptor['digest'],
         'config_digest': qualified['config_digest'], 'diff_ids': list(qualified['diff_ids']),
         'qualified_archive_id': qualified['qualified_archive_id'], 'local_id': qualified['qualified_archive_id'],
         'tag': qualified['tag']}
+
+
+
+def validate_registry_identity(qualified: dict, remote: dict) -> dict:
+    """Validate metadata and the independent complete digest pull inspection."""
+    mapping=validate_registry_metadata(qualified,remote)
+    validate_inspected_identity(qualified,remote.get('inspection'),additional_ids=[remote['descriptor']['digest'],mapping['manifest_digest']])
+    return mapping
 
 
 def validate_inspected_identity(qualified: dict, inspected: dict, *, additional_ids=()) -> str:

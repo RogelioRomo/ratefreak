@@ -80,3 +80,22 @@ class StagingTests(unittest.TestCase):
         for value in [{}, {**PROVENANCE,'run_id':'$(bad)'},{**PROVENANCE,'kind':'anything'},{**PROVENANCE,'revision':'v0.1.2'}]:
             with self.subTest(value=value),self.assertRaises(ValueError):staging.stage_directory(self.source,value,self.store)
         self.assertEqual(self.store.writes,[])
+
+    def test_selected_restore_reads_only_requested_payload_and_checks_budget(self):
+        receipt=self.stage();calls=[];original=self.store.blob
+        def blob(row,path):calls.append(row['digest']);original(row,path)
+        self.store.blob=blob
+        target=self.root/'selected'
+        proof=staging.restore_selected(receipt['digest'],target,self.store,{'metadata/evidence.json'},maximum=10)
+        self.assertEqual(proof,PROVENANCE)
+        self.assertEqual((target/'metadata/evidence.json').read_bytes(),b'{}\n')
+        self.assertFalse((target/'frozen-image.tar.gz').exists())
+        self.assertNotIn(receipt['files']['frozen-image.tar.gz']['digest'],calls)
+        for names,maximum in [({'../escape'},100),({'absent'},100),({'frozen-image.tar.gz'},1)]:
+            with self.subTest(names=names),self.assertRaises(ValueError):staging.restore_selected(receipt['digest'],self.root/'bad',self.store,names,maximum=maximum)
+        self.assertFalse((self.root/'bad').exists())
+
+    def test_selected_restore_rejects_corrupt_payload(self):
+        receipt=self.stage();self.store.blobs[receipt['files']['metadata/evidence.json']['digest']]=b'bad'
+        with self.assertRaises(ValueError):staging.restore_selected(receipt['digest'],self.root/'bad',self.store,{'metadata/evidence.json'})
+        self.assertFalse((self.root/'bad').exists())

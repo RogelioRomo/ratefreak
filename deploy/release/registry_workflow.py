@@ -398,6 +398,80 @@ def validate_new_release(version):
     return version
 
 
+@contextmanager
+def timed_phase(name):
+    started=time.monotonic();print('Starting '+name,flush=True)
+    try:yield
+    finally:summary({'phase':name,'elapsed_seconds':round(time.monotonic()-started,3)})
+
+
+def publish_online_delivery(work,root,store,github,ctx,repository,owner,proof):
+    from staging import read_inventory,restore_selected
+    from online import _metadata_files
+    import online_delivery
+    from registry import qualified_identity
+    digest=os.environ.get('CANDIDATE_DIGEST','');approved=os.environ.get('APPROVED_INVENTORY_SHA256','')
+    if not re.fullmatch('[a-f0-9]{64}',approved):raise ValueError('Exact owner-approved inventory hash is required.')
+    with timed_phase('authenticate qualified metadata'):
+        envelope=read_inventory(digest,store);frozen=envelope['provenance']
+        origin(frozen,github,repository,owner,digest=digest)
+        if frozen['kind']!='qualified' or any(frozen[k]!=proof[k] for k in ('version','revision')):raise ValueError('Online delivery requires matching qualified content.')
+        bootstrap=work/'qualified-index'
+        restore_selected(digest,bootstrap,store,{'release/release-manifest.json','downloads/publication-files.json'})
+        if file_entry(bootstrap/'downloads/publication-files.json')['sha256']!=approved:raise ValueError('Downloaded inventory differs from owner approval.')
+        manifest=read_manifest(bootstrap/'release/release-manifest.json')
+        names={'release/'+name for name in _metadata_files(manifest)}|{'release/release-manifest.json'}
+        selected=work/'qualified-metadata';restore_selected(digest,selected,store,names)
+        directory=selected/'release';manifest,proofs=online_delivery.qualified_inputs(directory)
+        summary({'metadata_transfer_bytes':sum(envelope['files'][name]['size'] for name in names),'offline_source_payloads_restored':False})
+    with timed_phase('verify or publish runtime descriptors'):
+        tag=manifest['version'].replace('+','_')
+        def inspect(role):
+            remote_store=GhcrStore('ghcr.io/rogelioromo/ratefreak-'+role,username=ctx['actor'],password=os.environ['GITHUB_TOKEN'])
+            return remote_image(remote_store,tag,None)
+        def push(role,image):
+            with timed_phase('restore and push missing '+role):
+                name='release/'+image['file'];row=envelope['files'][name]
+                target=work/('missing-'+role);restore_selected(digest,target,store,{name},maximum=max(1,row['size']))
+                path=target/name
+                if file_entry(path)!=manifest['files'][image['file']]:raise ValueError('Missing image archive differs from qualified manifest.')
+                qualified=qualified_identity(path,image,manifest)
+                if qualified['archive_proof']!=proofs[role]:raise ValueError('Image archive differs from qualified execution proof.')
+                with docker_credentials():
+                    subprocess.run(['docker','image','load','--input',str(path)],check=True,stdout=subprocess.DEVNULL)
+                    DockerPublisher(work/'unused-receipt.json').push(role,image['tag'],qualified['repository']+':'+tag)
+        mappings=online_delivery.publish_images(manifest,proofs,inspect,push)
+    with timed_phase('package small online installer'):
+        out=work/'online-package';package=package_online(directory,mappings,out,archive_proofs=proofs)
+        result=online_delivery.prepare(out,out.parent/package['name'],work/'online-publication',
+            qualification={'format':1,'digest':digest,'provenance':frozen},offline_inventory=bootstrap/'downloads/publication-files.json',approved=approved,mappings=mappings)
+        summary(result)
+    with timed_phase('retain small online publication'):
+        proof['kind']='publication';receipt=stage_directory(work/'online-publication',proof,store)
+        if os.environ.get('GITHUB_OUTPUT'):
+            with open(os.environ['GITHUB_OUTPUT'],'a') as output:output.write('publication_digest='+receipt['digest']+'\n')
+    return receipt
+
+
+def anonymous_online_delivery(work,root,github,ctx,repository,owner,proof):
+    from staging import read_inventory,restore_selected
+    import online_delivery
+    digest=os.environ.get('PUBLICATION_DIGEST','');store=GhcrStore(REVIEW_REPOSITORY)
+    with timed_phase('restore small online publication anonymously'):
+        envelope=read_inventory(digest,store)
+        origin(envelope['provenance'],github,repository,owner,digest=digest,current_run=ctx)
+        frozen=envelope['provenance']
+        if frozen['kind']!='publication' or any(frozen[k]!=proof[k] for k in ('version','revision')):raise ValueError('Anonymous online delivery identity differs.')
+        target=work/'online-publication';restore_selected(digest,target,store,envelope['files'])
+        document=online_delivery.validate(target)
+        summary({'publication_transfer_bytes':sum(row['size'] for row in envelope['files'].values())})
+    with timed_phase('packaged anonymous five-image acquisition'):
+        with docker_credentials(anonymous=True):
+            acquisition=anonymous_acquisition(root,target/'online',document,read_manifest(target/'online/release-manifest.json'))
+    summary({'packaged_online_acquisition':acquisition,'anonymous_full_digest_pulls':True,
+        'publication_digest':digest,'source_offline_delivery':'separate','operational_qualification':'remaining live matrix pending; not GitHub release authorization'})
+
+
 def main(operation):
     root=Path(__file__).resolve().parents[2]
     if operation=='cleanup':cleanup_job();return
@@ -407,7 +481,11 @@ def main(operation):
     if len(profile_raw)>4096:raise ValueError('Oversized measured storage profile.')
     work=Path(os.environ['RUNNER_TEMP'])/'ratefreak-delivery';work.mkdir(exist_ok=False)
     profile=work/'profile.json';profile.write_text(profile_raw)
-    capacity=CapacityPolicy(profile,work/'capacity-receipt.json');capacity.check('build' if operation=='stage' else 'finalization',work)
+    capacity=CapacityPolicy(profile,work/'capacity-receipt.json')
+    if operation in {'publish-online','anonymous-online'}:
+        from runner_storage import check_capacity
+        check_capacity(work,128*1024*1024 if operation=='publish-online' else 2*capacity.record['measurements']['candidate_bytes'])
+    else:capacity.check('build' if operation=='stage' else 'finalization',work)
     tag=os.environ.get('CANDIDATE_TAG','')
     if not tag.startswith('v'):raise ValueError('An existing version tag is required.')
     version=validate_version(tag[1:]);revision=git(root,'rev-parse','--verify','refs/tags/'+tag+'^{commit}')
@@ -416,7 +494,11 @@ def main(operation):
     proof={key:ctx[key] for key in ('repository','repository_id','run_id','run_attempt','actor_id')}
     proof.update(workflow_revision=ctx['workflow_sha'],revision=revision,version=version,kind='candidate')
     store=GhcrStore(REVIEW_REPOSITORY,username=ctx['actor'],password=os.environ['GITHUB_TOKEN'])
-    if operation=='stage':
+    if operation=='publish-online':
+        receipt=publish_online_delivery(work,root,store,github,ctx,repository,owner,proof)
+    elif operation=='anonymous-online':
+        anonymous_online_delivery(work,root,github,ctx,repository,owner,proof);return
+    elif operation=='stage':
         validate_new_release(version)
         with disposable_builder() as (builder,scratch):
             with tagged_build_source(root,tag,ctx['workflow_sha'],scratch) as source:
@@ -478,6 +560,6 @@ def main(operation):
 
 
 if __name__=='__main__':
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('operation',choices=['guard','stage','sources','finalize','publish','anonymous','cleanup']);args=parser.parse_args()
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('operation',choices=['guard','stage','sources','finalize','publish','publish-online','anonymous','anonymous-online','cleanup']);args=parser.parse_args()
     try:main(args.operation)
     except (ValueError,OSError,subprocess.CalledProcessError,tarfile.TarError) as error:parser.exit(1,str(error)+'\n')

@@ -210,4 +210,24 @@ class OnlineTests(unittest.TestCase):
         with self.assertRaises(ValueError): distribution.validate_online_publication(self.f.root, staged, self.out)
 
 
+    def test_metadata_packaging_needs_no_image_or_dependency_source_archives(self):
+        from image_identity import archive_proof
+        proofs={role:archive_proof(self.f.root/image['file'],image,self.f.manifest) for key in self.receipt for role,image in self.f.manifest[key].items()}
+        for key in self.receipt:
+            for image in self.f.manifest[key].values():(self.f.root/image['file']).unlink()
+        for path in self.f.root.glob('dependency-sources-*.tar.gz'):path.unlink()
+        with patch.object(online,'validate_release',side_effect=AssertionError('must not revalidate source payloads')):
+            result=online.package_online(self.f.root,self.receipt,self.out,archive_proofs=proofs)
+        self.assertLess(result['bytes'],25*1024*1024)
+        self.assertEqual(online.validate_online(self.out)['version'],self.f.manifest['version'])
+
+    def test_metadata_packaging_rejects_changed_proof_and_evidence(self):
+        from image_identity import archive_proof
+        proofs={role:archive_proof(self.f.root/image['file'],image,self.f.manifest) for key in self.receipt for role,image in self.f.manifest[key].items()}
+        bad=copy.deepcopy(proofs);bad['api']['config']='{}'
+        with self.assertRaises(ValueError):online.package_online(self.f.root,self.receipt,self.out,archive_proofs=bad)
+        (self.f.root/'RELEASE-NOTES.md').write_text('changed')
+        with self.assertRaises(ValueError):online.package_online(self.f.root,self.receipt,self.out,archive_proofs=proofs)
+
+
 if __name__ == '__main__': unittest.main()

@@ -25,3 +25,7 @@ The trusted hosted publisher now retries only the exact terminal Docker `unknown
 ## Publication time budget
 
 Run 46952978505 was cancelled after 45 minutes. GitHub check annotation: `The job has exceeded the maximum execution time of 45m0s`. Its log reached digest pulls for PostgreSQL and Caddy after the three application roles. Increase only the publish job timeout from 45 to 90 minutes; use existing source/application/transport test results, with workflow policy validation for this configuration-only adjustment. No frozen bytes or approval inputs change.
+
+## Owner-approved online-first delivery
+
+Normal `publish-online` restores only authenticated qualified metadata, reuses existing registry descriptors without layer pulls, and publishes a small installer/envelope; source and offline assets remain separately retained. Missing runtime archives are restored and verified lazily. The independent anonymous job still pulls all five immutable image digests through the shipped operator. Source/offline validation remains available through the original workflow. See `online-first.json` for actual 27.51-second read-only rehearsal timings and sizes. Final release tooling verification: 281 tests passed; workflow policy and diff whitespace checks passed. Reuse prior application/operator/source evidence. Hosted end-to-end result remains pending; no GitHub release publication authorized.

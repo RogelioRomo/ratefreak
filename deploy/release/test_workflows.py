@@ -126,3 +126,13 @@ class PermissionEncodingTests(unittest.TestCase):
             for body in ['permissions:\n  statuses: write\n','permissions:\n  packages: &permission write\n','permissions: {packages: write}\n','permissions: *inherited\n']:
                 path.write_text(body)
                 with self.subTest(body=body),self.assertRaises(ValueError):workflow_checks.check(path)
+
+
+class OnlineFirstWorkflowTests(unittest.TestCase):
+    def test_online_only_dispatch_routes_to_publication_and_anonymous_validation(self):
+        path=Path(__file__).resolve().parents[2]/'.github/workflows/release-registry.yml'
+        text=path.read_text()
+        self.assertIn('publish-online',text)
+        self.assertIn('DELIVERY_OPERATION: ${{ inputs.operation }}',text)
+        self.assertIn('anonymous-online',text)
+        workflow_checks.check(path,policy='registry')

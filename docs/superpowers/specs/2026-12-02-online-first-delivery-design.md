@@ -1,0 +1,11 @@
+# Online-first delivery
+
+Owner approval: 2026-12-02, “Yes lets follow what immich does”, following the proposal to publish images and a small online installer, with source/offline downloads handled separately. This supersedes the normal combined-delivery requirement. Preserve the frozen v0.1.2 revision, tag, images, qualified envelope, approved inventory, operator and notices. The GitHub release remains a draft pending separate approval.
+
+Add `publish-online`: independently authenticate the qualified producer receipt and restore only bounded, hash-verified qualification/operator/source-index metadata. Check the exact approved offline inventory. Derive expected identities from qualified execution proofs; validate registry descriptors/configs without pulling layers in the publishing job. Fetch/verify/load/push only image archives whose version manifest is absent. Package the unchanged operator into a small online envelope with installer, checksums, image receipt and immutable references to separately retained source/offline downloads. A separate anonymous job must pull all five digest-pinned images through the packaged operator and inspect their actual identities.
+
+Keep existing source/finalize/full-publication operations available independently. No deletion of source materials, licenses or notices; no image rebuilds or paid resources. Final release review must still establish usable source/offline links. Online acquisition alone does not establish the full remaining operational matrix.
+
+Alternatives: the owner chose small online distribution like Immich. Raising timeouts or deduplicating combined copies alone retains repeated multi-gigabyte source validation in the routine online path.
+
+Proof: selected envelope reads reject substitution/unsafe paths/oversize; proof-based packaging rejects changed metadata/configs; registry metadata checks preserve platform/runtime/ordered layer identities; publication closure binds source/offline references; driver retains approval/provenance gates and fetches only absent images; anonymous path exercises actual shipped CLI. Reuse application/operator/source evidence. Add phase timings and transfer sizes, then exercise hosted v0.1.2 online delivery without changing its approved bytes.

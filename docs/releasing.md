@@ -210,13 +210,24 @@ Run the workflow from current `main`, with both actor and rerun actor
    verification. Finalization loads existing archives, runs fresh and nonempty
    upgrade acceptance, and stages `qualified-RUN-ATTEMPT`. Review its digest and
    the reported SHA-256 of `downloads/publication-files.json`.
-4. `operation=publish`: explicitly approve that qualified `candidate_digest` and
-   `approved_inventory_sha256`. The trusted current-main code verifies the full
-   offline/source publication closure before any push. It preflights all five
-   version refs, accepts matching retries, rejects conflicts, and never rebuilds.
-   Each verified push is recorded, then the online archive and separate combined
-   inventory are generated and verified. All outputs remain GHCR review data.
-   The job emits a `publication-RUN-ATTEMPT` digest; no GitHub release is created.
+4. `operation=publish-online` is the normal online delivery path (owner-approved
+   split, 2026-12-02). Provide the qualified `candidate_digest` and exact
+   `approved_inventory_sha256` reviewed after finalization. The driver restores
+   only hash-bound qualification/operator metadata and the approved inventory.
+   It checks all five registry descriptors/configs before writes, reuses matching
+   versions without pulling their layers, and fetches an image archive only when
+   that role is absent. It never rebuilds. Phase timings and transferred metadata
+   bytes are reported. The small publication envelope contains `online/`, its
+   installer archive, `SHA256SUMS`, a runtime receipt, and `source-downloads.json`.
+   The latter binds separately retained offline/source assets to their original
+   qualified envelope and approved `downloads/publication-files.json` inventory.
+   Sources and offline archives are prepared in `finalize`, and are neither
+   restored nor repackaged in normal online publication. Keep those immutable
+   assets available separately; verify usable source/offline links at final
+   GitHub release review. No licenses, notices or source material are deleted.
+   `operation=publish` retains the legacy full combined offline/source workflow
+   for explicitly requested combined delivery. Both operations emit a
+   `publication-RUN-ATTEMPT` digest and never create a GitHub release.
 5. A separate fresh read-only job uses an empty Docker config and an anonymous
    GHCR client for full digest pulls of all five roles. Private/missing packages,
    unavailable registries and identity differences block the gate. After first
@@ -241,8 +252,22 @@ runtime versions. No automatic registry garbage collection is configured.
 
 ## Online operational qualification
 
-After the anonymous registry gate succeeds, download the exact publication
-envelope to disposable hosted infrastructure and verify both layouts:
+After the anonymous registry gate succeeds, restore the exact publication
+envelope to disposable hosted infrastructure. For `publish-online`, verify the
+small closure with current trusted maintainer tooling:
+
+```bash
+python3 deploy/release/online_delivery.py /review
+python3 deploy/release/bundle.py verify-online /review/online
+```
+
+`source-downloads.json` identifies the separately retained qualified envelope,
+its original offline inventory and its source index; it is a reference, not an
+assertion that source archives are inside the online installer. Restore those
+separate assets only for source/offline distribution or verification. The small
+envelope must not be passed to the legacy combined-publication validator.
+
+For the legacy combined `publish` operation, verify both layouts:
 
 ```bash
 python3 deploy/release/bundle.py verify-online /review/online

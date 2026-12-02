@@ -182,13 +182,20 @@ def validate_online(directory: Path) -> dict:
     return document
 
 
-def package_online(directory: Path, registry_receipt: dict, output: Path) -> dict:
+def package_online(directory: Path, registry_receipt: dict, output: Path, *, archive_proofs=None) -> dict:
     """Package a fully verified offline/source release and verified role mappings.
 
     Output is a new extracted directory; its deterministic archive is written
     beside it using the canonical release filename. Existing paths are immutable.
     """
-    manifest = validate_release(directory)
+    if archive_proofs is None:
+        manifest = validate_release(directory)
+    else:
+        manifest=read_manifest(directory/'release-manifest.json')
+        if set(archive_proofs)!={r for roles in ROLES.values() for r in roles}:raise ValueError('Incomplete qualified archive proofs.')
+        for name in _metadata_files(manifest):
+            if file_entry(_path(directory,name))!=manifest['files'][name]:raise ValueError('Qualified metadata checksum differs: '+name)
+        validate_online_evidence(manifest,directory,read_manifest)
     if manifest['format'] != 2:
         raise ValueError('Online packaging requires format 2.')
     document = {'format': 1, **{k: manifest[k] for k in ('version', 'revision', 'platform', 'migration')},
@@ -199,14 +206,17 @@ def package_online(directory: Path, registry_receipt: dict, output: Path) -> dic
     for key, roles in ROLES.items():
         for role in roles:
             image = manifest[key][role]
-            qualified = qualified_identity(directory / image['file'], image, manifest)
+            if archive_proofs is None:
+                qualified = qualified_identity(directory / image['file'], image, manifest)
+            else:
+                proof=archive_proofs[role]
+                qualified={**validate_proof(proof,manifest,image['id']),'archive_proof':proof,
+                    'tag':image['tag'],'repository':'ghcr.io/rogelioromo/ratefreak-'+role}
             proofs[role]=qualified['archive_proof']
             mapping = document[key][role]
             if any(mapping[k] != qualified[k] for k in ('config_digest', 'diff_ids', 'qualified_archive_id', 'tag', 'repository')):
                 raise ValueError('Registry receipt differs from frozen candidate identity.')
-            with tarfile.open(directory / image['file']) as archive:
-                entry = json.load(archive.extractfile('manifest.json'), object_pairs_hook=unique_object)[0]
-                configs[role] = archive.extractfile(entry['Config']).read()
+            configs[role]=proofs[role]['config'].encode()
     tools = _delivery_tools(directory,manifest)
     output = Path(output)
     archive_path = output.parent / archive_name(manifest)

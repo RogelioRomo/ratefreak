@@ -3,10 +3,10 @@ on:
   workflow_dispatch:
     inputs:
       operation:
-        description: stage builds a review candidate; sources imports reviewed evidence; finalize reuses exact archives; publish requires approval
+        description: publish-online delivers images and small installer; finalize prepares separate source/offline bundles; publish retains legacy combined delivery
         required: true
         type: choice
-        options: [stage, sources, finalize, publish]
+        options: [stage, sources, finalize, publish-online, publish]
       tag:
         description: Existing reviewed version tag; app/build inputs must match main; maintainer tooling may differ
         required: true
@@ -51,7 +51,7 @@ env:
   SOURCE_ASSET_SHA256: ${{ inputs.source_asset_sha256 }}
 jobs:
   stage:
-    if: ${{ inputs.operation != 'publish' && github.repository == 'RogelioRomo/ratefreak' && github.event.repository.visibility == 'public' && github.ref == 'refs/heads/main' && github.actor == 'RogelioRomo' && github.triggering_actor == 'RogelioRomo' && vars.RATEFREAK_FREE_DELIVERY_VERIFIED_UNTIL != '' }}
+    if: ${{ inputs.operation != 'publish' && inputs.operation != 'publish-online' && github.repository == 'RogelioRomo/ratefreak' && github.event.repository.visibility == 'public' && github.ref == 'refs/heads/main' && github.actor == 'RogelioRomo' && github.triggering_actor == 'RogelioRomo' && vars.RATEFREAK_FREE_DELIVERY_VERIFIED_UNTIL != '' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     permissions:
@@ -94,7 +94,7 @@ jobs:
         if: always()
         run: python3 deploy/release/registry_workflow.py cleanup
   publish:
-    if: ${{ inputs.operation == 'publish' && github.repository == 'RogelioRomo/ratefreak' && github.event.repository.visibility == 'public' && github.ref == 'refs/heads/main' && github.actor == 'RogelioRomo' && github.triggering_actor == 'RogelioRomo' && vars.RATEFREAK_FREE_DELIVERY_VERIFIED_UNTIL != '' }}
+    if: ${{ (inputs.operation == 'publish' || inputs.operation == 'publish-online') && github.repository == 'RogelioRomo/ratefreak' && github.event.repository.visibility == 'public' && github.ref == 'refs/heads/main' && github.actor == 'RogelioRomo' && github.triggering_actor == 'RogelioRomo' && vars.RATEFREAK_FREE_DELIVERY_VERIFIED_UNTIL != '' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     permissions:
@@ -113,11 +113,12 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: python3 deploy/release/registry_workflow.py guard
-      - name: Publish approved frozen images and verify the combined download inventory
+      - name: Publish approved images and prepare selected delivery
         id: publish
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: python3 deploy/release/registry_workflow.py publish
+          DELIVERY_OPERATION: ${{ inputs.operation }}
+        run: python3 deploy/release/registry_workflow.py "$DELIVERY_OPERATION"
       - name: Retain bounded producer receipt
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
@@ -148,4 +149,5 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
           PUBLICATION_DIGEST: ${{ needs.publish.outputs.publication_digest }}
-        run: python3 deploy/release/registry_workflow.py anonymous
+          ANONYMOUS_OPERATION: ${{ inputs.operation == 'publish-online' && 'anonymous-online' || 'anonymous' }}
+        run: python3 deploy/release/registry_workflow.py "$ANONYMOUS_OPERATION"
