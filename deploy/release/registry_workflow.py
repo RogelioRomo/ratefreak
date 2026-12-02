@@ -70,7 +70,7 @@ class GitHub:
                 or str(run.get('repository_id'))!=proof['repository_id'] or str(run.get('head_repository_id'))!=proof['repository_id']
                 or run.get('head_branch')!='main'):
             raise ValueError('Producer receipt artifact does not match the authenticated run.')
-        with self.request('/repos/RogelioRomo/ratefreak/actions/artifacts/'+str(artifact['id'])+'/zip','application/octet-stream') as response:raw=response.read(65537)
+        with self.request('/repos/RogelioRomo/ratefreak/actions/artifacts/'+str(artifact['id'])+'/zip') as response:raw=response.read(65537)
         if len(raw)>65536 or artifact.get('digest') is not None and artifact['digest']!='sha256:'+hashlib.sha256(raw).hexdigest():raise ValueError('Producer receipt archive checksum or size mismatch.')
         try:
             with zipfile.ZipFile(io.BytesIO(raw)) as archive:

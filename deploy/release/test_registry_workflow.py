@@ -335,6 +335,8 @@ class ProducerReceiptTests(unittest.TestCase):
             def open_request(request,**kwargs):
                 if '/actions/artifacts?' in request.full_url:return io.BytesIO(json.dumps({'total_count':1,'artifacts':[row]}).encode())
                 self.assertEqual(request.full_url,'https://api.github.com/repos/RogelioRomo/ratefreak/actions/artifacts/5/zip')
+                if request.get_header('Accept')!='application/vnd.github+json':
+                    raise driver.urllib.error.HTTPError(request.full_url,415,'Unsupported Accept header',{},None)
                 return io.BytesIO(body)
             with patch.object(client.opener,'open',side_effect=open_request):return client.producer_receipt(PROVENANCE)
         self.assertEqual(retrieve(artifact),value)
