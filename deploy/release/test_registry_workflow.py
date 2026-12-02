@@ -47,6 +47,20 @@ class RegistryWorkflowTests(unittest.TestCase):
             driver.context(client)
         self.assertEqual(paths[0],'https://api.github.com/repos/RogelioRomo/ratefreak')
 
+    def test_anonymous_gate_exercises_packaged_cli_before_independent_pulls(self):
+        from test_online import OnlineTests
+        import delivery_tools
+        fixture=OnlineTests();fixture.setUp();self.addCleanup(fixture.doCleanups);fixture.package()
+        document=json.loads((fixture.out/'online-release.json').read_text());offline=fixture.f.manifest
+        offline={**offline,'files':{**offline['files'],'delivery-tools.json':{}}};events=[]
+        def pull(reference):
+            role=next(r for group in ('images','reference_images') for r,image in document[group].items() if reference==image['repository']+'@'+image['manifest_digest'])
+            events.append(role);return fixture.f.inspect((fixture.f.manifest['images']|fixture.f.manifest['reference_images'])[role]['tag'])
+        with patch.object(delivery_tools,'qualify_online_acquisition',side_effect=lambda *args:events.append('packaged-cli') or {'verified':True}),patch.object(driver,'inspect_pull',side_effect=pull):
+            result=driver.anonymous_acquisition(Path('.'),fixture.out,document,offline)
+        self.assertEqual(events,['packaged-cli','api','tools','web','caddy','postgres'])
+        self.assertEqual(result,{'verified':True})
+
     def tar(self,rows):
         raw=io.BytesIO()
         with tarfile.open(fileobj=raw,mode='w:gz') as archive:

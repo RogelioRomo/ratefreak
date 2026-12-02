@@ -50,7 +50,7 @@ class OnlineReleaseTests(unittest.TestCase):
         self.bad_role = None
         self.fail_tag = None
         self.race = None
-        self.records = {**self.document['images'], **self.document['reference_images']}
+        self.records = {r:{**image,'tag':acquisition.local_tag(r,image)} for r,image in (self.document['images']|self.document['reference_images']).items()}
         self.references = {r: image['repository'] + '@' + image['manifest_digest'] for r, image in self.records.items()}
 
     def metadata(self, role):
@@ -94,17 +94,24 @@ class OnlineReleaseTests(unittest.TestCase):
         with patch.object(cli.subprocess,'run',side_effect=self.fake_run):
             self.assertEqual(cli.backup_release_images(self.root),selection['producer_images'])
 
-    def test_online_to_offline_reuses_proved_canonical_tags_and_stable_backup_map(self):
+    def test_online_store_does_not_block_fresh_offline_instance_or_backup_identity(self):
         original=self.metadata
         def descriptor_metadata(role):
             value=original(role);value['Id']=self.records[role]['manifest_digest'];return value
         self.metadata=descriptor_metadata;online_selection=self.acquire()
         from release_bundle import load_bundle
-        imports=[]
-        offline_selection=load_bundle(self.fixture.f.root,self.inspect,lambda path:imports.append(path),current_selection=online_selection)
-        self.assertEqual(imports,[])
-        self.assertEqual(offline_selection['images'],online_selection['images'])
-        self.assertEqual(offline_selection['producer_images'],online_selection['producer_images'])
+        from image_identity import verified_producer_images
+        frozen=self.fixture.f.manifest
+        def load(path):
+            role=path.name.removesuffix('.tar.gz')
+            image=(frozen['images']|frozen['reference_images'])[role]
+            self.loaded[image['tag']]=self.fixture.f.inspect(image['tag'])
+        offline=load_bundle(self.fixture.f.root,self.inspect,load)
+        self.assertEqual(verified_producer_images(offline,self.inspect),online_selection['producer_images'])
+        for role,image in (frozen['images']|frozen['reference_images']).items():
+            self.assertNotEqual(online_selection['images' if role in frozen['images'] else 'reference_images'][role]['tag'],image['tag'])
+        again=self.acquire()
+        self.assertEqual(verified_producer_images(again,self.inspect),offline['producer_images'])
 
     def test_backup_identity_binding_rejects_tampered_producer_claim(self):
         selection=self.acquire();cli.activate_selection(self.root,selection)
@@ -151,7 +158,11 @@ class OnlineReleaseTests(unittest.TestCase):
             return cli.main()
 
     def assert_same_release_selection(self,result):
-        self.assertEqual({key:result[key] for key in self.fixture.f.manifest},self.fixture.f.manifest)
+        for key,value in self.fixture.f.manifest.items():
+            if key in ('images','reference_images'):
+                self.assertEqual({r:{**image,'tag':value[r]['tag']} for r,image in result[key].items()},value)
+                for r,image in result[key].items():self.assertEqual(image['tag'],self.records[r]['tag'])
+            else:self.assertEqual(result[key],value)
         self.assertEqual(result['mode'],'online')
         self.assertEqual(result['producer_images'],{role:image['id'] for role,image in self.fixture.f.manifest['images'].items()})
 

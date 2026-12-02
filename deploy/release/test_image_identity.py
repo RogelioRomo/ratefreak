@@ -132,6 +132,13 @@ class ImageIdentityTests(unittest.TestCase):
         metadata['Config']['StopTimeout']=0
         with self.assertRaises(ValueError):identity.resolve_local(parsed,metadata)
 
+    def test_older_api_empty_fields_match_omission_without_hiding_nondefaults(self):
+        base={'Labels':{'release':'fixed'}}
+        old={**base,'Cmd':None,'Entrypoint':[],'Env':None,'Volumes':{},'OnBuild':None,'Image':''}
+        self.assertEqual(identity.runtime_config(base),identity.runtime_config(old))
+        for key,value in [('Cmd',['unexpected']),('Entrypoint',['shell']),('Env',['X=1']),('Volumes',{'/data':{}}),('OnBuild',['RUN echo x']),('Image','unexpected')]:
+            self.assertNotEqual(identity.runtime_config(base),identity.runtime_config({**old,key:value}))
+
     def test_proof_substitution_and_corruption_are_rejected(self):
         original=self.proof(True)
         for change in ['producer','config','node','node_config','extra','depth']:

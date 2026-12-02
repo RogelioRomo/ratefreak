@@ -83,12 +83,16 @@ def validate_bundle(directory: Path, manifest_name="release-manifest.json") -> d
         if not isinstance(entry,dict) or not re.fullmatch('[a-f0-9]{64}',entry.get('sha256','')) or entry.get('bytes')!=path.stat().st_size:raise ValueError('Invalid artifact size/hash.')
         with path.open('rb') as stream:actual=hashlib.file_digest(stream,'sha256').hexdigest()
         if actual!=entry['sha256']:raise ValueError('Artifact checksum mismatch.')
-    archives=set()
+    archives=set();proofs={}
     for name,image in bundled_images(manifest).items():
         if not isinstance(image,dict) or not all(isinstance(image.get(key),str) for key in ('file','tag','id')) or image.get('file') not in files or image['file'] in archives or image.get('tag')!='ratefreak-'+name+':'+version.replace('+','_') or not re.fullmatch('sha256:[a-f0-9]{64}',image.get('id','')):
             raise ValueError('Mixed or invalid release images.')
         archives.add(image['file']);archive_members(regular_file(root,image['file']),image['tag'])
-        if 'reference_images' in manifest:archive_identity(regular_file(root,image['file']),image,manifest)
+        if 'reference_images' in manifest:proofs[name]=archive_identity(regular_file(root,image['file']),image,manifest)
+    if 'execution-identities.json' in files:
+        records=read_manifest(root/'execution-identities.json')
+        if any(records.get('candidate',{}).get('identity_bindings',{}).get(role,{}).get('archive')!=proof for role,proof in proofs.items()):
+            raise ValueError('Execution proof differs from the frozen archive.')
     from release_manifest import validate
     try:validate(manifest,root,manifest_name,read_manifest)
     except (KeyError,TypeError,tarfile.TarError,AttributeError) as error:raise ValueError('Malformed or incomplete release evidence.') from error

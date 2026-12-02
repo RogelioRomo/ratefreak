@@ -348,3 +348,22 @@ asset size/state/IDs and explicit input hashes still gate all bytes. Expired or
 wrong manifests fail; there is no privileged-token or public-release fallback.
 Remove the temporary secret after the import run. The ordinary published-asset
 path remains unchanged when this secret is absent.
+
+### Shared-daemon local aliases
+
+Online activation uses `ratefreak-ROLE:online-<64 hex registry manifest digest>`
+for local Docker aliases. Published tags and frozen producer tags remain unchanged
+in release evidence. This supersedes the canonical-local-tag requirement above:
+version tags belong to offline acquisition, and actual aliases are stored only in
+protected execution selections. All five aliases are checked before any change.
+Separate instances can restore offline on a daemon that already holds an online
+serialization without inheriting another instance's identity authorization.
+Cross-mode compatibility means equal producer maps, raw config and ordered layer
+identities; observed daemon IDs may differ by serialization.
+
+The final public inventory also requires `operator-acquisition.json`, outside the
+final manifest to avoid a hash cycle. It binds the completed manifest, tool metadata,
+execution proof and all five observed/producer identities after the exported CLI
+successfully runs `verify` and `load-release`. The online live qualification gate
+must likewise run the extracted `pull-release` CLI; adapter tests and anonymous
+pull/inspect alone cannot establish that coverage.

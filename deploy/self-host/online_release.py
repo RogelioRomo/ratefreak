@@ -11,8 +11,12 @@ from image_identity import validate_proof,resolve_local,execution_selection
 ROLE_ORDER = ('api', 'web', 'tools', 'postgres', 'caddy')
 
 
+def local_tag(role,image):
+    return 'ratefreak-'+role+':online-'+image['manifest_digest'].removeprefix('sha256:')
+
+
 def pull_release(directory: Path, inspect_image, pull_image, tag_image) -> dict:
-    """Validate locally, acquire all five images, then assign canonical tags.
+    """Validate locally, acquire all five images, then assign digest-specific local aliases.
 
     Callbacks inspect/pull immutable digest references and tag (source, target).
     A failure can leave downloaded layers or matching unselected tags for retry;
@@ -22,6 +26,7 @@ def pull_release(directory: Path, inspect_image, pull_image, tag_image) -> dict:
     selection = read_manifest(directory / 'release-manifest.json')
     images = {**document['images'], **document['reference_images']}
     identities = {};proofs = {}
+    aliases={role:local_tag(role,images[role]) for role in ROLE_ORDER}
     for role in ROLE_ORDER:
         image = images[role]
         config = _config_identity((directory / ('image-configs/' + role + '.json')).read_bytes(), document)
@@ -33,7 +38,7 @@ def pull_release(directory: Path, inspect_image, pull_image, tag_image) -> dict:
 
     def check_tag(role):
         image = images[role]
-        existing = inspect_image(image['tag'])
+        existing = inspect_image(aliases[role])
         if existing is not None:resolve_local(identities[role],existing,additional_ids=[image['manifest_digest']])
         return existing
 
@@ -55,6 +60,9 @@ def pull_release(directory: Path, inspect_image, pull_image, tag_image) -> dict:
         image = images[role]
         if check_tag(role) is None:
             reference = image['repository'] + '@' + image['manifest_digest']
-            tag_image(reference, image['tag'])
-        validate_inspected_identity(identities[role], inspect_image(image['tag']),additional_ids=[image['manifest_digest']])
-    return execution_selection(selection,proofs,{role:inspect_image(images[role]['tag']) for role in ROLE_ORDER},mode='online',additional_ids={role:[images[role]['manifest_digest']] for role in ROLE_ORDER})
+            tag_image(reference, aliases[role])
+        validate_inspected_identity(identities[role], inspect_image(aliases[role]),additional_ids=[image['manifest_digest']])
+    selected=execution_selection(selection,proofs,{role:inspect_image(aliases[role]) for role in ROLE_ORDER},mode='online',additional_ids={role:[images[role]['manifest_digest']] for role in ROLE_ORDER})
+    for group in ('images','reference_images'):
+        for role,image in selected[group].items():image['tag']=aliases[role]
+    return selected

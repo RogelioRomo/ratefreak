@@ -50,6 +50,13 @@ def validate_source_index(index: dict, installation_manifest: dict) -> None:
         if value['bytes'] >= ASSET_CAP:raise ValueError('Source archive exceeds asset cap: '+name)
     if set(files)!={f'dependency-sources-{number:03d}.tar.gz' for number in range(1,len(files)+1)}:
         raise ValueError('Source archives must be numbered consecutively from 001.')
+    from delivery_tools import modern
+    if modern(index):
+        if not {'delivery-tools-source.tar.gz','delivery-tools.json'}<=materials.keys():raise ValueError('Missing corresponding operator supplement source.')
+        if 'delivery-tools.json' in installation_manifest.get('files',{}):
+            for source,delivered in [('delivery-tools-source.tar.gz','delivery-tools.tar.gz'),('delivery-tools.json','delivery-tools.json')]:
+                row=materials[source]
+                if {key:row[key] for key in ('sha256','bytes')}!=installation_manifest['files'][delivered]:raise ValueError('Indexed first-party source differs from operator supplement.')
     used = set()
     for name, value in materials.items():
         if not NAME.fullmatch(name):raise ValueError('Unsafe source material name.')
@@ -125,6 +132,13 @@ def validate_materials(index, root):
         for name, digest in row['files'].items():
             if name not in index['materials'] or index['materials'][name]['sha256'] != digest:
                 raise ValueError('Missing or changed corresponding source/notice material.')
+    tool_materials={'delivery-tools-source.tar.gz','delivery-tools.json'}
+    if tool_materials & index['materials'].keys():
+        if not tool_materials<=index['materials'].keys():raise ValueError('Incomplete tooling source supplement.')
+        from delivery_tools import read_json,validate_payload,identity
+        metadata=read_json(root/'delivery-tools.json')
+        validate_payload(metadata,root/'delivery-tools-source.tar.gz')
+        if metadata['candidate']!=identity(installation_identity(index)):raise ValueError('Tool source belongs to another candidate.')
     native = coverage['images']['web'].get('native_sidecar')
     if native not in coverage['images']['web']['files']:
         raise ValueError('Missing image-bound native source sidecar.')
@@ -154,6 +168,9 @@ def validate_source_delivery(installation_directory: Path, sources_directory: Pa
             for name in ('source-inventory.json','reference-inventory.json'):
                 if (installation_directory/name).read_bytes() != (root/name).read_bytes():
                     raise ValueError('Source inventory snapshot differs from installation: '+name)
+            if 'delivery-tools.json' in manifest['files']:
+                for delivered,source in [('delivery-tools.json','delivery-tools.json'),('delivery-tools.tar.gz','delivery-tools-source.tar.gz')]:
+                    if (installation_directory/delivered).read_bytes()!=(root/source).read_bytes():raise ValueError('Delivered operator differs from indexed first-party source.')
             return index
     except (KeyError, TypeError, AttributeError, tarfile.TarError) as error:
         raise ValueError('Malformed or incomplete dependency source evidence.') from error

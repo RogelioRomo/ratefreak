@@ -195,6 +195,21 @@ def import_source_assets(github,identities,checksums,version,owner,maximum,work)
     return [{'id':identity,'sha256':expected,'bytes':asset['size'],'name':asset['name']} for asset,identity,expected in assets]
 
 
+def anonymous_acquisition(repository,directory,document,offline):
+    # Exercise the delivered pull path before independent pulls populate the store.
+    acquisition=None
+    if 'delivery-tools.json' in offline['files']:
+        from delivery_tools import qualify_online_acquisition
+        acquisition=qualify_online_acquisition(repository,directory)
+    from image_identity import validate_proof
+    for group in ('images','reference_images'):
+        for role,image in document[group].items():
+            archive=read_manifest(directory/'image-archives'/(role+'.json'))
+            identity=validate_proof(archive,offline,image['local_id'])
+            validate_inspected_identity(identity,inspect_pull(image['repository']+'@'+image['manifest_digest']),additional_ids=[image['manifest_digest']])
+    return acquisition
+
+
 @contextmanager
 def docker_credentials(*,anonymous=False):
     before=os.environ.get('DOCKER_CONFIG')
@@ -412,7 +427,7 @@ def main(operation):
                 if base['kind'] not in {'qualified','publication'}:raise ValueError('Baseline must be a completed release candidate.')
                 origin(base,github,repository,owner,digest=baseline_digest,published_baseline=baseline);baseline=baseline/'release'
             else:baseline=obtain_published_baseline(work/'baseline',github,capacity.record['measurements']['baseline_bytes'])
-            resume_candidate(candidate,{'version':version,'revision':revision},sources,baseline,capacity=capacity)
+            resume_candidate(candidate,{'version':version,'revision':revision},sources,baseline,capacity=capacity,tooling_repository=root)
             proof['kind']='qualified';receipt=stage_directory(candidate,proof,store)
             receipt['inventory_sha256']=file_entry(candidate/'downloads/publication-files.json')['sha256']
         else:
@@ -436,13 +451,8 @@ def main(operation):
         validate_online_publication(candidate/'release',candidate/'combined-downloads',candidate/'online')
         document=validate_online(candidate/'online');offline=read_manifest(candidate/'online/release-manifest.json')
         with docker_credentials(anonymous=True):
-            for group in ('images','reference_images'):
-                for role,image in document[group].items():
-                    from image_identity import validate_proof
-                    archive=read_manifest(candidate/'online/image-archives'/(role+'.json'))
-                    identity=validate_proof(archive,offline,image['local_id'])
-                    validate_inspected_identity(identity,inspect_pull(image['repository']+'@'+image['manifest_digest']),additional_ids=[image['manifest_digest']])
-        summary({'anonymous_full_digest_pulls':True,'roles':['api','web','tools','postgres','caddy'],'publication_digest':os.environ['PUBLICATION_DIGEST'],'operational_qualification':'pending Task 6; not release authorization'})
+            acquisition=anonymous_acquisition(root,candidate/'online',document,offline)
+        summary({'packaged_online_acquisition':acquisition,'anonymous_full_digest_pulls':True,'roles':['api','web','tools','postgres','caddy'],'publication_digest':os.environ['PUBLICATION_DIGEST'],'operational_qualification':'pending Task 6; not release authorization'})
         return
     else:raise ValueError('Unknown registry delivery operation.')
     record_producer_receipt(work,receipt)

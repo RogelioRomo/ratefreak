@@ -39,7 +39,7 @@ def runtime_config(value):
     if not isinstance(value, dict): raise ValueError('Missing image runtime configuration.')
     result = value.copy()
     # These Docker API defaults have identical execution semantics when omitted.
-    defaults = {'User': '', 'WorkingDir': '', 'Hostname': '', 'Domainname': '',
+    defaults = {'User': '', 'WorkingDir': '', 'Hostname': '', 'Domainname': '', 'Image': '',
                 'AttachStdin': False, 'AttachStdout': False, 'AttachStderr': False,
                 'OpenStdin': False, 'StdinOnce': False, 'Tty': False,
                 'ArgsEscaped': False, 'NetworkDisabled': False}
@@ -47,6 +47,9 @@ def runtime_config(value):
         if key in result and (result[key] is None or (type(default) is bool and result[key] is default)
                               or (type(default) is str and type(result[key]) is str and result[key] == default)):
             result.pop(key)
+    # Docker API v29 omits these nil/empty fields; older negotiated APIs retain them.
+    for key,kind in {'Cmd':list,'Entrypoint':list,'Env':list,'OnBuild':list,'Labels':dict,'Volumes':dict}.items():
+        if key in result and (result[key] is None or type(result[key]) is kind and len(result[key])==0):result.pop(key)
     return result
 
 

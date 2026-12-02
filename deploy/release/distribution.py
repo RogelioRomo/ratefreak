@@ -116,6 +116,29 @@ def package_installation(directory: Path, output: Path) -> Path:
 
 
 def source_guide(manifest):
+    if 'delivery-tools.json' in manifest['files']:
+        return f'''# Sources and installer for RateFreak {manifest['version']}
+
+Download delivery-tools.tar.gz and delivery-tools.json, check their SHA256SUMS,
+and extract delivery-tools.tar.gz into a new directory. This is the supported
+operator entry point for this release. Its MAINTAINER_REVISION identifies the
+corrected host tools; SOURCE_REVISION identifies the unchanged app images.
+installation.tar.gz retains the original application source.
+
+Download sources-manifest.json and every dependency-sources-NNN.tar.gz into
+one source directory. Each archive opens independently; do not concatenate.
+The indexed delivery-tools-source.tar.gz is byte-identical to the operator.
+From the extracted delivery tools, run:
+
+    python3 deploy/release/bundle.py verify-sources /path/to/source-downloads
+    python3 deploy/release/bundle.py verify-release /path/to/installation --sources-directory /path/to/source-downloads
+    python3 deploy/self-host/ratefreak.py --help
+
+Extract ratefreak-{manifest['version']}-linux-amd64.tar into a separate installation
+directory before using load-release. Verification does not start the app.
+Reviewed source exceptions and accepted security risks remain in the source
+materials and release notes.
+'''
     return f'''# Dependency sources for RateFreak {manifest['version']}
 
 Download sources-manifest.json and every dependency-sources-NNN.tar.gz from
@@ -140,8 +163,12 @@ Operators can verify and load the installation offline without these source pack
 '''
 
 
+def tooling_uploads(manifest):
+    return {'delivery-tools.tar.gz','delivery-tools.json'} if 'delivery-tools.json' in manifest['files'] else set()
+
+
 def expected_uploads(manifest,index):
-    return {installation_name(manifest)+'.tar','sources-manifest.json','DEPENDENCY-SOURCES.md',
+    return tooling_uploads(manifest)|({'operator-acquisition.json'} if tooling_uploads(manifest) else set())|{installation_name(manifest)+'.tar','sources-manifest.json','DEPENDENCY-SOURCES.md',
         'installation.tar.gz','SHA256SUMS',*index['files']}
 
 
@@ -149,13 +176,18 @@ def checksums(files):
     return ''.join(row['sha256']+'  '+name+'\n' for name,row in sorted(files.items()) if name!='SHA256SUMS')
 
 
-def prepare_downloads(directory: Path, output: Path) -> dict:
+def prepare_downloads(directory: Path, output: Path, *, acquisition_receipt: Path | None = None) -> dict:
     manifest=validate_release(directory)
     if manifest['format']!=2:raise ValueError('Download preparation requires format 2.')
     index=read_manifest(directory/'sources-manifest.json')
     output.mkdir(parents=True,exist_ok=False)
+    if tooling_uploads(manifest):
+        from delivery_tools import validate_acquisition
+        if acquisition_receipt is None:raise ValueError('Explicit packaged installer acquisition proof is required.')
+        validate_acquisition(directory,acquisition_receipt)
+        shutil.copyfile(acquisition_receipt,output/'operator-acquisition.json')
     package_installation(directory,output/(installation_name(manifest)+'.tar'))
-    for name in ['sources-manifest.json','installation.tar.gz',*index['files']]:
+    for name in ['sources-manifest.json','installation.tar.gz',*tooling_uploads(manifest),*index['files']]:
         with (output/name).open('xb') as target, regular_file(directory,name).open('rb') as source:shutil.copyfileobj(source,target)
     with (output/'DEPENDENCY-SOURCES.md').open('x') as stream:stream.write(source_guide(manifest))
     files={}
@@ -191,9 +223,12 @@ def _validate_offline_publication(directory: Path, downloads_directory: Path, *,
         path=regular_file(downloads_directory,'OFFLINE-SHA256SUMS' if combined and name=='SHA256SUMS' else name);check_asset(path);files[name]=file_entry(path)
         if files[name]!=inventory['files'][name]:raise ValueError('Publication file checksum/size differs: '+name)
     if (downloads_directory/('OFFLINE-SHA256SUMS' if combined else 'SHA256SUMS')).read_text()!=checksums(files):raise ValueError('Incomplete or changed public checksums.')
-    for name in ['sources-manifest.json','installation.tar.gz',*index['files']]:
+    for name in ['sources-manifest.json','installation.tar.gz',*tooling_uploads(manifest),*index['files']]:
         if files[name]!=file_entry(regular_file(directory,name)):raise ValueError('Publication copy differs: '+name)
     if (downloads_directory/'DEPENDENCY-SOURCES.md').read_text()!=source_guide(manifest):raise ValueError('Source guide differs from release.')
+    if tooling_uploads(manifest):
+        from delivery_tools import validate_acquisition
+        validate_acquisition(directory,downloads_directory/'operator-acquisition.json')
     validate_release(directory,downloads_directory)
     validate_installation_archive(directory,downloads_directory/(installation_name(manifest)+'.tar'),manifest)
     return {'files':files,'installation_bytes':sum(row['bytes'] for row in manifest['files'].values())+(directory/'release-manifest.json').stat().st_size,

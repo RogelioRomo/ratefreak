@@ -19,6 +19,25 @@ import ratefreak as operator
 from acceptance import Client,seed
 
 
+OPERATOR_PROOF={}
+
+def configure_operator(directory,metadata_path):
+    """Execute only the exact supplement already verified against trusted Git."""
+    import importlib.util
+    from delivery_tools import read_json,validate_payload,TOOL_FILES
+    metadata=read_json(metadata_path)
+    payload=validate_payload(metadata,metadata_path.with_name('delivery-tools.tar.gz'))
+    actual={p.relative_to(directory).as_posix() for p in directory.rglob('*') if p.is_file()}
+    if directory.is_symlink() or any(p.is_symlink() for p in directory.rglob('*')) or actual!=TOOL_FILES or any((directory/name).is_symlink() or (directory/name).read_bytes()!=raw for name,raw in payload.items()):
+        raise ValueError('Qualification operator differs from exported supplement.')
+    sys.path[:0]=[str(directory/'deploy/self-host'),str(directory/'deploy/release')]
+    spec=importlib.util.spec_from_file_location('qualified_operator',directory/'deploy/self-host/ratefreak.py')
+    selected=importlib.util.module_from_spec(spec);spec.loader.exec_module(selected)
+    global operator,OPERATOR_PROOF
+    operator=selected
+    OPERATOR_PROOF={'maintainerRevision':metadata['maintainer_revision'],'deliveryToolsMetadataSha256':hashlib.sha256(metadata_path.read_bytes()).hexdigest()}
+
+
 def image_selection(identities,preferred=None,reference_images=None,execution_record=None,registry_digests=None):
     if set(identities)!={'api','web','tools'}:raise ValueError('Incomplete acceptance image set.')
     if reference_images is not None and set(reference_images)!={'postgres','caddy'}:
@@ -236,6 +255,7 @@ def run(identities,reports,baseline=None,keep=False,reference_images=None,baseli
     def cli(action):
         operator.dispatch(argparse.Namespace(command=action),root,config,command,env)
     result={'candidateImages':identities,'baselineImages':baseline,'https':False,'freshInstall':baseline is None,'upgrade':False}
+    if OPERATOR_PROOF:result['operatorTooling']=dict(OPERATOR_PROOF)
     if acquisition is not None:result['acquisition']=acquisition
     if execution_identities is not None:
         result.update(candidateImages=candidate_record['producer_images'],referenceImages=candidate_record['producer_reference_images'],
@@ -314,10 +334,13 @@ def run(identities,reports,baseline=None,keep=False,reference_images=None,baseli
 def argument_parser():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--confirm-disposable',required=True,action='store_true');parser.add_argument('--report-directory',required=True,type=Path);source=parser.add_mutually_exclusive_group(required=True);source.add_argument('--images-json',type=Path);source.add_argument('--online-directory',type=Path);parser.add_argument('--anonymous-online',action='store_true');parser.add_argument('--baseline-images-json',type=Path);parser.add_argument('--reference-images-json',type=Path);parser.add_argument('--legacy-three-image-baseline',action='store_true',help='Retained format-1 synthetic baseline only; never qualifies a five-image transition.');parser.add_argument('--baseline-reference-images-json',type=Path);parser.add_argument('--baseline-identity-json',type=Path);parser.add_argument('--keep-disposable',action='store_true')
     parser.add_argument('--execution-identities-json',type=Path)
+    parser.add_argument('--operator-directory',type=Path);parser.add_argument('--operator-metadata-json',type=Path)
     return parser
 
 if __name__=='__main__':
     args=argument_parser().parse_args()
+    if bool(args.operator_directory)!=bool(args.operator_metadata_json):argument_parser().error('Operator directory and metadata must be supplied together.')
+    if args.operator_directory:configure_operator(args.operator_directory,args.operator_metadata_json)
     if args.anonymous_online and args.online_directory is None:argument_parser().error('--anonymous-online requires --online-directory')
     images=json.loads(args.images_json.read_text()) if args.images_json else None;baseline=json.loads(args.baseline_images_json.read_text()) if args.baseline_images_json else None
     references=json.loads(args.reference_images_json.read_text()) if args.reference_images_json else None

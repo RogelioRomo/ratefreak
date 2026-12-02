@@ -19,14 +19,8 @@ IMAGE_KEYS = {'repository', 'manifest_digest', 'config_digest', 'diff_ids',
     'qualified_archive_id', 'local_id', 'tag'}
 DOCUMENT_KEYS = {'format', 'version', 'revision', 'platform', 'migration',
     'offline_manifest_sha256', 'images', 'reference_images'}
-TOOL_FILES = {
-    'LICENSE', 'VERSION', 'SOURCE_REVISION',
-    *{'deploy/self-host/' + name for name in ['ratefreak.py', 'release_bundle.py',
-        'release_manifest.py', 'online_release.py', 'entrypoint.py', 'maintenance.py', 'compose.yaml',
-        'compose.caddy.yaml', 'compose.host-proxy.yaml', 'Caddyfile', 'database.sql', 'edge-entrypoint.sh']},
-    *{'deploy/release/' + name for name in ['bundle.py', 'online.py', 'distribution.py',
-        'registry.py', 'image_identity.py', 'source_delivery.py', 'source_inventory.py', 'reference_sources.py']},
-}
+from delivery_tools import LEGACY_FILES as TOOL_FILES, TOOL_FILES as SUPPLEMENT_FILES
+
 ONLINE_TARGET = 25 * 1024 * 1024
 
 
@@ -73,6 +67,13 @@ def _frozen_tools(path):
     if set(tools) != TOOL_FILES:
         raise ValueError('Frozen installation is missing required online tooling.')
     return tools
+
+
+def _delivery_tools(directory,manifest):
+    if 'delivery-tools.json' in manifest['files']:
+        from delivery_tools import validate
+        return validate(directory,manifest)
+    return _frozen_tools(directory/'installation.tar.gz')
 
 
 def _validate_documents(document, offline):
@@ -130,7 +131,8 @@ def validate_online(directory: Path) -> dict:
             or inventory['format'] != 1 or not isinstance(inventory.get('files'), dict)):
         raise ValueError('Unsupported online file inventory.')
     metadata = _metadata_files(offline)
-    expected = metadata | TOOL_FILES | {'release-manifest.json', 'online-release.json'} | {
+    tool_names=SUPPLEMENT_FILES if 'delivery-tools.json' in offline['files'] else TOOL_FILES
+    expected = metadata | tool_names | {'release-manifest.json', 'online-release.json'} | {
         folder + '/' + role + '.json' for folder in ('image-configs','image-archives') for roles in ROLES.values() for role in roles}
     if set(inventory['files']) != expected:
         raise ValueError('Incomplete or unexpected online file inventory.')
@@ -150,7 +152,7 @@ def validate_online(directory: Path) -> dict:
             raise ValueError('Online file checksum/size mismatch: ' + name)
         if name in metadata and row != offline['files'][name]:
             raise ValueError('Online evidence differs from frozen offline evidence.')
-    tools = _frozen_tools(root / 'installation.tar.gz')
+    tools = _delivery_tools(root,offline)
     for name, raw in tools.items():
         if (root / name).read_bytes() != raw:
             raise ValueError('Online tool differs from frozen candidate: ' + name)
@@ -167,6 +169,9 @@ def validate_online(directory: Path) -> dict:
             if any(identity[k] != image[k] for k in ('config_digest', 'diff_ids')):
                 raise ValueError('Qualified config differs from online mapping.')
             proof=read_manifest(_path(root,'image-archives/'+role+'.json'))
+            if 'execution-identities.json' in offline['files']:
+                frozen=read_manifest(root/'execution-identities.json')['candidate']['identity_bindings'][role]['archive']
+                if proof!=frozen:raise ValueError('Online descriptor proof differs from the frozen archive.')
             archived=validate_proof(proof,offline,offline[key][role]['id'])
             if archived['config_digest']!=identity['config_digest']:
                 raise ValueError('Online archive proof differs from qualified config.')
@@ -202,7 +207,7 @@ def package_online(directory: Path, registry_receipt: dict, output: Path) -> dic
             with tarfile.open(directory / image['file']) as archive:
                 entry = json.load(archive.extractfile('manifest.json'), object_pairs_hook=unique_object)[0]
                 configs[role] = archive.extractfile(entry['Config']).read()
-    tools = _frozen_tools(directory / 'installation.tar.gz')
+    tools = _delivery_tools(directory,manifest)
     output = Path(output)
     archive_path = output.parent / archive_name(manifest)
     if output.exists() or output.is_symlink() or archive_path.exists() or archive_path.is_symlink():

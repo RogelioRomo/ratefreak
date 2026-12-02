@@ -431,3 +431,29 @@ asset size/state/IDs and explicit input hashes still gate all bytes. Expired or
 wrong manifests fail; there is no privileged-token or public-release fallback.
 Remove the temporary secret after the import run. The ordinary published-asset
 path remains unchanged when this secret is absent.
+
+### Portable operator supplement
+
+For 0.1.2 and later, finalization exports the allowlisted host tools from its exact
+trusted main commit into `delivery-tools.tar.gz` and `delivery-tools.json`. It
+retains the tagged app revision, producer image IDs and original installation
+archive. All runtime-mounted files must equal the original archive byte for byte.
+The matching first-party source archive is included in the dependency source
+index. The supplement and metadata are standalone checksummed downloads and
+required members of the offline and online inventories.
+
+Qualification executes the exported operator module after checking every file
+against that Git export. Fresh and upgrade receipts bind its maintainer revision
+and metadata hash, and `execution-identities.json` binds the original producer
+IDs to the proved daemon IDs. This handles classic and containerd ID forms
+without rebuilding images or moving tags. A successful unit suite does not
+replace the hosted installation and upgrade checks or final owner approval.
+
+After the final offline manifest exists, finalization runs the distributed
+`bundle.py verify` and `ratefreak.py load-release` commands on a new disposable
+instance with writers stopped. `operator-acquisition.json` binds the exact final
+manifest and both identity maps; it is required in the public inventory outside
+the manifest, avoiding a circular checksum. The anonymous hosted gate additionally
+runs the distributed online `verify-online` and `pull-release` commands with a
+fresh Docker credential directory and records their five-role selection. These
+acquisition checks do not start, migrate or qualify the running application.

@@ -188,12 +188,14 @@ def copy_snapshot(source,destination):
     else:shutil.copyfile(source,destination)
 
 
-def resume_candidate(output,identity,compliance,baseline_bundle=None,*,capacity=None):
+def resume_candidate(output,identity,compliance,baseline_bundle=None,*,capacity=None,tooling_repository=None):
     if capacity is not None:capacity.check("finalization",output.parent)
     candidate=read_manifest(output/'candidate-manifest.json')
     if candidate.get('version')!=identity['version'] or candidate.get('revision')!=identity['revision']:
         raise ValueError('Candidate differs from the selected tagged source.')
     candidate=validate_bundle(output,'candidate-manifest.json')
+    from delivery_tools import modern
+    if modern(candidate) and tooling_repository is None:raise ValueError('Modern finalization requires the trusted tooling checkout.')
     if (output/'release').exists() or (output/'release').is_symlink():raise FileExistsError('Final release artifacts already exist; never replace accepted bytes.')
     if (output/'downloads').exists() or (output/'downloads').is_symlink():
         # Recover only the completed transaction stranded between the two atomic renames.
@@ -226,6 +228,16 @@ def resume_candidate(output,identity,compliance,baseline_bundle=None,*,capacity=
         source_evidence(compliance,images,staging/'sources',read_manifest(output/'source-inventory.json'),reference_inventory=read_manifest(output/'reference-inventory.json'))
     else:
         source_evidence(compliance,images,staging/'sources',read_manifest(output/'source-inventory.json'))
+    tool_args=[]
+    if tooling_repository is not None:
+        from delivery_tools import build,extract_trusted
+        tooling_revision=subprocess.check_output(['git','-C',str(tooling_repository),'rev-parse','HEAD'],text=True).strip()
+        build(tooling_repository,tooling_revision,candidate,staging)
+        operator_directory=extract_trusted(tooling_repository,tooling_revision,staging,candidate,staging/'qualified-operator')
+        tool_args=['--operator-directory',str(operator_directory),'--operator-metadata-json',str(staging/'delivery-tools.json')]
+        for name in ('delivery-tools-source.tar.gz','delivery-tools.json'):
+            copy_snapshot(staging/name,staging/'sources'/name)
+        (staging/'delivery-tools-source.tar.gz').unlink()
     if candidate['format']==2:
         from distribution import package_sources
         for name in ('source-inventory.json','reference-inventory.json'):
@@ -252,11 +264,12 @@ def resume_candidate(output,identity,compliance,baseline_bundle=None,*,capacity=
         execution_path.write_text(json.dumps({'format':1,'candidate':candidate_selection,'baseline':selected_baseline['execution_selection']},sort_keys=True)+'\n')
         execution_args=['--execution-identities-json',str(execution_path)]
     reference_args=['--reference-images-json',str(staging/'built-reference-images.json')] if reference_images else []
-    run([sys.executable,str(root/'deploy/release/acceptance.py'),'--confirm-disposable','--report-directory',str(staging/'fresh-acceptance'),'--images-json',str(images_file),*reference_args,*execution_args],root)
+    run([sys.executable,str(root/'deploy/release/acceptance.py'),'--confirm-disposable','--report-directory',str(staging/'fresh-acceptance'),'--images-json',str(images_file),*reference_args,*execution_args,*tool_args],root)
     freeze_directory(staging,'fresh-acceptance')
     baseline_args=['--baseline-reference-images-json',str(staging/'baseline-reference-images.json'),'--baseline-identity-json',str(staging/'baseline-identity.json')] if candidate['format']==2 else (['--legacy-three-image-baseline'] if reference_images else [])
-    run([sys.executable,str(root/'deploy/release/acceptance.py'),'--confirm-disposable','--report-directory',str(staging/'acceptance'),'--images-json',str(images_file),'--baseline-images-json',str(baseline_file),*reference_args,*baseline_args,*execution_args],root)
+    run([sys.executable,str(root/'deploy/release/acceptance.py'),'--confirm-disposable','--report-directory',str(staging/'acceptance'),'--images-json',str(images_file),'--baseline-images-json',str(baseline_file),*reference_args,*baseline_args,*execution_args,*tool_args],root)
     freeze_directory(staging,'acceptance')
+    if tooling_repository is not None:shutil.rmtree(staging/'qualified-operator')
     files=inventory(staging)
     if candidate['format']==2:
         files={name:row for name,row in files.items() if name not in index['files']}
@@ -264,10 +277,16 @@ def resume_candidate(output,identity,compliance,baseline_bundle=None,*,capacity=
     (staging/'release-manifest.json').write_text(json.dumps(final,sort_keys=True,indent=2)+'\n')
     from source_delivery import validate_release
     validate_release(staging)
+    acquisition_receipt=None
+    if tooling_repository is not None:
+        from delivery_tools import qualify_acquisition
+        acquisition_receipt=output/('operator-acquisition-'+staging.name.removeprefix('.finalization-')+'.json')
+        qualify_acquisition(tooling_repository,tooling_revision,staging,acquisition_receipt)
     if candidate['format']==2:
         from distribution import prepare_downloads
         downloads=output/('.downloads-'+secrets.token_hex(8))
-        prepare_downloads(staging,downloads)
+        prepare_downloads(staging,downloads,acquisition_receipt=acquisition_receipt)
+        if acquisition_receipt is not None:acquisition_receipt.unlink()
         downloads.rename(output/'downloads')
     staging.rename(output/'release')
     return final
@@ -295,7 +314,7 @@ def prepare(repository,tag,output,compliance=None,resume=False,baseline_bundle=N
     identity=read_identity(repository,tag)
     if resume:
         if compliance is None:raise ValueError('Finalization requires reviewed image-bound source materials.')
-        return resume_candidate(output,identity,compliance,baseline_bundle,capacity=capacity)
+        return resume_candidate(output,identity,compliance,baseline_bundle,capacity=capacity,tooling_repository=Path(__file__).resolve().parents[2])
     if output.exists() or output.is_symlink():raise FileExistsError('Candidate output already exists; never replace retained artifacts.')
     for name in (*SERVICES,*REFERENCE_SERVICES):
         require_unused_image_tag('ratefreak-'+name+':'+identity['version'].replace('+','_'))
@@ -343,7 +362,7 @@ def prepare(repository,tag,output,compliance=None,resume=False,baseline_bundle=N
     validate_bundle(output,'candidate-manifest.json')
     if compliance is None or not (compliance/'coverage.json').exists():
         raise ValueError('Incomplete candidate: review the retained exact image archives and provide image-bound source materials, then rerun with --resume. No installable release manifest was produced.')
-    return resume_candidate(output,identity,compliance,baseline_bundle,capacity=capacity)
+    return resume_candidate(output,identity,compliance,baseline_bundle,capacity=capacity,tooling_repository=Path(__file__).resolve().parents[2])
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--tag',required=True);parser.add_argument('--output',required=True,type=Path);parser.add_argument('--compliance',type=Path);parser.add_argument('--resume',action='store_true');parser.add_argument('--storage-profile',type=Path);parser.add_argument('--storage-receipt',type=Path);parser.add_argument('--baseline-bundle',type=Path,default=Path(os.environ['RATEFREAK_BASELINE_BUNDLE']) if os.environ.get('RATEFREAK_BASELINE_BUNDLE') else None);args=parser.parse_args()

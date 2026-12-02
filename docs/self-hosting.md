@@ -402,7 +402,7 @@ python3 deploy/release/bundle.py verify-online .
 ) && cd "ratefreak-${RATEFREAK_RELEASE}-linux-amd64-online"
 ```
 
-The verifier checks the complete local metadata, original frozen tooling, notices,
+The verifier checks the complete local metadata, bound tooling, notices,
 source index and image identity mapping without contacting Docker or a registry.
 The installer target is 25 MiB compressed. The five runtime images are additional
 network downloads and may require several gigabytes of transfer and installed
@@ -812,3 +812,24 @@ The hourly avatar sweeper retries unreferenced files older than 24 hours in batc
 of at most 1,000; database failures defer deletion. Restore/replay checks and the
 30-day backup expiration policy also apply to avatars. See
 [avatar verification](profile-avatars-verification.md).
+
+## Corrected installer for 0.1.2 and later
+
+For releases containing `delivery-tools.tar.gz` and `delivery-tools.json`, download
+both files and verify them with the release's `SHA256SUMS`. Extract the tools into
+a new directory and run the operator and verifier from that directory. Keep the
+outer offline installation tar in a separate directory for `load-release`.
+`installation.tar.gz` retains the original application source for these releases.
+The online installer already includes the corrected tools.
+
+`SOURCE_REVISION` identifies the unchanged app images. `MAINTAINER_REVISION`
+identifies the host-tool commit. The source packs contain a byte-identical
+`delivery-tools-source.tar.gz` and its metadata; full release verification checks
+that binding. Both installation modes verify the original image configuration,
+layers, platform and release labels before resolving Docker's runtime IDs.
+Backup compatibility uses the verified original release IDs across both modes.
+
+Online acquisition assigns local aliases `ratefreak-ROLE:online-<registry digest>`;
+offline acquisition keeps its version tags. This prevents separate instances on
+the same Docker daemon from conflicting merely because image serialization
+changes the daemon ID. Compose still runs the verified immutable IDs.

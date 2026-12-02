@@ -97,12 +97,16 @@ def _validate_evidence(manifest,root,manifest_name,read_json):
     final_files=FINAL_FILES if manifest['format']==1 else (FINAL_FILES-{'sources.tar.gz'})|{'sources-manifest.json','baseline-reference-images.json','baseline-identity.json'}
     required=BASE_FILES|(final_files if expected=='verified' else set())
     if expected=='verified' and ('execution-identities.json' in manifest['files'] or tuple(map(int,manifest['version'].split('-')[0].split('+')[0].split('.'))) >= (0,1,2)):
-        required=required|{'execution-identities.json'}
+        required=required|{'execution-identities.json','delivery-tools.tar.gz','delivery-tools.json'}
     if not required<=set(manifest['files']):raise ValueError('Missing required installation, notes, notices, verification or source/acceptance artifacts.')
     if manifest['format']==2:
         allowed=required|REFERENCE_FILES|{row['file'] for row in [*manifest['images'].values(),*manifest['reference_images'].values()]}
         if set(manifest['files'])!=allowed:
             raise ValueError('Format 2 installation must contain exactly the required runtime/evidence closure.')
+    if 'delivery-tools.json' in required:
+        sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'release'))
+        from delivery_tools import validate as validate_tools
+        validate_tools(root,manifest)
     images={name:entry['id'] for name,entry in manifest['images'].items()}
     if read_json(root/'built-images.json')!=images:raise ValueError('Built image inventory differs from manifest.')
     inventory=read_json(root/'source-inventory.json')
@@ -144,6 +148,10 @@ def _validate_evidence(manifest,root,manifest_name,read_json):
         if fresh.get('candidateImages')!=images or fresh.get('freshInstall') is not True or fresh.get('https') is not True:raise ValueError('Exact-candidate fresh installation acceptance is missing.')
         acceptance=archived_json(root/'acceptance.tar.gz','acceptance/acceptance.json')
         baseline=read_json(root/'baseline-images.json')
+        if 'delivery-tools.json' in manifest['files']:
+            tools=read_json(root/'delivery-tools.json')
+            tooling={'maintainerRevision':tools['maintainer_revision'],'deliveryToolsMetadataSha256':hashlib.sha256((root/'delivery-tools.json').read_bytes()).hexdigest()}
+            if any(row.get('operatorTooling')!=tooling for row in (fresh,acceptance)):raise ValueError('Acceptance did not use the exact delivered operator.')
         if acceptance.get('candidateImages')!=images or acceptance.get('baselineImages')!=baseline or set(baseline)!=set(images) or baseline==images or any(acceptance.get(key) is not True for key in ['https','upgrade','dataPreserved','disabledUpdateChecks','ordinaryDenied','logoutDenied']):raise ValueError('Exact-candidate fresh/upgrade acceptance is incomplete.')
         if references and (fresh.get('referenceImages')!=references or acceptance.get('referenceImages')!=references):
             raise ValueError('Fresh/upgrade acceptance does not bind the selected reference images.')
