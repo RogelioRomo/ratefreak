@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Status:** Proposed plan; planning does not authorize implementation or GitHub release publication.
+**Status:** Implementation started with owner authorization on 2026-12-02. Task 1 is complete; online-native operator and separate-source implementation slices are committed. Producer-path retirement, workflow integration, completed source uploads and hosted qualification remain. GitHub release publication is not authorized.
 
 **Goal:** Remove offline installation support and deliver an online installer with the existing verified dependency-source bundles.
 
@@ -37,10 +37,10 @@
 
 **Interfaces:** Produces an exact five-image identity map, unchanged seven-pack source inventory, and the precise new online document/selection/source-reference schemas consumed by Tasks 2–4. Preserve existing source/backup identity keys or document their replacement explicitly.
 
-- [ ] Record the existing seven pack names, byte sizes and hashes, matching source-index hash, image map and prior verification evidence. Do not reacquire/recompile/re-audit unchanged dependency sources.
-- [ ] Pin exact schema keys and versions in the spec: five immutable registry mappings, canonical source/backup image identities, operator identity, retained source-index hash, optional separately indexed updated tooling source, and acceptance references. No `offline_manifest_sha256` or downloadable image-archive prerequisite in the new format.
-- [ ] Review that the schema supports unchanged dependency packs alongside new first-party tooling source. Record the separate GitHub release source-asset inventory and anonymous access method using existing free delivery.
-- [ ] Commit the inventory/schema decisions. Evidence review only: no Docker build, app tests or source repack.
+- [x] Record the existing seven pack names, byte sizes and hashes, matching source-index hash, image map and prior verification evidence. Do not reacquire/recompile/re-audit unchanged dependency sources.
+- [x] Pin exact schema keys and versions in the spec: five immutable registry mappings, canonical source/backup image identities, operator identity, retained source-index hash, optional separately indexed updated tooling source, and acceptance references. No `offline_manifest_sha256` or downloadable image-archive prerequisite in the new format.
+- [x] Review that the schema supports unchanged dependency packs alongside new first-party tooling source. Record the separate GitHub release source-asset inventory and anonymous access method using existing free delivery.
+- [x] Commit the inventory/schema decisions. Evidence review only: no Docker build, app tests or source repack.
 
 ## Task 2: Make the operator and exported installer online-only
 
@@ -48,11 +48,11 @@
 
 **Interfaces:** Consumes Task 1 schema. `release_metadata.py` supplies the existing generic reader/version/path-validation contracts under neutral names. The public acquisition remains `pull_release(directory, inspect_image, pull_image, tag_image) -> dict`; its selection retains authenticated backup identities and all-five preflight semantics.
 
-- [ ] Add failing checks: `load-release`/offline verification commands unavailable; exact export imports/runs `--help` and online validation without offline modules; all-five conflict/unknown schema/tamper refusals; online acquisition and backup image-map verification remain valid.
-- [ ] Run only the new/failing cases to establish the missing behavior.
+- [x] Add failing checks: `load-release`/offline verification commands unavailable; exact export imports/runs `--help` and online validation without offline modules; all-five conflict/unknown schema/tamper refusals; online acquisition and backup image-map verification remain valid.
+- [x] Run only the new/failing cases to establish the missing behavior.
 - [ ] Extract shared helpers, implement the pinned online-native format, remove archive import commands/dispatch, and narrow the exported allowlist. Retain bounded descriptor proofs required by the frozen images. Avoid changing image-contained `entrypoint.py`, `maintenance.py`, Compose runtime behavior or Dockerfiles.
-- [ ] Run affected operator/acquisition/identity/export tests and isolated export verification. Expected: all applicable checks pass; no offline command or missing-module fallback in the shipped tree.
-- [ ] Commit the operator/schema change with its proof. Do not run hosted app journeys yet.
+- [x] Run affected operator/acquisition/identity/export tests and isolated export verification. Expected: all applicable checks pass; no offline command or missing-module fallback in the shipped tree.
+- [x] Commit the operator/schema change with its proof. Do not run hosted app journeys yet.
 
 ## Task 3: Preserve separately verifiable source delivery
 
@@ -60,8 +60,8 @@
 
 **Interfaces:** Consumes Task 1 source inventory and Task 2 operator identity; produces a source reference/index and guide pointing to the unchanged dependency packs plus any matching updated first-party tooling source. A source verifier operates independently of offline runtime archives.
 
-- [ ] Add failing checks for missing/changed existing packs, mismatched source/image identity, missing updated tooling source and tampered source hashes. Assert all seven original dependency-pack byte identities are preserved.
-- [ ] Adapt source-index validation to the new online release identity. Preserve original dependency pack bytes, notices, patches and build/relink materials. Add a separately hash-bound tooling source asset when required; do not repack all dependencies to update first-party tools.
+- [x] Add failing checks for missing/changed existing packs, mismatched source/image identity, missing updated tooling source and tampered source hashes. Assert all seven original dependency-pack byte identities are preserved.
+- [x] Adapt source-index validation to the new online release identity. Preserve original dependency pack bytes, notices, patches and build/relink materials. Add a separately hash-bound tooling source asset when required; do not repack all dependencies to update first-party tools.
 - [ ] Run affected source/metadata tests and verify the real retained material/hash closure once if the validation path changes. Reuse prior compliance/build/source evidence for unchanged materials. Expected: all retained pack hashes match and new tooling source matches the exact installer export; no offline runtime archive is needed.
 - [ ] Record the separate source operation and its completed image/index/pack-hash-bound receipt, exact GitHub release asset names/URLs, and commit. No license audit, dependency-source reduction, native recompilation or repeated source acquisition.
 

@@ -1,0 +1,75 @@
+{
+  "candidate": {
+    "images": {
+      "api": "sha256:c2f5eb5741e9392cda015ce5a78c3c5bd11c652e93aecaf3a49bbfc1b07ac691",
+      "tools": "sha256:52c6962a829d81bec46825ce6fa4be74b94bacb6a2646c23fed4a503122a727f",
+      "web": "sha256:08549d0dc1566a4669c7c7a8a3e38a8d6f4051b16a826a383d7cd74cd2e1d374"
+    },
+    "platform": "linux/amd64",
+    "reference_images": {
+      "caddy": "sha256:881b93cc157075177570b52508a533411e201a896b3e40a3c38afcf5c6011f36",
+      "postgres": "sha256:2769cde440d7642fa01b014b6bf7836087e14fda47eb7792b962a7b013a3e936"
+    },
+    "revision": "b4d2dbcc753cd3b3e5c276b7c9d738a4c6b2e2e3",
+    "version": "0.1.2"
+  },
+  "checks": {
+    "dependency_payloads_processed": false,
+    "exact_git_export": true,
+    "images_executed_or_rebuilt": false,
+    "remote_source_upload_performed": false,
+    "runtime_mounts_unchanged": true,
+    "source_matches_export": true
+  },
+  "exported_files": 23,
+  "format": 1,
+  "frozen_runtime_files": {
+    "deploy/self-host/Caddyfile": {
+      "bytes": 719,
+      "sha256": "bb66f3a5289e39a9ea275f33f57d5a7429e7f7d45a08fcf8cc01f796f59e50a1"
+    },
+    "deploy/self-host/compose.caddy.yaml": {
+      "bytes": 760,
+      "sha256": "417d98c62b41aa3863d4305772e92d557e5e3cf054b4ec665683db2c1d21f497"
+    },
+    "deploy/self-host/compose.host-proxy.yaml": {
+      "bytes": 52,
+      "sha256": "87b2e7c2b86b5192d20290481c06fa44f68e458258330173e4d5b44cd7c97fa5"
+    },
+    "deploy/self-host/compose.yaml": {
+      "bytes": 6680,
+      "sha256": "eba3444a1aa42424fec1c68292c57e6c096dca1289ab29e9a8b5009864f50d4f"
+    },
+    "deploy/self-host/database.sql": {
+      "bytes": 1234,
+      "sha256": "e5a6838312fc141f7b9c4436a328b087357b02e01a5fe71f0a38e6e023c2653b"
+    },
+    "deploy/self-host/edge-entrypoint.sh": {
+      "bytes": 166,
+      "sha256": "ff212587333e34d04cefe8d400ac36d3f5ef0c7fa3fe0d7363c42211806502ee"
+    },
+    "deploy/self-host/entrypoint.py": {
+      "bytes": 18093,
+      "sha256": "38a7e245e517004d97cc0e5715e3d26edd9b2c22b2d45b635d7f28093801cfb4"
+    },
+    "deploy/self-host/maintenance.py": {
+      "bytes": 16097,
+      "sha256": "658d54dd1b25fe5c63233462798aa197ae03959ea369e1807092df9993415c72"
+    }
+  },
+  "kind": "online-tooling-source-rehearsal",
+  "maintainer_revision": "984d6c01cb04a78566031cba3fd92258c4b109ef",
+  "operator_metadata": {
+    "bytes": 6684,
+    "sha256": "76b547507d1fd593e513027902e54fe042b3e4ef6aa64ad7f15cb1d6448d2a0b"
+  },
+  "retained_dependency_index": {
+    "bytes": 120866,
+    "sha256": "47bfa52910108585edf674ed6bdfd8742f93018ee3254dc0b339dcb2dd18a030"
+  },
+  "scope": "Local exact-commit tooling/source proof against original qualified runtime-file identities. Does not qualify final installer, source-upload receipt, workflow publication or hosted startup.",
+  "tooling_source": {
+    "bytes": 44425,
+    "sha256": "1dfcd7db70b082fcba97befa251d3402c2063697903d2b0ee87974d1d7e35ca5"
+  }
+}

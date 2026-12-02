@@ -1,0 +1,55 @@
+{
+  "branch": "online-only-release",
+  "code_revision": "984d6c01cb04a78566031cba3fd92258c4b109ef",
+  "decisions": [
+    "Use /tmp isolated worktree; leave original main checkout unchanged.",
+    "Preserve original source index and seven packs; add separately bound current tooling source.",
+    "Keep original format-1 tooling allowlists for validating retained materials; use distinct format 2 for online export.",
+    "Retain internal producer adapters until workflow caller migration; do not present Task 2 as fully complete.",
+    "Keep sources and installer in existing v0.1.2 draft; owner-account tests are sufficient during draft stage.",
+    "Historical app results are provenance only; final changed operator still needs packaging qualification.",
+    "No reviewer agents; checkpoint reviewed by author."
+  ],
+  "format": 1,
+  "kind": "online-only-implementation-checkpoint",
+  "pending": [
+    "Retire release_bundle.py and producer offline finalization/combined publication callers.",
+    "Wire source receipts into routine stage/publish without dependency payload access.",
+    "Prepare/upload and verify final draft source assets using owner account.",
+    "Produce immutable final packaging qualification and run exact installer on disposable hosted runner.",
+    "Update remaining active support/release documentation.",
+    "Verify anonymous source access after owner-approved public publication."
+  ],
+  "scope": "Task 1 complete; Task 2 operator/native export slice and Task 3 separate-source slice implemented. Full release migration remains in progress.",
+  "side_effects": {
+    "application_containers_run_locally": false,
+    "application_images_rebuilt": false,
+    "branch_pushed_or_merged": false,
+    "dependency_packs_repacked": false,
+    "remote_release_or_asset_changes": false
+  },
+  "verification": [
+    {
+      "command": "python3 -m unittest discover -s deploy/release",
+      "note": "Run outside sandbox because the existing Node/Git fixture receives EPERM inside sandbox.",
+      "passed": 291
+    },
+    {
+      "command": "python3 -m unittest discover -s deploy/self-host",
+      "passed": 134
+    },
+    {
+      "command": "git diff --check",
+      "result": "passed"
+    },
+    {
+      "command": "retained index/inventory/image metadata comparison",
+      "result": "seven packs, original index and five image mappings match"
+    },
+    {
+      "command": "build_online_tools exact committed export and source archive inspection",
+      "evidence": "tooling-source-rehearsal.json",
+      "result": "23 files match exact Git bytes; all frozen runtime-file identities unchanged"
+    }
+  ]
+}

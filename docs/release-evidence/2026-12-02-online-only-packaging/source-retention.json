@@ -205,6 +205,18 @@
     "status": "draft-account-authenticated-testing-authorized"
   },
   "total_pack_bytes": 3274667218,
+  "updated_tooling": {
+    "maintainer_revision": "984d6c01cb04a78566031cba3fd92258c4b109ef",
+    "operator_metadata": {
+      "bytes": 6684,
+      "sha256": "76b547507d1fd593e513027902e54fe042b3e4ef6aa64ad7f15cb1d6448d2a0b"
+    },
+    "status": "local exact-commit source/export verified; remote upload and final installer binding pending",
+    "tooling_source": {
+      "bytes": 44425,
+      "sha256": "1dfcd7db70b082fcba97befa251d3402c2063697903d2b0ee87974d1d7e35ca5"
+    }
+  },
   "verification_scope": "Compared retained source-index bytes/hash, all seven pack entries and five producer IDs against the qualified publication inventory and registry receipt. No dependency payloads read, repacked, acquired or recompiled; anonymous availability remains unproved.",
   "version": "0.1.2"
 }
