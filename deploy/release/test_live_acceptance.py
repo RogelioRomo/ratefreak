@@ -62,3 +62,13 @@ class LiveAcceptanceTests(unittest.TestCase):
             self.assertNotIn(forbidden,text)
         self.assertIn('runs-on: ubuntu-24.04',text)
         self.assertIn('if: always()',text)
+
+    def test_exported_policies_keep_service_owner_and_journal_uses_runner_owner(self):
+        from unittest.mock import patch
+        a=driver()
+        with patch('shutil.copyfile'),patch('os.chmod') as mode,patch('os.chown') as owner:
+            exec(a.export_record_script(1001,1001),{})
+        self.assertEqual(owner.call_args_list[0].args,('/audit/current-journal.jsonl',1001,1001))
+        self.assertEqual(owner.call_args_list[1].args,('/audit/current-tmdb-policy.json',10001,10001))
+        self.assertEqual(owner.call_args_list[2].args,('/audit/current-igdb-policy.json',10001,10001))
+        self.assertEqual([c.args[1] for c in mode.call_args_list],[0o600]*3)

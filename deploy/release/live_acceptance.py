@@ -166,6 +166,18 @@ def main(operation):
     summary(public_results(work))
 
 
+def export_record_script(uid,gid):
+    """Journal can be inspected by runner; protected policies retain service UID/GID."""
+    if type(uid) is not int or type(gid) is not int or uid<0 or gid<0:raise ValueError('Invalid fixture owner.')
+    return ("import shutil,os; pairs=[('/journal/account-erasures.jsonl','current-journal.jsonl'),"
+            "('/independent/tmdb-policy.json','current-tmdb-policy.json'),"
+            "('/independent-igdb/igdb-policy.json','current-igdb-policy.json')]; "
+            "[(shutil.copyfile(src,'/audit/'+dst),"
+            f"os.chown('/audit/'+dst,{uid} if dst=='current-journal.jsonl' else 10001,"
+            f"{gid} if dst=='current-journal.jsonl' else 10001),"
+            "os.chmod('/audit/'+dst,0o600)) for src,dst in pairs]")
+
+
 def maintenance(a,work,root):
     """Reuse the previously reviewed synthetic maintenance journey with current proof binding."""
     import types
@@ -184,7 +196,7 @@ def maintenance(a,work,root):
     common=types.ModuleType('common')
     common.__dict__.update(BASE=work,ROOT=ROOT,REVISION=REVISION,a=a,root=root,config=config,command=command,env=env,
         fixture=fixture,state=state,images=images,references=references,sql=sql,cli=cli,client=client,
-        Path=Path,json=json,subprocess=subprocess,argparse=argparse,os=os,sys=sys)
+        Path=Path,json=json,subprocess=subprocess,argparse=argparse,os=os,sys=sys,export_record_script=export_record_script)
     sys.modules['common']=common
     script=ROOT/'deploy/release/live_maintenance.py'
     exec(compile(script.read_text(),str(script),'exec'),{})

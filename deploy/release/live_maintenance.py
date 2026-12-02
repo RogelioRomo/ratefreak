@@ -49,7 +49,7 @@ try:
  current_cli('tmdb-remove',database_name='ratefreak',identity='movie:1900000001',terminate=False,poster=['synthetic-acceptance.jpg'],confirm_tmdb_removal=True)
  current_cli('igdb-remove',database_name='ratefreak',identity='game:1900000002',terminate=False,poster=['synthetic-acceptance.jpg'],confirm_igdb_removal=True)
  # Export only this fixture's protected current independent records, after snapshot.
- copy='import shutil,os; from pathlib import Path; pairs=[("/journal/account-erasures.jsonl","current-journal.jsonl"),("/independent/tmdb-policy.json","current-tmdb-policy.json"),("/independent-igdb/igdb-policy.json","current-igdb-policy.json")]; [(shutil.copyfile(src,"/audit/"+dst),os.chown("/audit/"+dst,{uid},{gid}),os.chmod("/audit/"+dst,0o600)) for src,dst in pairs]'.replace('{uid}',str(os.getuid())).replace('{gid}',str(os.getgid()))
+ copy=export_record_script(os.getuid(),os.getgid())
  subprocess.run(command+['run','--rm','--no-deps','--user','0:0','--entrypoint','python3','-v',str(BASE)+':/audit','tools','-c',copy],env=env,check=True)
  journal=BASE/'current-journal.jsonl';assert len({json.loads(line)['AccountId'] for line in journal.read_text().splitlines()})==1
  counts=subprocess.check_output(command+['run','--rm','--no-deps','--entrypoint','python3','tools','-c',"import json; print(len(json.load(open('/independent/tmdb-policy.json'))['blockedIdentities']),len(json.load(open('/independent-igdb/igdb-policy.json'))['blockedIdentities']))"],env=env,text=True).strip();assert counts=='1 1'

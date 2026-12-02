@@ -46,4 +46,8 @@ TLS/domain provisioning. Those remain separate release-scope decisions/checks.
 Browser newer-release states use explicitly mocked update responses; login,
 library, catalog, notifications and disabled-update state use the actual app.
 
-Hosted execution results: pending dispatch.
+Hosted execution results:
+
+- Upgrade run [46977979852](https://github.com/RogelioRomo/ratefreak/actions/runs/46977979852): success, retained without repetition.
+- Fresh run [46978034441](https://github.com/RogelioRomo/ratefreak/actions/runs/46978034441): installation, HTTPS/session, restart and saved-code recovery passed; restore refused copied current policy files with runner ownership. This was a fixture adaptation error: service policy files must retain UID/GID 10001. Corrected fixture ownership with a regression check; only fresh journey is rerun. No app image change.
+
