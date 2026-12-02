@@ -50,4 +50,20 @@ Hosted execution results:
 
 - Upgrade run [46977979852](https://github.com/RogelioRomo/ratefreak/actions/runs/46977979852): success, retained without repetition.
 - Fresh run [46978034441](https://github.com/RogelioRomo/ratefreak/actions/runs/46978034441): installation, HTTPS/session, restart and saved-code recovery passed; restore refused copied current policy files with runner ownership. This was a fixture adaptation error: service policy files must retain UID/GID 10001. Corrected fixture ownership with a regression check; only fresh journey is rerun. No app image change.
+- Corrected fresh run [46978773377](https://github.com/RogelioRomo/ratefreak/actions/runs/46978773377): success, including real Chromium checks and successful cleanup. The app/maintenance phase took 115.027 seconds; the complete job including browser installation took approximately 3 minutes 20 seconds.
 
+`fresh.json` and `upgrade.json` retain the allowlisted result objects from the
+successful authenticated jobs' logs. Upgrade app qualification took 155.390
+seconds and preserved all 36 original tables with exact original rows/schema,
+migration history, artwork and keys. Fresh maintenance verified 36 tables,
+nonempty post-snapshot erasure/provider policies, guarded restore, idempotent
+replay, unaffected table fingerprints and artwork/key archive hashes. Chromium
+verified trusted HTTPS, actual library/catalog/notifications, role denial and
+both light/dark layouts at widths 1440, 768, 390 and 320.
+
+Only the fixture correction was retested locally (6 focused tests passed).
+The successful upgrade and previously completed CI/source/offline qualification
+were reused. No app image rebuild or developer installation access occurred.
+The final GitHub API check confirmed v0.1.2 remained `draft: true` with
+`published_at: null`. Source/offline distribution decisions, cross-mode backup
+qualification and full classic/containerd switching coverage remain open.
