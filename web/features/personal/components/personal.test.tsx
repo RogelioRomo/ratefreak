@@ -18,7 +18,7 @@ const entry={media,status:'completed',startedAt:'2026-01-01',completedAt:'2026-0
 const review={id:'review-id',mediaId:id,author:{id:'owner',handle:'reader',displayName:'Reader'},body:'<b>Literal text</b>',isSpoiler:true,createdAt:'2026-01-01',updatedAt:'2026-01-02'};
 let session:SessionContextValue;const mock=vi.fn<typeof fetch>();
 function setup(child:React.ReactNode){const client=new QueryClient({defaultOptions:{queries:{retry:false,gcTime:0}}});const wrap=({children}:{children:React.ReactNode})=><QueryClientProvider client={client}><SessionContext.Provider value={session}>{children}</SessionContext.Provider></QueryClientProvider>;return {...render(child,{wrapper:wrap}),client};}
-beforeEach(()=>{route.query='';route.push.mockReset();route.replace.mockReset();resetCsrfState();session={account,isLoading:false,isTransitioning:false,error:null,refresh:vi.fn().mockResolvedValue(undefined),runExclusive:vi.fn(),changeIdentity:vi.fn()};mock.mockReset();vi.stubGlobal('fetch',mock);mock.mockImplementation(async(url,opts)=>{
+beforeEach(()=>{localStorage.clear();route.query='';route.push.mockReset();route.replace.mockReset();resetCsrfState();session={account,isLoading:false,isTransitioning:false,error:null,refresh:vi.fn().mockResolvedValue(undefined),runExclusive:vi.fn(),changeIdentity:vi.fn()};mock.mockReset();vi.stubGlobal('fetch',mock);mock.mockImplementation(async(url,opts)=>{
  const path=String(url);if(path.endsWith('csrf'))return Response.json({requestToken:'token'});
  if(opts?.method==='DELETE')return new Response(null,{status:204});
  if(path.includes('/users/me/library?'))return Response.json({items:[entry],page:1,pageSize:20,totalCount:21});

@@ -90,3 +90,5 @@
   .heading { margin-bottom: 1rem; }
   .heading p { font-size: 0.875rem; }
 }
+
+.recovery { border: 1px solid var(--border); border-radius: var(--radius-small); padding: 1rem; display: grid; gap: 1rem; line-height: 1.6; }

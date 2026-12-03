@@ -2,8 +2,11 @@ import type { Query, QueryClient } from "@tanstack/react-query";
 import { resetCsrfState } from "@/shared/api/csrf";
 import type { AccountProfile } from "../interfaces/account-profile";
 import { sessionQueryKey } from "./query-keys";
+import { retainReviewDrafts } from "@/shared/storage/review-drafts";
 
 export async function applyIdentity(client: QueryClient, account: AccountProfile | null): Promise<void> {
+  const previous = client.getQueryData<AccountProfile | null>(sessionQueryKey);
+  if (previous?.id !== account?.id || previous === undefined) retainReviewDrafts(account?.id ?? null);
   resetCsrfState();
   await client.cancelQueries();
   client.clear();
@@ -12,7 +15,8 @@ export async function applyIdentity(client: QueryClient, account: AccountProfile
 
 export async function reconcileIdentity(client: QueryClient, next: AccountProfile | null): Promise<void> {
   const previous = client.getQueryData<AccountProfile | null>(sessionQueryKey);
-  if (previous?.id === next?.id) return;
+  if (previous !== undefined && previous?.id === next?.id) return;
+  retainReviewDrafts(next?.id ?? null);
   resetCsrfState();
   // Initial discovery must not cancel public title loads mounted alongside the session.
   // Private/unknown namespaces still clear; confirmed identity changes clear everything.

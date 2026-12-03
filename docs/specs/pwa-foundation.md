@@ -45,7 +45,7 @@ Work in the supplied clean checkout. Keep changes reviewable and uncommitted.
 ## Remaining frontend/mobile plan
 
 The PWA foundation, loading/404 pass and mobile navigation pass are implemented.
-Durable draft recovery and installed-device acceptance remain planned.
+Review draft recovery and touch rating improvements are implemented. Installed-device acceptance remains planned.
 
 ### 1. Mobile navigation and return journeys
 
@@ -106,10 +106,10 @@ client-query pending/error handling alongside route fallbacks.
 
 ### 3. Draft recovery and installed-device acceptance
 
-- [ ] Add deliberate review-draft recovery scoped to account and title, with clear
+- [x] Add deliberate review-draft recovery scoped to account and title, with clear
   discard behavior and cleanup on logout/account changes. Keep credential and
   recovery-code material out of persistent draft storage.
-- [ ] Improve touch accuracy for half-star selection while preserving keyboard and
+- [x] Improve touch accuracy for half-star selection while preserving keyboard and
   screen-reader support.
 - [ ] Validate the complete journeys on physical iPhone/iPad and Android devices:
   installation, safe areas, virtual keyboards, back gestures, deep links, OAuth
@@ -235,3 +235,90 @@ the separate next pass, with physical-device acceptance still outstanding.
   Physical iOS/Android keyboards, gesture navigation and assistive technology still
   require real-device acceptance. The service worker and offline behavior are
   unchanged by this pass.
+
+
+## Review draft recovery — 2026-12-03
+
+Review text and the spoiler flag now persist in versioned localStorage records
+scoped to account and title. Only user edits create a record. Returning after a
+reload or navigation offers Restore and Discard; the editor waits for that choice.
+The saved review remains visible and unchanged until restoration. A saved-review
+revision records whether the published review changed while the draft was away;
+restoration warns about that difference and never submits automatically.
+
+Successful save/deletion, explicit discard and loading the saved review after a
+conflict remove the draft. Failed or interrupted writes retain it. Returning the
+editor to its saved values also removes unnecessary recovery data. Storage failures
+leave normal editing available with an explicit warning; failed removal preserves
+the recovery choice and never announces successful discard.
+
+Existing identity reconciliation removes other accounts' drafts on confirmed
+logout, expiry or account replacement, while initial discovery retains only the
+verified account. Old mounted writers are revoked. Routine session rechecks and
+transport failures do not delete drafts. A delayed tab reconciling an account
+replacement retains the verified new account's drafts written elsewhere. Snapshot
+checks reject an older editor's save or cleanup when another tab has written a
+newer draft. Storage operations are synchronous browser operations, not an atomic
+cross-tab database transaction; simultaneous writes remain subject to browser
+localStorage semantics.
+
+No credentials, recovery codes, API responses or saved-review bodies are included
+in draft records. Drafts remain device-local; this adds neither offline submission
+nor cross-device synchronization. Browser storage removal and private browsing can
+prevent recovery. Existing review conflict handling remains in place.
+
+Verification:
+
+- Full frontend suite: **137 files / 1,218 tests passed**. Production build including
+  TypeScript, full ESLint and diff whitespace checks passed. Direct commands avoid
+  the existing build-identity lifecycle mismatch described above.
+- New regression tests cover account/title scope, malformed records, text limits,
+  unavailable storage, restore/discard, saved-review changes, failed/successful
+  writes, successful deletion, stale writers, other-tab snapshots and session
+  cleanup. Review findings reproduced before their fixes passed afterward.
+- Production Chromium with fixture API responses verified reload recovery,
+  deliberate restoration, spoiler restoration, failed-save retention, successful
+  save cleanup, discard, logout cleanup and protection of another tab's newer
+  draft. Six width/theme cases (320/390/1440px, dark/light) had no horizontal
+  overflow or browser page errors. Inspected the phone recovery view.
+- An early browser fixture matched an unrelated alert before its write completed;
+  corrected it to wait for the actual failed-save response. The final browser run
+  passed without application changes for that test issue.
+- Browser scripts and captures are temporary under `/tmp/ratefreak-pwa-browser/`.
+  The temporary verification server was stopped. Physical installed-device and
+  assistive-technology acceptance remains outstanding.
+
+
+## Half-star touch accuracy — 2026-12-03
+
+The five-star native radio group now has adjacent decrease/increase controls around
+its numeric score on screens up to 40rem and devices reporting any coarse pointer.
+Each button displays its 0.5 step, has a descriptive accessible name and provides a
+minimum 44px touch target. This avoids requiring a precise tap on the existing
+24px half-star regions. The controls remain available on touch tablets and hybrid
+laptops regardless of viewport width; wide mouse-only layouts keep their existing
+star controls and readout.
+
+Adjustments operate on the selected value in half-star steps, starting an unrated
+score at 0.5 via Increase, stopping at 0 and 5, and clearing any mouse preview.
+Disabled boundaries and pending writes disable the appropriate buttons. Native
+radios, arrow-key selection, zero ratings, mouse previews and the polite numeric
+readout remain available. Adjustment buttons never submit the form; saving still
+uses the existing Save rating action and numeric API.
+
+Verification:
+
+- **39 focused tests passed** across star rating and personal controls, including
+  new regressions for stepping, bounds, no accidental submit, preview reset,
+  disabled writes and touch entry without hover preview.
+- Targeted ESLint, TypeScript, production build and diff whitespace checks passed.
+- Chromium production build with fixture APIs: actual touch taps traversed all
+  half-star increments in both directions, respected boundaries, selected a star
+  directly and saved exactly one 3.5 score only after Save rating. During the
+  delayed write all radios and adjustment buttons were disabled.
+- Native desktop arrow keys and mouse hover previews passed. Ten width/theme/input
+  cases covered touch at 320/390/768/1440px and mouse at 1440px, both light and dark.
+  Button geometry met the 44px minimum; no overflow or page errors. Inspected phone
+  captures in both themes. The temporary server was stopped afterward.
+- Physical-device touch accuracy and real assistive-technology testing remain part
+  of installed-device acceptance; emulated touch does not complete that item.

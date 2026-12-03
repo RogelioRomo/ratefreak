@@ -1,12 +1,18 @@
 "use client";
 import { useId, useState } from "react";
-import { IconStarFilled } from "@tabler/icons-react";
+import { IconMinus, IconPlus, IconStarFilled } from "@tabler/icons-react";
+import { Button } from "@/components/ui/button";
 import type { StarRatingProps } from "../interfaces/star-rating-props";
 import styles from "./star-rating.module.css";
 export function StarRating({ value, onChange, disabled = false }: StarRatingProps) {
  const name = useId(), [preview, setPreview] = useState<number | null>(null);
  const displayed = disabled ? value : preview ?? value;
  const label = (score: number) => `${score} ${score === 1 ? "star" : "stars"}`;
+ function step(change: number) {
+  if (disabled) return;
+  setPreview(null);
+  onChange(Math.max(0, Math.min(5, (value ?? 0) + change)));
+ }
  return <fieldset className={styles.control} disabled={disabled} onPointerLeave={() => setPreview(null)} aria-describedby={`${name}-hint`}>
   <legend>Your score</legend>
   <label className={styles.zero} onPointerEnter={event => { if (!disabled && event.pointerType !== "touch") setPreview(0); }}>
@@ -24,7 +30,11 @@ export function StarRating({ value, onChange, disabled = false }: StarRatingProp
     </span>;
    })}
   </div>
-  <p className={styles.value} aria-live="polite">{displayed === null ? "Not rated" : `${displayed.toFixed(1)} / 5`}</p>
-  <p id={`${name}-hint`} className={styles.hint}>Choose a half or full star. Use arrow keys to adjust.</p>
+  <div className={styles.adjustments}>
+   <Button variant="secondary" className={styles.step} aria-label="Decrease rating by 0.5 stars" disabled={disabled || value === null || value <= 0} onClick={() => step(-0.5)}><IconMinus size={18} aria-hidden="true" /><span>0.5</span></Button>
+   <p className={styles.value} aria-live="polite" aria-atomic="true">{displayed === null ? "Not rated" : `${displayed.toFixed(1)} / 5`}</p>
+   <Button variant="secondary" className={styles.step} aria-label="Increase rating by 0.5 stars" disabled={disabled || (value !== null && value >= 5)} onClick={() => step(0.5)}><IconPlus size={18} aria-hidden="true" /><span>0.5</span></Button>
+  </div>
+  <p id={`${name}-hint`} className={styles.hint}>Choose a half or full star.<span className={styles.touchHint}> Use − and + for half-star steps.</span> Use arrow keys on the stars to adjust.</p>
  </fieldset>;
 }

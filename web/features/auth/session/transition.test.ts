@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 import { expect, it } from "vitest";
 import { createQueryClient } from "@/shared/query/create-query-client";
 import { applyIdentity, reconcileIdentity } from "./transition";
@@ -54,4 +55,45 @@ it.each(['public-profile','connections','review-discussion','comments'])('keeps 
  const client=createQueryClient();let signal!:AbortSignal;let finish!:(value:string)=>void;
  const pending=client.fetchQuery({queryKey:[root,'target'],queryFn:({signal:current})=>{signal=current;return new Promise<string>(resolve=>{finish=resolve;});}}).catch(()=>'cancelled');
  await reconcileIdentity(client,account);expect(signal.aborted).toBe(false);finish('public');expect(await pending).toBe('public');client.clear();
+});
+
+it("clears review drafts on logout and rejects stale writers", async () => {
+  const { openReviewDraft } = await import("@/shared/storage/review-drafts");
+  const client = createQueryClient(); client.setQueryData(["session"], account);
+  const draft = openReviewDraft("a", "title"); draft.save({ body: "Private", isSpoiler: false }, null);
+  await applyIdentity(client, null);
+  expect(openReviewDraft("a", "title").read().draft).toBeNull();
+  expect(draft.save({ body: "Late private edit", isSpoiler: false }, null)).toBe(false);
+  client.clear();
+});
+it("removes the previous account's drafts on a confirmed account replacement", async () => {
+  const { openReviewDraft } = await import("@/shared/storage/review-drafts");
+  const client = createQueryClient(); client.setQueryData(["session"], account);
+  openReviewDraft("a", "title").save({ body: "Private", isSpoiler: false }, null);
+  openReviewDraft("b", "title").save({ body: "New account draft from another tab", isSpoiler: false }, null);
+  await reconcileIdentity(client, { ...account, id: "b" });
+  expect(openReviewDraft("a", "title").read().draft).toBeNull();
+  expect(openReviewDraft("b", "title").read().draft?.body).toBe("New account draft from another tab"); client.clear();
+});
+it("retains reload recovery for the initially verified account only", async () => {
+  const { openReviewDraft } = await import("@/shared/storage/review-drafts");
+  const client = createQueryClient();
+  openReviewDraft("a", "title").save({ body: "Keep", isSpoiler: false }, null);
+  openReviewDraft("b", "title").save({ body: "Remove", isSpoiler: false }, null);
+  await reconcileIdentity(client, account);
+  expect(openReviewDraft("a", "title").read().draft?.body).toBe("Keep");
+  expect(openReviewDraft("b", "title").read().draft).toBeNull(); client.clear();
+});
+it("does not revoke a current editor during a routine same-account recheck", async () => {
+  const { openReviewDraft } = await import("@/shared/storage/review-drafts");
+  const client = createQueryClient(); client.setQueryData(["session"], account);
+  const draft = openReviewDraft("a", "title"); draft.read();
+  await reconcileIdentity(client, account);
+  expect(draft.save({ body: "Still editing", isSpoiler: false }, null)).toBe(true); client.clear();
+});
+it("clears orphaned drafts when initial session discovery is anonymous", async () => {
+  const { openReviewDraft } = await import("@/shared/storage/review-drafts");
+  const client = createQueryClient(); openReviewDraft("a", "title").save({ body: "Private", isSpoiler: false }, null);
+  await reconcileIdentity(client, null);
+  expect(openReviewDraft("a", "title").read().draft).toBeNull(); client.clear();
 });
