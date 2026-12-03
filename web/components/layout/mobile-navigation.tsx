@@ -5,6 +5,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { IconHome, IconSearch, IconBooks, IconFolders, IconDots, IconX } from "@tabler/icons-react";
 import type { MobileNavigationProps } from "./interfaces/mobile-navigation-props";
+import { InstallControl } from "@/features/pwa/components/install-control";
+import { ThemeControl } from "./theme-control";
 import styles from "./mobile-navigation.module.css";
 
 export function MobileNavigation({ children }: MobileNavigationProps) {
@@ -63,6 +65,11 @@ export function MobileNavigation({ children }: MobileNavigationProps) {
       <nav aria-label="Mobile navigation" onClick={(event) => {
         if ((event.target as HTMLElement).closest("a")) close();
       }}>{children}</nav>
+      <div className={styles.utilities}>
+        <InstallControl />
+        <div className={styles.theme}><span>Theme</span><ThemeControl /></div>
+        <Link className={styles.credits} href="/credits" onClick={close}>Credits</Link>
+      </div>
     </dialog>
   </div>;
 }
