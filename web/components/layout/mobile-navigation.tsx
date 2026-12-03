@@ -1,11 +1,21 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import { IconMenu2, IconX } from "@tabler/icons-react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { IconHome, IconSearch, IconBooks, IconFolders, IconDots, IconX } from "@tabler/icons-react";
 import type { MobileNavigationProps } from "./interfaces/mobile-navigation-props";
 import styles from "./mobile-navigation.module.css";
 
 export function MobileNavigation({ children }: MobileNavigationProps) {
+  const pathname = usePathname();
+  const destinations = [
+    { href: "/", label: "Home", icon: IconHome },
+    { href: "/catalog", label: "Catalog", icon: IconSearch },
+    { href: "/library", label: "Library", icon: IconBooks },
+    { href: "/collections", label: "Collections", icon: IconFolders },
+  ];
+  const active = (href: string) => pathname === href || href !== "/" && pathname.startsWith(`${href}/`);
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const previousOverflow = useRef<string | null>(null);
@@ -36,12 +46,15 @@ export function MobileNavigation({ children }: MobileNavigationProps) {
   }, []);
 
   return <div className={styles.mobile}>
-    <button ref={trigger} className={styles.iconButton} type="button" aria-label="Open menu" aria-expanded={open} aria-controls={id} aria-haspopup="dialog" onClick={() => {
+    <nav className={styles.quick} aria-label="Quick navigation">
+      {destinations.map(({ href, label, icon: Icon }) => <Link key={href} href={href} aria-current={active(href) ? "page" : undefined}><Icon size={22} stroke={1.75} aria-hidden="true" /><span>{label}</span></Link>)}
+    <button ref={trigger} className={styles.more} type="button" aria-label="More navigation options" aria-expanded={open} aria-controls={id} aria-haspopup="dialog" onClick={() => {
       dialog.current?.showModal();
       previousOverflow.current = document.body.style.overflow;
       document.body.style.overflow = "hidden";
       setOpen(true);
-    }}><IconMenu2 size={24} stroke={1.75} aria-hidden="true" /></button>
+    }}><IconDots size={22} stroke={1.75} aria-hidden="true" /><span>More</span></button>
+    </nav>
     <dialog ref={dialog} id={id} className={styles.panel} aria-label="Navigation menu" onClose={restore} onCancel={(event) => { event.preventDefault(); close(); }}>
       <div className={styles.heading}>
         <span className={styles.brand}>RateFreak<span>.</span></span>

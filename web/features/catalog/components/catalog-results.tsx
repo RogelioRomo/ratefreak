@@ -1,3 +1,5 @@
+"use client";
+import { BrowseLink, useBrowseRestoration } from "@/shared/navigation/browse-navigation";
 import Link from "next/link";
 import { IconArrowLeft, IconArrowRight } from "@tabler/icons-react";
 import type { CatalogResultsProps } from "../interfaces/component-props";
@@ -6,6 +8,8 @@ import { MediaArtwork } from "./media-artwork";
 import styles from "./catalog-results.module.css";
 
 export function CatalogResults({ data, filters }: CatalogResultsProps) {
+  const source = catalogHref(filters);
+  useBrowseRestoration(source, true);
   const pages = Math.ceil(data.totalCount / filters.pageSize);
   if (!data.items.length) {
     const outOfRange = filters.page > 1;
@@ -20,10 +24,10 @@ export function CatalogResults({ data, filters }: CatalogResultsProps) {
   return <section aria-label="Catalog results">
     <div className={styles.summary}><p role="status">{data.totalCount} {data.totalCount === 1 ? "title" : "titles"}</p><p>Page {filters.page} of {pages}</p></div>
     <ul className={styles.results}>{data.items.map(item => <li key={item.id}>
-      <Link className={styles.entry} aria-labelledby={`title-${item.id}`} href={`/catalog/${item.id}`}>
+      <BrowseLink source={source} className={styles.entry} aria-labelledby={`title-${item.id}`} href={`/catalog/${item.id}`}>
         <MediaArtwork reference={item.imageReference} title={item.title} type={item.type} />
         <h2 id={`title-${item.id}`}>{item.title}</h2>
-      </Link>
+      </BrowseLink>
       <p className={styles.meta}>{mediaLabels[item.type]}{item.releaseDate ? ` · ${item.releaseDate.slice(0, 4)}` : ""}</p>
     </li>)}</ul>
     <nav className={styles.pagination} aria-label="Catalog pages">

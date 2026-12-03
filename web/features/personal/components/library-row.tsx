@@ -1,5 +1,5 @@
 "use client";
-import Link from "next/link";
+import { BrowseLink } from "@/shared/navigation/browse-navigation";
 import { useEffect, useRef, useState } from "react";
 import { Select } from "@/components/ui/select";
 import { Button } from "@/components/ui/button";
@@ -18,7 +18,7 @@ import type { TrackingStatus } from "../interfaces/personal";
 import { PersonalError } from "./personal-error";
 import styles from "./personal.module.css";
 
-export function LibraryRow({ item, accountId, onSaved, onSaving }: LibraryRowProps) {
+export function LibraryRow({ item, accountId, onSaved, onSaving, source = "/library" }: LibraryRowProps) {
   const [editor, setEditor] = useState({ status: item.status, expectedStatus: item.status, observed: item.status });
   // Keep dirty status drafts through date-only/background updates. A changed server
   // status remains the expected-status conflict's responsibility until refreshed.
@@ -59,7 +59,7 @@ export function LibraryRow({ item, accountId, onSaved, onSaving }: LibraryRowPro
     <div className={styles.thumbnail}><MediaArtwork reference={item.media.imageReference} title={item.media.title} type={item.media.type} sizes="6rem" /></div>
     <div className={styles.libraryInfo}>
       <div className={styles.libraryDetails}>
-        <Link href={`/catalog/${item.media.id}`}>{item.media.title}</Link>
+        <BrowseLink href={`/catalog/${item.media.id}`} source={source}>{item.media.title}</BrowseLink>
         <p>{mediaLabels[item.media.type]} · {trackingStatuses[item.status]}</p>
         <p className={styles.ownRating}>{item.ownRating == null ? "Not rated" : `Your rating: ${item.ownRating.toFixed(1)} / 5`}</p>
         {item.startedAt && <p>Started <time dateTime={item.startedAt}>{item.startedAt}</time></p>}

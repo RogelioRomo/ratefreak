@@ -602,3 +602,25 @@ Development does not register a worker; test production with a fresh browser pro
 The icon source is `public/icons/ratefreak.svg`. Run
 `node scripts/generate-pwa-icons.mjs` to regenerate the committed PNG/ICO assets
 using the existing Sharp dependency. See [the foundation spec](../docs/specs/pwa-foundation.md).
+
+
+## Mobile navigation and browsing context
+
+At widths up to 36rem, the shell keeps Home, Catalog, Library, Collections and
+More at the bottom of the screen. More opens the existing native navigation dialog
+with account actions; Escape and closing restore focus. The shell and document
+scroll padding reserve space for the bar and the device's bottom safe area.
+Desktop keeps its header navigation.
+
+Catalog, library and provider result links include an allowlisted `returnTo` list
+URL. Their detail pages restore the submitted search, category/type/status/sort,
+artwork preference and pagination; invalid or absent destinations fall back to
+Catalog or Discovery. Review pagination and login continuations preserve the
+validated destination. Scroll positions and the selected result are remembered
+in a bounded, per-tab in-memory map and restored after results become available.
+Reloading or opening a new tab retains URL filters but has no stored scroll position.
+
+On small screens, secondary library filters collapse behind **Filters and sort**;
+search and submission remain visible. Existing selections still apply while the
+filters are collapsed. Title artwork is compact, with a **Track, rate or review**
+shortcut below the title; provider previews put importing before long descriptions.

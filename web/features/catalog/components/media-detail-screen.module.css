@@ -11,3 +11,10 @@
 .missing { max-width: 42rem; padding-bottom: 3rem; }
 .missing p { margin-top: 1.5rem; line-height: 1.6; color: var(--muted); }
 @media (max-width: 40rem) { .detail { grid-template-columns: minmax(0, 1fr); } .artwork { max-width: 20rem; } }
+
+.activityShortcut { display: inline-flex; align-items: center; min-height: 2.75rem; margin-top: 1rem; color: var(--accent); }
+@media (max-width: 40rem) {
+  .artwork { max-width: 8rem; }
+  .detail { gap: 1.25rem; }
+  .back { margin-bottom: 1rem; }
+}

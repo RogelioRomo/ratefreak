@@ -67,3 +67,7 @@ body { min-height: 100svh; }
 a { color: inherit; text-underline-offset: 0.2rem; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
 ::selection { background: var(--accent); color: var(--on-accent); }
+
+@media (max-width: 36rem) {
+  html { scroll-padding-bottom: calc(5rem + env(safe-area-inset-bottom)); }
+}

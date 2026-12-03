@@ -41,3 +41,5 @@
 
 .form .artworkOption { grid-column: 1 / -1; display: flex; align-items: center; gap: .75rem; min-height: 2.75rem; cursor: pointer; }
 .form .artworkOption input { width: 1.125rem; height: 1.125rem; min-height: 0; padding: 0; flex-shrink: 0; accent-color: var(--accent); }
+
+@media (max-width: 40rem) { .artwork { max-width: 8rem; } .detail { gap: 1.25rem; } .back { margin-bottom: 1rem; } }

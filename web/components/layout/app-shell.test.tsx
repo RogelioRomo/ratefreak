@@ -20,7 +20,7 @@ it("provides one main landmark, skip navigation and working Home navigation", ()
   const main = screen.getByRole("main");
   expect(main).toHaveAttribute("id", "main-content");
   expect(screen.getByRole("link", { name: "Skip to content" })).toHaveAttribute("href", "#main-content");
-  expect(screen.getByRole("link", { name: "Home" })).toHaveAttribute("href", "/");
+  expect(within(screen.getByRole("navigation", { name: "Main navigation" })).getByRole("link", { name: "Home" })).toHaveAttribute("href", "/");
   expect(within(main).getByRole("heading", { level: 1 })).toBeInTheDocument();
   expect(within(main).getByRole("link", { name: "Create your account" })).toHaveAttribute("href", "/register");
   expect(within(main).getByRole("heading", { name: "Good taste deserves a home.", level: 1 })).toBeInTheDocument();

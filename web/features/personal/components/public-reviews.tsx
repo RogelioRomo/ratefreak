@@ -1,4 +1,5 @@
 "use client";
+import { safeBrowseReturnTo } from "@/shared/navigation/browse-return";
 import { Avatar } from "@/features/profiles/components/avatar";
 import Link from "next/link";
 import { ReportControl } from "@/features/reporting/components/report-control";
@@ -25,9 +26,15 @@ function ReviewEntry({ review, available = true }: ReviewEntryProps & {available
 export function PublicReviews({ mediaId }: MediaActivityProps) {
   const search = useSearchParams(); const page = reviewPage(new URLSearchParams(search.toString()));
   const reviews = useReviews(mediaId, page);
-  const href = (next: number) => `/catalog/${mediaId}${next > 1 ? `?reviewsPage=${next}` : ""}`;
+  const source = search.getAll("returnTo").length === 1 ? safeBrowseReturnTo(search.get("returnTo")) : null;
+  const href = (next: number) => {
+    const query = new URLSearchParams();
+    if (source) query.set("returnTo", source);
+    if (next > 1) query.set("reviewsPage", String(next));
+    return `/catalog/${mediaId}${query.size ? `?${query}` : ""}`;
+  };
   return <section className={styles.section} aria-labelledby="community-reviews"><h2 id="community-reviews">Community reviews</h2>
-    <RefreshStatus active={!!reviews.data && reviews.isFetching} label="Refreshing reviews…" />{page === null ? <><div role="alert">Invalid review page.</div><Link className={styles.link} href={`/catalog/${mediaId}`}>Reset review page</Link></> : reviews.isPending ? <LoadingState layout="list" label="Loading reviews…" /> : reviews.isError && !reviews.data ? <ErrorState title="Reviews unavailable." description="Please wait if requests are limited, then try again." onRetry={() => void reviews.refetch()} /> : <>
+    <RefreshStatus active={!!reviews.data && reviews.isFetching} label="Refreshing reviews…" />{page === null ? <><div role="alert">Invalid review page.</div><Link className={styles.link} href={href(1)}>Reset review page</Link></> : reviews.isPending ? <LoadingState layout="list" label="Loading reviews…" /> : reviews.isError && !reviews.data ? <ErrorState title="Reviews unavailable." description="Please wait if requests are limited, then try again." onRetry={() => void reviews.refetch()} /> : <>
       {reviews.isError && <ErrorState title="Reviews unavailable." description="We couldn’t refresh reviews. Your report draft is kept." onRetry={() => void reviews.refetch()}/>}
       <div hidden={reviews.error instanceof ApiError && reviews.error.status === 404} inert={reviews.error instanceof ApiError && reviews.error.status === 404}>
       <p className={styles.hint}>{reviews.data.totalCount} {reviews.data.totalCount === 1 ? "review" : "reviews"}</p>

@@ -1,8 +1,11 @@
 "use client";
+import { BrowseReturnLink } from "@/shared/navigation/browse-navigation";
 import { CatalogReportControls } from "@/features/custom-catalog/components/catalog-report-controls";
 import { useCatalogViewer } from "@/features/custom-catalog/hooks/use-catalog-viewer";
 import { TitleActivity } from "@/features/personal/components/title-activity";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
+import { safePreviewReturnTo } from "@/features/auth/query/return-to";
 import { IconArrowLeft } from "@tabler/icons-react";
 import { ApiError } from "@/shared/api/api-error";
 import { ReadErrorState } from "@/components/ui/read-error-state";
@@ -21,11 +24,13 @@ import { BookMetadata } from "./book-metadata";
 import styles from "./media-detail-screen.module.css";
 
 export function MediaDetailScreen({ id }: MediaDetailScreenProps) {
+  const search = useSearchParams();
+  const loginReturnTo = safePreviewReturnTo(`/catalog/${id}${search.size ? `?${search}` : ""}`) ?? `/catalog/${id}`;
   const media = useMedia(id);
   const { viewer } = useCatalogViewer();
   const missing = !isMediaId(id) || (media.error instanceof ApiError && media.error.status === 404);
   return <div className={styles.screen}>
-    <Link className={styles.back} href="/catalog"><IconArrowLeft size={18} aria-hidden="true" />Back to catalog</Link>
+    <BrowseReturnLink className={styles.back} fallback="/catalog"><IconArrowLeft size={18} aria-hidden="true" /></BrowseReturnLink>
     {missing ? <MissingState title="Title not found." description="This title may have been removed, or the link is incorrect. Browse the catalog to find another." href="/catalog" linkLabel="Browse the catalog" />
       : media.isPending ? <LoadingState layout="detail" label="Loading title…" />
       : !media.data || (media.isError && !isRecoverableReadError(media.error)) ? <ReadErrorState error={media.error} returnTo={`/catalog/${id}`} title="Title unavailable." onRetry={() => void media.refetch()} />
@@ -34,6 +39,7 @@ export function MediaDetailScreen({ id }: MediaDetailScreenProps) {
         <div className={styles.content}>
           <p className={styles.type}>{media.data.category?.name ?? mediaLabels[media.data.type]}</p>
           <h1>{media.data.title}</h1>
+          <a className={styles.activityShortcut} href="#title-activity">Track, rate or review</a>
           {media.data.creatorUserId === viewer && <Link href={`/catalog/${id}/edit`}>Manage item</Link>}
           {media.data.type === "book" ? <BookMetadata metadata={media.data.metadata} externalId={media.data.externalIds?.find(identity => identity.provider === "openlibrary" && identity.namespace === "work")?.externalId} />
             : media.data.type === "song" || media.data.type === "album" ? <MusicMetadata metadata={media.data.metadata} />
@@ -41,6 +47,6 @@ export function MediaDetailScreen({ id }: MediaDetailScreenProps) {
           <section className={styles.description} aria-labelledby="about-title"><h2>About this title</h2><p>{media.data.description?.trim() || "No description available yet."}</p></section>
           <CatalogCredits type={media.data.type} providers={media.data.externalIds?.map(identity => identity.provider) ?? []} />
         </div>
-      </article><CatalogReportControls item={media.data} /><TitleActivity mediaId={id.toLowerCase()} canShareRating={media.data.visibility === "public" && media.data.category?.scope === "public" && media.data.category.isHidden === false && media.data.isHidden === false && media.data.isArchived === false} /></>}
+      </article><CatalogReportControls item={media.data} /><TitleActivity loginReturnTo={loginReturnTo} mediaId={id.toLowerCase()} canShareRating={media.data.visibility === "public" && media.data.category?.scope === "public" && media.data.category.isHidden === false && media.data.isHidden === false && media.data.isArchived === false} /></>}
   </div>;
 }

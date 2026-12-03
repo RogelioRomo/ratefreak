@@ -96,3 +96,15 @@ it.each([401,403,404])('conceals cached rows after a %s list refresh response',a
  await act(()=>view.client.invalidateQueries({queryKey:['personal',accountId,'library']}));
  await waitFor(()=>expect(screen.queryByText('A film')).toBeNull());
 });
+
+it("keeps secondary filters in one expandable group and preserves the source on title links", async () => {
+  route.query = "status=planned&q=film&sort=title&page=2";
+  setup();
+  const link = await screen.findByRole("link", { name: "A film" });
+  expect(link).toHaveAttribute("href", `/catalog/${id}?returnTo=%2Flibrary%3Fstatus%3Dplanned%26q%3Dfilm%26sort%3Dtitle%26page%3D2`);
+  const toggle = screen.getByRole("button", { name: "Filters and sort · 2 active" });
+  expect(toggle).toHaveAttribute("aria-expanded", "false");
+  fireEvent.click(toggle);
+  expect(toggle).toHaveAttribute("aria-expanded", "true");
+  expect(screen.getByLabelText("Search your library").closest("details")).toBeNull();
+});

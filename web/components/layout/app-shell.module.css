@@ -41,7 +41,7 @@
 .footer span { color: var(--foreground); font-weight: 700; }
 
 @media (max-width: 36rem) {
-  .shell { width: calc(100% - 2rem); }
+  .shell { width: calc(100% - 2rem); padding-bottom: calc(5rem + env(safe-area-inset-bottom)); }
   .footer {
     flex-direction: column;
     align-items: center;

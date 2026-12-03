@@ -38,7 +38,7 @@ it('restores URL filters and isolates late responses',async()=>{
  expect(await screen.findByDisplayValue('new')).toBeInTheDocument();expect(await screen.findByText('New result')).toBeInTheDocument();
  await act(async()=>resolve(Response.json({provider:'tmdb',page:2,items:[item]})));expect(screen.queryByText('A Film')).not.toBeInTheDocument();
 });
-it('links results to previews and does not invent totals',async()=>{route.query='q=film';setup();expect(await screen.findByRole('link',{name:'A Film'})).toHaveAttribute('href','/catalog/discover/tmdb/movie/11');expect(screen.getByText('1 result on this page')).toBeInTheDocument();expect(screen.getByRole('link',{name:/next/i})).toHaveAttribute('href','/catalog/discover?q=film&provider=tmdb&type=movie&page=2');expect(screen.getByRole('link',{name:'TMDB attribution'})).toHaveAttribute('href','https://www.themoviedb.org');});
+it('links results to previews and does not invent totals',async()=>{route.query='q=film';setup();expect(await screen.findByRole('link',{name:'A Film'})).toHaveAttribute('href','/catalog/discover/tmdb/movie/11?returnTo=%2Fcatalog%2Fdiscover%3Fq%3Dfilm%26provider%3Dtmdb%26type%3Dmovie%26page%3D1');expect(screen.getByText('1 result on this page')).toBeInTheDocument();expect(screen.getByRole('link',{name:/next/i})).toHaveAttribute('href','/catalog/discover?q=film&provider=tmdb&type=movie&page=2');expect(screen.getByRole('link',{name:'TMDB attribution'})).toHaveAttribute('href','https://www.themoviedb.org');});
 it.each(['q=x&q=y','q=x&provider=igdb&type=video_game'])('rejects invalid/disabled URL %s without external request',async q=>{route.query=q;setup();await screen.findByRole('alert');expect(fetchMock.mock.calls.every(([url])=>String(url).endsWith('/providers'))).toBe(true);});
 it('shows no providers and retryable capability failures',async()=>{fetchMock.mockResolvedValue(Response.json(caps.map(x=>({...x,enabled:false}))));setup();expect(await screen.findByRole('alert')).toHaveTextContent('No metadata providers');});
 it('recovers from an empty later page',async()=>{route.query='q=empty&provider=tmdb&type=movie&page=3';fetchMock.mockImplementation(async url=>String(url).endsWith('/providers')?Response.json(caps):Response.json({provider:'tmdb',page:3,items:[]}));setup();expect(await screen.findByText('No titles on this page.')).toBeInTheDocument();expect(screen.getByRole('link',{name:'Go to first page'})).toHaveAttribute('href','/catalog/discover?q=empty&provider=tmdb&type=movie&page=1');});
@@ -85,4 +85,10 @@ it('isolates provider results when the signed-in account changes',async()=>{
  session={...session,account:{...account,id:'other'}};view.rerender(<DiscoveryScreen/>);
  expect(screen.queryByRole('link',{name:'A Film'})).toBeNull();
  expect(screen.getByRole('status')).toHaveTextContent('Searching provider…');
+});
+
+it('returns from a provider preview to the submitted search', async () => {
+ route.query = new URLSearchParams({returnTo:'/catalog/discover?q=film&provider=tmdb&type=movie&page=2'}).toString();
+ setup(<ProviderPreviewScreen provider="tmdb" type="movie" externalId="11"/>);
+ expect(await screen.findByRole('link',{name:'Back to discovery'})).toHaveAttribute('href','/catalog/discover?q=film&provider=tmdb&type=movie&page=2');
 });

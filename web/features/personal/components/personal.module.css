@@ -2,7 +2,7 @@
 .heading { display: flex; align-items: end; justify-content: space-between; gap: 2rem; margin-bottom: 2rem; }
 .heading h1 { font: 500 clamp(3rem, 6vw, 5rem)/1.1 var(--font-editorial); letter-spacing: -0.04em; }
 .heading p, .section > p, .empty p { color: var(--muted); line-height: 1.7; }
-.activity { margin-top: 3rem; }
+.activity { margin-top: 3rem; scroll-margin-top: 1rem; }
 .section { border-top: 1px solid var(--border); padding-block: 2rem; }
 .section h2 { font: 500 clamp(1.75rem, 3vw, 2.25rem)/1.2 var(--font-editorial); margin-bottom: 1.5rem; }
 .form { display: grid; gap: 1rem; max-width: 48rem; }
@@ -71,3 +71,22 @@
 @media (max-width: 40rem) { .libraryFilters { grid-template-columns: minmax(0, 1fr); } .statusForm fieldset { display: grid; grid-template-columns: minmax(0, 1fr); } }
 
 @media (min-width: 64rem) { .libraryInfo { grid-template-columns: minmax(0, 1fr) minmax(18rem, 26rem); gap: 2rem; } }
+
+.filterDetails { grid-column: 1 / -1; }
+.filterToggle { display: none; }
+.secondaryFilters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.secondaryFilters > div { display: grid; gap: 0.5rem; min-width: 0; }
+.libraryFilters { grid-template-columns: minmax(0, 1fr) auto; }
+.librarySearch { grid-column: 1; }
+.libraryFilters > button { grid-column: 2; grid-row: 1; }
+@media (max-width: 40rem) {
+  .libraryFilters { grid-template-columns: minmax(0, 1fr); gap: 0.75rem; padding-block: 1rem; }
+  .libraryFilters > button { grid-column: 1 / -1; grid-row: auto; }
+  .filterDetails { grid-row: 2; }
+  .filterToggle { display: inline-flex; align-items: center; gap: 0.5rem; border: 0; background: transparent; font: inherit; min-height: 2.75rem; padding-block: 0.75rem; color: var(--accent); cursor: pointer; font-size: 0.875rem; }
+  .secondaryFilters { display: none; grid-template-columns: minmax(0, 1fr); padding-block: 0.75rem; }
+  .filtersExpanded { display: grid; }
+  .screen { padding-top: 1.5rem; }
+  .heading { margin-bottom: 1rem; }
+  .heading p { font-size: 0.875rem; }
+}

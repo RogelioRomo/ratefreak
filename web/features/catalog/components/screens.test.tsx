@@ -27,7 +27,7 @@ it("shows loading then linked results and filter-preserving pagination", async (
   fetchMock.mockResolvedValue(Response.json(page));
   setup();
   expect(screen.getByRole("status")).toHaveTextContent("Loading catalog");
-  expect(await screen.findByRole("link", { name: item.title.trim() })).toHaveAttribute("href", `/catalog/${id}`);
+  expect(await screen.findByRole("link", { name: item.title.trim() })).toHaveAttribute("href", `/catalog/${id}?returnTo=%2Fcatalog`);
   expect(screen.getByText("42 titles")).toBeInTheDocument();
   expect(screen.getByRole("link", { name: /next/i })).toHaveAttribute("href", "/catalog?page=2");
   expect(screen.getByText("Artwork unavailable")).toBeInTheDocument();
@@ -168,4 +168,14 @@ it.each([401,403,404])("conceals previously loaded title data after a %s respons
   await act(() => client.invalidateQueries({queryKey:["catalog"]}));
   await waitFor(() => expect(screen.queryByLabelText("Review draft")).toBeNull());
   expect(screen.queryByRole("heading",{name:item.title.trim()})).toBeNull();
+});
+
+it("returns to the originating filtered library and rejects unsupported destinations", async () => {
+  route.query = new URLSearchParams({ returnTo: "/library?status=planned&q=film&page=2" }).toString();
+  fetchMock.mockResolvedValue(Response.json({ ...item, description: null }));
+  const view = setup(<MediaDetailScreen id={id} />);
+  expect(await screen.findByRole("link", { name: "Back to library" })).toHaveAttribute("href", "/library?status=planned&q=film&page=2");
+  route.query = "returnTo=https%3A%2F%2Fevil.test";
+  view.rerender(<MediaDetailScreen id={id} />);
+  expect(screen.getByRole("link", { name: "Back to catalog" })).toHaveAttribute("href", "/catalog");
 });

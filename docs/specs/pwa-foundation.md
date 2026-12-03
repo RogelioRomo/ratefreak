@@ -44,17 +44,17 @@ Work in the supplied clean checkout. Keep changes reviewable and uncommitted.
 
 ## Remaining frontend/mobile plan
 
-The PWA foundation and loading/404 pass are implemented. Mobile navigation and
-durable draft recovery remain separate planned passes.
+The PWA foundation, loading/404 pass and mobile navigation pass are implemented.
+Durable draft recovery and installed-device acceptance remain planned.
 
 ### 1. Mobile navigation and return journeys
 
-- [ ] Add persistent access to Home, Catalog, Library, Collections and More on
+- [x] Add persistent access to Home, Catalog, Library, Collections and More on
   phones, preserving the desktop navigation and accessible active states.
-- [ ] Preserve validated return destinations, submitted search/category filters,
+- [x] Preserve validated return destinations, submitted search/category filters,
   pagination and scroll position across catalog, library and provider detail trips.
   Direct links need a useful fallback destination.
-- [ ] Reduce mobile scrolling before library results and title actions: retain
+- [x] Reduce mobile scrolling before library results and title actions: retain
   visible search, collapse secondary filters and bring library/rating actions
   closer to the title. Preserve the existing visual identity.
 
@@ -181,3 +181,57 @@ client-query pending/error handling alongside route fallbacks.
   announcements and perceived layout stability with production-sized datasets.
   Offline/reconnect service-worker checks from the foundation pass remain valid;
   this pass leaves the worker unchanged. No writes are automatically replayed.
+
+
+## Mobile navigation implementation — 2026-12-03
+
+The existing mobile menu remains the account/secondary navigation destination,
+opened by More in a five-item bottom bar. It uses the same 36rem breakpoint as the
+header, existing Tabler icons, native dialog, theme tokens and account actions.
+The footer and focused/anchor destinations reserve bottom safe-area space.
+Desktop navigation stays in the header.
+
+The return journey uses explicit, validated list URLs rather than relying on an
+arbitrary previous history entry. Existing catalog, library and discovery parsers
+validate submitted filters. Result links carry that URL; details offer a contextual
+return link and a useful direct-link fallback. Review pagination and login also
+preserve the validated source. A bounded in-memory map restores result scroll and
+focus once data is available. It is per-tab and intentionally disappears on reload;
+URL filters remain available after reload or opening a new tab.
+
+Mobile library search and submission remain visible while status/type/sort are
+collapsed behind an accessible disclosure with the active count. Desktop shows
+all filters. Compact title artwork and a jump to tracking/rating/review actions
+reduce scrolling; importing precedes long provider descriptions. Existing editors
+stay mounted and existing account/access guards continue to control them.
+
+Implementation choices: continue in the supplied checkout so the user's preview
+uses these changes; leave this pass uncommitted. Use explicit URLs and ephemeral
+scroll state instead of persistent navigation storage. Draft persistence remains
+the separate next pass, with physical-device acceptance still outstanding.
+
+### Verification
+
+- Full frontend suite: **135 files / 1,198 tests passed**. After the final equivalent
+  validation cleanup, 67 navigation/auth tests passed again. Production build
+  (including TypeScript), lint and diff whitespace checks passed.
+- Chromium production build with fixture APIs: eight width/theme cases at
+  320/390/768/1440px, dark/light. Checked no horizontal overflow, desktop/mobile
+  navigation visibility, active route, dialog Escape/focus restoration, collapsed
+  mobile filters and visible desktop filters, and footer clearance above the bar.
+- Catalog, library and discovery result trips preserve submitted filters and pages,
+  restoring exact scroll positions after results load. Checked browser Back,
+  review pagination, title login, provider login, direct-link fallback, and the
+  mobile shortcut to tracking/rating/review forms. No browser page errors.
+- The first browser Back assertion ran before detail navigation committed. An
+  isolated trace reproduced the timing problem; waiting for the specific title
+  heading confirms the original and restored scroll positions match exactly.
+  No application workaround was added for the test race.
+- Independent review found the More control's accessible name omitted its visible
+  label, and review pagination/title login dropped browsing context. Fixed the name
+  and both return paths; regression tests failed before the fixes and pass after.
+- Inspected phone captures in both themes, including title actions. Browser fixture
+  scripts, traces and captures are temporary under `/tmp/ratefreak-pwa-browser/`.
+  Physical iOS/Android keyboards, gesture navigation and assistive technology still
+  require real-device acceptance. The service worker and offline behavior are
+  unchanged by this pass.
