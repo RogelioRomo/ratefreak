@@ -1,0 +1,162 @@
+{
+  "assets": {
+    "DEPENDENCY-SOURCES.md": {
+      "bytes": 2357,
+      "id": 824597699,
+      "sha256": "d4a5aefda85ffe74c774de7c9e30a81c393022d8deaf403c3ab7e307a9c29e1c",
+      "url": "https://github.com/RogelioRomo/ratefreak/releases/download/untagged-984133fa5cab5ace3319/DEPENDENCY-SOURCES.md"
+    },
+    "SHA256SUMS": {
+      "bytes": 648,
+      "id": 824668806,
+      "sha256": "995fae8a3520839afdcb685ade87e2e3d80021af99c9c25c6a526604f7134104",
+      "url": "https://github.com/RogelioRomo/ratefreak/releases/download/untagged-984133fa5cab5ace3319/SHA256SUMS"
+    },
+    "SOURCE-SHA256SUMS": {
+      "bytes": 1212,
+      "id": 824597841,
+      "sha256": "da0ef1e87a395f3f5f9eaa3ad264d8cd750ff1e3ac83914c822e713a2bf0de7c",
+      "url": "https://github.com/RogelioRomo/ratefreak/releases/download/untagged-984133fa5cab5ace3319/SOURCE-SHA256SUMS"
+    },
+    "delivery-tools-source.tar.gz": {
+      "bytes": 43611,
+      "id": 824597980,
+      "sha256": "4a636a6a937500b3373f7a81c56de49de8a1bca76f34bc8f491f29a158ebc0b6",
+      "url": "https://github.com/RogelioRomo/ratefreak/releases/download/untagged-984133fa5cab5ace3319/delivery-tools-source.tar.gz"
+    },
+    "delivery-tools.json": {
+      "bytes": 6900,
+      "id": 824598104,
+      "sha256": "e2928df4c4cbf7a6999994e53beeaa916c19d484ba72eae32778c6bff5e3fb1e",
+      "url": "https://github.com/RogelioRomo/ratefreak/releases/download/untagged-984133fa5cab5ace3319/delivery-tools.json"
+    },
+    "dependency-sources-001.tar.gz": {
+      "bytes": 532020354,
+      "id": 824598242,
+      "sha256": "f874f32e2a94353e63c247b37f8793db4009e6bb4743047e3dd60f4a26269738",
+      "url": "https://github.com/RogelioRomo/ratefreak/releases/download/untagged-984133fa5cab5ace3319/dependency-sources-001.tar.gz"
+    },
+    "dependency-sources-002.tar.gz": {
+      "bytes": 226012229,
+      "id": 824599455,
+      "sha256": "3676088b8d77a2e52a3947585286fbe476af3b5927c0820e23ce59f211b55d98",
+      "url": "https://github.com/RogelioRomo/ratefreak/releases/download/untagged-984133fa5cab5ace3319/dependency-sources-002.tar.gz"
+    },
+    "dependency-sources-003.tar.gz": {
+      "bytes": 1040211711,
+      "id": 824599900,
+      "sha256": "fda8cd543a8f6363ff8691047ea2b5a95da378d16288bb995bf365a358ddce3c",
+      "url": "https://github.com/RogelioRomo/ratefreak/releases/download/untagged-984133fa5cab5ace3319/dependency-sources-003.tar.gz"
+    },
+    "dependency-sources-004.tar.gz": {
+      "bytes": 1913775,
+      "id": 824601879,
+      "sha256": "744385ad029f442a4cee6461add22b3503f77ad807cee075e5bf29c3640fb781",
+      "url": "https://github.com/RogelioRomo/ratefreak/releases/download/untagged-984133fa5cab5ace3319/dependency-sources-004.tar.gz"
+    },
+    "dependency-sources-005.tar.gz": {
+      "bytes": 679185236,
+      "id": 824602057,
+      "sha256": "fcf476a7c5b5513d343fec297b1ab572d745a9c0adb1e9dc7c64aa316d40965d",
+      "url": "https://github.com/RogelioRomo/ratefreak/releases/download/untagged-984133fa5cab5ace3319/dependency-sources-005.tar.gz"
+    },
+    "dependency-sources-006.tar.gz": {
+      "bytes": 514867621,
+      "id": 824603442,
+      "sha256": "8d6a2fc3ad450e82ecc251dcf4b853db64e7e3db8567f552cd66444b7f38dc2a",
+      "url": "https://github.com/RogelioRomo/ratefreak/releases/download/untagged-984133fa5cab5ace3319/dependency-sources-006.tar.gz"
+    },
+    "dependency-sources-007.tar.gz": {
+      "bytes": 280456292,
+      "id": 824604416,
+      "sha256": "8b84adea1fb4dd60c58cc67a9bb95dcd82856de0ac620ce7cf70798f6e1e5006",
+      "url": "https://github.com/RogelioRomo/ratefreak/releases/download/untagged-984133fa5cab5ace3319/dependency-sources-007.tar.gz"
+    },
+    "online-packaging-acceptance.json": {
+      "bytes": 20905,
+      "id": 824669026,
+      "sha256": "2fac1e361edb76c208da64fe05a8648d3c3c46a819d804bb82f4fe951335c042",
+      "url": "https://github.com/RogelioRomo/ratefreak/releases/download/untagged-984133fa5cab5ace3319/online-packaging-acceptance.json"
+    },
+    "packaging-qualification.json": {
+      "bytes": 9812,
+      "id": 824668906,
+      "sha256": "b766fe6513c269ed843f5b7978bfcd9ac3457f2723d44af6761776172e4ff853",
+      "url": "https://github.com/RogelioRomo/ratefreak/releases/download/untagged-984133fa5cab5ace3319/packaging-qualification.json"
+    },
+    "ratefreak-0.1.2-linux-amd64-online.tar.gz": {
+      "bytes": 3821120,
+      "id": 824668675,
+      "sha256": "ba953ce85d78ebc3e4d63ccc1b4fae0e3b8221173b2613c2dc26faa7759c1998",
+      "url": "https://github.com/RogelioRomo/ratefreak/releases/download/untagged-984133fa5cab5ace3319/ratefreak-0.1.2-linux-amd64-online.tar.gz"
+    },
+    "reviewed-source-materials-0.1.2.tar.gz.part001": {
+      "bytes": 1500000000,
+      "id": 815095217,
+      "sha256": "26ae8a085d20a8107f447deb0c1795df24502e18f357c318d3bee6eeb73cd95e",
+      "url": "https://github.com/RogelioRomo/ratefreak/releases/download/untagged-984133fa5cab5ace3319/reviewed-source-materials-0.1.2.tar.gz.part001"
+    },
+    "reviewed-source-materials-0.1.2.tar.gz.part002": {
+      "bytes": 1500000000,
+      "id": 815095209,
+      "sha256": "56f0ee6afa27b807915c36ec1a269043f79de8fa8ef309581b3c0a274811bb29",
+      "url": "https://github.com/RogelioRomo/ratefreak/releases/download/untagged-984133fa5cab5ace3319/reviewed-source-materials-0.1.2.tar.gz.part002"
+    },
+    "reviewed-source-materials-0.1.2.tar.gz.part003": {
+      "bytes": 274671107,
+      "id": 815095227,
+      "sha256": "b3b4eaddfe8a68c28ae83a22dcb9f82c65533c9935f74ad4ea1aa3e0a10f6783",
+      "url": "https://github.com/RogelioRomo/ratefreak/releases/download/untagged-984133fa5cab5ace3319/reviewed-source-materials-0.1.2.tar.gz.part003"
+    },
+    "source-delivery-receipt.json": {
+      "bytes": 4124,
+      "id": 824605012,
+      "sha256": "a1a3da3bcb8af2685c50e2db9e88cd1c37af19bdabbfc51ae803e820ae49c204",
+      "url": "https://github.com/RogelioRomo/ratefreak/releases/download/untagged-984133fa5cab5ace3319/source-delivery-receipt.json"
+    },
+    "source-reference.json": {
+      "bytes": 3741,
+      "id": 824605162,
+      "sha256": "b22e88cd857d7d249614115be364456595c9acd91de0d42f50d2f595f331efd9",
+      "url": "https://github.com/RogelioRomo/ratefreak/releases/download/untagged-984133fa5cab5ace3319/source-reference.json"
+    },
+    "sources-manifest.json": {
+      "bytes": 120866,
+      "id": 824605269,
+      "sha256": "47bfa52910108585edf674ed6bdfd8742f93018ee3254dc0b339dcb2dd18a030",
+      "url": "https://github.com/RogelioRomo/ratefreak/releases/download/untagged-984133fa5cab5ace3319/sources-manifest.json"
+    }
+  },
+  "contract_assets": [
+    "DEPENDENCY-SOURCES.md",
+    "SHA256SUMS",
+    "SOURCE-SHA256SUMS",
+    "delivery-tools-source.tar.gz",
+    "delivery-tools.json",
+    "dependency-sources-001.tar.gz",
+    "dependency-sources-002.tar.gz",
+    "dependency-sources-003.tar.gz",
+    "dependency-sources-004.tar.gz",
+    "dependency-sources-005.tar.gz",
+    "dependency-sources-006.tar.gz",
+    "dependency-sources-007.tar.gz",
+    "online-packaging-acceptance.json",
+    "packaging-qualification.json",
+    "ratefreak-0.1.2-linux-amd64-online.tar.gz",
+    "source-delivery-receipt.json",
+    "source-reference.json",
+    "sources-manifest.json"
+  ],
+  "draft": true,
+  "format": 1,
+  "kind": "online-only-draft-assets",
+  "publication_digest": "sha256:98f63e30eb06ff1bf739634fb28cf47f0f50f60dbeec334f918c1c08fd467c46",
+  "release_id": 464119811,
+  "release_url": "https://github.com/RogelioRomo/ratefreak/releases/tag/untagged-984133fa5cab5ace3319",
+  "retained_historical_assets": [
+    "reviewed-source-materials-0.1.2.tar.gz.part001",
+    "reviewed-source-materials-0.1.2.tar.gz.part002",
+    "reviewed-source-materials-0.1.2.tar.gz.part003"
+  ],
+  "version": "0.1.2"
+}

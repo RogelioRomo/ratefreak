@@ -5,6 +5,10 @@ draft for owner-account testing. Packaging implementation and local tests do not
 close hosted qualification or authorize release publication. Historical 0.1.0,
 0.1.1 and original v0.1.2 receipts retain their original scope.
 
+The current draft's source upload, anonymous runtime acquisition, exact-installer
+startup/HTTPS and authenticated source-download gates have passed. See the
+[final inventory and qualification](release-evidence/2026-12-02-online-only-packaging/README.md).
+
 ## Versions and frozen images
 
 Root `VERSION` is authoritative and matches `web/package.json`. Preserve the
@@ -165,7 +169,7 @@ applications through its selected operation. No persistent account-token secret
 is introduced. The following startup job has only read permissions and runs on a
 fresh standard runner after source verification succeeds. See GitHub's
 [draft listing permission](https://docs.github.com/en/rest/releases/releases#list-releases).
-The source check It never unpacks/recompiles/repackages those sources or uploads
+The source check never unpacks/recompiles/repackages those sources or uploads
 large test artifacts. A source download failure keeps qualification incomplete.
 Public summary receipts bind exact installer/operator/source hashes and record
 bytes, elapsed time and access mode. Anonymous source URL/hash verification

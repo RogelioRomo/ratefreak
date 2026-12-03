@@ -60,14 +60,14 @@ owner-account authentication is sufficient during testing.
   publication consumes only small authenticated metadata and a completed receipt.
 - [x] Owner/main/public guarded workflows and focused unit checks for exact
   installer/source approval, source upload conflicts and changed-tooling binding.
-- [ ] Complete the separate real source validation/upload operation and retain
+- [x] Complete the separate real source validation/upload operation and retain
   its exact source envelope/receipt. All original pack hashes must match.
-- [ ] Run the small publication and fresh anonymous five-digest acquisition gate.
-- [ ] Qualify the downloaded exact CLI's fresh startup and authenticated draft
+- [x] Run the small publication and fresh anonymous five-digest acquisition gate.
+- [x] Qualify the downloaded exact CLI's fresh startup and authenticated draft
   source downloads on a disposable standard Ubuntu runner. Retain bytes/timing
   and exact new installer/operator/source hashes.
-- [ ] Review final draft asset inventory and retained/new evidence with the owner.
-  Public release publication requires separate authorization.
+- [x] Prepare the [final draft asset inventory and qualification evidence](release-evidence/2026-12-02-online-only-packaging/README.md)
+  for owner review. Public release publication requires separate authorization.
 - [ ] After authorized publication, verify final source URLs anonymously.
 - [ ] At a genuine future release, qualify online-to-online upgrade with two
   real versions. Other store/provider coverage retains its recorded limits.

@@ -1,0 +1,29 @@
+{
+  "access_mode": "authenticated-draft",
+  "anonymous_public_source_urls": "Deferred until separately authorized publication.",
+  "application_execution": "Reused successful hosted qualification of these identical installer bytes.",
+  "assets": {
+    "SHA256SUMS": {
+      "bytes": 648,
+      "sha256": "995fae8a3520839afdcb685ade87e2e3d80021af99c9c25c6a526604f7134104"
+    },
+    "online-packaging-acceptance.json": {
+      "bytes": 20905,
+      "sha256": "2fac1e361edb76c208da64fe05a8648d3c3c46a819d804bb82f4fe951335c042"
+    },
+    "packaging-qualification.json": {
+      "bytes": 9812,
+      "sha256": "b766fe6513c269ed843f5b7978bfcd9ac3457f2723d44af6761776172e4ff853"
+    },
+    "ratefreak-0.1.2-linux-amd64-online.tar.gz": {
+      "bytes": 3821120,
+      "sha256": "ba953ce85d78ebc3e4d63ccc1b4fae0e3b8221173b2613c2dc26faa7759c1998"
+    }
+  },
+  "complete": true,
+  "downloaded_installer_closure_verified": true,
+  "draft": true,
+  "format": 1,
+  "release_id": 464119811,
+  "verified_at_utc": "2026-12-02T23:57:13.969508+00:00"
+}

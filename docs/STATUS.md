@@ -171,11 +171,18 @@ source processing from routine small-installer publication. Native tooling and
 metadata checks preserve frozen runtime mounts, original producer/backup IDs,
 five public image digests and all seven dependency-source pack identities.
 
-The existing v0.1.2 release remains draft. Real source uploads/completed receipt,
-new small publication and exact-installer hosted startup/source-download evidence
-are still pending; local implementation checks do not close those gates. Owner
-account authentication is sufficient during draft testing. Anonymous source
-verification follows separately authorized public publication. No app images
-were rebuilt and no local application containers were run for this change.
+The existing v0.1.2 release remains draft. Real source verification/uploads,
+metadata-only publication, anonymous exact-CLI five-image acquisition, fresh
+startup/HTTPS and authenticated draft source downloads have passed hosted gates.
+The qualified 3,821,120-byte installer, checksums and static/hosted receipts are
+uploaded; all 21 draft assets are inventoried, including three preserved
+historical source-input parts. Final small-asset downloads match their qualified
+hashes and closure. See [the final evidence](release-evidence/2026-12-02-online-only-packaging/README.md).
+
+Public release publication remains unauthorized. Anonymous source verification
+follows separately authorized publication; owner authentication is sufficient
+for this draft phase. No app images were rebuilt and no local application
+containers or broad app CI were run for this change. Prior app evidence retains
+its original scope and remaining store/provider/upgrade coverage limits.
 See [the current checklist](self-hosted-release-plan.md#current-online-only-v012-packaging)
 and [release procedure](releasing.md).

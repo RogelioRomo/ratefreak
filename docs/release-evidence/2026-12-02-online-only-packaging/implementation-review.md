@@ -2,15 +2,18 @@
 
 Reviewed 2026-12-02. Implementation commit `1d1c68404334af516fad6550296269ae74981efa`
 on isolated branch `online-only-release`; original branch base `de193a7`.
+Hosted harness corrections through `c30f0bd` are integrated into `main`.
 The plan requests no reviewer agents, so this is the author's review.
 
-Local implementation is ready for trusted-main integration and hosted testing.
-The release remains draft and is not ready for public publication: completed
-real source uploads/receipt and hosted qualification remain outstanding.
+Implementation is integrated into main. Source operation, small publication,
+anonymous runtime acquisition, exact-installer startup/HTTPS and authenticated
+draft source downloads passed. Final draft assets are uploaded and inventoried.
+The release remains draft pending the owner's separate public-publication decision.
+See [final qualification](README.md).
 
 ## Verification
 
-- Release tooling: `python3 -m unittest discover -s deploy/release` — 278 passed.
+- Release tooling: `python3 -m unittest discover -s deploy/release` — 282 passed (final hosted-harness/policy tree).
   The existing Node/Git fixture required execution outside the sandbox; no app
   containers or image builds were involved.
 - Self-host tooling: `python3 -m unittest discover -s deploy/self-host` — 111 passed.
@@ -53,9 +56,11 @@ The native hosted gate approves exact installer/source hashes, extracts the
 actual installer and runs its CLI. Draft sources are streamed and hash-checked
 with account authentication; each payload is deleted afterward.
 
-No unresolved code findings were identified in this author pass. No deferred
-minor findings. Hosted behavior and real completed source upload/download closure
-are deliberately unqualified until those jobs actually pass.
+The author pass identified no remaining code findings. Hosted testing then exposed
+an ingress alias/ID mismatch in the new harness and a draft-listing permission
+boundary; both have failing-then-passing focused regressions and successful live
+proof after correction. No deferred minor findings. Completed real source and
+hosted results are recorded in the final acceptance receipt.
 
 ## Decisions and limits
 
@@ -91,14 +96,34 @@ are deliberately unqualified until those jobs actually pass.
   ingress. This covers external ingress and does not newly qualify built-in
   ports 80/443. Original broader app evidence retains its original scope.
 
-## Remaining authorized work
+## Completed authorized work and remaining publication boundary
 
-After owner-approved trusted-main integration, run the separate full source
-operation, small publication/anonymous runtime gate, and exact-installer hosted
-startup/authenticated source-download gate. Record their actual hashes, timing,
-byte totals and final draft inventory. Do not rebuild images or repeat the broad
-browser/provider/recovery matrix. Publishing the release still requires separate
-owner authorization; anonymous final source URLs remain a post-publication gate.
+The owner approved main integration; all three hosted runs passed and final assets
+were uploaded to the existing draft. The final four small assets were downloaded
+again and matched their qualified byte hashes and archive closure. All source pack
+identities remain unchanged. No image build, local application containers or broad
+browser/provider/recovery repeat occurred. Publishing the release still requires
+separate owner authorization; anonymous final source URLs remain a post-publication
+gate. The genuine two-version online upgrade and original coverage limits remain.
+
+Additional rulings during hosted execution:
+
+- A push-capable ephemeral token is required to list draft releases. Isolate this
+  capability in a guarded source-GET job; keep startup read-only. Trusted source
+  read code has API write capability, so its exact command/admission policy remains
+  necessary. No persistent owner token is stored and no API write is performed.
+- Correct the hosted Caddy override to use the selected immutable local ID, as
+  the operator requires. This harness-only fix does not change exported tools or
+  source packs; the new regression exercises the real compose contract.
+- Repeat the narrow changed hosted boundary after its failure, while reusing the
+  successful source operation, immutable publication and older broad app evidence.
+  This obtains a complete successful run without another source rebuild/upload or
+  browser/provider/recovery matrix.
+- Keep later hosted acceptance external to the frozen installer/publication tree.
+  The uploaded acceptance JSON and final inventory bind its hash; static receipts
+  remain immutable. Verification consumers must distinguish static versus live
+  scopes and use the accompanying actual hosted receipt.
+
 
 The final evidence-only commit uses `[skip ci]` to honor the plan's instruction
 not to repeat broad app CI when integrating this packaging change. GitHub's

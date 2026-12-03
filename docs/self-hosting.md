@@ -284,7 +284,8 @@ over newer user data.
 ### Online release downloads
 
 Release installation is online-only. The v0.1.2 candidate remains a draft for
-owner-account testing; its new packaging still needs hosted qualification.
+owner-account testing; its exact installer, startup/HTTPS and authenticated
+source downloads have passed [hosted qualification](release-evidence/2026-12-02-online-only-packaging/README.md).
 Published 0.1.0/0.1.1 assets and evidence remain historical. Use this procedure
 when the trusted release supplies a qualified
 `ratefreak-VERSION-linux-amd64-online.tar.gz` and matching `SHA256SUMS`.

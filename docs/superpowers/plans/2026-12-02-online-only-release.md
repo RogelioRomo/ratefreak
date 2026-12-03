@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Status:** Local online-only operator, producer/workflow migration and documentation are implemented and unit-tested. A read-only rehearsal uses the real frozen metadata. Completed real source uploads/receipt and hosted exact-installer qualification remain pending trusted-main integration. GitHub release publication is not authorized.
+**Status:** Complete for the owner-approved authenticated draft phase. Implementation is merged/pushed to `main`; real source upload, metadata-only publication, anonymous runtime acquisition, exact-installer startup/HTTPS and authenticated source downloads passed. Final assets are uploaded to the existing v0.1.2 draft and inventoried in [the evidence](../../release-evidence/2026-12-02-online-only-packaging/README.md). Public release publication remains unauthorized; anonymous source URL checks follow that separate decision.
 
 **Goal:** Remove offline installation support and deliver an online installer with the existing verified dependency-source bundles.
 
@@ -62,8 +62,8 @@
 
 - [x] Add failing checks for missing/changed existing packs, mismatched source/image identity, missing updated tooling source and tampered source hashes. Assert all seven original dependency-pack byte identities are preserved.
 - [x] Adapt source-index validation to the new online release identity. Preserve original dependency pack bytes, notices, patches and build/relink materials. Add a separately hash-bound tooling source asset when required; do not repack all dependencies to update first-party tools.
-- [ ] Run affected source/metadata tests and verify the real retained material/hash closure once if the validation path changes. Reuse prior compliance/build/source evidence for unchanged materials. Expected: all retained pack hashes match and new tooling source matches the exact installer export; no offline runtime archive is needed.
-- [ ] Record the separate source operation and its completed image/index/pack-hash-bound receipt, exact GitHub release asset names/URLs, and commit. No license audit, dependency-source reduction, native recompilation or repeated source acquisition.
+- [x] Run affected source/metadata tests and verify the real retained material/hash closure once if the validation path changes. Reuse prior compliance/build/source evidence for unchanged materials. Expected: all retained pack hashes match and new tooling source matches the exact installer export; no offline runtime archive is needed.
+- [x] Record the separate source operation and its completed image/index/pack-hash-bound receipt, exact GitHub release asset names/URLs, and commit. No license audit, dependency-source reduction, native recompilation or repeated source acquisition.
 
 ## Task 4: Replace the offline preparation and publication paths
 
@@ -85,10 +85,10 @@
 
 - [x] Remove offline installation instructions, offline support promises and cross-mode gates. Preserve historical evidence with a clear historical scope; preserve online Docker-store compatibility, backup/restore and recovery requirements.
 - [x] Add focused checks for exact dispatch/input binding and authenticated draft source-download/hash verification; anonymous checks are deferred per owner clarification. Do not upload multi-gigabyte test artifacts or introduce persistent Actions caches.
-- [ ] On a disposable public standard Ubuntu runner, download the final installer, run its exact exported CLI, pull all five digest-pinned images and perform fresh startup. Verify source assets anonymously from their final retained URLs with inventory/hash closure. No local application containers.
-- [ ] Exercise upgrade or backup/restore again only if Tasks 2–4 changed the relevant selection/migration/backup behavior. If helpers moved without behavior change, reuse prior broader app results and run the narrower changed-boundary proof; record the rationale and exact tested operator hashes. No automatic repeat of the complete browser/recovery/provider suite.
-- [ ] Record evidence retained versus newly generated, remaining live-provider/store coverage, final byte/timing measurements and unchanged source-pack identities. Confirm draft status and present final assets for the owner's separate release-publication decision.
-- [ ] Commit documentation/evidence; do not rerun tests after evidence-only edits.
+- [x] On disposable public standard Ubuntu runners, download the final installer, run its exact exported CLI, pull all five digest-pinned images and perform fresh startup. Verify source assets through the authenticated draft release API with inventory/hash closure; permanent anonymous URLs are deferred per owner clarification. No local application containers.
+- [x] Exercise upgrade or backup/restore again only if Tasks 2–4 changed the relevant selection/migration/backup behavior. If helpers moved without behavior change, reuse prior broader app results and run the narrower changed-boundary proof; record the rationale and exact tested operator hashes. No automatic repeat of the complete browser/recovery/provider suite.
+- [x] Record evidence retained versus newly generated, remaining live-provider/store coverage, final byte/timing measurements and unchanged source-pack identities. Confirm draft status and present final assets for the owner's separate release-publication decision.
+- [x] Commit documentation/evidence; do not rerun tests after evidence-only edits.
 
 ## Plan review
 
