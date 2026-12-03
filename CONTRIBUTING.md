@@ -27,11 +27,11 @@ dotnet tool restore
 pnpm --dir web install --frozen-lockfile
 ```
 
-Follow the [backend setup](README.md#1-prerequisites) for local PostgreSQL, API
+Follow the [backend setup](docs/development.md#database-and-api) for local PostgreSQL, API
 configuration and explicit migrations, then the
 [web accounts setup](web/README.md#local-accounts-setup) for matching server-only
 proxy secrets and local origins. Complete the
-[first-run setup](README.md#first-run-administrator-setup) for a fresh database.
+[first-run setup](docs/development.md#first-run-administrator-setup) for a fresh database.
 
 The API does not load `.env` automatically, and it does not migrate the database
 at startup. Use your own development secrets and a database you can safely change.

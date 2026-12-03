@@ -161,7 +161,7 @@ Imported details show available authors, an honest first-publication year and a
 canonical work source link. Edition IDs and ISBNs do not create separate entries.
 The API also shares a bounded successful-metadata cache across every provider
 (five-minute searches, one-hour details); React Query remains the browser JSON
-cache and does not cache image bytes. See [provider configuration](../README.md#open-library-books-and-shared-provider-caching).
+cache and does not cache image bytes. See [provider configuration](../docs/self-hosting.md#provider-configuration-and-image-cache).
 
 ## Provider discovery and import
 
