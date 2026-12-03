@@ -35,8 +35,9 @@ export function MediaDetailScreen({ id }: MediaDetailScreenProps) {
       : media.isPending ? <LoadingState layout="detail" label="Loading title…" />
       : !media.data || (media.isError && !isRecoverableReadError(media.error)) ? <ReadErrorState error={media.error} returnTo={`/catalog/${id}`} title="Title unavailable." onRetry={() => void media.refetch()} />
       : <><RefreshStatus active={media.isFetching} label="Refreshing title…" />{media.isError && <ErrorState title="Title unavailable." description="We couldn’t refresh this title. Showing the previous version; your draft is kept." onRetry={() => void media.refetch()} />}<article className={styles.detail} aria-busy={media.isFetching}>
-        <div className={styles.artwork}><MediaArtwork reference={media.data.imageReference} title={media.data.title} type={media.data.type} sizes="(max-width: 368px) calc(100vw - 3rem), 320px" /></div>
+        <div className={styles.artwork}><MediaArtwork reference={media.data.imageReference} title={media.data.title} type={media.data.type} sizes="(max-width: 32rem) 25vw, (max-width: 40rem) 128px, 320px" /></div>
         <div className={styles.content}>
+          <div className={styles.intro}>
           <p className={styles.type}>{media.data.category?.name ?? mediaLabels[media.data.type]}</p>
           <h1>{media.data.title}</h1>
           <a className={styles.activityShortcut} href="#title-activity">Track, rate or review</a>
@@ -44,8 +45,9 @@ export function MediaDetailScreen({ id }: MediaDetailScreenProps) {
           {media.data.type === "book" ? <BookMetadata metadata={media.data.metadata} externalId={media.data.externalIds?.find(identity => identity.provider === "openlibrary" && identity.namespace === "work")?.externalId} />
             : media.data.type === "song" || media.data.type === "album" ? <MusicMetadata metadata={media.data.metadata} />
             : media.data.type !== "custom" && <p className={styles.date}>{media.data.releaseDate ? <time dateTime={media.data.releaseDate}>{new Date(`${media.data.releaseDate}T00:00:00Z`).toLocaleDateString("en", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" })}</time> : "Release date unavailable"}</p>}
+          </div>
           <section className={styles.description} aria-labelledby="about-title"><h2>About this title</h2><p>{media.data.description?.trim() || "No description available yet."}</p></section>
-          <CatalogCredits type={media.data.type} providers={media.data.externalIds?.map(identity => identity.provider) ?? []} />
+          <div className={styles.credits}><CatalogCredits type={media.data.type} providers={media.data.externalIds?.map(identity => identity.provider) ?? []} /></div>
         </div>
       </article><CatalogReportControls item={media.data} /><TitleActivity loginReturnTo={loginReturnTo} mediaId={id.toLowerCase()} canShareRating={media.data.visibility === "public" && media.data.category?.scope === "public" && media.data.category.isHidden === false && media.data.isHidden === false && media.data.isArchived === false} /></>}
   </div>;
