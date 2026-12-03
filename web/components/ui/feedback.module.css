@@ -11,3 +11,14 @@
 .state p { color: var(--muted); line-height: 1.7; }
 .errorState { background: var(--error-surface); border-color: var(--error-border); }
 .errorState h2, .errorState p { color: var(--error); }
+.loading { min-width: 0; }
+.loadingLabel, .refresh { color: var(--muted); font-size: .875rem; line-height: 1.7; }
+.loading > .loadingLabel { margin-bottom: 1.5rem; }
+.refresh { margin-block: .75rem; }
+.missing { padding-block: clamp(3rem, 8vw, 6rem); max-width: 48rem; }
+.missing :is(h1, h2) { font: 500 clamp(2.5rem, 5vw, 4.5rem)/1.1 var(--font-editorial); letter-spacing: -.035em; overflow-wrap: anywhere; }
+.missing p { color: var(--muted); line-height: 1.7; max-width: 55ch; margin-top: 1.5rem; }
+.recovery { display: flex; flex-wrap: wrap; gap: .75rem 2rem; margin-top: 1.5rem; }
+.recovery a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--accent); }
+.pageError { padding-block: 3rem; display: grid; gap: 1.5rem; justify-items: start; }
+.pageError > a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--accent); }

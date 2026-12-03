@@ -7,7 +7,10 @@ import { useSession } from "@/features/auth/hooks/use-session";
 import { sessionQueryKey } from "@/features/auth/session/query-keys";
 import type { AccountProfile } from "@/features/auth/interfaces/account-profile";
 import { isMediaId } from "@/features/catalog/query/filters";
+import { ReadErrorState } from "@/components/ui/read-error-state";
 import { ErrorState } from "@/components/ui/error-state";
+import { MissingState } from "@/components/ui/missing-state";
+import { RefreshStatus } from "@/components/ui/refresh-status";
 import { LoadingState } from "@/components/ui/loading-state";
 import { useDiscussion } from "../hooks/use-discussion";
 import { commentPage, discussionHref } from "../query/paging";
@@ -22,10 +25,10 @@ export function DiscussionScreen({ reviewId }: DiscussionProps) {
  const cached = client.getQueryData<AccountProfile | null>(sessionQueryKey);
  const missing = review.error instanceof ApiError && review.error.status === 404;
  const available = !missing && !!session.account && !session.error && !session.isTransitioning && session.account.id === cached?.id;
- if (!valid) return <p>Invalid review address.</p>;
- if (review.isPending) return <LoadingState label="Loading review…" />;
- if (review.isError && !review.data) return <ErrorState title="Review unavailable" description="This review may have been removed, or requests may be limited. Wait and try again." onRetry={() => void review.refetch()} />;
- return <div className={styles.screen}><h1>Review discussion.</h1>{review.isError && <ErrorState title="Review unavailable" description={missing ? "This review is no longer available." : "We couldn’t refresh the review. Your draft is kept."} onRetry={() => void review.refetch()} />}<div hidden={missing} inert={missing}><ReviewContext key={review.data.id} review={review.data} available={!missing} /><h2>Comments</h2>
+ if (!valid || missing && !review.data) return <MissingState title="Review unavailable" description="This review is missing or isn’t accessible to you." href="/" linkLabel="Go home" />;
+ if (review.isPending) return <LoadingState layout="feed" label="Loading review…" />;
+ if (review.isError && !review.data) return <ReadErrorState error={review.error} title="Review unavailable" description="This review may have been removed, or requests may be limited. Wait and try again." onRetry={() => void review.refetch()} />;
+ return <div className={styles.screen}><h1>Review discussion.</h1><RefreshStatus active={!!review.data && review.isFetching} label="Refreshing review…" />{review.isError && <ErrorState title="Review unavailable" description={missing ? "This review is no longer available." : "We couldn’t refresh the review. Your draft is kept."} onRetry={() => void review.refetch()} />}<div hidden={missing} inert={missing}><ReviewContext key={review.data.id} review={review.data} available={!missing} /><h2>Comments</h2>
   {page === null ? <><p role="alert">Invalid comment page.</p><Link href={discussionHref(reviewId)}>Reset comment page</Link></> : <>
    <CommentList reviewId={reviewId} page={page} enabled={!missing} />
    {cached && <CommentForm key={`${cached.id}:${reviewId}`} reviewId={reviewId} accountId={cached.id} available={available} />}

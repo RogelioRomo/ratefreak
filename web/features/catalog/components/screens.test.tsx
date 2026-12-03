@@ -6,7 +6,7 @@ import { beforeEach, expect, it, vi } from "vitest";
 import { CatalogScreen } from "./catalog-screen";
 import { MediaDetailScreen } from "./media-detail-screen";
 
-vi.mock("@/features/personal/components/title-activity", () => ({ TitleActivity: () => null }));
+vi.mock("@/features/personal/components/title-activity", () => ({ TitleActivity: () => <textarea aria-label="Review draft" /> }));
 vi.mock("@/features/custom-catalog/api/custom-catalog", async importOriginal => ({
   ...await importOriginal<typeof import("@/features/custom-catalog/api/custom-catalog")>(),
   getCategories: async () => ({ items: [{ id: "b1111111-1111-1111-1111-111111111111", name: "Board games", scope: "public", revision: 1 }], page: 1, pageSize: 100, totalCount: 1 }),
@@ -20,7 +20,7 @@ const page = { items: [item], totalCount: 42, page: 1, pageSize: 20 };
 function setup(child = <CatalogScreen />) {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: 0 } } });
   const wrapper = ({ children }: { children: React.ReactNode }) => <QueryClientProvider client={client}>{children}</QueryClientProvider>;
-  return render(child, { wrapper });
+  return { ...render(child, { wrapper }), client };
 }
 beforeEach(() => { route.query = ""; route.push.mockReset(); fetchMock.mockReset(); vi.stubGlobal("fetch", fetchMock); });
 it("shows loading then linked results and filter-preserving pagination", async () => {
@@ -142,4 +142,30 @@ it("keeps the direct Open Library cover URL in catalog results", async () => {
   const image = await screen.findByRole("img", { name: /artwork for/i });
   expect(image).toHaveAttribute("src", imageReference);
   expect(image).not.toHaveAttribute("srcset");
+});
+
+it("keeps title content and the review editor mounted during a refresh and a recoverable failure", async () => {
+  fetchMock.mockResolvedValueOnce(Response.json({ ...item, description: null }));
+  const {client} = setup(<MediaDetailScreen id={id} />);
+  const editor = await screen.findByLabelText("Review draft");
+  fireEvent.change(editor, { target: { value: "Unsaved opinion" } });
+  let resolve!: (response: Response) => void;
+  fetchMock.mockImplementation(() => new Promise(r => { resolve = r; }));
+  let refreshing!: Promise<void>;
+  act(() => { refreshing = client.invalidateQueries({ queryKey: ["catalog"] }); });
+  expect(await screen.findByText("Refreshing title…")).toBeInTheDocument();
+  expect(screen.getByLabelText("Review draft")).toBe(editor);
+  await act(async () => { resolve(Response.json({}, { status: 503 })); await refreshing; });
+  expect(await screen.findByRole("alert")).toHaveTextContent("Title unavailable.");
+  expect(screen.getByLabelText("Review draft")).toBe(editor);
+  expect(editor).toHaveValue("Unsaved opinion");
+});
+it.each([401,403,404])("conceals previously loaded title data after a %s response", async status => {
+  fetchMock.mockResolvedValueOnce(Response.json({ ...item, description: null }));
+  const {client} = setup(<MediaDetailScreen id={id} />);
+  await screen.findByLabelText("Review draft");
+  fetchMock.mockResolvedValue(Response.json({}, {status}));
+  await act(() => client.invalidateQueries({queryKey:["catalog"]}));
+  await waitFor(() => expect(screen.queryByLabelText("Review draft")).toBeNull());
+  expect(screen.queryByRole("heading",{name:item.title.trim()})).toBeNull();
 });

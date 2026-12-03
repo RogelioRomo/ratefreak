@@ -1,5 +1,5 @@
 import { Suspense } from "react";
 import { CollectionsScreen } from "@/features/collections/components/collections-screen";
-import { LoadingState } from "@/components/ui/loading-state";
+import Loading from "./loading";
 export const metadata = {title: "Collections | RateFreak"};
-export default function CollectionsPage() { return <Suspense fallback={<LoadingState label="Loading collections…"/>}><CollectionsScreen/></Suspense>; }
+export default function CollectionsPage() { return <Suspense fallback={<Loading />}><CollectionsScreen/></Suspense>; }

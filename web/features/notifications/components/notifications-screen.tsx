@@ -5,7 +5,9 @@ import { useEffect, useState } from "react";
 import { useSession } from "@/features/auth/hooks/use-session";
 import { usePersonalWrite } from "@/features/personal/hooks/use-personal-write";
 import { Button } from "@/components/ui/button";
+import { RefreshStatus } from "@/components/ui/refresh-status";
 import { LoadingState } from "@/components/ui/loading-state";
+import { ReadErrorState } from "@/components/ui/read-error-state";
 import { ErrorState } from "@/components/ui/error-state";
 import { ApiError } from "@/shared/api/api-error";
 import { clearNotifications, deleteNotification, readAllNotifications, setNotificationRead } from "../api/notifications";
@@ -37,15 +39,15 @@ function Inbox({ accountId }: { accountId: string }) {
   }
   if (unauthorized) return <p role="alert">Your session expired. <Link href="/login?returnTo=%2Fnotifications">Log in to view notifications</Link></p>;
   return <>
-    <div className={styles.toolbar}><p>{query.data ? `${query.data.unreadCount} unread` : "Your inbox"}</p><div className={styles.actions}>
+    <RefreshStatus active={!!query.data && query.isFetching} label="Refreshing notifications…" /><div className={styles.toolbar}><p>{query.data ? `${query.data.unreadCount} unread` : "Your inbox"}</p><div className={styles.actions}>
       <Button variant="secondary" disabled={write.pending || !query.data?.unreadCount || query.isError} onClick={() => void perform(readAllNotifications, "All available notifications marked as read.")}>Mark all as read</Button>
       <Button variant="secondary" disabled={write.pending} onClick={() => { write.clearError(); setConfirm(true); }}>Clear inbox</Button>
     </div></div>
     <p role="status" className={styles.feedback}>{message}</p>
     {write.error && <p role="alert" className={styles.error}>We couldn’t confirm that change. Refresh your inbox before trying again. <Button variant="secondary" onClick={() => { void query.refetch(); void write.client.invalidateQueries({queryKey: notificationKeys.count(accountId)}); }}>Refresh inbox</Button></p>}
-    {query.isError && <ErrorState title="Notifications unavailable." description="Please wait if requests are limited, then try again." onRetry={() => void query.refetch()} />}
-    {query.isPending ? <LoadingState label="Loading notifications…" /> : query.data && <>
-      {!query.data.items.length ? <section className={styles.empty}><h2>You’re all caught up.</h2><p>New followers and comments on your reviews will appear here.</p></section> : <ul className={styles.list}>{query.data.items.map(item => <li key={item.id} className={item.readAt ? undefined : styles.unread}>
+    {query.isError && <ReadErrorState error={query.error} returnTo="/notifications" title="Notifications unavailable." description="Please wait if requests are limited, then try again." onRetry={() => void query.refetch()} />}
+    {query.isPending ? <LoadingState layout="list" label="Loading notifications…" /> : query.data && <>
+      {!query.data.items.length ? <section className={styles.empty}><h2>You’re all caught up.</h2><p>New followers and comments on your reviews will appear here.</p></section> : <ul className={styles.list} aria-busy={query.isFetching}>{query.data.items.map(item => <li key={item.id} className={item.readAt ? undefined : styles.unread}>
         <div className={styles.event}><Avatar reference={item.actor.avatarUrl} /><span className={styles.state}>{item.readAt ? "Read" : "Unread"}</span>
           <Link href={item.kind === "follow" ? `/users/${encodeURIComponent(item.actor.handle)}` : `/reviews/${item.reviewId}`}
             onClick={() => { if (!item.readAt) void openNotification(item.id).then(saved => { if (!saved) setMessage("We couldn’t mark that notification as read. Try the read control in your inbox."); }); }}>

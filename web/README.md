@@ -172,9 +172,13 @@ visitors can explicitly import into the shared catalog. This does not create a
 personal library entry. New and existing imports have distinct outcomes and a
 link to the canonical title. Import requests are never automatically replayed.
 
-Anonymous previews offer Log in to import and return to the same preview after
-login. Continuations accept only canonical internal provider-preview, library and
-catalog-detail paths;
+Provider search and previews require a signed-in account, both in the UI and at
+the API. Anonymous visitors see a login link without starting provider requests;
+login returns to the validated discovery search or title preview. Logging out
+cancels pending provider reads and hides results. Search/preview query keys include
+the account identity. The public catalog remains browsable without an account.
+Continuations accept validated discovery filters and canonical internal
+provider-preview, library and catalog-detail paths;
 other login destinations retain the existing `/account` behavior.
 
 The restricted proxy additionally permits GET `media/providers`, GET
@@ -572,3 +576,29 @@ installed dependencies and pinned supplements. Do not edit this ignored output.
 Docker builds generate and retain the same notices. See the
 [collector instructions](../deploy/compliance/README.md) and
 [release evidence/remaining obligations](../docs/release-compliance-verification.md).
+
+## Installable web app
+
+RateFreak includes `/manifest.webmanifest`, regular/maskable app icons and an Apple
+touch icon. Serve the frontend over HTTPS in production. The footer offers an
+installation prompt when the browser makes one available, or manual instructions.
+Installed mode hides that control. App identity and scope are the frontend origin
+and `/`; no deployment hostname is hard-coded.
+
+The production-only `/sw.js` worker supplies a self-contained offline recovery page
+for failed document navigations. Its retry link preserves the requested URL.
+The worker embeds only that generic page: it does not use Cache Storage or persist
+API responses, rendered pages, private artwork, authentication or account data.
+APIs (including OAuth callbacks), writes, cross-origin requests and Next/RSC assets
+pass through. An online HTTP error keeps its original response. Private content
+and writes still need a connection; interrupted writes must be checked before retry.
+
+Updates wait for an explicit **Refresh app** action, with a reminder to save work
+first. Activating an update never automatically reloads other open tabs. The app
+checks for worker updates when returning to a visible tab. Browser/OS installation
+and background behavior vary; verify on real iOS and Android devices before release.
+Development does not register a worker; test production with a fresh browser profile.
+
+The icon source is `public/icons/ratefreak.svg`. Run
+`node scripts/generate-pwa-icons.mjs` to regenerate the committed PNG/ICO assets
+using the existing Sharp dependency. See [the foundation spec](../docs/specs/pwa-foundation.md).

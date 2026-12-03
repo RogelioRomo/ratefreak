@@ -46,11 +46,28 @@ public sealed class ProviderEndpointTests
     [InlineData("/api/v1/media/external/musicbrainz/album/3bd76d40-7f0e-36b7-9348-91a33afee20e")]
     public async Task Disabled_provider_returns_unavailable_instead_of_empty_results(string route)
     {
-        await using var factory = new ApiFactory();
+        await using var factory = new ApiFactory(configureServices: ProviderTestAuthentication.Configure);
         using var client = factory.CreateClient();
         using var response = await client.GetAsync(route, TestContext.Current.CancellationToken);
         Assert.Equal(HttpStatusCode.ServiceUnavailable, response.StatusCode);
         Assert.Equal("application/problem+json", response.Content.Headers.ContentType?.MediaType);
+    }
+
+    [Theory]
+    [InlineData("/api/v1/media/external/search?q=Alien&type=movie")]
+    [InlineData("/api/v1/media/external/search?provider=musicbrainz&q=Album&type=album")]
+    [InlineData("/api/v1/media/external/search?provider=igdb&q=Game&type=video_game")]
+    [InlineData("/api/v1/media/external/search?provider=openlibrary&q=Book&type=book")]
+    [InlineData("/api/v1/media/external/tmdb/movie/11")]
+    [InlineData("/api/v1/media/external/musicbrainz/album/3bd76d40-7f0e-36b7-9348-91a33afee20e")]
+    [InlineData("/api/v1/media/external/igdb/video_game/1942")]
+    [InlineData("/api/v1/media/external/openlibrary/book/OL45804W")]
+    public async Task Anonymous_provider_discovery_requires_authentication(string route)
+    {
+        await using var factory = new ApiFactory();
+        using var client = factory.CreateClient();
+        using var response = await client.GetAsync(route, TestContext.Current.CancellationToken);
+        Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
     }
 
     [Fact]
@@ -70,7 +87,7 @@ public sealed class ProviderEndpointTests
     [InlineData("q=%00&type=movie")]
     public async Task Invalid_search_input_is_rejected_before_provider_access(string query)
     {
-        await using var factory = new ApiFactory();
+        await using var factory = new ApiFactory(configureServices: ProviderTestAuthentication.Configure);
         using var client = factory.CreateClient();
         using var response = await client.GetAsync("/api/v1/media/external/search?" + query, TestContext.Current.CancellationToken);
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
@@ -84,7 +101,7 @@ public sealed class ProviderEndpointTests
     [InlineData("tmdb/episode/11")]
     public async Task Invalid_external_identity_is_rejected(string path)
     {
-        await using var factory = new ApiFactory();
+        await using var factory = new ApiFactory(configureServices: ProviderTestAuthentication.Configure);
         using var client = factory.CreateClient();
         using var response = await client.GetAsync("/api/v1/media/external/" + path, TestContext.Current.CancellationToken);
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
@@ -103,7 +120,7 @@ public sealed class ProviderEndpointTests
     public async Task External_search_budget_is_separate_from_local_catalog()
     {
         var cancellation = TestContext.Current.CancellationToken;
-        await using var factory = new ApiFactory();
+        await using var factory = new ApiFactory(configureServices: ProviderTestAuthentication.Configure);
         using var client = factory.CreateClient();
         for (var i = 0; i < 20; i++)
         {

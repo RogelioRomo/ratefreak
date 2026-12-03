@@ -230,6 +230,7 @@ public sealed class MediaImportTests(AccountDatabase database) : IClassFixture<A
         using var transport = new Transport { Status = HttpStatusCode.TooManyRequests };
         await using var factory = Factory(transport);
         using var client = Client(factory);
+        await SignIn(client);
         using var response = await client.GetAsync("/api/v1/media/external/tmdb/movie/11", Cancellation);
         Assert.Equal(HttpStatusCode.ServiceUnavailable, response.StatusCode);
         Assert.Equal(TimeSpan.FromSeconds(45), response.Headers.RetryAfter?.Delta);

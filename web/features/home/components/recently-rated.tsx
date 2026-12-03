@@ -17,7 +17,7 @@ export function RecentlyRated({ accountId }: { accountId: string }) {
   return <section className={styles.section} aria-labelledby="recently-rated-title">
     <header className={styles.heading}><h2 id="recently-rated-title">Recently rated</h2><p>Your latest opinions, all in one place.</p></header>
     {recent.isError ? <ErrorState title="Recently rated unavailable." description="We couldn’t load your latest ratings." onRetry={() => void recent.refetch()} />
-      : recent.isPending ? <LoadingState label="Loading your recent ratings…" />
+      : recent.isPending ? <LoadingState layout="recent" label="Loading your recent ratings…" />
       : recent.data.items.length ? <ul className={styles.grid}>{recent.data.items.map(({ media, score }) => <li key={media.id}>
         <Link href={`/catalog/${media.id}`} className={styles.item}>
           <div className={styles.cover}><MediaArtwork reference={media.imageReference} title={media.title} type={media.type} sizes="(max-width: 36rem) 40vw, (max-width: 60rem) 22vw, 160px" /></div>

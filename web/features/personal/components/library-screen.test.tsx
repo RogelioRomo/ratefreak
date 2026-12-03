@@ -80,3 +80,19 @@ it("keeps the direct Open Library cover URL in library rows", async()=>{
  const image=await screen.findByRole("img",{name:"Artwork for A film"});
  expect(image).toHaveAttribute("src",imageReference);expect(image).not.toHaveAttribute("srcset");
 });
+it.each([503,429,'network'])('retains a status draft and focus after a transient %s list refresh failure',async failure=>{
+ const view=setup();
+ const control=await screen.findByRole('combobox',{name:'Status for A film'});
+ selectValue(control,'paused');control.focus();
+ mock.mockImplementation(async()=>{if(failure==='network')throw new TypeError('Failed to fetch');return Response.json({},{status:Number(failure)});});
+ await act(()=>view.client.invalidateQueries({queryKey:['personal',accountId,'library']}));
+ await screen.findByRole('alert');
+ expect(screen.getByRole('combobox',{name:'Status for A film'})).toBe(control);
+ expect(control).toHaveTextContent('Paused');expect(control).toHaveFocus();
+});
+it.each([401,403,404])('conceals cached rows after a %s list refresh response',async status=>{
+ const view=setup();await screen.findByText('A film');
+ mock.mockResolvedValue(Response.json({},{status}));
+ await act(()=>view.client.invalidateQueries({queryKey:['personal',accountId,'library']}));
+ await waitFor(()=>expect(screen.queryByText('A film')).toBeNull());
+});

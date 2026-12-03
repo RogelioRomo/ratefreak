@@ -45,3 +45,13 @@ it('refreshes the session once when a retained-page error precedes another pages
  fetchMock.mockImplementation(async(url:unknown)=>Response.json(String(url).includes('cursor=next')?{items:[next],nextCursor:null,hasFollowees:true}:{items:[entry],nextCursor:'next',hasFollowees:true}));const view=setup();fireEvent.click(await screen.findByRole('button',{name:'Load more'}));route.query='cursor=next';view.update();await screen.findByRole('link',{name:'Other review'});
  fetchMock.mockImplementation(async(url:unknown)=>Response.json({}, {status:String(url).includes('cursor=next')?401:503}));await act(async()=>{await view.client.refetchQueries({queryKey:['feeds']});});await waitFor(()=>expect(session.refresh).toHaveBeenCalledTimes(1));expect(screen.queryByRole('link',{name:'Dune'})).not.toBeInTheDocument();expect(screen.queryByRole('link',{name:'Other review'})).not.toBeInTheDocument();
 });
+it('keeps loaded feed entries visible while fetching the next page',async()=>{
+ fetchMock.mockResolvedValue(Response.json({items:[entry],nextCursor:'next',hasFollowees:true}));
+ const view=setup();
+ fireEvent.click(await screen.findByRole('button',{name:'Load more'}));
+ fetchMock.mockImplementation(()=>new Promise(()=>{}));
+ route.query='cursor=next';view.update();
+ expect(screen.getByRole('link',{name:'Dune'})).toBeVisible();
+ expect(screen.getByRole('status')).toHaveTextContent('Loading more…');
+ expect(screen.queryByText('You’re all caught up.')).toBeNull();
+});

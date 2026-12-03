@@ -6,7 +6,10 @@ import { useSearchParams, useRouter } from "next/navigation";
 import { useQueryClient } from "@tanstack/react-query";
 import { IconFilter } from "@tabler/icons-react";
 import { useSession } from "@/features/auth/hooks/use-session";
+import { RefreshStatus } from "@/components/ui/refresh-status";
 import { LoadingState } from "@/components/ui/loading-state";
+import { isRecoverableReadError } from "@/shared/api/is-recoverable-read-error";
+import { ReadErrorState } from "@/components/ui/read-error-state";
 import { ErrorState } from "@/components/ui/error-state";
 import { Button } from "@/components/ui/button";
 import { mediaTypes } from "@/features/catalog/query/filters";
@@ -79,10 +82,11 @@ function LibraryContent({ accountId }: LibraryContentProps) {
       <div><label htmlFor="library-sort">Sort by</label><Select id="library-sort" name="sort" defaultValue={filters.sort ?? "recently_added"}>{Object.entries(librarySorts).map(([key, label]) => <option key={key} value={key}>{label}</option>)}</Select></div>
       <Button type="submit"><IconFilter size={17} aria-hidden="true" />Apply filters</Button>
     </form>
-    <p role="status" aria-live="polite" className={styles.libraryMessage}>{message}</p>
+    <RefreshStatus active={!!library.data && library.isFetching} label="Refreshing your library…" /><p role="status" aria-live="polite" className={styles.libraryMessage}>{message}</p>
     <p ref={results} tabIndex={-1} aria-label="Library results" className={styles.summary}>{!library.isError && library.data ? `${library.data.totalCount} ${library.data.totalCount === 1 ? "title" : "titles"} · Page ${filters.page}` : "Your saved titles"}{narrowed && <Link className={styles.link} href={libraryHref({ status: "", type: "", sort: filters.sort, page: 1, pageSize: 20 })}>Clear filters</Link>}</p>
-    {library.isPending ? <LoadingState label="Loading your library…" /> : library.isError ? <ErrorState title="Library unavailable." description="Please wait if requests are limited, then try again." onRetry={() => void library.refetch()} /> : !library.data.items.length ? <LibraryEmpty filters={filters} /> : <>
-      <ul className={styles.libraryList}>{library.data.items.map(item => <LibraryRow key={item.media.id} item={item} accountId={accountId} onSaved={saved} onSaving={() => setMessage("")} />)}</ul>
+    {library.isError && library.data && isRecoverableReadError(library.error) && <ReadErrorState error={library.error} title="Library unavailable." description="We couldn’t refresh your library. Showing the previous list; your unsaved changes are kept." onRetry={() => void library.refetch()} />}
+    {library.isPending ? <LoadingState layout="library" label="Loading your library…" /> : !library.data || (library.isError && !isRecoverableReadError(library.error)) ? <ReadErrorState error={library.error} returnTo="/library" title="Library unavailable." description="Please wait if requests are limited, then try again." onRetry={() => void library.refetch()} /> : !library.data.items.length ? <LibraryEmpty filters={filters} /> : <>
+      <ul className={styles.libraryList} aria-busy={library.isFetching}>{library.data.items.map(item => <LibraryRow key={item.media.id} item={item} accountId={accountId} onSaved={saved} onSaving={() => setMessage("")} />)}</ul>
       <nav className={styles.pagination} aria-label="Library pages">{filters.page > 1 ? <Link href={href(filters.page - 1)}>Previous</Link> : <span>Previous</span>}<span>Page {filters.page}</span>{filters.page < Math.ceil(library.data.totalCount / 20) && filters.page < 10000 ? <Link href={href(filters.page + 1)}>Next</Link> : <span>Next</span>}</nav>
     </>}
   </>;

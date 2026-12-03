@@ -1,0 +1,12 @@
+.notices { padding-top: max(0.75rem, env(safe-area-inset-top)); background: var(--surface); }
+.notice, .update { width: min(calc(100% - 2rem), 72rem); margin-inline: auto; padding-block: 0.75rem; color: var(--foreground); font-size: 0.875rem; line-height: 1.6; overflow-wrap: anywhere; }
+.update { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem 1.5rem; }
+.update p { flex: 1 1 20rem; }
+.update [role="alert"] { color: var(--error); flex-basis: 100%; }
+.install, .help summary { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.5rem 0; font: inherit; color: var(--foreground); text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
+.install { background: transparent; border: 0; }
+.install:hover, .help summary:hover { color: var(--accent); }
+.install:disabled { opacity: 0.6; cursor: wait; }
+.help { min-width: 0; max-width: 30rem; }
+.help p { margin-block: 0.75rem; color: var(--muted); line-height: 1.7; font-size: 0.875rem; text-align: start; overflow-wrap: anywhere; }
+@media (max-width: 36rem) { .update { align-items: stretch; } .update button { width: 100%; } }

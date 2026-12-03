@@ -6,7 +6,8 @@ import { IconFilter } from "@tabler/icons-react";
 import { useSession } from "@/features/auth/hooks/use-session";
 import { Button } from "@/components/ui/button";
 import { Select } from "@/components/ui/select";
-import { ErrorState } from "@/components/ui/error-state";
+import { ReadErrorState } from "@/components/ui/read-error-state";
+import { RefreshStatus } from "@/components/ui/refresh-status";
 import { LoadingState } from "@/components/ui/loading-state";
 import { ApiError } from "@/shared/api/api-error";
 import { useHistory } from "../hooks/use-history";
@@ -51,15 +52,15 @@ export function HistoryContent({ accountId }: HistoryContentProps) {
   }
   if (!filters) return <><p role="alert">Invalid history filters.</p><Link className={personal.link} href="/library/history">Reset history filters</Link></>;
   if (unauthorized) return <div ref={errorTarget} tabIndex={-1} aria-label="History error"><p role="alert">Your session expired.</p><Link className={personal.link} href={`/login?returnTo=${encodeURIComponent(historyHref(filters))}`}>Log in to view history</Link></div>;
-  if (history.isPending) return <LoadingState label="Loading your history…" />;
-  if (history.isError) return <div ref={errorTarget} tabIndex={-1} aria-label="History error"><ErrorState title="History unavailable." description="We couldn’t refresh your completion history. Try again." onRetry={() => void history.refetch()} /></div>;
+  if (history.isPending) return <LoadingState layout="history" label="Loading your history…" />;
+  if (history.isError) return <div ref={errorTarget} tabIndex={-1} aria-label="History error"><ReadErrorState error={history.error} returnTo="/library/history" title="History unavailable." description="We couldn’t refresh your completion history. Try again." onRetry={() => void history.refetch()} /></div>;
   if (!data) return null;
-  if (page > lastPage) return <LoadingState label="Loading the last available page…" />;
+  if (page > lastPage) return <LoadingState layout="history" label="Loading the last available page…" />;
   const selectedYear = filters.year ?? data.year;
   const years = [...new Set([...data.availableYears, selectedYear])].sort((a, b) => b - a);
   const period = data.month ? `${monthNames[data.month - 1]} ${data.year}` : `All months, ${data.year}`;
   const href = (nextPage: number) => historyHref({ ...filters, year: data.year, page: nextPage });
-  return <div aria-busy={history.isFetching}>
+  return <><RefreshStatus active={!!history.data && history.isFetching} label="Refreshing history…" /><div aria-busy={history.isFetching}>
     <p className={styles.explanation}>Your currently completed titles, grouped by their completion dates. Editing dates, changing status or removing a title updates this recap.</p>
     <form key={`${params.toString()}:${data.year}`} className={`${personal.filters} ${styles.filters}`} aria-label="History filters" onSubmit={event => {
       event.preventDefault(); const values = new FormData(event.currentTarget);
@@ -80,5 +81,5 @@ export function HistoryContent({ accountId }: HistoryContentProps) {
     <p ref={results} tabIndex={-1} aria-label="History results" className={personal.summary}>{data.totalCount} {data.totalCount === 1 ? "title" : "titles"} · {period} · Page {page}</p>
     {data.items.length ? <HistoryTimeline items={data.items} /> : <section className={personal.empty}><h2>No dated completions in this period.</h2><p>Choose another period, or add a completion date to a completed title.</p><Link className={personal.link} href="/library">Open your library</Link></section>}
     {lastPage > 1 && <nav className={personal.pagination} aria-label="History pages">{page > 1 ? <Link onClick={prepareNavigation} href={href(page - 1)}>Previous</Link> : <span>Previous</span>}<span>Page {page} of {lastPage}</span>{page < lastPage && page < 10000 ? <Link onClick={prepareNavigation} href={href(page + 1)}>Next</Link> : <span>Next</span>}</nav>}
-  </div>;
+  </div></>;
 }

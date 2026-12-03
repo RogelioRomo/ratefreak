@@ -208,6 +208,7 @@ public sealed class MusicBrainzImportTests(AccountDatabase database) : IClassFix
         const string id="3bd76d40-7f0e-36b7-9348-91a33afee20e";
         await using var factory=new ApiFactory(configureServices:services=>
         {
+            ProviderTestAuthentication.Configure(services);
             services.PostConfigure<MusicBrainzOptions>(o=>{o.Enabled=true;o.Contact="https://example.test/contact";});
             services.PostConfigure<RateFreak.Infrastructure.Providers.Tmdb.TmdbOptions>(o=>{o.Enabled=true;o.AccessToken="fake-token";});
             services.AddHttpClient("IMediaProvider").ConfigurePrimaryHttpMessageHandler(()=>new HostHandler("unnamed-client-must-not-be-used","{}"));

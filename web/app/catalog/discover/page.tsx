@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import { DiscoveryScreen } from "@/features/providers/components/discovery-screen";
-import { LoadingState } from "@/components/ui/loading-state";
+import Loading from "./loading";
 export const metadata = { title: "Find titles | RateFreak" };
 export default function DiscoveryPage() {
-  return <Suspense fallback={<LoadingState label="Loading discovery…" />}><DiscoveryScreen /></Suspense>;
+  return <Suspense fallback={<Loading />}><DiscoveryScreen /></Suspense>;
 }

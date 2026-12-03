@@ -3,6 +3,8 @@ import { act, fireEvent, render, screen } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import type { ExternalMedia } from '../interfaces/provider';
+import { SessionContext } from '@/features/auth/session/session-context';
+import type { SessionContextValue } from '@/features/auth/interfaces/session-context-value';
 import { DiscoveryScreen } from './discovery-screen';
 const route=vi.hoisted(()=>({query:'',push:vi.fn()}));
 vi.mock('next/navigation',()=>({useSearchParams:()=>new URLSearchParams(route.query),useRouter:()=>({push:route.push})}));
@@ -10,7 +12,8 @@ const caps=[{name:'musicbrainz',enabled:true,supportedTypes:['album','song'],att
 const cover='https://coverartarchive.org/release-group/3bd76d40-7f0e-36b7-9348-91a33afee20e/front-500';
 const base:ExternalMedia={provider:'musicbrainz',externalId:'3bd76d40-7f0e-36b7-9348-91a33afee20e',type:'album',title:'Loads a cover',description:null,releaseDate:null,imageReference:cover,metadata:{}};
 let items:ExternalMedia[];let fetchMock:ReturnType<typeof vi.fn>;
-function setup(){return render(<QueryClientProvider client={new QueryClient({defaultOptions:{queries:{retry:false,gcTime:0}}})}><DiscoveryScreen/></QueryClientProvider>);}
+const session:SessionContextValue={account:{id:"reader",handle:"reader",displayName:"Reader",email:"reader@example.test",createdAt:"2026-01-01"},isLoading:false,isTransitioning:false,error:null,refresh:async()=>{},runExclusive:async fn=>fn(),changeIdentity:async()=>{}};
+function setup(){return render(<QueryClientProvider client={new QueryClient({defaultOptions:{queries:{retry:false,gcTime:0}}})}><SessionContext.Provider value={session}><DiscoveryScreen/></SessionContext.Provider></QueryClientProvider>);}
 beforeEach(()=>{route.query='q=music&provider=musicbrainz&type=album&page=2';route.push.mockReset();items=[base,{...base,externalId:'df86f3ac-6da2-3e5c-b4ba-5f8abb29ce51',title:'Broken cover',imageReference:cover.replace('3bd76d40-7f0e-36b7-9348-91a33afee20e','df86f3ac-6da2-3e5c-b4ba-5f8abb29ce51')},{...base,externalId:'b7ffd2af-418f-4be2-bdd1-22f8b48613da',title:'No cover',imageReference:null}];fetchMock=vi.fn(async(url:unknown)=>Response.json(String(url).endsWith('/providers')?caps:{provider:'musicbrainz',page:2,items}));vi.stubGlobal('fetch',fetchMock);});
 afterEach(()=>vi.useRealTimers());
 it.each(['album','song'] as const)('defaults %s to showing only successfully loaded images',async type=>{

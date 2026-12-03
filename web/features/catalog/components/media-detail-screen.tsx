@@ -5,7 +5,11 @@ import { TitleActivity } from "@/features/personal/components/title-activity";
 import Link from "next/link";
 import { IconArrowLeft } from "@tabler/icons-react";
 import { ApiError } from "@/shared/api/api-error";
+import { ReadErrorState } from "@/components/ui/read-error-state";
 import { ErrorState } from "@/components/ui/error-state";
+import { RefreshStatus } from "@/components/ui/refresh-status";
+import { MissingState } from "@/components/ui/missing-state";
+import { isRecoverableReadError } from "@/shared/api/is-recoverable-read-error";
 import { LoadingState } from "@/components/ui/loading-state";
 import type { MediaDetailScreenProps } from "../interfaces/component-props";
 import { useMedia } from "../hooks/use-media";
@@ -20,13 +24,12 @@ export function MediaDetailScreen({ id }: MediaDetailScreenProps) {
   const media = useMedia(id);
   const { viewer } = useCatalogViewer();
   const missing = !isMediaId(id) || (media.error instanceof ApiError && media.error.status === 404);
-  const limited = media.error instanceof ApiError && media.error.status === 429;
   return <div className={styles.screen}>
     <Link className={styles.back} href="/catalog"><IconArrowLeft size={18} aria-hidden="true" />Back to catalog</Link>
-    {missing ? <section className={styles.missing}><h1>Title not found.</h1><p>This title may have been removed, or the link is incorrect. Browse the catalog to find another.</p></section>
-      : media.isPending ? <LoadingState label="Loading title…" />
-      : media.isError ? <ErrorState title={limited ? "Too many requests." : "Title unavailable."} description={limited ? "Please wait a moment before trying again." : "We couldn’t load this title. Please try again."} onRetry={() => void media.refetch()} />
-      : <><article className={styles.detail}>
+    {missing ? <MissingState title="Title not found." description="This title may have been removed, or the link is incorrect. Browse the catalog to find another." href="/catalog" linkLabel="Browse the catalog" />
+      : media.isPending ? <LoadingState layout="detail" label="Loading title…" />
+      : !media.data || (media.isError && !isRecoverableReadError(media.error)) ? <ReadErrorState error={media.error} returnTo={`/catalog/${id}`} title="Title unavailable." onRetry={() => void media.refetch()} />
+      : <><RefreshStatus active={media.isFetching} label="Refreshing title…" />{media.isError && <ErrorState title="Title unavailable." description="We couldn’t refresh this title. Showing the previous version; your draft is kept." onRetry={() => void media.refetch()} />}<article className={styles.detail} aria-busy={media.isFetching}>
         <div className={styles.artwork}><MediaArtwork reference={media.data.imageReference} title={media.data.title} type={media.data.type} sizes="(max-width: 368px) calc(100vw - 3rem), 320px" /></div>
         <div className={styles.content}>
           <p className={styles.type}>{media.data.category?.name ?? mediaLabels[media.data.type]}</p>

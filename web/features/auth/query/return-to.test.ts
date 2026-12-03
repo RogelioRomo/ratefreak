@@ -17,3 +17,6 @@ it('accepts only canonical public report pagination continuations',()=>{const id
 
 it.each(['/library/history','/library/history?year=2025&month=2&page=2'])('accepts canonical private history continuation %s',value=>expect(safePreviewReturnTo(value)).toBe(value));
 it.each(['/library/history?month=2','/library/history?year=0','/library/history?year=2025&year=2024','/library/history?year=2025#x','/library/history/extra','//library/history'])('rejects invalid history continuation %s',value=>expect(safePreviewReturnTo(value)).toBeNull());
+
+it.each(['/catalog/discover','/catalog/discover?q=film&provider=tmdb&type=movie&page=2','/catalog/discover?q=album&provider=musicbrainz&type=album&page=1&artwork=all'])('accepts safe discovery search continuation %s',value=>expect(safePreviewReturnTo(value)).toBe(value));
+it.each(['/catalog/discover?next=https://evil.test','/catalog/discover?q=a&q=b','/catalog/discover?q=film#x','/catalog/discover?provider=unknown','/catalog/discover?type=episode','/catalog/discover?page=501','//catalog/discover'])('rejects unsafe discovery continuation %s',value=>expect(safePreviewReturnTo(value)).toBeNull());

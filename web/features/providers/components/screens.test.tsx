@@ -1,8 +1,9 @@
 // @vitest-environment jsdom
 import { selectValue } from "@/test/select-value";
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { beforeEach, expect, it, vi } from "vitest";
+import type { SessionContextValue } from "@/features/auth/interfaces/session-context-value";
 import { SessionContext } from "@/features/auth/session/session-context";
 import { DiscoveryScreen } from "./discovery-screen";
 import { ProviderPreviewScreen } from "./provider-preview-screen";
@@ -10,10 +11,11 @@ const route=vi.hoisted(()=>({query:'',push:vi.fn()}));
 vi.mock('next/navigation',()=>({useSearchParams:()=>new URLSearchParams(route.query),useRouter:()=>({push:route.push})}));
 const caps=[{name:'tmdb',enabled:true,supportedTypes:['movie','tv_show'],attribution:'This product uses the TMDB API but is not endorsed or certified by TMDB.',attributionUrl:'https://evil.test'},{name:'musicbrainz',enabled:true,supportedTypes:['album'],attribution:'MusicBrainz metadata',attributionUrl:'https://musicbrainz.org'},{name:'igdb',enabled:false,supportedTypes:['video_game'],attribution:'IGDB',attributionUrl:'https://www.igdb.com'}];
 const item={provider:'tmdb',externalId:'11',type:'movie',title:'A Film',description:null,releaseDate:null,imageReference:null,metadata:{}};
-const session={account:null,isLoading:false,isTransitioning:false,error:null,refresh:vi.fn(),runExclusive:vi.fn(),changeIdentity:vi.fn()};
+const account={id:"reader",handle:"reader",displayName:"Reader",email:"reader@example.test",createdAt:"2026-01-01"};
+let session:SessionContextValue={account,isLoading:false,isTransitioning:false,error:null,refresh:vi.fn(),runExclusive:vi.fn(),changeIdentity:vi.fn()};
 const fetchMock=vi.fn<typeof fetch>();
 function setup(child=<DiscoveryScreen/>){const client=new QueryClient({defaultOptions:{queries:{retry:false,gcTime:0}}});return render(child,{wrapper:({children})=><QueryClientProvider client={client}><SessionContext.Provider value={session}>{children}</SessionContext.Provider></QueryClientProvider>});}
-beforeEach(()=>{route.query='';route.push.mockReset();fetchMock.mockReset();vi.stubGlobal('fetch',fetchMock);fetchMock.mockImplementation(async url=>String(url).endsWith('/providers')?Response.json(caps):String(url).includes('/external/search')?Response.json({provider:'tmdb',page:1,items:[item]}):Response.json(item));});
+beforeEach(()=>{session={account,isLoading:false,isTransitioning:false,error:null,refresh:vi.fn(async()=>{}),runExclusive:async fn=>fn(),changeIdentity:vi.fn()};route.query='';route.push.mockReset();fetchMock.mockReset();vi.stubGlobal('fetch',fetchMock);fetchMock.mockImplementation(async url=>String(url).endsWith('/providers')?Response.json(caps):String(url).includes('/external/search')?Response.json({provider:'tmdb',page:1,items:[item]}):Response.json(item));});
 it('shows initial guidance and capabilities without external search',async()=>{
  setup();expect(await screen.findByText('Search a provider to find your next title.')).toBeInTheDocument();
  expect(fetchMock.mock.calls.every(([url])=>String(url).endsWith('/providers'))).toBe(true);
@@ -40,8 +42,8 @@ it('links results to previews and does not invent totals',async()=>{route.query=
 it.each(['q=x&q=y','q=x&provider=igdb&type=video_game'])('rejects invalid/disabled URL %s without external request',async q=>{route.query=q;setup();await screen.findByRole('alert');expect(fetchMock.mock.calls.every(([url])=>String(url).endsWith('/providers'))).toBe(true);});
 it('shows no providers and retryable capability failures',async()=>{fetchMock.mockResolvedValue(Response.json(caps.map(x=>({...x,enabled:false}))));setup();expect(await screen.findByRole('alert')).toHaveTextContent('No metadata providers');});
 it('recovers from an empty later page',async()=>{route.query='q=empty&provider=tmdb&type=movie&page=3';fetchMock.mockImplementation(async url=>String(url).endsWith('/providers')?Response.json(caps):Response.json({provider:'tmdb',page:3,items:[]}));setup();expect(await screen.findByText('No titles on this page.')).toBeInTheDocument();expect(screen.getByRole('link',{name:'Go to first page'})).toHaveAttribute('href','/catalog/discover?q=empty&provider=tmdb&type=movie&page=1');});
-it('previews honest fields and offers login continuation',async()=>{setup(<ProviderPreviewScreen provider="tmdb" type="movie" externalId="11"/>);expect(await screen.findByRole('heading',{level:1,name:'A Film'})).toBeInTheDocument();expect(screen.getByText('No description available yet.')).toBeInTheDocument();expect(screen.getByRole('link',{name:'Log in to import'})).toHaveAttribute('href','/login?returnTo=%2Fcatalog%2Fdiscover%2Ftmdb%2Fmovie%2F11');});
-it.each([404,429,503])('shows preview %s honestly',async status=>{fetchMock.mockImplementation(async url=>String(url).endsWith('/providers')?Response.json(caps):Response.json({}, {status}));setup(<ProviderPreviewScreen provider="tmdb" type="movie" externalId="11"/>);expect(await screen.findByRole('alert')).toHaveTextContent(status===404?'Title not found':status===429?'Too many requests':'Provider unavailable');expect(screen.getByRole('heading',{level:1,name:'Provider preview.'})).toBeInTheDocument();});
+it('previews honest fields and offers authenticated import',async()=>{setup(<ProviderPreviewScreen provider="tmdb" type="movie" externalId="11"/>);expect(await screen.findByRole('heading',{level:1,name:'A Film'})).toBeInTheDocument();expect(screen.getByText('No description available yet.')).toBeInTheDocument();expect(screen.getByRole('button',{name:'Import to catalog'})).toBeVisible();});
+it.each([404,429,503])('shows preview %s honestly',async status=>{fetchMock.mockImplementation(async url=>String(url).endsWith('/providers')?Response.json(caps):Response.json({}, {status}));setup(<ProviderPreviewScreen provider="tmdb" type="movie" externalId="11"/>);if(status===404){expect(await screen.findByRole('heading',{name:'Title not found.'})).toBeVisible();expect(screen.queryByRole('button',{name:'Retry'})).toBeNull();}else expect(await screen.findByRole('alert')).toHaveTextContent(status===429?'Too many requests':'Provider unavailable');expect(screen.getByRole('heading',{level:1,name:'Provider preview.'})).toBeInTheDocument();});
 
 it('renders a direct Open Library cover and source attribution on the preview', async()=>{
  const imageReference='https://covers.openlibrary.org/b/id/12345-L.jpg?default=false';
@@ -51,4 +53,36 @@ it('renders a direct Open Library cover and source attribution on the preview', 
  const image=await screen.findByRole('img',{name:'Artwork for A Book'});
  expect(image).toHaveAttribute('src',imageReference);expect(image).not.toHaveAttribute('srcset');
  expect(screen.getByRole('link',{name:'Open Library attribution'})).toHaveAttribute('href','https://openlibrary.org');
+});
+
+it('requires login before anonymous discovery fetches any provider data',()=>{
+ session={...session,account:null};route.query='q=film&provider=tmdb&type=movie&page=2';setup();
+ expect(screen.queryByRole('searchbox')).toBeNull();expect(fetchMock).not.toHaveBeenCalled();
+ expect(screen.getByRole('link',{name:'Log in to discover titles'})).toHaveAttribute('href','/login?returnTo=%2Fcatalog%2Fdiscover%3Fq%3Dfilm%26provider%3Dtmdb%26type%3Dmovie%26page%3D2');
+});
+it.each(['loading','transition','error'])('does not start discovery while the session is %s',state=>{
+ session={...session,account:state==='loading'?undefined:account,isLoading:state==='loading',isTransitioning:state==='transition',error:state==='error'?new Error('session offline'):null};
+ route.query='q=film';setup();expect(fetchMock).not.toHaveBeenCalled();expect(screen.queryByRole('searchbox')).toBeNull();
+});
+it('blocks anonymous direct previews before any provider request',()=>{
+ session={...session,account:null};setup(<ProviderPreviewScreen provider="tmdb" type="movie" externalId="11"/>);
+ expect(fetchMock).not.toHaveBeenCalled();
+ expect(screen.getByRole('link',{name:'Log in to discover titles'})).toHaveAttribute('href','/login?returnTo=%2Fcatalog%2Fdiscover%2Ftmdb%2Fmovie%2F11');
+});
+it('conceals loaded provider results and cancels a pending search on logout',async()=>{
+ route.query='q=film';const view=setup();await screen.findByRole('link',{name:'A Film'});
+ let signal:AbortSignal|undefined|null;
+ fetchMock.mockImplementation((_url,options)=>{signal=options?.signal;return new Promise(()=>{});});
+ route.query='q=other';view.rerender(<DiscoveryScreen/>);
+ await waitFor(()=>expect(signal).toBeDefined());
+ session={...session,account:null};view.rerender(<DiscoveryScreen/>);
+ expect(screen.queryByRole('searchbox')).toBeNull();expect(screen.queryByRole('link',{name:'A Film'})).toBeNull();expect(signal?.aborted).toBe(true);
+});
+
+it('isolates provider results when the signed-in account changes',async()=>{
+ route.query='q=film';const view=setup();await screen.findByRole('link',{name:'A Film'});
+ fetchMock.mockImplementation(()=>new Promise(()=>{}));
+ session={...session,account:{...account,id:'other'}};view.rerender(<DiscoveryScreen/>);
+ expect(screen.queryByRole('link',{name:'A Film'})).toBeNull();
+ expect(screen.getByRole('status')).toHaveTextContent('Searching provider…');
 });

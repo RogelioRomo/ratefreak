@@ -1,0 +1,30 @@
+/* Static placeholders avoid motion, flashing and unnecessary GPU work. */
+.artwork, .avatar, .lines span { display: block; background: var(--border); border-radius: var(--radius-small); }
+.artwork { aspect-ratio: 3 / 4; width: 100%; }
+.lines { display: grid; align-content: start; gap: .75rem; min-width: 0; width: 100%; }
+.lines span { height: .875rem; width: 90%; }
+.lines .title { width: 80%; height: 1.5rem; }
+.lines .short { width: 45%; }
+.grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.5rem 1.5rem; margin-top: 1.5rem; }
+.card { display: grid; gap: 1rem; align-content: start; min-width: 0; }
+.detail { display: grid; grid-template-columns: minmax(0, 20rem) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); }
+.description { display: grid; align-content: start; gap: 3rem; padding-top: 1rem; min-width: 0; }
+.list { display: grid; }
+.row, .libraryRow, .feedRow { padding-block: 1.5rem; border-bottom: 1px solid var(--border); min-width: 0; }
+.row { min-height: 8rem; }
+.libraryRow { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: 1.5rem; }
+.feedRow { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: 1.5rem; min-height: 16rem; }
+.feedRow > .artwork { aspect-ratio: 2 / 3; }
+.profile { display: grid; gap: 2rem; max-width: 48rem; padding-block: 3rem; }
+.avatar { width: 6rem; height: 6rem; border-radius: 50%; }
+@media (max-width: 64rem) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 48rem) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1rem; } }
+@media (max-width: 40rem) { .detail { grid-template-columns: minmax(0, 1fr); } .detail > .artwork { max-width: 20rem; } }
+@media (max-width: 32rem) { .libraryRow { gap: 1rem; } }
+@media (max-width: 28rem) { .discovery { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 25rem) { .grid { grid-template-columns: minmax(0, 1fr); } }
+
+.recent { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.75rem 1rem; }
+.recent .artwork { aspect-ratio: 1; }
+@media (max-width: 60rem) { .recent { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 36rem) { .recent { grid-template-columns: repeat(2, minmax(0, 1fr)); } .feedRow { grid-template-columns: 4rem minmax(0, 1fr); gap: 1rem; } }

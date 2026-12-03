@@ -1,7 +1,8 @@
 import { Suspense } from "react";
 import { LoadingState } from "@/components/ui/loading-state";
 import { SetupShell } from "@/features/setup/components/setup-shell";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { PwaProvider } from "@/features/pwa/components/pwa-provider";
 import type { ChildrenProps } from "@/shared/interfaces/children-props";
 import { InstallationBoundary } from "@/features/setup/components/installation-boundary";
 import { Providers } from "./providers";
@@ -13,13 +14,22 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "RateFreak",
   description: "Your home for movies, TV, music, games, and the collections you create.",
+  applicationName: "RateFreak",
+  appleWebApp: { capable: true, title: "RateFreak", statusBarStyle: "default" },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#1c1b19",
 };
 
 export default function RootLayout({ children }: ChildrenProps) {
   return (
     <html lang="en" data-theme="dark" suppressHydrationWarning>
       <head><script dangerouslySetInnerHTML={{ __html: THEME_BOOTSTRAP }} /></head>
-      <body><Providers><Suspense fallback={<SetupShell><LoadingState label="Checking installation…" /></SetupShell>}><InstallationBoundary><SessionProvider><AppShell>{children}</AppShell></SessionProvider></InstallationBoundary></Suspense></Providers></body>
+      <body><PwaProvider><Providers><Suspense fallback={<SetupShell><LoadingState label="Checking installation…" /></SetupShell>}><InstallationBoundary><SessionProvider><AppShell>{children}</AppShell></SessionProvider></InstallationBoundary></Suspense></Providers></PwaProvider></body>
     </html>
   );
 }

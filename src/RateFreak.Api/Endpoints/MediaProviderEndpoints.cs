@@ -24,8 +24,8 @@ internal static class MediaProviderEndpoints
             if (page is < 1 or > 500) errors["page"] = ["Page must be between 1 and 500."];
             if (errors.Count > 0) return Results.ValidationProblem(errors);
             return await ProviderResult(async () => Results.Ok(await adapter!.SearchAsync(q!, type!, page, cancellationToken)), context);
-        }).RequireRateLimiting("external-search").Produces<ExternalSearchPage>().ProducesValidationProblem()
-            .ProducesProblem(502).ProducesProblem(503).ProducesProblem(504).WithSummary("Search the selected metadata provider (default TMDB)");
+        }).RequireAuthorization().RequireRateLimiting("external-search").Produces<ExternalSearchPage>().ProducesValidationProblem()
+            .ProducesProblem(401).ProducesProblem(502).ProducesProblem(503).ProducesProblem(504).WithSummary("Search the selected metadata provider (default TMDB)");
         media.MapGet("/external/{provider}/{type}/{externalId}", async (string provider, string type, string externalId,
             IMediaProviderRegistry providers, HttpContext context, CancellationToken cancellationToken) =>
         {
@@ -38,8 +38,8 @@ internal static class MediaProviderEndpoints
                 var result = await adapter.GetDetailsAsync(id, type, cancellationToken);
                 return result is null ? Results.NotFound() : Results.Ok(result);
             }, context);
-        }).RequireRateLimiting("external-search").Produces<ExternalMediaResult>().ProducesValidationProblem()
-            .ProducesProblem(404).ProducesProblem(502).ProducesProblem(503).ProducesProblem(504)
+        }).RequireAuthorization().RequireRateLimiting("external-search").Produces<ExternalMediaResult>().ProducesValidationProblem()
+            .ProducesProblem(401).ProducesProblem(404).ProducesProblem(502).ProducesProblem(503).ProducesProblem(504)
             .WithSummary("Preview authoritative external media details");
         media.MapPost("/import", async (ImportMediaRequest request, IMediaImportService imports,
             HttpContext context, CancellationToken cancellationToken) =>
