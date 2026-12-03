@@ -1,0 +1,32 @@
+[
+  {
+    "node_id": "REF_kwDOVdeVUbByZWZzL3RhZ3MvdjAuMS4w",
+    "object": {
+      "sha": "b8132b13149f6b07681b91058c4c3d32027c5464",
+      "type": "tag",
+      "url": "https://api.github.com/repos/RogelioRomo/ratefreak/git/tags/b8132b13149f6b07681b91058c4c3d32027c5464"
+    },
+    "ref": "refs/tags/v0.1.0",
+    "url": "https://api.github.com/repos/RogelioRomo/ratefreak/git/refs/tags/v0.1.0"
+  },
+  {
+    "node_id": "REF_kwDOVdeVUbByZWZzL3RhZ3MvdjAuMS4x",
+    "object": {
+      "sha": "bc9f28398d6314320a8fcfe2bfa59c26e57996f9",
+      "type": "commit",
+      "url": "https://api.github.com/repos/RogelioRomo/ratefreak/git/commits/bc9f28398d6314320a8fcfe2bfa59c26e57996f9"
+    },
+    "ref": "refs/tags/v0.1.1",
+    "url": "https://api.github.com/repos/RogelioRomo/ratefreak/git/refs/tags/v0.1.1"
+  },
+  {
+    "node_id": "REF_kwDOVdeVUbByZWZzL3RhZ3MvdjAuMS4y",
+    "object": {
+      "sha": "0bfcc3d51f82c084589678f13f33a70253ac14d9",
+      "type": "tag",
+      "url": "https://api.github.com/repos/RogelioRomo/ratefreak/git/tags/0bfcc3d51f82c084589678f13f33a70253ac14d9"
+    },
+    "ref": "refs/tags/v0.1.2",
+    "url": "https://api.github.com/repos/RogelioRomo/ratefreak/git/refs/tags/v0.1.2"
+  }
+]

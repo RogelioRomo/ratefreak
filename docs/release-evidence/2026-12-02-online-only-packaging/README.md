@@ -1,8 +1,10 @@
 # Online-only v0.1.2 draft qualification
 
 Completed 2026-12-02. The online-only implementation is integrated into `main`.
-The existing v0.1.2 release remains **draft**; public publication is not authorized.
-The final installer and source assets are uploaded for owner-account testing.
+This records the completed **historical draft phase** and its original authorization scope.
+The owner subsequently authorized publication and runtime retirement; see the
+[final publication and anonymous download evidence](../2026-12-02-online-only-publication/README.md).
+Frozen JSON snapshots below retain their original draft flags.
 
 | Proof | Result |
 | --- | --- |
@@ -79,8 +81,8 @@ ephemeral draft-visibility permission. Its subsequent application job remains
 read-only. No persistent account-token secret was stored. Both corrected jobs
 passed, and disposable stacks were removed.
 
-Anonymous permanent source URLs/hash closure remain due after separately
-owner-authorized public publication. A genuine online-to-online upgrade needs
+Anonymous permanent source URLs/hash closure subsequently passed after
+owner-authorized publication; see the final publication record above. A genuine online-to-online upgrade needs
 two real released versions. Docker storage-backend, live-provider, capacity and
 recovery matrix coverage retains its original recorded limits; the new gate did
 not enumerate an additional backend matrix. The existing measured capacity guard

@@ -50,8 +50,8 @@ prepare/verify artifacts; they do not authorize publication or install updates.
 
 Updated 2026-12-02. Published 0.1.0/0.1.1 evidence above remains historical.
 The current candidate keeps its original tag, app revision, migration, five
-published image digests and seven dependency-source packs. It remains a draft;
-owner-account authentication is sufficient during testing.
+published image digests and seven dependency-source packs. Publication and
+anonymous source verification are complete; see the [publication record](release-evidence/2026-12-02-online-only-publication/README.md).
 
 - [x] Native online operator and all-five conflict/identity preflight; original
   backup producer identities preserved. Offline CLI/loader and finalization,
@@ -68,7 +68,7 @@ owner-account authentication is sufficient during testing.
   and exact new installer/operator/source hashes.
 - [x] Prepare the [final draft asset inventory and qualification evidence](release-evidence/2026-12-02-online-only-packaging/README.md)
   for owner review. Public release publication requires separate authorization.
-- [ ] After authorized publication, verify final source URLs anonymously.
+- [x] Owner authorized publication; all 18 final contract assets passed anonymous URL/hash verification.
 - [ ] At a genuine future release, qualify online-to-online upgrade with two
   real versions. Other store/provider coverage retains its recorded limits.
 

@@ -1,0 +1,123 @@
+{
+  "account_credentials_used": false,
+  "assets": {
+    "DEPENDENCY-SOURCES.md": {
+      "bytes": 2357,
+      "seconds": 0.261,
+      "sha256": "d4a5aefda85ffe74c774de7c9e30a81c393022d8deaf403c3ab7e307a9c29e1c",
+      "url": "https://github.com/RogelioRomo/ratefreak/releases/download/v0.1.2/DEPENDENCY-SOURCES.md"
+    },
+    "SHA256SUMS": {
+      "bytes": 648,
+      "seconds": 0.249,
+      "sha256": "995fae8a3520839afdcb685ade87e2e3d80021af99c9c25c6a526604f7134104",
+      "url": "https://github.com/RogelioRomo/ratefreak/releases/download/v0.1.2/SHA256SUMS"
+    },
+    "SOURCE-SHA256SUMS": {
+      "bytes": 1212,
+      "seconds": 0.263,
+      "sha256": "da0ef1e87a395f3f5f9eaa3ad264d8cd750ff1e3ac83914c822e713a2bf0de7c",
+      "url": "https://github.com/RogelioRomo/ratefreak/releases/download/v0.1.2/SOURCE-SHA256SUMS"
+    },
+    "delivery-tools-source.tar.gz": {
+      "bytes": 43611,
+      "seconds": 0.257,
+      "sha256": "4a636a6a937500b3373f7a81c56de49de8a1bca76f34bc8f491f29a158ebc0b6",
+      "url": "https://github.com/RogelioRomo/ratefreak/releases/download/v0.1.2/delivery-tools-source.tar.gz"
+    },
+    "delivery-tools.json": {
+      "bytes": 6900,
+      "seconds": 0.422,
+      "sha256": "e2928df4c4cbf7a6999994e53beeaa916c19d484ba72eae32778c6bff5e3fb1e",
+      "url": "https://github.com/RogelioRomo/ratefreak/releases/download/v0.1.2/delivery-tools.json"
+    },
+    "dependency-sources-001.tar.gz": {
+      "bytes": 532020354,
+      "seconds": 15.112,
+      "sha256": "f874f32e2a94353e63c247b37f8793db4009e6bb4743047e3dd60f4a26269738",
+      "url": "https://github.com/RogelioRomo/ratefreak/releases/download/v0.1.2/dependency-sources-001.tar.gz"
+    },
+    "dependency-sources-002.tar.gz": {
+      "bytes": 226012229,
+      "seconds": 5.753,
+      "sha256": "3676088b8d77a2e52a3947585286fbe476af3b5927c0820e23ce59f211b55d98",
+      "url": "https://github.com/RogelioRomo/ratefreak/releases/download/v0.1.2/dependency-sources-002.tar.gz"
+    },
+    "dependency-sources-003.tar.gz": {
+      "bytes": 1040211711,
+      "seconds": 25.96,
+      "sha256": "fda8cd543a8f6363ff8691047ea2b5a95da378d16288bb995bf365a358ddce3c",
+      "url": "https://github.com/RogelioRomo/ratefreak/releases/download/v0.1.2/dependency-sources-003.tar.gz"
+    },
+    "dependency-sources-004.tar.gz": {
+      "bytes": 1913775,
+      "seconds": 0.332,
+      "sha256": "744385ad029f442a4cee6461add22b3503f77ad807cee075e5bf29c3640fb781",
+      "url": "https://github.com/RogelioRomo/ratefreak/releases/download/v0.1.2/dependency-sources-004.tar.gz"
+    },
+    "dependency-sources-005.tar.gz": {
+      "bytes": 679185236,
+      "seconds": 18.797,
+      "sha256": "fcf476a7c5b5513d343fec297b1ab572d745a9c0adb1e9dc7c64aa316d40965d",
+      "url": "https://github.com/RogelioRomo/ratefreak/releases/download/v0.1.2/dependency-sources-005.tar.gz"
+    },
+    "dependency-sources-006.tar.gz": {
+      "bytes": 514867621,
+      "seconds": 12.725,
+      "sha256": "8d6a2fc3ad450e82ecc251dcf4b853db64e7e3db8567f552cd66444b7f38dc2a",
+      "url": "https://github.com/RogelioRomo/ratefreak/releases/download/v0.1.2/dependency-sources-006.tar.gz"
+    },
+    "dependency-sources-007.tar.gz": {
+      "bytes": 280456292,
+      "seconds": 6.825,
+      "sha256": "8b84adea1fb4dd60c58cc67a9bb95dcd82856de0ac620ce7cf70798f6e1e5006",
+      "url": "https://github.com/RogelioRomo/ratefreak/releases/download/v0.1.2/dependency-sources-007.tar.gz"
+    },
+    "online-packaging-acceptance.json": {
+      "bytes": 20905,
+      "seconds": 0.275,
+      "sha256": "2fac1e361edb76c208da64fe05a8648d3c3c46a819d804bb82f4fe951335c042",
+      "url": "https://github.com/RogelioRomo/ratefreak/releases/download/v0.1.2/online-packaging-acceptance.json"
+    },
+    "packaging-qualification.json": {
+      "bytes": 9812,
+      "seconds": 0.291,
+      "sha256": "b766fe6513c269ed843f5b7978bfcd9ac3457f2723d44af6761776172e4ff853",
+      "url": "https://github.com/RogelioRomo/ratefreak/releases/download/v0.1.2/packaging-qualification.json"
+    },
+    "ratefreak-0.1.2-linux-amd64-online.tar.gz": {
+      "bytes": 3821120,
+      "seconds": 0.364,
+      "sha256": "ba953ce85d78ebc3e4d63ccc1b4fae0e3b8221173b2613c2dc26faa7759c1998",
+      "url": "https://github.com/RogelioRomo/ratefreak/releases/download/v0.1.2/ratefreak-0.1.2-linux-amd64-online.tar.gz"
+    },
+    "source-delivery-receipt.json": {
+      "bytes": 4124,
+      "seconds": 0.277,
+      "sha256": "a1a3da3bcb8af2685c50e2db9e88cd1c37af19bdabbfc51ae803e820ae49c204",
+      "url": "https://github.com/RogelioRomo/ratefreak/releases/download/v0.1.2/source-delivery-receipt.json"
+    },
+    "source-reference.json": {
+      "bytes": 3741,
+      "seconds": 0.253,
+      "sha256": "b22e88cd857d7d249614115be364456595c9acd91de0d42f50d2f595f331efd9",
+      "url": "https://github.com/RogelioRomo/ratefreak/releases/download/v0.1.2/source-reference.json"
+    },
+    "sources-manifest.json": {
+      "bytes": 120866,
+      "seconds": 0.266,
+      "sha256": "47bfa52910108585edf674ed6bdfd8742f93018ee3254dc0b339dcb2dd18a030",
+      "url": "https://github.com/RogelioRomo/ratefreak/releases/download/v0.1.2/sources-manifest.json"
+    }
+  },
+  "complete": true,
+  "elapsed_seconds": 88.684,
+  "format": 1,
+  "kind": "anonymous-public-release-verification",
+  "run_id": 47030525715,
+  "run_url": "https://github.com/RogelioRomo/ratefreak/actions/runs/47030525715",
+  "total_bytes": 3278702514,
+  "verified_at_utc": "2026-12-03T03:50:46.438981+00:00",
+  "version": "0.1.2",
+  "workflow_revision": "1678c26bad4bc94842ed504ecd8f1347d154da14"
+}

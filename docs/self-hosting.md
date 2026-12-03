@@ -283,10 +283,9 @@ over newer user data.
 
 ### Online release downloads
 
-Release installation is online-only. The v0.1.2 candidate remains a draft for
-owner-account testing; its exact installer, startup/HTTPS and authenticated
-source downloads have passed [hosted qualification](release-evidence/2026-12-02-online-only-packaging/README.md).
-Published 0.1.0/0.1.1 assets and evidence remain historical. Use this procedure
+Release installation is online-only. [v0.1.2 is public](https://github.com/RogelioRomo/ratefreak/releases/tag/v0.1.2); its exact installer and startup/HTTPS passed hosted qualification,
+and final source downloads passed [anonymous verification](release-evidence/2026-12-02-online-only-publication/README.md).
+Historical 0.1.0/0.1.1 runtime downloads were withdrawn; their sources, notices and evidence remain available. Use this procedure
 when the trusted release supplies a qualified
 `ratefreak-VERSION-linux-amd64-online.tar.gz` and matching `SHA256SUMS`.
 
@@ -323,8 +322,7 @@ python3 deploy/release/bundle.py verify-sources /path/to/source-downloads
 Use the verifier from the matching extracted installer. Verify each source
 asset against `SOURCE-SHA256SUMS`; the dependency validator checks coverage,
 notices and build/relink materials against the declared original inventories.
-Draft assets require owner-account authentication; anonymous URLs are checked
-after separately authorized public publication.
+The published assets are available anonymously; verify their hashes before use.
 
 For a new instance, use a private directory outside the extracted installer and
 configure ingress, storage and secrets as described under [Install](#install):

@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Status:** Complete for the owner-approved authenticated draft phase. Implementation is merged/pushed to `main`; real source upload, metadata-only publication, anonymous runtime acquisition, exact-installer startup/HTTPS and authenticated source downloads passed. Final assets are uploaded to the existing v0.1.2 draft and inventoried in [the evidence](../../release-evidence/2026-12-02-online-only-packaging/README.md). Public release publication remains unauthorized; anonymous source URL checks follow that separate decision.
+**Status:** Implementation, qualification, owner-authorized public publication and anonymous source verification are complete. See the [publication record](../../release-evidence/2026-12-02-online-only-publication/README.md). The draft-only and no-historical-deletion constraints below describe the original implementation phase; the owner subsequently authorized publication and retirement of six historical runtime downloads while preserving sources, notices, evidence, tags and images.
 
 **Goal:** Remove offline installation support and deliver an online installer with the existing verified dependency-source bundles.
 

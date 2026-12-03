@@ -1,0 +1,300 @@
+{
+  "complete": true,
+  "format": 1,
+  "ghcr_images_deleted": false,
+  "git_tags_deleted": false,
+  "note": "The retired v0.1.1 combined installer contained notices. Exact original notices, checked against the frozen manifest, were added as standalone assets. Public qualification records remain in Git; original raw reports retain their historical private scope.",
+  "preserved_historical_releases": {
+    "v0.1.0": {
+      "assets": {
+        "DOWNLOAD-INSTRUCTIONS.md": {
+          "digest": "sha256:87b8f24bb37afde3a68aa044bc2a1d5b998e4196f88fd35f9a62560eaa4dc19e",
+          "id": 805394003,
+          "name": "DOWNLOAD-INSTRUCTIONS.md",
+          "size": 1460
+        },
+        "RELEASE-NOTES.md": {
+          "digest": "sha256:ba9170e7cc0df1f06d61b2ce97664ad5313e4243806a421b3d410f4acea5af96",
+          "id": 805394011,
+          "name": "RELEASE-NOTES.md",
+          "size": 4357
+        },
+        "SHA256SUMS": {
+          "digest": "sha256:0f86056adfb1fd2431b80993e0364e4dd6b121f148f107fd27e27ee99ccee28b",
+          "id": 805394014,
+          "name": "SHA256SUMS",
+          "size": 2145
+        },
+        "acceptance.tar.gz": {
+          "digest": "sha256:457c1a447402ec6e8afe53570b404d4d80404ce85c2b59d317ebbcff3543214b",
+          "id": 805394015,
+          "name": "acceptance.tar.gz",
+          "size": 833
+        },
+        "api-notices.tar.gz": {
+          "digest": "sha256:de8778976d79f6ef5f9b3e9b14590fbf03a46a501ca136d6fe68b5a503d13c07",
+          "id": 805394004,
+          "name": "api-notices.tar.gz",
+          "size": 899537
+        },
+        "baseline-images.json": {
+          "digest": "sha256:d4fa63773dea2321b77847a7228b20fbcecc4a83cf239f5d693fb5ffbb28743a",
+          "id": 805394069,
+          "name": "baseline-images.json",
+          "size": 249
+        },
+        "built-images.json": {
+          "digest": "sha256:ed3230424ec9a7286e9cab688d9ca4fe6a97b9f9bb4762b9f2d57ef55f982358",
+          "id": 805394068,
+          "name": "built-images.json",
+          "size": 257
+        },
+        "built-reference-images.json": {
+          "digest": "sha256:8c1be59a0019ce664edbfc25e8fa4cec6f97dfde84dfceca6be259817b67bcdf",
+          "id": 805394073,
+          "name": "built-reference-images.json",
+          "size": 178
+        },
+        "caddy-notices.tar.gz": {
+          "digest": "sha256:7f936dc997c03b6f3247011150dfaaa08f23cdb388a46ca5d862b08e0f37816a",
+          "id": 805394084,
+          "name": "caddy-notices.tar.gz",
+          "size": 286822
+        },
+        "fresh-acceptance.tar.gz": {
+          "digest": "sha256:2261a540ecc682f49c9117721e19da2513bfcafb8f756a00c608a84587160d14",
+          "id": 805394106,
+          "name": "fresh-acceptance.tar.gz",
+          "size": 549
+        },
+        "installation.tar.gz": {
+          "digest": "sha256:9130966da8ed597f55c28ca21f06fbd8d1783cf775148a944f440dfde150dafb",
+          "id": 805394118,
+          "name": "installation.tar.gz",
+          "size": 5329540
+        },
+        "postgres-notices.tar.gz": {
+          "digest": "sha256:c7aaa247d655d1df031117120a2897a946a84188253226467dc190a0232b9978",
+          "id": 805394125,
+          "name": "postgres-notices.tar.gz",
+          "size": 541911
+        },
+        "reference-inventory.json": {
+          "digest": "sha256:d398623190d8d5f1b3f9bce7a81e4eeacca9ad767aaf2daba0750be60c848c47",
+          "id": 805394190,
+          "name": "reference-inventory.json",
+          "size": 552452
+        },
+        "release-manifest.json": {
+          "digest": "sha256:a111f38944c21395bb3d7fd8303457aa066b276e3f853b9374f9d98ac58a1463",
+          "id": 805394208,
+          "name": "release-manifest.json",
+          "size": 4122
+        },
+        "reports.tar.gz": {
+          "digest": "sha256:135ff583735816bd959bf32de6331b04749dcf2dbf94b169eb1a23e5b72c1bd4",
+          "id": 805394229,
+          "name": "reports.tar.gz",
+          "size": 520
+        },
+        "source-inventory.json": {
+          "digest": "sha256:5f2e2e53223dd9ee586c0402e9447a3d1314247ffc45c2263333e06af4ec6112",
+          "id": 805394244,
+          "name": "source-inventory.json",
+          "size": 213734
+        },
+        "sources.tar.gz.part-001": {
+          "digest": "sha256:86f421bab8de8b639720e5ede796a831bcd8cb532f5488e220941bfccba63540",
+          "id": 805394267,
+          "name": "sources.tar.gz.part-001",
+          "size": 1800000000
+        },
+        "sources.tar.gz.part-002": {
+          "digest": "sha256:56eb1d952aa53e609bfa05cf94a0cc0889733cace9719d612325b04c78b1d824",
+          "id": 805394280,
+          "name": "sources.tar.gz.part-002",
+          "size": 1466796459
+        },
+        "tools-notices.tar.gz": {
+          "digest": "sha256:a8c140a1a97925e011b98dc2fd279e1c76c07908923251304965e3b3af348a91",
+          "id": 805394519,
+          "name": "tools-notices.tar.gz",
+          "size": 999825
+        },
+        "transport-manifest.json": {
+          "digest": "sha256:0cefdee40ade00fa1cc9b312a5f45e6cf45acba737086bf4b006d3019ddc37ed",
+          "id": 805395640,
+          "name": "transport-manifest.json",
+          "size": 884
+        },
+        "web-notices.tar.gz": {
+          "digest": "sha256:c6f5aedc40dde920432674531f1b8a13832bb9b2a0c446aeddcbe037f073b87d",
+          "id": 805395661,
+          "name": "web-notices.tar.gz",
+          "size": 847779
+        }
+      },
+      "notes": "## Historical sources and evidence only\n\nOffline runtime downloads for this version have been withdrawn in favor of\n[v0.1.2 online installation](https://github.com/RogelioRomo/ratefreak/releases/tag/v0.1.2).\nUse v0.1.2 for installation. This release preserves historical source archives,\nnotices, checksums and qualification records. `installation.tar.gz` contains the\nhistorical application/operator source. Original manifests and checksums also\nrecord the withdrawn runtime files, so they describe the original release rather\nthan the remaining source/evidence-only asset set. Git tags remain unchanged.\n\n---\n\n## Original release notes (historical)\n\n# RateFreak 0.1.0\n\nFirst stable self-hosted release for single-host Linux amd64.\n\nQualified source: `9eea2c76550fe03920dd999f1677565e4f43d12b`. The exact five-image bundle passed 15 checks and 2,128 tests, source/notice review, security review, and fresh-install/upgrade/recovery acceptance. Maintainer private security-report notification delivery is confirmed.\n\n## Changes\n\nFirst self-hosted release: accounts with saved-code recovery and optional\nlinked sign-in; private libraries, ratings, reviews, comments, profiles, follows,\nfeeds and notifications; custom catalog items, uploads and ordered collections;\nreporting, moderation and staff management.\n\nOptional catalog providers cover TMDB movies/TV, IGDB games, Open Library books,\nand MusicBrainz albums and songs with associated-release artwork. TMDB and IGDB\ncontent refresh/expiry and independent removal policies protect user content and\nrestore operations. Provider eligibility, registration, attribution and pacing\nremain installation responsibilities; providers default to disabled.\n\nThe reference installation delivers API/web/tools and patched PostgreSQL/Caddy\nimages as one validated set, using Debian13 for the Caddy runtime while retaining\nthe upstream static server binary, with manual migration and\nrelease loading, HTTPS ingress, coordinated backup/restore, source/notice delivery\nand optional administrator update checks. Runtime configuration retains the\nsingle-arena allocator policy, restricted image/Node decoders and disabled\nPostgreSQL JIT used in the security follow-up.\n\n## Upgrade\n\nSupported reference target: single-host Linux amd64, Next.js to .NET to PostgreSQL\n17.12 on Trixie. This is the first stable release; no preceding\npublished stable bundle exists. Qualification uses the pinned synthetic\nsource-build baseline `9cc808aa86d6510802d9189d34df5e9bffe2d0b8`.\n\nStop all writers, retain previous image identities and a coordinated protected\ndatabase/artwork/Data Protection key backup, and preserve the independent current\nerasure journal and TMDB/IGDB policy records. Follow [the self-hosting guide](https://github.com/RogelioRomo/ratefreak/blob/v0.1.0/docs/self-hosting.md): load the\nmatching release (or build matching source), prepare, explicitly migrate, then\nstart. Review PostgreSQL collation handling and provider/runtime configuration.\nExisting installations require their own reviewed upgrade; local development\nmigration evidence is not acceptance for another installation. Upgrades are manual.\n\n## Migrations\n\nThe final schema migration is `20261127222703_AddSongs`. The release also\nincludes `20261124233146_AddTmdbContentLifecycle` and\n`20261127171719_AddIgdbContentLifecycle`, alongside earlier application migrations.\nRun the matching tools migration bundle explicitly; startup acceptance binds to\nthe exact five-image set. Provision durable protected artwork, lifecycle\ncache/policy paths and current erasure/policy records before starting writers.\nDo not apply this release to a persistent installation without reviewing its\nmigration and coordinated recovery procedure.\n\n## Recovery\n\nKeep matching prior artifacts and protected coordinated database/artwork/key\nbackups with the current independent erasure journal and TMDB/IGDB policy records.\nBackups expire within 30 days. Leave writers stopped on migration failure. Use a\nreviewed forward fix or restore matching-version data/artwork in isolation and\nreplay current erasure and provider policies before exposing restored content.\nDo not run old application images against a changed schema or assume a schema\ndowngrade preserves new song/provider lifecycle data.\n\n## Known issues\n\nSecurity qualification has zero unaccepted blockers. CVE-2019-1010022 and CVE-2019-1010024 remain accepted low practical glibc risks that could assist a separate memory-corruption exploit. Static vendor Go/module findings remain subject to documented supported-caller/configuration exclusions; they are not claimed patched. Keep the qualified allocator/decoder/runtime restrictions and PostgreSQL JIT disabled. The inherited PostgreSQL snakeoil key is unused with `ssl=off`; database TLS requires operator-owned replacement identity/keys and reassessment. See the [security ledger](https://github.com/RogelioRomo/ratefreak/blob/main/docs/release-evidence/2026-11-27-successor-security/README.md).\n\nOnly single-host Linux amd64 is the supported reference topology; multi-replica\nabuse budgets and other architectures remain unqualified. Optional provider and\nGoogle/GitHub integrations require operator setup and applicable eligibility.\nAdministrator update checks default to disabled and require GitHub connectivity\nwhen enabled. Original font download/subsetting history and exact upstream sharp\nprebuild resolution retain their documented provenance limits. See docs/STATUS.md,\ndocs/releasing.md and docs/security-risk-policy.md for release and operator duties.\n\n## Downloads and verification\n\nDownload every attached asset into one directory. The dependency sources exceed\nGitHub's per-file limit, so sources.tar.gz is supplied as two byte slices.\nReconstruct the exact qualified archive before bundle verification/loading:\n\n```sh\nsha256sum -c SHA256SUMS\ncat sources.tar.gz.part-001 sources.tar.gz.part-002 > sources.tar.gz\n```\n\nCheck the reconstructed archive against release-manifest.json and\ntransport-manifest.json. Extract installation.tar.gz into a separate directory,\nthen run its `python3 deploy/release/bundle.py verify /path/to/download-directory`.\nFollow its docs/self-hosting.md for setup, explicit migration, startup and recovery.\nThe automatic GitHub source-code downloads do not replace the attached artifacts.\n\nAll five images and all original qualified artifact/manifest bytes are preserved.\nRELEASE-NOTES.md attached to the release is the immutable prequalification record;\nits pending-gate text is historical and superseded by this announcement.\n",
+      "release_id": 461732598,
+      "title": "v0.1.0 \u2014 historical sources and evidence"
+    },
+    "v0.1.1": {
+      "assets": {
+        "DEPENDENCY-SOURCES.md": {
+          "digest": "sha256:601b34da02bf3ae9d4f504d3db17eaee71a27c2c3ef832a002273adc8b13bee0",
+          "id": 810459916,
+          "name": "DEPENDENCY-SOURCES.md",
+          "size": 1213
+        },
+        "SHA256SUMS": {
+          "digest": "sha256:7a9b7ce42fe57bb374aaf1f395238e59b8bb122a8c921f0ce5c615438ce04892",
+          "id": 810459982,
+          "name": "SHA256SUMS",
+          "size": 1032
+        },
+        "dependency-sources-001.tar.gz": {
+          "digest": "sha256:d165c7b3a93e60993472e00fcbdb1ed9df1365ba89d828e8a72934951d3e6d77",
+          "id": 810460049,
+          "name": "dependency-sources-001.tar.gz",
+          "size": 529894532
+        },
+        "dependency-sources-002.tar.gz": {
+          "digest": "sha256:847c91daf336f3d219584a93831af7ea21d2685989f261716dc0affccd036877",
+          "id": 810461437,
+          "name": "dependency-sources-002.tar.gz",
+          "size": 225572733
+        },
+        "dependency-sources-003.tar.gz": {
+          "digest": "sha256:fda8cd543a8f6363ff8691047ea2b5a95da378d16288bb995bf365a358ddce3c",
+          "id": 810462029,
+          "name": "dependency-sources-003.tar.gz",
+          "size": 1040211711
+        },
+        "dependency-sources-004.tar.gz": {
+          "digest": "sha256:91b5212035395d020a8bb2a3b764482ca94278874aa97987112981f39663b647",
+          "id": 810465551,
+          "name": "dependency-sources-004.tar.gz",
+          "size": 1910974
+        },
+        "dependency-sources-005.tar.gz": {
+          "digest": "sha256:fcf476a7c5b5513d343fec297b1ab572d745a9c0adb1e9dc7c64aa316d40965d",
+          "id": 810465646,
+          "name": "dependency-sources-005.tar.gz",
+          "size": 679185236
+        },
+        "dependency-sources-006.tar.gz": {
+          "digest": "sha256:1f44a62becafca3dad4895ea8947759e785409336613d9dd40b1d27d1be1c473",
+          "id": 810468353,
+          "name": "dependency-sources-006.tar.gz",
+          "size": 514866754
+        },
+        "dependency-sources-007.tar.gz": {
+          "digest": "sha256:bdc25ac1006ca51e23e60581c311264dfdf5e2861ba0988f9dafbac467daf719",
+          "id": 810470151,
+          "name": "dependency-sources-007.tar.gz",
+          "size": 280456139
+        },
+        "installation.tar.gz": {
+          "digest": "sha256:03cf999d08cb707f486406c4fc2f59b5235c380ef729d682bc958f746e40d225",
+          "id": 810470888,
+          "name": "installation.tar.gz",
+          "size": 10534359
+        },
+        "sources-manifest.json": {
+          "digest": "sha256:7c2e30d840d878d8efdaab4fd7cab0368928b84b4ec2435596cbc282ab37d981",
+          "id": 810473942,
+          "name": "sources-manifest.json",
+          "size": 117377
+        }
+      },
+      "notes": "## Historical sources and evidence only\n\nOffline runtime downloads for this version have been withdrawn in favor of\n[v0.1.2 online installation](https://github.com/RogelioRomo/ratefreak/releases/tag/v0.1.2).\nUse v0.1.2 for installation. This release preserves historical source archives,\nnotices, checksums and qualification records. `installation.tar.gz` contains the\nhistorical application/operator source. Original manifests and checksums also\nrecord the withdrawn runtime files, so they describe the original release rather\nthan the remaining source/evidence-only asset set. Git tags remain unchanged.\n\n---\n\n## Original release notes (historical)\n\n# RateFreak 0.1.1\n\nPackaging/tooling release for single-host Linux amd64. Exact frozen source:\n`bc9f28398d6314320a8fcfe2bfa59c26e57996f9` (`v0.1.1`). See\n[qualification and limits](https://github.com/RogelioRomo/ratefreak/blob/68c2d027cc86619fe3ad4d966f6b4ee15bdeb97e/docs/release-evidence/2026-11-29-smaller-downloads-qualification/README.md).\n\n## Changes\n\nOne installation download, `ratefreak-0.1.1-linux-amd64.tar`, contains all five\nimages, runtime notices, inventories and installation evidence. Format 2 binds a\nsmall dependency-source index. Operators can verify/load offline without source\npacks. Matching original dependency sources remain separately downloadable and\nfully verified before publication. See [download instructions](https://github.com/RogelioRomo/ratefreak/blob/v0.1.1/docs/self-hosting.md#downloaded-release-bundles).\n\n**Install:** [main download](https://github.com/RogelioRomo/ratefreak/releases/download/v0.1.1/ratefreak-0.1.1-linux-amd64.tar) and [SHA256SUMS](https://github.com/RogelioRomo/ratefreak/releases/download/v0.1.1/SHA256SUMS). Follow the hash verification and extraction steps in the operator guide before running tooling.\n\n**Dependency sources:** [source download guide](https://github.com/RogelioRomo/ratefreak/releases/download/v0.1.1/DEPENDENCY-SOURCES.md). The seven packs are independently usable archives; they are optional for installation. The standalone `installation.tar.gz` asset supplies verifier tooling for source reviewers without downloading runtime images.\n\n## Upgrade\n\nThe qualified baseline is the exact published five-image 0.1.0 release, with its\nsource parts reassembled for format-1 verification. New acceptance started all\nfive baseline images, switched all five to 0.1.1 and preserved original rows across\n36 tables, artwork and keys. Separate current erasure/provider-policy replay and\nrecovery acceptance passed. No previous 0.1.0 pass was reused as new acceptance.\nStop writers and retain a coordinated backup before selecting the new bundle.\nUse matching tooling, then explicitly prepare, migrate and start.\n\n## Migrations\n\nNo new schema migration is introduced by this packaging change. Existing explicit\nmigration acceptance remains required for the newly selected image set; startup\ndoes not migrate or accept a replacement image implicitly.\n\n## Recovery\n\nRetain the previous validated bundle, exact IDs and coordinated database/artwork/\nkey backup. Follow [coordinated recovery](https://github.com/RogelioRomo/ratefreak/blob/v0.1.1/docs/self-hosting.md#upgrade); never roll\nold images over newer user data. Preserve independent current erasure and provider\npolicy records, replaying them before restored data becomes readable.\n\n## Known issues\n\nThe main tar is 946,391,040 bytes (902.55 MiB), 77.51% below the prior complete\nindexed 0.1.0 payload. Seven separate source packs total 3,272,098,079 bytes;\nthe largest asset is 1,040,211,711 bytes. All 12 assets fit the exclusive\n1,900,000,000-byte cap. Source-only verification proves\ncoverage against declared inventories, not independent inspection of binaries.\nCurrent runtime security/configuration limits and two accepted low-risk glibc IDs\nremain explicit in the fresh exact-image review. Tests qualify disposable supported\nfixtures, not arbitrary production installations. The bundled frozen notes retain\ntheir earlier pending wording; the linked qualification reports the completed\nchecks without changing accepted artifact bytes. See the linked qualification for the exact tested scope and retained limits.\n",
+      "release_id": 462780281,
+      "title": "v0.1.1 \u2014 historical sources and evidence"
+    }
+  },
+  "qualification_records": "docs/release-evidence/2026-11-29-smaller-downloads-qualification/",
+  "removed_runtime_assets": [
+    {
+      "digest": "sha256:7b550a3badfa03904e7ea66c589cd413e179360a2b84efe4890ed53a72f24cb4",
+      "id": 805394058,
+      "name": "api.tar.gz",
+      "size": 276362290,
+      "tag": "v0.1.0"
+    },
+    {
+      "digest": "sha256:ce54e5ce04487071a4827a1ab82a87c56a00cea6c58b70ef6086ee6aafa456c7",
+      "id": 805394098,
+      "name": "caddy.tar.gz",
+      "size": 58899994,
+      "tag": "v0.1.0"
+    },
+    {
+      "digest": "sha256:948c56e32e804dd1bec408df3affb9ebae17912987cbf56d5840be09dae8a37c",
+      "id": 805394146,
+      "name": "postgres.tar.gz",
+      "size": 168045198,
+      "tag": "v0.1.0"
+    },
+    {
+      "digest": "sha256:90821398064664adebdc42a9c50d62c7cff43f8a6658793085f82e33e32b4416",
+      "id": 805394556,
+      "name": "tools.tar.gz",
+      "size": 315445758,
+      "tag": "v0.1.0"
+    },
+    {
+      "digest": "sha256:9ad6ad432062fd74837cdd1f98ba9891db58198fb18ab2dad4bd418a2ba3dd23",
+      "id": 805395697,
+      "name": "web.tar.gz",
+      "size": 112613324,
+      "tag": "v0.1.0"
+    },
+    {
+      "digest": "sha256:f0b94d8ccd5c45900b09c0263aa69ed731c702c5b55e9fee1c5c4a3922671036",
+      "id": 810471011,
+      "name": "ratefreak-0.1.1-linux-amd64.tar",
+      "size": 946391040,
+      "tag": "v0.1.1"
+    }
+  ],
+  "standalone_historical_notices_added": {
+    "api-notices.tar.gz": {
+      "digest": "sha256:cd403e69a7abf9a2fb0ea1fcc774feee3f36246753840821352fe662812b1302",
+      "id": 825408907,
+      "name": "api-notices.tar.gz",
+      "size": 899773
+    },
+    "caddy-notices.tar.gz": {
+      "digest": "sha256:301a2d2c65eac39cfe335af2d4429d9e6700731955f53e9365b4b2f40624a8c8",
+      "id": 825408909,
+      "name": "caddy-notices.tar.gz",
+      "size": 286817
+    },
+    "postgres-notices.tar.gz": {
+      "digest": "sha256:a3776d326b0902bb936af409fad95397cd6cfc37dbda043efd5cfcc1a0b21a97",
+      "id": 825408900,
+      "name": "postgres-notices.tar.gz",
+      "size": 541909
+    },
+    "release-manifest.json": {
+      "digest": "sha256:09770a1582b4b68ebe0f90dff1fe22bbe6812775d209f2314f7030a3fc32d058",
+      "id": 825409007,
+      "name": "release-manifest.json",
+      "size": 4418
+    },
+    "tools-notices.tar.gz": {
+      "digest": "sha256:8b8244d4243ecca84e08a36da52f374eb0257721751006d069c1ed0fef794985",
+      "id": 825408899,
+      "name": "tools-notices.tar.gz",
+      "size": 1000039
+    },
+    "web-notices.tar.gz": {
+      "digest": "sha256:b0881b9ab24241713f837a4e2ad4ea61e72f37dc112c9fe3389dfae27ddc3885",
+      "id": 825408908,
+      "name": "web-notices.tar.gz",
+      "size": 847947
+    }
+  },
+  "total_removed_bytes": 1877757604,
+  "verified_at_utc": "2026-12-03T03:41:55.489874+00:00"
+}

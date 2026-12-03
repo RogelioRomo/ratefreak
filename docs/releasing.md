@@ -1,11 +1,11 @@
 # Versioned releases and announcements
 
-Release installation is online-only on Linux amd64. v0.1.2 remains an unpublished
-draft for owner-account testing. Packaging implementation and local tests do not
-close hosted qualification or authorize release publication. Historical 0.1.0,
-0.1.1 and original v0.1.2 receipts retain their original scope.
+Release installation is online-only on Linux amd64. v0.1.2 is public and latest,
+with owner-authorized publication and final anonymous source verification complete.
+See the [publication record](release-evidence/2026-12-02-online-only-publication/README.md).
+Historical 0.1.0, 0.1.1 and original v0.1.2 receipts retain their original scope.
 
-The current draft's source upload, anonymous runtime acquisition, exact-installer
+The qualified release’s source upload, anonymous runtime acquisition, exact-installer
 startup/HTTPS and authenticated source-download gates have passed. See the
 [final inventory and qualification](release-evidence/2026-12-02-online-only-packaging/README.md).
 
@@ -173,7 +173,10 @@ The source check never unpacks/recompiles/repackages those sources or uploads
 large test artifacts. A source download failure keeps qualification incomplete.
 Public summary receipts bind exact installer/operator/source hashes and record
 bytes, elapsed time and access mode. Anonymous source URL/hash verification
-remains due after separately authorized public publication.
+passed after owner-authorized v0.1.2 publication; see the publication record above.
+For future releases, dispatch `release-public-downloads.yml` on main after publication
+against its checked-in v0.1.2 qualified asset inventory. It streams final public URLs
+without download credentials and verifies byte counts and SHA256 hashes.
 
 Retain prior fresh/browser/recovery run `46978773377` and upgrade run
 `46977979852` at their original application/operator scope. The new native
