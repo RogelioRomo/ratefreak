@@ -89,14 +89,14 @@ def _check_acceptance_permissions(text):
 
 def check(path, *, policy=None):
     text=path.read_text()
-    if path.name in {'release-candidate.yml','release-registry.yml','release-measurement.yml','release-acceptance.yml'}:
+    if path.name in {'release-candidate.yml','release-registry.yml','release-measurement.yml','release-acceptance.yml','release-public-downloads.yml'}:
         if re.search(r'runs-on:\s*(?!ubuntu-24\.04\s*$)\S+',text,re.M):raise ValueError('Release jobs require the standard free Ubuntu runner.')
         storage_text=text.replace(RECEIPT_UPLOAD_STEP,'') if policy=='registry' and path.name=='release-registry.yml' else text
         if any(value in storage_text for value in ('actions/cache@','actions/upload-artifact@','--cache-to','--cache-from','docker system prune','docker builder prune','docker buildx prune')):
             raise ValueError('Release workflow forbids paid artifact staging, persistent caches and global cleanup.')
     if path.name=='release-candidate.yml' and 'if: ${{ false }}' not in text:
         raise ValueError('Legacy Actions-artifact candidate delivery is disabled; use approved GHCR staging.')
-    if path.name=='release-measurement.yml':
+    if path.name in {'release-measurement.yml','release-public-downloads.yml'}:
         guard=next((line for line in text.splitlines() if line.startswith('    if:')), '')
         for required in ("github.repository == 'RogelioRomo/ratefreak'", "vars.RATEFREAK_FREE_DELIVERY_VERIFIED_UNTIL != ''", "github.ref == 'refs/heads/main'", "github.actor == 'RogelioRomo'", "github.triggering_actor == 'RogelioRomo'", "github.event.repository.visibility == 'public'"):
             if required not in guard:raise ValueError('Measurement job lacks owner/public/main admission guard.')
@@ -153,7 +153,7 @@ def validate_artifact():
 def validate_registry_dispatch(context, repository, owner, run, main_revision, *, today=None, workflow_path='.github/workflows/release-registry.yml'):
     """Authenticate owner-only manual dispatch/rerun against live GitHub metadata."""
     from datetime import date
-    if workflow_path not in {'.github/workflows/release-registry.yml','.github/workflows/release-measurement.yml','.github/workflows/release-acceptance.yml'}:
+    if workflow_path not in {'.github/workflows/release-registry.yml','.github/workflows/release-measurement.yml','.github/workflows/release-acceptance.yml','.github/workflows/release-public-downloads.yml'}:
         raise ValueError('Unexpected delivery workflow.')
     if (repository.get('full_name')!='RogelioRomo/ratefreak' or repository.get('visibility')!='public'
             or repository.get('default_branch')!='main' or owner.get('login')!='RogelioRomo'

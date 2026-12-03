@@ -38,3 +38,15 @@ class PublicDownloadTests(unittest.TestCase):
             self.inventory['contract_assets']=names
             with self.assertRaises(ValueError):public.verify(self.inventory,opener=self.opener)
             self.assertEqual(self.requests,[])
+
+class PublicWorkflowAdmissionTests(unittest.TestCase):
+    def test_public_verifier_has_its_own_reviewed_owner_dispatch_identity(self):
+        from test_workflows import RegistryTrustTests
+        from workflow_checks import validate_registry_dispatch
+        fixture=RegistryTrustTests();fixture.setUp()
+        path='.github/workflows/release-public-downloads.yml'
+        ctx={**fixture.context,'workflow_ref':'RogelioRomo/ratefreak/'+path+'@refs/heads/main'}
+        run={**fixture.run,'path':path}
+        validate_registry_dispatch(ctx,fixture.repository,fixture.owner,run,'a'*40,today='2026-11-30',workflow_path=path)
+        with self.assertRaises(ValueError):
+            validate_registry_dispatch(ctx,fixture.repository,fixture.owner,fixture.run,'a'*40,today='2026-11-30',workflow_path=path)
