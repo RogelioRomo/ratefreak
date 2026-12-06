@@ -1,6 +1,6 @@
 # Hosted demo with temporary visitor sessions
 
-Status: implementation started; capability restrictions implemented, visitor sessions and hosting pending.
+Status: capabilities, dedicated-instance metadata and guarded sample seed tooling implemented; visitor sessions and hosting pending.
 Date: 2026-12-06.
 Working branch: `demo/hosted-demo`, created from `main` at `e8bd039`.
 
@@ -146,7 +146,7 @@ Never make a public reset/seed endpoint or leave bootstrap credentials in the UI
 
 ## Sample dataset and reset strategy
 
-Proposed initial fixture target: 25–40 titles across the five supported media types,
+Proposed initial fixture target: 25–40 titles across the six supported media types,
 6–8 fictional community profiles, varied ratings/reviews and 4–6 populated sample
 collections. Include enough library dates/statuses and review lengths/spoiler states
 to exercise history, filters, pagination and mobile layouts.
@@ -227,11 +227,11 @@ Work in the dedicated branch. Use failing behavioral tests before changing secur
 or lifecycle behavior. Keep each slice reviewable; do not deploy before the isolation
 and cleanup tests pass.
 
-- [ ] 1. Inventory all affected routes/queries and existing erasure constraints.
+- [x] 1. Inventory all affected routes/queries and existing erasure constraints.
   Define demo options/capabilities, dedicated-instance guards, response contracts,
   expiry metadata and schema. Test demo-off behavior and direct API denial of
   restricted routes, including external-auth completion and setup/admin mutations.
-- [ ] 2. Add guarded, versioned seed tooling and immutable fixtures. Test repeat
+- [x] 2. Add guarded, versioned seed tooling and immutable fixtures. Test repeat
   seeding, ordinary-database refusal, fixture protection and transaction rollback.
 - [ ] 3. Add temporary-session provisioning via explicit CSRF-protected entry,
   starter activity and normal cookies. Test concurrent/repeated entry, forgery,
@@ -278,18 +278,44 @@ containers. No frontend files changed; frontend/PWA acceptance remains pending.
 
 The [boundary inventory](hosted-demo-boundaries.md) records endpoint/query groups,
 the capability contract, intermediate denial policy and production erasure
-constraints. Step 1 remains partial: dedicated-instance metadata and the session
-schema are still pending. No seeding, local database changes, hosting or deployment
-has occurred.
+constraints. The following metadata/seed slice completes the remaining dedicated
+instance and schema work; visitor issuance and request-time expiry remain step 3.
+
+The metadata/seed slice adds the explicit database marker, fixture/visitor account and
+absolute-lifetime metadata, guarded `--demo-initialize` and `--demo-seed` commands,
+and version-1 original sample content. Seed IDs/activity dates are stable; repeat
+and concurrent commands preserve visitor data. Fixture accounts are credential-free
+and permanently locked out, and database triggers protect fixture content and
+original visitor lifetimes/revocation. A lifecycle startup hook validates the
+matching marked/seeded instance before hosted workers run. See
+[operator tooling](../hosted-demo-operations.md) for commands and downgrade limits.
+
+Implementation decision: include all six actual named media types, including songs;
+the earlier five-type wording was outdated. The fixture set has 30 titles, seven
+profiles and six collections, with original MIT-licensed text and bundled SVGs.
+Only disposable test databases were migrated/seeded. Existing application databases
+remain untouched, and no listener, hosting or deployment was started.
+
+Metadata/seed verification: 37 focused demo tests passed, including real executable
+dispatch in Production and Development, startup-before-worker guards, ordinary
+database refusal, repeat/concurrent seeding, rollback/retry, fixture write/login
+protection and session-metadata constraints. `dotnet build RateFreak.sln --no-restore`
+passed with zero warnings/errors; `dotnet test RateFreak.sln --no-build --no-restore`
+passed all 866 tests (62 unit, 235 provider-contract, 569 integration).
+`dotnet ef migrations has-pending-model-changes --project src/RateFreak.Infrastructure --startup-project src/RateFreak.Api`
+reported no changes, using nonconnecting design-time configuration. All six SVGs
+passed XML/self-contained-asset validation. Separate standards/spec reviews found
+no blocking issues. Frontend behavior and physical-device acceptance remain pending.
 
 ## Handoff to the next session
 
 Suggested opening instruction:
 
 > Implement the hosted demo described in docs/specs/hosted-demo.md on
-> demo/hosted-demo. First review the proposed defaults and inventory demo audience
-> and lifecycle boundaries. Start with the demo capability restrictions and their
-> integration tests. Keep normal installations unchanged. Do not deploy or seed any
+> demo/hosted-demo. Capability restrictions, metadata and guarded seeding are in
+> place. Continue with temporary-session issuance, expiry and revocation through
+> the existing cookie flow; keep unisolated business routes closed. Keep normal
+> installations unchanged. Do not deploy or seed any
 > existing local/production database. Ask only for decisions that block the next
 > implementation slice, and record verified progress in this document.
 

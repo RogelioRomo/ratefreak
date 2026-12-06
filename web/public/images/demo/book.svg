@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900">
+  <rect width="600" height="900" fill="#dad3be"/>
+  <path d="M300 700V270C220 220 130 230 65 270v390c90-35 160-20 235 40Zm0 0V270c80-50 170-40 235 0v390c-90-35-160-20-235 40Z" fill="#4a635b"/>
+  <path d="M110 335q80-25 145 10M110 390q80-25 145 10M110 445q80-25 145 10M345 345q65-35 145-10M345 400q65-35 145-10M345 455q65-35 145-10" fill="none" stroke="#c4c6a1" stroke-width="8"/>
+  <text x="48" y="78" fill="#344840" font-family="sans-serif" font-size="22" letter-spacing="5">RATEFREAK / FICTIONAL BOOKS</text>
+</svg>

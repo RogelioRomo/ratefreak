@@ -28,6 +28,10 @@ public static class DependencyInjection
 {
     public static IServiceCollection AddInfrastructure(this IServiceCollection services, IConfiguration configuration)
     {
+        services.AddOptions<Demo.DemoOptions>().Bind(configuration.GetSection("Demo"))
+            .Validate(options => !options.Enabled || !configuration.GetSection("Providers").GetChildren().Any(provider => provider.GetValue<bool>("Enabled")),
+                "Demo mode requires all metadata providers to be disabled.").ValidateOnStart();
+        services.AddScoped<Demo.DemoProvisioning>();
         services.AddOptions<DatabaseOptions>()
             .Bind(configuration.GetSection("ConnectionStrings"))
             .Validate(options => options.IsValid(),

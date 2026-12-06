@@ -1375,6 +1375,102 @@ namespace RateFreak.Infrastructure.Persistence.Migrations
                     b.ToTable("external_authentication_challenges", (string)null);
                 });
 
+            modelBuilder.Entity("RateFreak.Infrastructure.Demo.DemoAccount", b =>
+                {
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("user_id");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<DateTimeOffset?>("ExpiresAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("expires_at");
+
+                    b.Property<Guid>("InstanceId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("instance_id");
+
+                    b.Property<bool>("IsFixture")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_fixture");
+
+                    b.Property<DateTimeOffset?>("RevokedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("revoked_at");
+
+                    b.Property<Guid?>("SessionId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("session_id");
+
+                    b.HasKey("UserId");
+
+                    b.HasIndex("InstanceId");
+
+                    b.HasIndex("SessionId")
+                        .IsUnique()
+                        .HasFilter("session_id IS NOT NULL");
+
+                    b.HasIndex("ExpiresAt", "UserId")
+                        .HasFilter("NOT is_fixture");
+
+                    b.ToTable("demo_accounts", null, t =>
+                        {
+                            t.HasCheckConstraint("ck_demo_accounts_finite", "isfinite(created_at) AND (expires_at IS NULL OR isfinite(expires_at)) AND (revoked_at IS NULL OR isfinite(revoked_at))");
+
+                            t.HasCheckConstraint("ck_demo_accounts_lifecycle", "(is_fixture AND session_id IS NULL AND expires_at IS NULL AND revoked_at IS NULL)\nOR (NOT is_fixture AND session_id IS NOT NULL\n    AND session_id <> '00000000-0000-0000-0000-000000000000'::uuid\n    AND expires_at IS NOT NULL AND expires_at > created_at\n    AND (revoked_at IS NULL OR revoked_at >= created_at))");
+                        });
+                });
+
+            modelBuilder.Entity("RateFreak.Infrastructure.Demo.DemoFixtureMedia", b =>
+                {
+                    b.Property<Guid>("MediaItemId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("media_item_id");
+
+                    b.Property<Guid>("InstanceId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("instance_id");
+
+                    b.HasKey("MediaItemId");
+
+                    b.HasIndex("InstanceId");
+
+                    b.ToTable("demo_fixture_media", (string)null);
+                });
+
+            modelBuilder.Entity("RateFreak.Infrastructure.Demo.DemoInstance", b =>
+                {
+                    b.Property<int>("Id")
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<int>("FixtureVersion")
+                        .HasColumnType("integer")
+                        .HasColumnName("fixture_version");
+
+                    b.Property<Guid>("InstanceId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("instance_id");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("demo_instances", null, t =>
+                        {
+                            t.HasCheckConstraint("ck_demo_instances_identity", "instance_id <> '00000000-0000-0000-0000-000000000000'::uuid");
+
+                            t.HasCheckConstraint("ck_demo_instances_singleton", "id = 1");
+
+                            t.HasCheckConstraint("ck_demo_instances_version", "fixture_version >= 0");
+                        });
+                });
+
             modelBuilder.Entity("RateFreak.Infrastructure.Installation.InstallationState", b =>
                 {
                     b.Property<int>("Id")
@@ -1854,6 +1950,38 @@ namespace RateFreak.Infrastructure.Persistence.Migrations
                         .WithOne()
                         .HasForeignKey("RateFreak.Infrastructure.Authentication.AvatarAsset", "UserId")
                         .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("RateFreak.Infrastructure.Demo.DemoAccount", b =>
+                {
+                    b.HasOne("RateFreak.Infrastructure.Demo.DemoInstance", null)
+                        .WithMany()
+                        .HasForeignKey("InstanceId")
+                        .HasPrincipalKey("InstanceId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("RateFreak.Infrastructure.Authentication.AccountUser", null)
+                        .WithOne()
+                        .HasForeignKey("RateFreak.Infrastructure.Demo.DemoAccount", "UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("RateFreak.Infrastructure.Demo.DemoFixtureMedia", b =>
+                {
+                    b.HasOne("RateFreak.Infrastructure.Demo.DemoInstance", null)
+                        .WithMany()
+                        .HasForeignKey("InstanceId")
+                        .HasPrincipalKey("InstanceId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("RateFreak.Domain.Catalog.MediaItem", null)
+                        .WithOne()
+                        .HasForeignKey("RateFreak.Infrastructure.Demo.DemoFixtureMedia", "MediaItemId")
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
                 });
 

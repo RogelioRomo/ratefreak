@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900">
+  <rect width="600" height="900" fill="#183c40"/>
+  <circle cx="420" cy="230" r="110" fill="#f2c476"/>
+  <path d="M0 610 180 360 360 610 490 450 600 610V900H0Z" fill="#326768"/>
+  <path d="M0 720Q180 650 300 720T600 720V900H0Z" fill="#84a69a"/>
+  <path d="M210 705H390L350 750H250Z" fill="#f2c476"/>
+  <text x="48" y="78" fill="#f5edda" font-family="sans-serif" font-size="22" letter-spacing="5">RATEFREAK / FICTIONAL FILMS</text>
+</svg>

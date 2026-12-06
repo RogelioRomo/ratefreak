@@ -1,11 +1,7 @@
 using Microsoft.Extensions.Options;
+using RateFreak.Infrastructure.Demo;
 
 namespace RateFreak.Api.Security;
-
-internal sealed class DemoOptions
-{
-    public bool Enabled { get; set; }
-}
 
 // These flags describe mode restrictions, not configured provider availability or
 // the current user's authorization. Existing checks still apply in normal mode.
@@ -16,14 +12,11 @@ internal static class DemoMode
 {
     public const string CapabilitiesPath = "/api/v1/demo/capabilities";
 
-    public static void AddDemoMode(this WebApplicationBuilder builder) =>
-        builder.Services.AddOptions<DemoOptions>().Bind(builder.Configuration.GetSection("Demo"))
-            // Provider workers run independently of HTTP authorization. Reject an
-            // incompatible configuration before hosted services can make requests.
-            .Validate(options => !options.Enabled || !builder.Configuration.GetSection("Providers")
-                .GetChildren().Any(provider => provider.GetValue<bool>("Enabled")),
-                "Demo mode requires all metadata providers to be disabled.")
-            .ValidateOnStart();
+    public static void AddDemoMode(this WebApplicationBuilder builder)
+    {
+        builder.Services.AddScoped<IDemoInstanceGuard, DemoInstanceGuard>();
+        builder.Services.AddHostedService<DemoStartupGuard>();
+    }
 
     public static void MapDemoEndpoints(this WebApplication app) =>
         app.MapGet(CapabilitiesPath, (HttpContext context, IOptions<DemoOptions> options) =>

@@ -34,6 +34,11 @@ public sealed class ApiFactory(string environment = "Production", string? connec
         public Task<SetupResult> CompleteAsync(SetupRequest request, CancellationToken ct) => throw new NotSupportedException();
     }
 
+    private sealed class ReadyDemoInstance : RateFreak.Infrastructure.Demo.IDemoInstanceGuard
+    {
+        public Task EnsureAsync(CancellationToken ct) => Task.CompletedTask;
+    }
+
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
         builder.UseEnvironment(environment);
@@ -46,6 +51,9 @@ public sealed class ApiFactory(string environment = "Production", string? connec
         if (connectionString is null) builder.ConfigureTestServices(services =>
         {
             services.AddScoped<IInstallationService, CompletedInstallation>();
+            // HTTP policy tests isolate only the demo-database prerequisite. Real
+            // demo startup/seed tests supply PostgreSQL and retain the real guard.
+            services.AddScoped<RateFreak.Infrastructure.Demo.IDemoInstanceGuard, ReadyDemoInstance>();
             services.AddSingleton<RateFreak.Infrastructure.Providers.Tmdb.ITmdbCatalogReadiness, ReadyCatalog>();
             services.AddSingleton<RateFreak.Infrastructure.Providers.Igdb.IIgdbCatalogReadiness, ReadyCatalog>();
         });

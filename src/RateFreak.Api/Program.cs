@@ -6,6 +6,12 @@ using RateFreak.Api.Middleware;
 using RateFreak.Api.Security;
 using RateFreak.Infrastructure;
 
+if (args.Any(arg => arg.StartsWith("--demo-", StringComparison.Ordinal)))
+{
+    Environment.ExitCode = await RateFreak.Api.Maintenance.DemoMaintenance.ExecuteAsync(args);
+    return;
+}
+
 if (args.Contains("--igdb-maintenance", StringComparer.Ordinal))
 {
     Environment.ExitCode = await RateFreak.Api.Maintenance.IgdbMaintenance.ExecuteAsync(args);

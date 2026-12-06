@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900">
+  <rect width="600" height="900" fill="#342f48"/>
+  <rect x="100" y="260" width="400" height="360" rx="35" fill="#a994b8"/>
+  <rect x="130" y="290" width="340" height="260" rx="20" fill="#f0cf8c"/>
+  <path d="M170 475 270 375 340 445 430 355" fill="none" stroke="#77628d" stroke-width="24"/>
+  <path d="m220 190 80 70 80-70M180 680h240" fill="none" stroke="#a994b8" stroke-width="20"/>
+  <text x="48" y="78" fill="#f3e8dc" font-family="sans-serif" font-size="22" letter-spacing="5">RATEFREAK / FICTIONAL SERIES</text>
+</svg>

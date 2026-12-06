@@ -14,9 +14,10 @@ When enabled, all `/api` requests are denied with HTTP 403, problem code
 - `/api/v1/setup/status`
 
 Health endpoints retain their existing behavior. Capabilities are available before
-installation completion. The handler does not query a database or create accounts
-or cookies; anonymous requests need no database. Existing cookie-authentication
-validation still applies when a caller supplies an authentication cookie.
+installation completion in normal mode. The handler does not query a database or
+create accounts or cookies; anonymous requests make no per-request database query.
+The demo host itself now requires a marked, seeded database at startup. Existing
+cookie-authentication validation still applies when a caller supplies a cookie.
 The guard runs after trusted browser-proxy validation, before installation queries,
 external-auth origin checks and authentication handlers. It therefore also covers
 OAuth callbacks, which are handled outside the mapped endpoint collection.
@@ -118,8 +119,42 @@ a claim or a database-name convention.
 ## Remaining sequence
 
 The two-hour absolute session lifetime and cleanup within 15 minutes remain proposed
-defaults. Host-dependent capacity values remain undecided. Next: dedicated database
-marker, fixture/session schema and guarded deterministic seed tooling, followed by
-real-cookie sessions, audience filtering, UI, cleanup and quotas. No application
-database has been seeded, migrated or reset by this implementation. Hosting, DNS,
-provider credentials and public deployment remain outside current authorization.
+defaults. Host-dependent capacity values remain undecided. Dedicated database
+metadata, fixture/session schema and guarded seed tooling are implemented as
+described below. Next: real-cookie sessions, audience filtering, UI, cleanup and
+quotas. Only disposable test databases were migrated and seeded during this work.
+Hosting, DNS, provider credentials and public deployment remain outside current
+authorization.
+
+## Metadata and seed slice
+
+`Demo:InstanceId` is a non-secret UUID binding operator configuration to a
+persisted singleton `demo_instances` marker. Explicit initialization requires the
+exact database name, demo mode and disposable-database acknowledgment, and refuses
+ordinary or previously completed installations. No migration creates this marker.
+The matching version-1 seed is transactional and repeatable; it never resets active
+visitors or automatically repairs fixture data. See the
+[operator guide](../hosted-demo-operations.md) for exact commands and refusal rules.
+
+`demo_accounts` classifies fixture accounts and visitor identities. Fixture rows
+have no session metadata; visitors require unique session IDs, finite creation and
+absolute expiry, and valid revocation times. Original visitor identity/lifetime
+cannot change, and revocation cannot be reversed. `demo_fixture_media` classifies
+the immutable catalog. Database triggers protect fixture content, identity and
+classification while allowing visitor-owned writes and visitor-user cascades.
+
+The fixture set includes 30 fictional titles across the six actual supported media
+types, seven permanently locked, credential-free fictional profiles, tracking,
+ratings, reviews/comments and six collections. IDs and activity dates are stable.
+All text and six bundled SVG artworks are original MIT-licensed sample content.
+The renderer's exact local-artwork allowlist remains part of the UI slice.
+
+An `IHostedLifecycleService.StartingAsync` guard checks the matching marker, seed
+version and current schema before any hosted worker starts. Real database startup
+tests exercise this guard. Database-free HTTP-policy tests explicitly substitute
+only the database prerequisite, like their existing installation/readiness stubs;
+they are not evidence of schema correctness, cookies or visitor isolation.
+
+Both migrations preserve ordinary data. An unmarked database can downgrade and
+reapply them; a marked demo refuses downgrade to prevent removal of classification
+and fixture protections. Production erasure/journal/retention behavior is unchanged.

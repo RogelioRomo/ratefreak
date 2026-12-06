@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900">
+  <rect width="600" height="900" fill="#d8ae65"/>
+  <path d="M90 450h420M90 520h420M90 590h420" stroke="#b37f45" stroke-width="4"/>
+  <path d="M265 565V310l170-45v250M265 355l170-45" fill="none" stroke="#363e46" stroke-width="28"/>
+  <ellipse cx="220" cy="580" rx="60" ry="42" fill="#363e46"/>
+  <ellipse cx="390" cy="530" rx="60" ry="42" fill="#363e46"/>
+  <text x="48" y="78" fill="#363e46" font-family="sans-serif" font-size="22" letter-spacing="5">RATEFREAK / FICTIONAL SONGS</text>
+</svg>

@@ -12,6 +12,8 @@ qualified release. Completed task plans and obsolete handoffs live in Git histor
   provider lifecycles, storage, backup/restore and troubleshooting.
 - [Account data](account-data-operations.md), [staff access](staff-access-operations.md)
   and [custom catalog operations](custom-catalog-operations.md).
+- [Hosted demo tooling](hosted-demo-operations.md): dedicated-instance guards,
+  fictional sample seeding and current implementation boundaries.
 - [Architecture decisions](adr/) and [accepted specifications](specs/).
   Specifications are retained where current decisions or verification records
   cite their detailed contracts; later ADRs and implemented verification take

@@ -34,6 +34,7 @@ public sealed class RateFreakDbContext(DbContextOptions<RateFreakDbContext> opti
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
+        modelBuilder.ConfigureDemo();
         modelBuilder.ConfigureCatalog();
         modelBuilder.ConfigureArtwork();
         modelBuilder.ConfigureCategories();
