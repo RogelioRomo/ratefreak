@@ -8,7 +8,8 @@ using Microsoft.Extensions.DependencyInjection;
 namespace RateFreak.IntegrationTests;
 
 public sealed class ApiFactory(string environment = "Production", string? connectionString = null,
-    string? dataProtectionKeysPath = null, Action<IServiceCollection>? configureServices = null, string? setupSecret = null)
+    string? dataProtectionKeysPath = null, Action<IServiceCollection>? configureServices = null, string? setupSecret = null,
+    IReadOnlyDictionary<string, string?>? configurationOverrides = null)
     : WebApplicationFactory<Program>
 {
     private readonly string keyDirectory = dataProtectionKeysPath
@@ -49,15 +50,19 @@ public sealed class ApiFactory(string environment = "Production", string? connec
             services.AddSingleton<RateFreak.Infrastructure.Providers.Igdb.IIgdbCatalogReadiness, ReadyCatalog>();
         });
         if (configureServices is not null) builder.ConfigureServices(configureServices);
-        builder.ConfigureAppConfiguration((_, configuration) => configuration.AddInMemoryCollection(
-            new Dictionary<string, string?>
-            {
-                ["Providers:Tmdb:PolicyPath"] = PolicyPath,
-                ["Providers:Igdb:PolicyPath"] = IgdbPolicyPath,
-                ["Installation:SetupSecret"] = setupSecret,
-                ["Authentication:DataProtectionKeysPath"] = keyDirectory,
-                ["ConnectionStrings:Default"] = connectionString ??
-                    "Host=127.0.0.1;Port=1;Database=unavailable;Username=test;Password=test;Timeout=1;Pooling=false"
-            }));
+        builder.ConfigureAppConfiguration((_, configuration) =>
+        {
+            configuration.AddInMemoryCollection(
+                new Dictionary<string, string?>
+                {
+                    ["Providers:Tmdb:PolicyPath"] = PolicyPath,
+                    ["Providers:Igdb:PolicyPath"] = IgdbPolicyPath,
+                    ["Installation:SetupSecret"] = setupSecret,
+                    ["Authentication:DataProtectionKeysPath"] = keyDirectory,
+                    ["ConnectionStrings:Default"] = connectionString ??
+                        "Host=127.0.0.1;Port=1;Database=unavailable;Username=test;Password=test;Timeout=1;Pooling=false"
+                });
+            if (configurationOverrides is not null) configuration.AddInMemoryCollection(configurationOverrides);
+        });
     }
 }

@@ -10,7 +10,8 @@ internal static class InstallationGuard
         if (!context.Request.Path.StartsWithSegments("/api")) { await next(context); return; }
         var path = context.Request.Path.Value?.TrimEnd('/');
         var allowed = context.Request.Method == "GET" &&
-            (string.Equals(path,"/api/v1/setup/status",StringComparison.OrdinalIgnoreCase) || string.Equals(path,"/api/v1/auth/csrf",StringComparison.OrdinalIgnoreCase)) ||
+            (string.Equals(path,"/api/v1/setup/status",StringComparison.OrdinalIgnoreCase) || string.Equals(path,"/api/v1/auth/csrf",StringComparison.OrdinalIgnoreCase) ||
+             string.Equals(path, RateFreak.Api.Security.DemoMode.CapabilitiesPath, StringComparison.OrdinalIgnoreCase)) ||
             context.Request.Method == "POST" && string.Equals(path,"/api/v1/setup",StringComparison.OrdinalIgnoreCase);
         if (allowed) { context.Response.Headers.CacheControl = "no-store"; await next(context); return; }
         InstallationStatus? status;

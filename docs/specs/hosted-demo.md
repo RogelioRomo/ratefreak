@@ -1,6 +1,6 @@
 # Hosted demo with temporary visitor sessions
 
-Status: planned; no demo application code or hosted infrastructure has been changed.
+Status: implementation started; capability restrictions implemented, visitor sessions and hosting pending.
 Date: 2026-12-06.
 Working branch: `demo/hosted-demo`, created from `main` at `e8bd039`.
 
@@ -255,6 +255,33 @@ and cleanup tests pass.
   deployment configuration and runbook. Deploy with authorization, verify HTTPS and
   production security/PWA behavior, then record physical-device acceptance results.
 
+## Implementation progress
+
+2026-12-06: started the first slice on `demo/hosted-demo`. Added server-controlled,
+off-by-default demo options, public uncached capabilities and an early API guard
+that blocks restricted operations including OAuth callbacks before authentication.
+Business APIs remain closed in demo mode until sessions and audience filtering
+exist; capabilities explicitly report that temporary sessions and application
+access are unavailable. Normal mode retains existing behavior.
+
+Startup validation also rejects enabled metadata providers before hosted services
+start, covering background refresh traffic outside HTTP middleware. Separate spec
+and standards reviews identified this requirement and a test-factory cleanup issue;
+both were corrected. Four provider-startup cases and ten HTTP capability/denial
+cases pass after observed failing tests. The solution builds without warnings.
+
+Verification: `dotnet build RateFreak.sln --no-restore` passed with zero warnings
+and errors. After restoring missing pinned NuGet packages,
+`dotnet test RateFreak.sln --no-build --no-restore` passed all 843 tests: 62 unit,
+235 provider-contract and 546 integration tests using disposable PostgreSQL
+containers. No frontend files changed; frontend/PWA acceptance remains pending.
+
+The [boundary inventory](hosted-demo-boundaries.md) records endpoint/query groups,
+the capability contract, intermediate denial policy and production erasure
+constraints. Step 1 remains partial: dedicated-instance metadata and the session
+schema are still pending. No seeding, local database changes, hosting or deployment
+has occurred.
+
 ## Handoff to the next session
 
 Suggested opening instruction:
@@ -268,8 +295,8 @@ Suggested opening instruction:
 
 The app was stopped before this planning session; leave it stopped. The existing
 local development database is not a demo database and must not be reset/reseeded.
-No application implementation has started. Branch creation and this plan are the
-only intended changes in this session.
+Application implementation has started as recorded above; keep incomplete demo
+surfaces closed and continue on the dedicated branch.
 
 Suggested skills: brainstorming for unresolved design choices; writing-plans for
 the first concrete slice; test-driven-development for session/access behavior;
