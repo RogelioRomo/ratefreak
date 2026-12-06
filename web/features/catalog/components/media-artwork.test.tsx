@@ -82,3 +82,14 @@ it.each([
   "https://coverartarchive.org/release/df86f3ac-6da2-3e5c-b4ba-5f8abb29ce51/front-500?target=http://localhost",
   "https://coverartarchive.org/release/df86f3ac-6da2-3e5c-b4ba-5f8abb29ce51/front-500\n"
 ])("rejects malformed release cover %s", reference => expect(supportedArtwork(reference)).toBeNull());
+
+it.each(["movie", "tv_show", "album", "song", "video_game", "book"])("renders bundled %s sample artwork", type => {
+  render(artwork(`/images/demo/${type}.svg`));
+  expect(screen.getByRole("img")).toHaveAttribute("src", `/images/demo/${type}.svg`);
+});
+it.each(["/images/demo/other.svg", "/images/demo/movie.svg?x=1", "/images/demo/../private.svg", "/images/demo/movie.svg\n"])("rejects unlisted local sample artwork %s", path => {
+  expect(supportedArtwork(path)).toBeNull();
+});
+it.each(["\r", "\u2028", "\u2029"])("rejects trailing separators on bundled artwork %j", suffix => {
+  expect(supportedArtwork(`/images/demo/movie.svg${suffix}`)).toBeNull();
+});

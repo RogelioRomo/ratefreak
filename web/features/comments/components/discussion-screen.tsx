@@ -1,4 +1,5 @@
 "use client";
+import { useDemo } from "@/features/demo/demo-context";
 import { ApiError } from "@/shared/api/api-error";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -20,6 +21,7 @@ import { CommentList } from "./comment-list";
 import { CommentForm } from "./comment-form";
 import styles from "./comments.module.css";
 export function DiscussionScreen({ reviewId }: DiscussionProps) {
+  const demo = useDemo();
  const params = useSearchParams(), session = useSession(), client = useQueryClient();
  const valid = isMediaId(reviewId), page = commentPage(new URLSearchParams(params.toString())); const review = useDiscussion(reviewId, valid);
  const cached = client.getQueryData<AccountProfile | null>(sessionQueryKey);
@@ -32,7 +34,7 @@ export function DiscussionScreen({ reviewId }: DiscussionProps) {
   {page === null ? <><p role="alert">Invalid comment page.</p><Link href={discussionHref(reviewId)}>Reset comment page</Link></> : <>
    <CommentList reviewId={reviewId} page={page} enabled={!missing} />
    {cached && <CommentForm key={`${cached.id}:${reviewId}`} reviewId={reviewId} accountId={cached.id} available={available} />}
-   {session.account === null && <p><Link href={`/login?returnTo=${encodeURIComponent(discussionHref(reviewId))}`}>Log in to comment</Link></p>}
+   {!demo && session.account === null && <p><Link href={`/login?returnTo=${encodeURIComponent(discussionHref(reviewId))}`}>Log in to comment</Link></p>}
   </>}
  </div></div>;
 }

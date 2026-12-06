@@ -1,4 +1,5 @@
 "use client";
+import { useDemo } from "@/features/demo/demo-context";
 import { BrowseReturnLink } from "@/shared/navigation/browse-navigation";
 import { CatalogReportControls } from "@/features/custom-catalog/components/catalog-report-controls";
 import { useCatalogViewer } from "@/features/custom-catalog/hooks/use-catalog-viewer";
@@ -24,6 +25,7 @@ import { BookMetadata } from "./book-metadata";
 import styles from "./media-detail-screen.module.css";
 
 export function MediaDetailScreen({ id }: MediaDetailScreenProps) {
+  const demo = useDemo();
   const search = useSearchParams();
   const loginReturnTo = safePreviewReturnTo(`/catalog/${id}${search.size ? `?${search}` : ""}`) ?? `/catalog/${id}`;
   const media = useMedia(id);
@@ -40,7 +42,7 @@ export function MediaDetailScreen({ id }: MediaDetailScreenProps) {
           <div className={styles.intro}>
           <p className={styles.type}>{media.data.category?.name ?? mediaLabels[media.data.type]}</p>
           <h1>{media.data.title}</h1>
-          <a className={styles.activityShortcut} href="#title-activity">Track, rate or review</a>
+          <a className={styles.activityShortcut} href="#title-activity">{demo ? "View sample ratings and reviews" : "Track, rate or review"}</a>
           {media.data.creatorUserId === viewer && <Link href={`/catalog/${id}/edit`}>Manage item</Link>}
           {media.data.type === "book" ? <BookMetadata metadata={media.data.metadata} externalId={media.data.externalIds?.find(identity => identity.provider === "openlibrary" && identity.namespace === "work")?.externalId} />
             : media.data.type === "song" || media.data.type === "album" ? <MusicMetadata metadata={media.data.metadata} />
@@ -49,6 +51,6 @@ export function MediaDetailScreen({ id }: MediaDetailScreenProps) {
           <section className={styles.description} aria-labelledby="about-title"><h2>About this title</h2><p>{media.data.description?.trim() || "No description available yet."}</p></section>
           <div className={styles.credits}><CatalogCredits type={media.data.type} providers={media.data.externalIds?.map(identity => identity.provider) ?? []} /></div>
         </div>
-      </article><CatalogReportControls item={media.data} /><TitleActivity loginReturnTo={loginReturnTo} mediaId={id.toLowerCase()} canShareRating={media.data.visibility === "public" && media.data.category?.scope === "public" && media.data.category.isHidden === false && media.data.isHidden === false && media.data.isArchived === false} /></>}
+      </article>{demo ? <p>Original fictional sample content · MIT license.</p> : <CatalogReportControls item={media.data} />}<TitleActivity loginReturnTo={loginReturnTo} mediaId={id.toLowerCase()} canShareRating={media.data.visibility === "public" && media.data.category?.scope === "public" && media.data.category.isHidden === false && media.data.isHidden === false && media.data.isArchived === false} /></>}
   </div>;
 }

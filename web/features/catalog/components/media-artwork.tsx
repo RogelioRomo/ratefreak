@@ -8,8 +8,11 @@ import { igdbCoverFilename, igdbCoverRoute } from "@/shared/artwork/igdb-cover-p
 import type { MediaArtworkProps } from "../interfaces/component-props";
 import styles from "./media-artwork.module.css";
 
+const demoArtwork = new Set(["movie", "tv_show", "album", "song", "video_game", "book"].map(type => `/images/demo/${type}.svg`));
+
 export function supportedArtwork(reference: string | null): string | null {
   if (!reference) return null;
+  if (demoArtwork.has(reference)) return reference;
   // Only the canonical HTTPS formats emitted by the inspected provider adapters.
   if (/^\/api\/v1\/media\/[0-9a-f-]{36}\/artwork\/[0-9a-f-]{36}$/i.test(reference)) return reference;
   if (isProviderArtwork(reference)) return reference;

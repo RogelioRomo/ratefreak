@@ -59,6 +59,17 @@ internal static class ApiSecurity
             options.Cookie.Path = "/";
             options.Cookie.SameSite = SameSiteMode.Lax;
             options.Cookie.SecurePolicy = development ? CookieSecurePolicy.SameAsRequest : CookieSecurePolicy.Always;
+            var validate = options.Events.OnValidatePrincipal;
+            options.Events.OnValidatePrincipal = context =>
+            {
+                if (!context.HttpContext.RequestServices.GetRequiredService<IOptions<RateFreak.Infrastructure.Demo.DemoOptions>>().Value.Enabled)
+                    return validate(context);
+                // Demo browsing is always anonymous, even with an old/forged
+                // cookie. Do not run Identity validation or renew its ticket.
+                context.RejectPrincipal();
+                context.ShouldRenew = false;
+                return Task.CompletedTask;
+            };
             options.ExpireTimeSpan = TimeSpan.FromHours(8);
             options.SlidingExpiration = false;
             options.Events.OnRedirectToLogin = context => Status(context, StatusCodes.Status401Unauthorized);

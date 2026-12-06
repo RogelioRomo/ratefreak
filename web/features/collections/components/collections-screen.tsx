@@ -1,4 +1,5 @@
 "use client";
+import { useDemo } from "@/features/demo/demo-context";
 import { Select } from "@/components/ui/select";
 import Link from "next/link";
 import { useEffect } from "react";
@@ -16,9 +17,11 @@ import { useCollections } from "../hooks/use-collections";
 import type { CollectionSessionState } from "../interfaces/component-props";
 import styles from "./collections.module.css";
 export function CollectionsScreen() {
-  return <div className={styles.screen}><header className={styles.heading}><div><h1>Collections.</h1><p>Give your interests a place of their own.</p></div><Link className={styles.link} href="/collections/new">New collection</Link></header><CollectionSession returnTo="/collections">{state => <CollectionResults {...state}/>}</CollectionSession></div>;
+  const demo = useDemo();
+  return <div className={styles.screen}><header className={styles.heading}><div><h1>Collections.</h1><p>Give your interests a place of their own.</p></div>{!demo && <Link className={styles.link} href="/collections/new">New collection</Link>}</header><CollectionSession returnTo="/collections">{state => <CollectionResults {...state}/>}</CollectionSession></div>;
 }
 function CollectionResults({viewer, active}: CollectionSessionState) {
+  const demo = useDemo();
   const search = useSearchParams();
   const router = useRouter();
   const filters = collectionFilters(new URLSearchParams(search.toString()));
@@ -28,12 +31,12 @@ function CollectionResults({viewer, active}: CollectionSessionState) {
   useEffect(() => {if(unauthorized) void refresh().catch(()=>{});}, [unauthorized,refresh]);
   if (!filters) return <><p role="alert">Invalid collection filters.</p><Link href="/collections">Reset filters</Link></>;
   return <>
-    <RefreshStatus active={!!query.data && query.isFetching} label="Refreshing collections…" /><p className={styles.hint}>All accessible includes public collections and, when signed in, your own private collections.</p>
+    <RefreshStatus active={!!query.data && query.isFetching} label="Refreshing collections…" /><p className={styles.hint}>{demo ? "Curated collections from fictional sample profiles." : "All accessible includes public collections and, when signed in, your own private collections."}</p>
     <form key={search.toString()} className={styles.filters} aria-label="Collection filters" onSubmit={event => {
       event.preventDefault(); const scope = new FormData(event.currentTarget).get("scope");
       router.push(collectionHref({...filters, scope: scope === "mine" ? "mine" : "all", page: 1}));
-    }}><div><label htmlFor="collection-scope">Show collections</label><Select id="collection-scope" name="scope" defaultValue={filters.scope}><option value="all">All accessible</option><option value="mine">My collections</option></Select></div><Button type="submit">Apply</Button></form>
-    {(unauthorized || (viewer === "anonymous" && filters.scope === "mine")) ? <p><Link className={styles.link} href="/login?returnTo=%2Fcollections">Log in to view your collections</Link></p>
+    }}><div><label htmlFor="collection-scope">Show collections</label><Select id="collection-scope" name="scope" defaultValue={filters.scope}><option value="all">All accessible</option>{!demo && <option value="mine">My collections</option>}</Select></div><Button type="submit">Apply</Button></form>
+    {(unauthorized || (viewer === "anonymous" && filters.scope === "mine")) ? demo ? <p>This demo includes sample collections only. <Link href="/collections">Browse sample collections</Link></p> : <p><Link className={styles.link} href="/login?returnTo=%2Fcollections">Log in to view your collections</Link></p>
       : query.isPending ? <LoadingState layout="list" label="Loading collections…"/>
       : query.isError ? <ReadErrorState error={query.error} returnTo="/collections" title="Collections unavailable." description="If requests are limited, wait before trying again." onRetry={() => void query.refetch()}/>
       : !query.data.items.length ? <section className={styles.empty}><h2>{filters.page > 1 ? "This page has no collections." : "No collections yet."}</h2>{filters.page > 1 ? <Link className={styles.link} href={collectionHref({...filters,page:1})}>Go to first page</Link> : <p>Create a collection to begin organizing your interests.</p>}</section>

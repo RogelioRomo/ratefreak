@@ -1,5 +1,6 @@
 "use client";
 
+import { useDemo } from "@/features/demo/demo-context";
 import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -10,6 +11,7 @@ import { ThemeControl } from "./theme-control";
 import styles from "./mobile-navigation.module.css";
 
 export function MobileNavigation({ children }: MobileNavigationProps) {
+  const demo = useDemo();
   const pathname = usePathname();
   const destinations = [
     { href: "/", label: "Home", icon: IconHome },
@@ -49,7 +51,7 @@ export function MobileNavigation({ children }: MobileNavigationProps) {
 
   return <div className={styles.mobile}>
     <nav className={styles.quick} aria-label="Quick navigation">
-      {destinations.map(({ href, label, icon: Icon }) => <Link key={href} href={href} aria-current={active(href) ? "page" : undefined}><Icon size={22} stroke={1.75} aria-hidden="true" /><span>{label}</span></Link>)}
+      {destinations.filter(item => !demo || item.href !== "/library").map(({ href, label, icon: Icon }) => <Link key={href} href={href} aria-current={active(href) ? "page" : undefined}><Icon size={22} stroke={1.75} aria-hidden="true" /><span>{label}</span></Link>)}
     <button ref={trigger} className={styles.more} type="button" aria-label="More navigation options" aria-expanded={open} aria-controls={id} aria-haspopup="dialog" onClick={() => {
       dialog.current?.showModal();
       previousOverflow.current = document.body.style.overflow;

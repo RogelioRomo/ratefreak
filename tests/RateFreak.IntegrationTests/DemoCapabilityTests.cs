@@ -24,7 +24,7 @@ public sealed class DemoCapabilityTests
     [Theory]
     [InlineData(false)]
     [InlineData(true)]
-    public async Task Capabilities_are_public_uncached_and_honest_about_unfinished_demo_sessions(bool enabled)
+    public async Task Capabilities_are_public_uncached_and_honest_about_read_only_demo_access(bool enabled)
     {
         await using var factory = Factory(enabled);
         using var client = Client(factory);
@@ -34,7 +34,7 @@ public sealed class DemoCapabilityTests
         var body = await response.Content.ReadFromJsonAsync<JsonElement>(Ct);
         Assert.Equal(enabled, body.GetProperty("demoMode").GetBoolean());
         Assert.False(body.GetProperty("temporarySessions").GetBoolean());
-        Assert.Equal(!enabled, body.GetProperty("applicationAccess").GetBoolean());
+        Assert.True(body.GetProperty("applicationAccess").GetBoolean());
         Assert.Equal(!enabled, body.GetProperty("accountManagement").GetBoolean());
         Assert.Equal(!enabled, body.GetProperty("uploads").GetBoolean());
         Assert.Equal(!enabled, body.GetProperty("externalProviders").GetBoolean());
@@ -65,11 +65,17 @@ public sealed class DemoCapabilityTests
         foreach (var endpoint in endpoints)
         {
             var route = endpoint.RoutePattern.RawText!;
-            if (!route.StartsWith("/api/", StringComparison.OrdinalIgnoreCase) ||
-                route is "/api/v1/auth/csrf" or "/api/v1/setup/status" or "/api/v1/demo/capabilities") continue;
+            if (!route.StartsWith("/api/", StringComparison.OrdinalIgnoreCase)) continue;
+            var readable = route.TrimEnd('/') is "/api/v1/auth/csrf" or "/api/v1/setup/status" or "/api/v1/demo/capabilities" or "/api/v1/users/me" or
+                    "/api/v1/media" or "/api/v1/media/{id:guid}" or "/api/v1/categories" or
+                    "/api/v1/media/{mediaId:guid}/ratings" or "/api/v1/media/{mediaId:guid}/reviews" or
+                    "/api/v1/reviews/{id:guid}" or "/api/v1/reviews/{reviewId:guid}/comments" or "/api/v1/comments/{id:guid}" or
+                    "/api/v1/users/{userId:guid}" or "/api/v1/users/by-handle/{handle}" or
+                    "/api/v1/collections" or "/api/v1/collections/{id:guid}" or "/api/v1/collections/{id:guid}/items" or "/api/v1/collections/{id:guid}/items/{itemId:guid}";
             var path = Regex.Replace(route, @"\{[^}]+\}", "11111111-1111-1111-1111-111111111111");
             foreach (var method in endpoint.Metadata.GetMetadata<HttpMethodMetadata>()!.HttpMethods)
             {
+                if (method == "GET" && readable) continue;
                 using var request = new HttpRequestMessage(new HttpMethod(method), path);
                 using var response = await client.SendAsync(request, Ct);
                 Assert.Equal(HttpStatusCode.Forbidden, response.StatusCode);
@@ -80,7 +86,7 @@ public sealed class DemoCapabilityTests
                 checkedRequests++;
             }
         }
-        Assert.True(checkedRequests > 100, $"Only checked {checkedRequests} API operations.");
+        Assert.True(checkedRequests > 80, $"Only checked {checkedRequests} API operations.");
     }
 
     [Theory]

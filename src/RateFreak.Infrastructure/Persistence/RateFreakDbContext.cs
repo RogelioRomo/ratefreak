@@ -1,3 +1,4 @@
+using Microsoft.EntityFrameworkCore.Infrastructure;
 using RateFreak.Domain.Catalog;
 using RateFreak.Domain.Collections;
 using RateFreak.Domain.PersonalMedia;
@@ -9,7 +10,7 @@ using RateFreak.Infrastructure.Authentication;
 
 namespace RateFreak.Infrastructure.Persistence;
 
-public sealed class RateFreakDbContext(DbContextOptions<RateFreakDbContext> options)
+public sealed partial class RateFreakDbContext(DbContextOptions<RateFreakDbContext> options)
     : IdentityDbContext<AccountUser, IdentityRole<Guid>, Guid>(options)
 {
     public DbSet<RateFreak.Domain.Social.Notification> Notifications => Set<RateFreak.Domain.Social.Notification>();
@@ -31,10 +32,14 @@ public sealed class RateFreakDbContext(DbContextOptions<RateFreakDbContext> opti
     public DbSet<RateFreak.Domain.Moderation.ContentReport> ContentReports => Set<RateFreak.Domain.Moderation.ContentReport>();
     public DbSet<RateFreak.Domain.Moderation.ModerationEvent> ModerationEvents => Set<RateFreak.Domain.Moderation.ModerationEvent>();
 
+    protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder) =>
+        optionsBuilder.ReplaceService<IModelCacheKeyFactory, DemoReadModelCacheKeyFactory>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
         modelBuilder.ConfigureDemo();
+        ConfigureDemoReads(modelBuilder);
         modelBuilder.ConfigureCatalog();
         modelBuilder.ConfigureArtwork();
         modelBuilder.ConfigureCategories();

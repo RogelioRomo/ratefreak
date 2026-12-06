@@ -2,6 +2,9 @@ using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
 using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication.Cookies;
+using System.Security.Claims;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
@@ -233,7 +236,7 @@ public sealed class DemoSeedTests : IAsyncLifetime
     }
 
     [Fact]
-    public async Task Seeded_demo_host_starts_without_opening_unisolated_business_routes()
+    public async Task Seeded_demo_host_exposes_read_only_catalog_without_sessions()
     {
         await Seed();
         await using var factory = new ApiFactory(connectionString: pg.GetConnectionString(), configurationOverrides:
@@ -241,12 +244,71 @@ public sealed class DemoSeedTests : IAsyncLifetime
         using var client = factory.CreateClient(new WebApplicationFactoryClientOptions { BaseAddress = new Uri("https://localhost") });
         var capabilities = await client.GetFromJsonAsync<JsonElement>("/api/v1/demo/capabilities", Ct);
         Assert.True(capabilities.GetProperty("demoMode").GetBoolean());
-        Assert.False(capabilities.GetProperty("applicationAccess").GetBoolean());
+        Assert.True(capabilities.GetProperty("applicationAccess").GetBoolean());
         using var denied = await client.GetAsync("/api/v1/media", Ct);
-        Assert.Equal(HttpStatusCode.Forbidden, denied.StatusCode);
+        Assert.Equal(HttpStatusCode.OK, denied.StatusCode);
         var status = await client.GetFromJsonAsync<JsonElement>("/api/v1/setup/status", Ct);
         Assert.False(status.GetProperty("required").GetBoolean());
     }
+
+    [Fact]
+    public async Task Demo_reads_exclude_unclassified_catalog_accounts_reviews_ratings_comments_and_collections()
+    {
+        await Seed(); await using var db = Db();
+        var outsider = User("outside_seed"); outsider.SecurityStamp = Guid.NewGuid().ToString("N"); db.Users.Add(outsider);
+        var media = new MediaItem("movie", "Not a sample title"); db.MediaItems.Add(media);
+        await db.SaveChangesAsync(Ct);
+        var fixtureMedia = await db.MediaItems.FirstAsync(x => x.Id != media.Id, Ct);
+        var review = new RateFreak.Domain.PersonalMedia.Review(outsider.Id, fixtureMedia.Id, "Unclassified review", false);
+        db.Reviews.Add(review); db.Ratings.Add(new(outsider.Id, fixtureMedia.Id, 5m));
+        var collection = new RateFreak.Domain.Collections.Collection(outsider.Id, "Unclassified collection", null, "public");
+        db.Collections.Add(collection); await db.SaveChangesAsync(Ct);
+        var fixtureReview = await db.Reviews.FirstAsync(x => x.UserId != outsider.Id, Ct);
+        var comment = new RateFreak.Domain.Social.ReviewComment(outsider.Id, fixtureReview.Id, "Unclassified comment", false);
+        db.ReviewComments.Add(comment); await db.SaveChangesAsync(Ct);
+        await using var factory = new ApiFactory(connectionString: pg.GetConnectionString(), configurationOverrides:
+            new Dictionary<string,string?> { ["Demo:Enabled"] = "true", ["Demo:InstanceId"] = InstanceId.ToString() });
+        using var client = factory.CreateClient(new WebApplicationFactoryClientOptions { BaseAddress = new Uri("https://localhost") });
+        foreach (var path in new[] { $"media/{media.Id}", $"users/{outsider.Id}", "users/by-handle/outside_seed", $"reviews/{review.Id}", $"comments/{comment.Id}", $"collections/{collection.Id}" })
+        {
+            using var response = await client.GetAsync("/api/v1/" + path, Ct);
+            Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
+        }
+        // Supply a genuinely protected Identity ticket. Demo authentication must
+        // ignore it before querying/updating security stamps or renewing cookies.
+        var cookieOptions = factory.Services.GetRequiredService<IOptionsMonitor<CookieAuthenticationOptions>>().Get(IdentityConstants.ApplicationScheme);
+        var principal = new ClaimsPrincipal(new ClaimsIdentity(new[] { new Claim(ClaimTypes.NameIdentifier, outsider.Id.ToString()), new Claim("AspNet.Identity.SecurityStamp", outsider.SecurityStamp!) }, IdentityConstants.ApplicationScheme));
+        var ticket = cookieOptions.TicketDataFormat.Protect(new AuthenticationTicket(principal,
+            new AuthenticationProperties { ExpiresUtc = DateTimeOffset.UtcNow.AddHours(1) }, IdentityConstants.ApplicationScheme));
+        client.DefaultRequestHeaders.Add("Cookie", "__Host-ratefreak.session=" + ticket);
+        using var me = await client.GetAsync("/api/v1/users/me", Ct);
+        Assert.Equal(HttpStatusCode.Unauthorized, me.StatusCode); Assert.False(me.Headers.Contains("Set-Cookie"));
+        foreach (var path in new[] { "auth/login", "auth/register", "auth/logout", "demo/session", "setup" })
+        {
+            using var forbidden = await client.PostAsJsonAsync("/api/v1/" + path, new {}, Ct);
+            Assert.Equal(HttpStatusCode.Forbidden, forbidden.StatusCode); Assert.False(forbidden.Headers.Contains("Set-Cookie"));
+        }
+        using var own = await client.GetAsync("/api/v1/media?ownOnly=true", Ct);
+        Assert.Equal(HttpStatusCode.Unauthorized, own.StatusCode);
+        using var cookieRead = await client.GetAsync("/api/v1/media", Ct);
+        Assert.Equal(HttpStatusCode.OK, cookieRead.StatusCode); Assert.False(cookieRead.Headers.Contains("Set-Cookie"));
+        var catalog = await client.GetFromJsonAsync<JsonElement>("/api/v1/media?pageSize=100", Ct);
+        Assert.Equal(30, catalog.GetProperty("totalCount").GetInt32());
+        var ratings = await client.GetFromJsonAsync<JsonElement>($"/api/v1/media/{fixtureMedia.Id}/ratings", Ct);
+        Assert.Equal(7, ratings.GetProperty("count").GetInt32());
+        foreach (var path in new[] { $"media/{fixtureMedia.Id}/reviews", $"reviews/{fixtureReview.Id}/comments", "collections", $"collections/{DemoFixturesCollectionId}/items", "categories" })
+        {
+            using var response = await client.GetAsync("/api/v1/" + path, Ct);
+            Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+            var body = await response.Content.ReadAsStringAsync(Ct);
+            Assert.DoesNotContain("Unclassified", body); Assert.DoesNotContain("outside_seed", body);
+        }
+        using var normalFactory = new ApiFactory(connectionString: pg.GetConnectionString());
+        using var normal = normalFactory.CreateClient(new WebApplicationFactoryClientOptions { BaseAddress = new Uri("https://localhost") });
+        using var normalRead = await normal.GetAsync($"/api/v1/media/{media.Id}", Ct);
+        Assert.Equal(HttpStatusCode.OK, normalRead.StatusCode);
+    }
+    private const string DemoFixturesCollectionId = "de000000-0006-0000-0000-000000000001";
 
     [Fact]
     public async Task Session_metadata_rejects_missing_nonfinite_or_reversed_lifetimes_and_fixture_sessions()

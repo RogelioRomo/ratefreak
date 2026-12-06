@@ -1,10 +1,10 @@
 # Hosted demo operator tooling
 
-Implementation status: metadata and seed tooling only. Visitor sessions, isolated
-catalog browsing, UI and cleanup remain pending. Keep the demo private and stopped
-until the remaining acceptance work in [the spec](specs/hosted-demo.md) is complete.
-These instructions do not authorize hosting, provisioning or use of an existing
-application database.
+The demo is a read-only browser of the seeded fictional dataset. Sign-in,
+registration and all API mutations are disabled; there are no visitor sessions.
+The header notice links to self-hosting for the full feature set. Hosting and
+physical-device acceptance remain pending in [the spec](specs/hosted-demo.md).
+These instructions do not authorize provisioning or use of an existing database.
 
 ## Dedicated database preparation
 
@@ -80,8 +80,8 @@ There is no reset, repair, fixture-update or public seed endpoint in this slice.
 
 The [original sample artwork](../web/public/images/demo/README.md) and fictional
 text are distributed under the repository's MIT license. Artwork references point
-only at six bundled `/images/demo/*.svg` files. The UI slice must permit those exact
-paths before opening browsing; this change does not enable arbitrary artwork URLs.
+only at six bundled `/images/demo/*.svg` files. The renderer permits exactly those
+paths, without enabling arbitrary artwork URLs.
 
 ## Runtime and rollback boundaries
 
@@ -91,16 +91,17 @@ before startup validation completes. Normal mode retains its previous startup
 behavior. Always retain `Demo__Enabled=true` for a demo database; changing that
 configuration is not a supported way to turn a demo into a normal instance.
 
-All business APIs remain closed in demo mode. Public capabilities still report
-`temporarySessions=false` and `applicationAccess=false`. Capabilities, CSRF, setup
-status and health checks are the only available HTTP surfaces.
+Demo mode permits only fixture catalog, seeded categories, public ratings/reviews/
+discussions, fictional profiles and sample collections. All writes, account actions,
+private APIs, feeds, follows, notifications, uploads and provider calls stay denied.
+Capabilities report `temporarySessions=false` and `applicationAccess=true` for
+these limited read surfaces. Supplied authentication cookies cannot sign anyone in.
+See the [boundary inventory](specs/hosted-demo-boundaries.md) for the full policy.
 
-`demo_accounts` distinguishes fixtures from visitors. Fixtures cannot have session
-IDs or expiry/revocation timestamps. Visitor metadata requires a unique session ID,
-finite creation/expiry times and expiry after creation; revocation cannot precede
-creation. The original session identity/lifetime is immutable, and revocation cannot
-be undone. These are schema guarantees; cookie issuance and request-time expiry
-checks are work for the next slice. No visitor accounts are provisioned here.
+The earlier additive `demo_accounts` visitor/session columns remain unused. They
+are retained to preserve migration history; no temporary identities are created and
+there is no visitor cleanup requirement. Fixture classifications still enforce
+seeded-only reads and immutable fixture data. Normal installations are unaffected.
 
 The two additive migrations preserve ordinary installation data and can be
 downgraded/reapplied on an unmarked database. Downgrade is deliberately refused

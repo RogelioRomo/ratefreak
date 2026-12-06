@@ -1,4 +1,5 @@
 using Microsoft.Extensions.Options;
+using RateFreak.Infrastructure.Persistence;
 using RateFreak.Infrastructure.Demo;
 
 namespace RateFreak.Api.Security;
@@ -12,6 +13,18 @@ internal static class DemoMode
 {
     public const string CapabilitiesPath = "/api/v1/demo/capabilities";
 
+    // Explicitly reviewed GET operations. New endpoints and every mutation stay
+    // denied until deliberately included here and covered by fixture-read tests.
+    private static readonly HashSet<string> ReadRoutes = new(StringComparer.OrdinalIgnoreCase)
+    {
+        "/api/v1/media", "/api/v1/media/{id:guid}", "/api/v1/categories",
+        "/api/v1/media/{mediaId:guid}/ratings", "/api/v1/media/{mediaId:guid}/reviews",
+        "/api/v1/reviews/{id:guid}", "/api/v1/reviews/{reviewId:guid}/comments", "/api/v1/comments/{id:guid}",
+        "/api/v1/users/{userId:guid}", "/api/v1/users/by-handle/{handle}",
+        "/api/v1/collections", "/api/v1/collections/{id:guid}",
+        "/api/v1/collections/{id:guid}/items", "/api/v1/collections/{id:guid}/items/{itemId:guid}"
+    };
+
     public static void AddDemoMode(this WebApplicationBuilder builder)
     {
         builder.Services.AddScoped<IDemoInstanceGuard, DemoInstanceGuard>();
@@ -23,7 +36,7 @@ internal static class DemoMode
         {
             context.Response.Headers.CacheControl = "no-store";
             var enabled = options.Value.Enabled;
-            return Results.Ok(new DemoCapabilities(enabled, false, !enabled, !enabled, !enabled, !enabled));
+            return Results.Ok(new DemoCapabilities(enabled, false, true, !enabled, !enabled, !enabled));
         }).WithTags("Demo").WithSummary("Get server-controlled demo restrictions");
 
     public static void UseDemoGuard(this WebApplication app) => app.Use(async (context, next) =>
@@ -46,12 +59,23 @@ internal static class DemoMode
             return;
         }
 
-        // Fail closed until persisted visitor sessions and audience filtering are
-        // implemented. In particular, OAuth callbacks must not reach auth handlers.
-        // New API routes inherit this denial rather than becoming public by default.
+        if (HttpMethods.IsGet(context.Request.Method) && string.Equals(path, "/api/v1/users/me", StringComparison.OrdinalIgnoreCase))
+        {
+            context.Response.StatusCode = StatusCodes.Status401Unauthorized;
+            return;
+        }
+        if (HttpMethods.IsGet(context.Request.Method) && context.GetEndpoint() is RouteEndpoint endpoint &&
+            ReadRoutes.Contains(endpoint.RoutePattern.RawText?.TrimEnd('/') ?? ""))
+        {
+            context.RequestServices.GetRequiredService<RateFreakDbContext>().DemoFixtureReads = true;
+            await next(context);
+            return;
+        }
+
+        // OAuth callbacks must be denied before reaching authentication handlers.
         await Results.Problem(statusCode: StatusCodes.Status403Forbidden,
             title: "This action is unavailable in the demo.",
-            detail: "Temporary visitor sessions and isolated browsing are not available yet.",
+            detail: "This read-only demo shows seeded sample content. Host your own instance to explore the full app.",
             extensions: new Dictionary<string, object?> { ["code"] = "demo_unavailable" }).ExecuteAsync(context);
     });
 }

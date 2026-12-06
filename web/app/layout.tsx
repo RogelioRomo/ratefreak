@@ -5,6 +5,7 @@ import type { Metadata, Viewport } from "next";
 import { PwaProvider } from "@/features/pwa/components/pwa-provider";
 import type { ChildrenProps } from "@/shared/interfaces/children-props";
 import { InstallationBoundary } from "@/features/setup/components/installation-boundary";
+import { DemoBoundary } from "@/features/demo/demo-boundary";
 import { Providers } from "./providers";
 import { AppShell } from "@/components/layout/app-shell";
 import { SessionProvider } from "@/features/auth/components/session-provider";
@@ -29,7 +30,7 @@ export default function RootLayout({ children }: ChildrenProps) {
   return (
     <html lang="en" data-theme="dark" suppressHydrationWarning>
       <head><script dangerouslySetInnerHTML={{ __html: THEME_BOOTSTRAP }} /></head>
-      <body><PwaProvider><Providers><Suspense fallback={<SetupShell><LoadingState label="Checking installation…" /></SetupShell>}><InstallationBoundary><SessionProvider><AppShell>{children}</AppShell></SessionProvider></InstallationBoundary></Suspense></Providers></PwaProvider></body>
+      <body><PwaProvider><Providers><Suspense fallback={<SetupShell><LoadingState label="Checking installation…" /></SetupShell>}><DemoBoundary><InstallationBoundary><SessionProvider><AppShell>{children}</AppShell></SessionProvider></InstallationBoundary></DemoBoundary></Suspense></Providers></PwaProvider></body>
     </html>
   );
 }

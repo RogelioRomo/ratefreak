@@ -1,5 +1,6 @@
 "use client";
 
+import { useDemo } from "@/features/demo/demo-context";
 import { NotificationReadProvider } from "@/features/notifications/hooks/use-open-notification";
 import { NotificationSync } from "@/features/notifications/hooks/use-notifications";
 import { useCallback, useMemo, useRef, useState } from "react";
@@ -15,6 +16,7 @@ import { applyIdentity, reconcileIdentity } from "../session/transition";
 import { useSessionSync } from "../hooks/use-session-sync";
 
 export function SessionProvider({ children }: ChildrenProps) {
+  const demo = useDemo();
   const client = useQueryClient();
   const busy = useRef(false);
   const needsRefresh = useRef(false);
@@ -40,7 +42,7 @@ export function SessionProvider({ children }: ChildrenProps) {
     queryFn: async ({ signal }) => {
       const epoch = identityEpoch.current;
       try {
-        const account = await getCurrentAccount(signal);
+        const account = demo ? null : await getCurrentAccount(signal);
         signal.throwIfAborted();
         await reconcileIdentity(client, account);
         signal.throwIfAborted();

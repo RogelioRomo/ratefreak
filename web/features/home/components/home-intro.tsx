@@ -1,3 +1,5 @@
+"use client";
+import { useDemo } from "@/features/demo/demo-context";
 import Link from "next/link";
 import { IconArrowUpRight } from "@tabler/icons-react";
 import { HomePlans } from "./home-plans";
@@ -5,6 +7,7 @@ import { CultureArtwork } from "./culture-artwork";
 import styles from "./home-intro.module.css";
 
 export function HomeIntro() {
+  const demo = useDemo();
   return (
     <div className={styles.homepage} data-homepage>
       <section className={styles.lead} aria-labelledby="home-title">
@@ -13,7 +16,7 @@ export function HomeIntro() {
           <p className={styles.description}>The films that linger. The records on repeat.
             The games you lose yourself in. A place for everything you’re into.</p>
           <div className={styles.actions}>
-            <Link href="/register" className={styles.primary}>Create your account <IconArrowUpRight size={18} stroke={1.75} aria-hidden="true" /></Link>
+            <Link href={demo ? "/collections" : "/register"} className={styles.primary}>{demo ? "Explore sample collections" : "Create your account"} <IconArrowUpRight size={18} stroke={1.75} aria-hidden="true" /></Link>
             <Link href="/catalog" className={styles.secondary}>Browse the catalog <IconArrowUpRight size={16} stroke={1.75} aria-hidden="true" /></Link>
           </div>
         </div>

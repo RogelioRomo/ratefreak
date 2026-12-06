@@ -291,3 +291,12 @@ it('proxies only the current account recent ratings without accepting user/query
   expect((await proxyRequest(makeRequest(path.join('/'),{method:'POST'}),path)).status).toBe(405);
   expect(fetchMock).not.toHaveBeenCalled();
 });
+
+it("relays server-controlled demo capabilities through the uncached browser proxy", async () => {
+  fetchMock.mockResolvedValue(Response.json({ demoMode: true, applicationAccess: true, temporarySessions: false }));
+  const response = await proxyRequest(makeRequest("demo/capabilities"), ["demo", "capabilities"]);
+  expect(response.status).toBe(200);
+  expect(response.headers.get("cache-control")).toBe("no-store");
+  expect(await response.json()).toEqual({ demoMode: true, applicationAccess: true, temporarySessions: false });
+  expect(String(fetchMock.mock.calls[0][0])).toBe("http://api.test:5080/api/v1/demo/capabilities");
+});
