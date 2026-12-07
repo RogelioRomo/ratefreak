@@ -4,6 +4,50 @@ A self-hosted home for your movies, TV shows, music, games and books.
 Track your library, rate and review favorites, create collections and follow
 other people on your instance.
 
+## Install with an AI assistant
+
+Copy this prompt into an assistant that can read web pages. An assistant with
+terminal access to your server can run the commands; otherwise, it can guide you.
+
+```text
+Help me install RateFreak on my own server using its official self-hosted release.
+
+Read these documents before suggesting or running commands:
+- https://github.com/RogelioRomo/ratefreak/blob/main/README.md
+- https://github.com/RogelioRomo/ratefreak/blob/main/docs/self-hosting.md
+- https://github.com/RogelioRomo/ratefreak/releases/latest
+Read the selected release's notes and follow linked configuration instructions
+when relevant. If you cannot access these pages, ask me for their contents;
+do not guess commands or configuration.
+
+1. Check my host OS/architecture, Docker Engine and Compose plugin, Python 3,
+   available disk space, domain/DNS, and HTTPS setup. Ask only for missing facts,
+   including whether I already have a reverse proxy or RateFreak installation.
+   The documented release target is Linux amd64. Explain unsupported setups
+   before making changes. If an instance exists, follow the documented upgrade
+   procedure with backups and preserved configuration instead of a fresh install.
+2. Select the latest stable official release and use its exact version throughout.
+   Download its online installer and matching SHA256SUMS from the same release.
+   Verify the installer checksum before extraction, then run verify-online using
+   the extracted release tooling. Stop on verification failures.
+3. Follow the documented operator commands from the extracted installer. Keep a
+   private instance directory outside it. For a fresh install, use my actual HTTPS
+   origin and run init, pull-release, prepare, migrate and start in that order.
+   Use the release's five digest-pinned images; do not invent a Compose stack,
+   use floating image tags, or substitute the development/source-build workflow.
+4. Preserve existing services, volumes, data and secrets. Explain any disruptive
+   host/proxy changes before applying them. Keep credentials and recovery codes
+   out of chat and logs; tell me how to read and enter them privately.
+5. For a fresh install, guide me through /setup and the guide's "After setup"
+   checklist, including saving my recovery code and disabling the setup secret.
+   Leave optional providers and Google/GitHub sign-in at their defaults unless
+   I request them; preserve existing settings during upgrades.
+6. Verify HTTPS and service health, then have me confirm login and a basic
+   library/rating flow. Report what actually passed, anything I must verify
+   manually, the installed version, instance location, and backup/upgrade steps.
+   Do not claim success for checks you have not performed.
+```
+
 ## Install and run
 
 You need a **Linux amd64** host, Docker Engine with the Compose plugin,
