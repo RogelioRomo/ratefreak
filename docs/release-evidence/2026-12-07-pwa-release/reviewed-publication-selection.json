@@ -1,0 +1,8 @@
+{
+  "installer_bytes": 3793936,
+  "installer_sha256": "e6fe9d35d6663ea870dbdceeccaf3f359971b8a8ed2681ced80fbbc27cd326d4",
+  "publication_digest": "sha256:eda418f11a9c665775eb4e3abee213172338ed71596094da65e9eb8c0043ba77",
+  "revision": "7d9b38761ac7ed4072b9d363a7af81caebd89de6",
+  "source_receipt_sha256": "1d4c9a17742eab3412cbd7080600983850baab4cf833b068e960b0df55107f98",
+  "version": "0.1.3"
+}

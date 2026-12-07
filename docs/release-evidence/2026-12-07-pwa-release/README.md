@@ -3,7 +3,9 @@
 Status: candidate build and full source validation complete. The three reviewed
 source-intake parts are uploaded to the v0.1.3 draft, with exact asset IDs and
 hashes committed in `docs/releases/0.1.3-inputs.json`. Source delivery, installer
-qualification and publication are in progress.
+packaging, anonymous runtime acquisition and exact-installer operational
+qualification passed. Authorized GitHub publication and final anonymous asset
+verification remain pending.
 
 Application identity: tag `v0.1.3`, revision
 `7d9b38761ac7ed4072b9d363a7af81caebd89de6`, Linux amd64.
@@ -52,6 +54,53 @@ against the validated material hashes. On resumption, all three local part hashe
 were checked again and uploaded sizes/API digests were matched before committing
 the exact source-asset selection. The packaging receipt records the local
 pre-upload verification; the committed input selection records the uploaded IDs.
+
+## Delivery pipeline
+
+[Source operation 47872408941](https://github.com/RogelioRomo/ratefreak/actions/runs/47872408941)
+passed and uploaded seven dependency packs plus exact native operator sources.
+`sources-producer-receipt.json`, `reviewed-source-selection.json` and
+`source-delivery-receipt.json` bind the reviewed candidate, operator commit,
+source hashes and public target URLs.
+
+The preceding source run 47870891670 stopped before image/source publication:
+new-candidate orchestration reused a historical reader that required the retired
+offline archive loader. Commit `8c0283d` uses the existing strict archive reader
+for the exact eight runtime files. The matching regression failed with the hosted
+error before the fix, then 16 focused tests and all 310 release tests passed.
+Historical adoption behavior and the frozen application/source intake are unchanged.
+
+[Packaging and anonymous acquisition 47876501956](https://github.com/RogelioRomo/ratefreak/actions/runs/47876501956)
+passed. The downloaded 8,731,615-byte publication envelope and installer closure
+passed `verify-online-publication`; `publication-producer-receipt.json`,
+`packaging-qualification.json` and `reviewed-publication-selection.json` retain
+its exact bindings. The installer is 3,793,936 bytes, SHA-256
+`e6fe9d35d6663ea870dbdceeccaf3f359971b8a8ed2681ced80fbbc27cd326d4`.
+`anonymous-acquisition.json` records the fresh credential-free pull of all five
+exact runtime digests through the distributed operator. The packaging receipt’s
+pending acceptance field describes its original packaging-only scope; later
+operational receipts will establish application acceptance separately.
+
+[Operational acceptance 47879399944](https://github.com/RogelioRomo/ratefreak/actions/runs/47879399944)
+passed at qualification commit `8e2ab23`, against the unchanged installer/operator
+above. `source-download-verification.json` records all 10 canonical source assets
+(3,633,221,736 bytes) downloaded and hashed. `startup.json`, `fresh.json`,
+`upgrade.json` and `journey.json` bind exact downloaded-CLI HTTPS startup, fresh
+application acceptance and the genuine v0.1.2 online upgrade. Original rows across
+all 36 tables, migration history, artwork and keys were preserved.
+
+The preceding acceptance run 47877261617 passed source downloads and fresh
+startup but stopped before baseline startup: its harness discarded the verified
+baseline registry map. Commit `8e2ab23` carries a separate map from the exact
+hash-verified v0.1.2 installer through initial selection. Regression tests prove
+that registry identities remain rejected without their trusted map. All 33
+focused and 312 release tests passed. These changes affect hosted qualification
+only; the exported operator, installer, images and sources remain unchanged.
+
+`final-assets.json` records the 17 final contract assets. The three redundant
+unpublished intake parts were retired only after canonical source downloads
+passed. `retired-draft-intake.json` preserves their exact IDs/hashes; local
+originals remain available. Previous published releases were not modified.
 
 ## Scope limits
 

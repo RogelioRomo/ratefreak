@@ -37,7 +37,7 @@
 - [x] Permit authenticated candidate build provenance in packaging receipts without claiming historical app qualification, and select acceptance identities from authenticated publication metadata.
 - [x] Download the staged candidate, inspect component/notice/native deltas, acquire changed exact OS sources and validate complete five-image source/native coverage.
 - [x] Upload the prepared source intake and commit its exact candidate/source-asset identities before dispatching the sources operation.
-- [ ] Produce sources and small installer, run anonymous acquisition, exact-installer fresh acceptance and nonempty online-to-online upgrade.
+- [x] Produce sources and small installer, run anonymous acquisition, exact-installer fresh acceptance and nonempty online-to-online upgrade.
 - [ ] Review final asset identities and relevant test results, publish the authorized release and verify final public downloads. Update release/status notes with actual evidence and the server upgrade instructions.
 
 ## Verification

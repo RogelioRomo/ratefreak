@@ -1,0 +1,85 @@
+{
+  "access_mode": "authenticated-draft",
+  "assets": {
+    "delivery-tools-source.tar.gz": {
+      "bytes": 43832,
+      "name": "delivery-tools-source.tar.gz",
+      "sha256": "ccb8d71decfe193ed9662bb512902b5e8134f670a8a32b7edddc2b50ee623bf3",
+      "url": "https://github.com/RogelioRomo/ratefreak/releases/download/v0.1.3/delivery-tools-source.tar.gz"
+    },
+    "delivery-tools.json": {
+      "bytes": 6900,
+      "name": "delivery-tools.json",
+      "sha256": "87582b8b1deb2d2918bb2181fc33416d69508f490cc77399f1255c3e863dcd89",
+      "url": "https://github.com/RogelioRomo/ratefreak/releases/download/v0.1.3/delivery-tools.json"
+    },
+    "dependency-sources-001.tar.gz": {
+      "bytes": 524959876,
+      "name": "dependency-sources-001.tar.gz",
+      "sha256": "843770929a8e1f08a73172d558a6991767f5439c4f4512e2464914e1f240a762",
+      "url": "https://github.com/RogelioRomo/ratefreak/releases/download/v0.1.3/dependency-sources-001.tar.gz"
+    },
+    "dependency-sources-002.tar.gz": {
+      "bytes": 387622198,
+      "name": "dependency-sources-002.tar.gz",
+      "sha256": "155a69bf3c5103b98eaa83d523a33921aa1f8afee4c19aca5436f9affccd5a16",
+      "url": "https://github.com/RogelioRomo/ratefreak/releases/download/v0.1.3/dependency-sources-002.tar.gz"
+    },
+    "dependency-sources-003.tar.gz": {
+      "bytes": 1040211711,
+      "name": "dependency-sources-003.tar.gz",
+      "sha256": "fda8cd543a8f6363ff8691047ea2b5a95da378d16288bb995bf365a358ddce3c",
+      "url": "https://github.com/RogelioRomo/ratefreak/releases/download/v0.1.3/dependency-sources-003.tar.gz"
+    },
+    "dependency-sources-004.tar.gz": {
+      "bytes": 2018276,
+      "name": "dependency-sources-004.tar.gz",
+      "sha256": "012d4cab88e593d387cd13c07ad494cbde0206cad6e53c12e01aa2dfd65f9082",
+      "url": "https://github.com/RogelioRomo/ratefreak/releases/download/v0.1.3/dependency-sources-004.tar.gz"
+    },
+    "dependency-sources-005.tar.gz": {
+      "bytes": 679185236,
+      "name": "dependency-sources-005.tar.gz",
+      "sha256": "fcf476a7c5b5513d343fec297b1ab572d745a9c0adb1e9dc7c64aa316d40965d",
+      "url": "https://github.com/RogelioRomo/ratefreak/releases/download/v0.1.3/dependency-sources-005.tar.gz"
+    },
+    "dependency-sources-006.tar.gz": {
+      "bytes": 514868847,
+      "name": "dependency-sources-006.tar.gz",
+      "sha256": "e526c97c6d83c71d33477920f4b0fe531c3f82fef71b8143659b5976fc96e70b",
+      "url": "https://github.com/RogelioRomo/ratefreak/releases/download/v0.1.3/dependency-sources-006.tar.gz"
+    },
+    "dependency-sources-007.tar.gz": {
+      "bytes": 484177657,
+      "name": "dependency-sources-007.tar.gz",
+      "sha256": "8975722dcc65e2f272b0bf56b93215dd48f8e058a27e8fbdd3bde8871f793f20",
+      "url": "https://github.com/RogelioRomo/ratefreak/releases/download/v0.1.3/dependency-sources-007.tar.gz"
+    },
+    "sources-manifest.json": {
+      "bytes": 127203,
+      "name": "sources-manifest.json",
+      "sha256": "5965a8c9f48b4f72c68836be312c6e885d640090a010266c79cace656ecdf3bf",
+      "url": "https://github.com/RogelioRomo/ratefreak/releases/download/v0.1.3/sources-manifest.json"
+    }
+  },
+  "candidate": {
+    "images": {
+      "api": "sha256:db59a88067bd3aa50600e9464229f3f7ff6a4a234560bab6191e7fe086f52a19",
+      "tools": "sha256:b947c0e2b9a0f7f88dc6d83464a079211cf55c419c53fcc357c4c628eeff5342",
+      "web": "sha256:4e78a76112e318b4847e367c3a40ab74798c99ee388953c595e6c89fa68baae2"
+    },
+    "platform": "linux/amd64",
+    "reference_images": {
+      "caddy": "sha256:9779d2ca30edd0c213d4a2b451c43a1ef66e4cd6fadfff215a71a3f336e01f46",
+      "postgres": "sha256:0b234abfd4c8a45e61dfa1ffdb0b7b5c0f87f8ebe83bf9695136022e4e2cf39b"
+    },
+    "revision": "7d9b38761ac7ed4072b9d363a7af81caebd89de6",
+    "version": "0.1.3"
+  },
+  "complete": true,
+  "dependency_index_sha256": "5965a8c9f48b4f72c68836be312c6e885d640090a010266c79cace656ecdf3bf",
+  "format": 1,
+  "kind": "online-source-delivery",
+  "operator_sha256": "87582b8b1deb2d2918bb2181fc33416d69508f490cc77399f1255c3e863dcd89",
+  "source_reference_sha256": "dbba053a16a66d7aed45528cee692a845a6f3789c71576a1fdd03fa1b60e2b91"
+}

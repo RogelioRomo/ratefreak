@@ -1,0 +1,111 @@
+{
+  "assets": {
+    "DEPENDENCY-SOURCES.md": {
+      "bytes": 2357,
+      "id": 846564766,
+      "sha256": "c7f1e9d608d990919dc08423770bd0b689dbe9571981df07177cc1eee83e78ce"
+    },
+    "SHA256SUMS": {
+      "bytes": 648,
+      "id": 846602415,
+      "sha256": "6686148a58768f429e6e143720289d82bf9d747123ecb83d7147cb8abd625c02"
+    },
+    "SOURCE-SHA256SUMS": {
+      "bytes": 1212,
+      "id": 846564942,
+      "sha256": "6664db18acef4383e72b78d71bd2c582dd4e129c6105aa4e01b647510173ab88"
+    },
+    "delivery-tools-source.tar.gz": {
+      "bytes": 43832,
+      "id": 846565157,
+      "sha256": "ccb8d71decfe193ed9662bb512902b5e8134f670a8a32b7edddc2b50ee623bf3"
+    },
+    "delivery-tools.json": {
+      "bytes": 6900,
+      "id": 846565330,
+      "sha256": "87582b8b1deb2d2918bb2181fc33416d69508f490cc77399f1255c3e863dcd89"
+    },
+    "dependency-sources-001.tar.gz": {
+      "bytes": 524959876,
+      "id": 846565500,
+      "sha256": "843770929a8e1f08a73172d558a6991767f5439c4f4512e2464914e1f240a762"
+    },
+    "dependency-sources-002.tar.gz": {
+      "bytes": 387622198,
+      "id": 846566857,
+      "sha256": "155a69bf3c5103b98eaa83d523a33921aa1f8afee4c19aca5436f9affccd5a16"
+    },
+    "dependency-sources-003.tar.gz": {
+      "bytes": 1040211711,
+      "id": 846567857,
+      "sha256": "fda8cd543a8f6363ff8691047ea2b5a95da378d16288bb995bf365a358ddce3c"
+    },
+    "dependency-sources-004.tar.gz": {
+      "bytes": 2018276,
+      "id": 846570694,
+      "sha256": "012d4cab88e593d387cd13c07ad494cbde0206cad6e53c12e01aa2dfd65f9082"
+    },
+    "dependency-sources-005.tar.gz": {
+      "bytes": 679185236,
+      "id": 846570890,
+      "sha256": "fcf476a7c5b5513d343fec297b1ab572d745a9c0adb1e9dc7c64aa316d40965d"
+    },
+    "dependency-sources-006.tar.gz": {
+      "bytes": 514868847,
+      "id": 846573164,
+      "sha256": "e526c97c6d83c71d33477920f4b0fe531c3f82fef71b8143659b5976fc96e70b"
+    },
+    "dependency-sources-007.tar.gz": {
+      "bytes": 484177657,
+      "id": 846574942,
+      "sha256": "8975722dcc65e2f272b0bf56b93215dd48f8e058a27e8fbdd3bde8871f793f20"
+    },
+    "packaging-qualification.json": {
+      "bytes": 9812,
+      "id": 846602412,
+      "sha256": "fe818e999766503b8893c8bcd09969639b5d33c63b8bcf71dc30421cf8cc3d23"
+    },
+    "ratefreak-0.1.3-linux-amd64-online.tar.gz": {
+      "bytes": 3793936,
+      "id": 846602413,
+      "sha256": "e6fe9d35d6663ea870dbdceeccaf3f359971b8a8ed2681ced80fbbc27cd326d4"
+    },
+    "source-delivery-receipt.json": {
+      "bytes": 4124,
+      "id": 846576837,
+      "sha256": "1d4c9a17742eab3412cbd7080600983850baab4cf833b068e960b0df55107f98"
+    },
+    "source-reference.json": {
+      "bytes": 3741,
+      "id": 846576989,
+      "sha256": "dbba053a16a66d7aed45528cee692a845a6f3789c71576a1fdd03fa1b60e2b91"
+    },
+    "sources-manifest.json": {
+      "bytes": 127203,
+      "id": 846577105,
+      "sha256": "5965a8c9f48b4f72c68836be312c6e885d640090a010266c79cace656ecdf3bf"
+    }
+  },
+  "contract_assets": [
+    "DEPENDENCY-SOURCES.md",
+    "SHA256SUMS",
+    "SOURCE-SHA256SUMS",
+    "delivery-tools-source.tar.gz",
+    "delivery-tools.json",
+    "dependency-sources-001.tar.gz",
+    "dependency-sources-002.tar.gz",
+    "dependency-sources-003.tar.gz",
+    "dependency-sources-004.tar.gz",
+    "dependency-sources-005.tar.gz",
+    "dependency-sources-006.tar.gz",
+    "dependency-sources-007.tar.gz",
+    "packaging-qualification.json",
+    "ratefreak-0.1.3-linux-amd64-online.tar.gz",
+    "source-delivery-receipt.json",
+    "source-reference.json",
+    "sources-manifest.json"
+  ],
+  "format": 1,
+  "release_id": 471817953,
+  "version": "0.1.3"
+}

@@ -1,0 +1,31 @@
+{
+  "commands": [
+    "init",
+    "pull-release",
+    "prepare",
+    "migrate",
+    "start",
+    "status"
+  ],
+  "complete": true,
+  "exact_downloaded_cli": true,
+  "https": true,
+  "observed_images": {
+    "api": "sha256:db59a88067bd3aa50600e9464229f3f7ff6a4a234560bab6191e7fe086f52a19",
+    "tools": "sha256:b947c0e2b9a0f7f88dc6d83464a079211cf55c419c53fcc357c4c628eeff5342",
+    "web": "sha256:4e78a76112e318b4847e367c3a40ab74798c99ee388953c595e6c89fa68baae2"
+  },
+  "observed_reference_images": {
+    "caddy": "sha256:9779d2ca30edd0c213d4a2b451c43a1ef66e4cd6fadfff215a71a3f336e01f46",
+    "postgres": "sha256:0b234abfd4c8a45e61dfa1ffdb0b7b5c0f87f8ebe83bf9695136022e4e2cf39b"
+  },
+  "producer_images": {
+    "api": "sha256:db59a88067bd3aa50600e9464229f3f7ff6a4a234560bab6191e7fe086f52a19",
+    "tools": "sha256:b947c0e2b9a0f7f88dc6d83464a079211cf55c419c53fcc357c4c628eeff5342",
+    "web": "sha256:4e78a76112e318b4847e367c3a40ab74798c99ee388953c595e6c89fa68baae2"
+  },
+  "producer_reference_images": {
+    "caddy": "sha256:9779d2ca30edd0c213d4a2b451c43a1ef66e4cd6fadfff215a71a3f336e01f46",
+    "postgres": "sha256:0b234abfd4c8a45e61dfa1ffdb0b7b5c0f87f8ebe83bf9695136022e4e2cf39b"
+  }
+}

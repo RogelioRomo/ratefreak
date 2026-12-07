@@ -1,0 +1,10 @@
+{
+  "dependency_packs": 7,
+  "maintainer_revision": "8c0283dd26e26aca354739dc6f5e72fea592dc0c",
+  "operator_sha256": "87582b8b1deb2d2918bb2181fc33416d69508f490cc77399f1255c3e863dcd89",
+  "original_build_kind": "candidate",
+  "revision": "7d9b38761ac7ed4072b9d363a7af81caebd89de6",
+  "source_envelope_digest": "sha256:58ecb44e14ddfc1ccc968c462f47a65330a3767d5a2828342054bf2e7ed255b3",
+  "source_receipt_sha256": "1d4c9a17742eab3412cbd7080600983850baab4cf833b068e960b0df55107f98",
+  "version": "0.1.3"
+}
