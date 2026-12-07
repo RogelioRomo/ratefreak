@@ -1,0 +1,2568 @@
+{
+  "comparison_sha256": "6c7c782a2ba34c95869aedbb8ab6839f889b69b71b9553396cddea99c58fe119",
+  "format": 1,
+  "images": {
+    "api": {
+      "added_serialized_packages": [
+        {
+          "package": "bsdutils",
+          "source_package": "util-linux",
+          "source_version": "2.39.3-9ubuntu6.7",
+          "version": "1:2.39.3-9ubuntu6.7"
+        },
+        {
+          "package": "libblkid1",
+          "source_package": "util-linux",
+          "source_version": "2.39.3-9ubuntu6.7",
+          "version": "2.39.3-9ubuntu6.7"
+        },
+        {
+          "package": "libexpat1",
+          "source_package": "expat",
+          "source_version": "2.6.1-2ubuntu0.8",
+          "version": "2.6.1-2ubuntu0.8"
+        },
+        {
+          "package": "libicu74",
+          "source_package": "icu",
+          "source_version": "74.2-1ubuntu3.2",
+          "version": "74.2-1ubuntu3.2"
+        },
+        {
+          "package": "libmount1",
+          "source_package": "util-linux",
+          "source_version": "2.39.3-9ubuntu6.7",
+          "version": "2.39.3-9ubuntu6.7"
+        },
+        {
+          "package": "libnghttp2-14",
+          "source_package": "nghttp2",
+          "source_version": "1.59.0-1ubuntu0.5",
+          "version": "1.59.0-1ubuntu0.5"
+        },
+        {
+          "package": "libpython3.12-minimal",
+          "source_package": "python3.12",
+          "source_version": "3.12.3-1ubuntu0.18",
+          "version": "3.12.3-1ubuntu0.18"
+        },
+        {
+          "package": "libpython3.12-stdlib",
+          "source_package": "python3.12",
+          "source_version": "3.12.3-1ubuntu0.18",
+          "version": "3.12.3-1ubuntu0.18"
+        },
+        {
+          "package": "libsasl2-2",
+          "source_package": "cyrus-sasl2",
+          "source_version": "2.1.28+dfsg1-5ubuntu3.2",
+          "version": "2.1.28+dfsg1-5ubuntu3.2"
+        },
+        {
+          "package": "libsasl2-modules-db",
+          "source_package": "cyrus-sasl2",
+          "source_version": "2.1.28+dfsg1-5ubuntu3.2",
+          "version": "2.1.28+dfsg1-5ubuntu3.2"
+        },
+        {
+          "package": "libsmartcols1",
+          "source_package": "util-linux",
+          "source_version": "2.39.3-9ubuntu6.7",
+          "version": "2.39.3-9ubuntu6.7"
+        },
+        {
+          "package": "libsqlite3-0",
+          "source_package": "sqlite3",
+          "source_version": "3.45.1-1ubuntu2.12",
+          "version": "3.45.1-1ubuntu2.12"
+        },
+        {
+          "package": "libssl3t64",
+          "source_package": "openssl",
+          "source_version": "3.0.13-0ubuntu3.18",
+          "version": "3.0.13-0ubuntu3.18"
+        },
+        {
+          "package": "libuuid1",
+          "source_package": "util-linux",
+          "source_version": "2.39.3-9ubuntu6.7",
+          "version": "2.39.3-9ubuntu6.7"
+        },
+        {
+          "package": "mount",
+          "source_package": "util-linux",
+          "source_version": "2.39.3-9ubuntu6.7",
+          "version": "2.39.3-9ubuntu6.7"
+        },
+        {
+          "package": "openssl",
+          "source_package": "openssl",
+          "source_version": "3.0.13-0ubuntu3.18",
+          "version": "3.0.13-0ubuntu3.18"
+        },
+        {
+          "package": "python3.12",
+          "source_package": "python3.12",
+          "source_version": "3.12.3-1ubuntu0.18",
+          "version": "3.12.3-1ubuntu0.18"
+        },
+        {
+          "package": "python3.12-minimal",
+          "source_package": "python3.12",
+          "source_version": "3.12.3-1ubuntu0.18",
+          "version": "3.12.3-1ubuntu0.18"
+        },
+        {
+          "package": "util-linux",
+          "source_package": "util-linux",
+          "source_version": "2.39.3-9ubuntu6.7",
+          "version": "2.39.3-9ubuntu6.7"
+        }
+      ],
+      "component_updates": [
+        {
+          "distribution": "ubuntu",
+          "name": "bsdutils",
+          "scope": "os",
+          "source_package": "util-linux",
+          "source_version": "2.39.3-9ubuntu6.7",
+          "version": "1:2.39.3-9ubuntu6.7"
+        },
+        {
+          "distribution": "ubuntu",
+          "name": "libblkid1:amd64",
+          "scope": "os",
+          "source_package": "util-linux",
+          "source_version": "2.39.3-9ubuntu6.7",
+          "version": "2.39.3-9ubuntu6.7"
+        },
+        {
+          "distribution": "ubuntu",
+          "name": "libexpat1:amd64",
+          "scope": "os",
+          "source_package": "expat",
+          "source_version": "2.6.1-2ubuntu0.8",
+          "version": "2.6.1-2ubuntu0.8"
+        },
+        {
+          "distribution": "ubuntu",
+          "name": "libicu74:amd64",
+          "scope": "os",
+          "source_package": "icu",
+          "source_version": "74.2-1ubuntu3.2",
+          "version": "74.2-1ubuntu3.2"
+        },
+        {
+          "distribution": "ubuntu",
+          "name": "libmount1:amd64",
+          "scope": "os",
+          "source_package": "util-linux",
+          "source_version": "2.39.3-9ubuntu6.7",
+          "version": "2.39.3-9ubuntu6.7"
+        },
+        {
+          "distribution": "ubuntu",
+          "name": "libnghttp2-14:amd64",
+          "scope": "os",
+          "source_package": "nghttp2",
+          "source_version": "1.59.0-1ubuntu0.5",
+          "version": "1.59.0-1ubuntu0.5"
+        },
+        {
+          "distribution": "ubuntu",
+          "name": "libpython3.12-minimal:amd64",
+          "scope": "os",
+          "source_package": "python3.12",
+          "source_version": "3.12.3-1ubuntu0.18",
+          "version": "3.12.3-1ubuntu0.18"
+        },
+        {
+          "distribution": "ubuntu",
+          "name": "libpython3.12-stdlib:amd64",
+          "scope": "os",
+          "source_package": "python3.12",
+          "source_version": "3.12.3-1ubuntu0.18",
+          "version": "3.12.3-1ubuntu0.18"
+        },
+        {
+          "distribution": "ubuntu",
+          "name": "libsasl2-2:amd64",
+          "scope": "os",
+          "source_package": "cyrus-sasl2",
+          "source_version": "2.1.28+dfsg1-5ubuntu3.2",
+          "version": "2.1.28+dfsg1-5ubuntu3.2"
+        },
+        {
+          "distribution": "ubuntu",
+          "name": "libsasl2-modules-db:amd64",
+          "scope": "os",
+          "source_package": "cyrus-sasl2",
+          "source_version": "2.1.28+dfsg1-5ubuntu3.2",
+          "version": "2.1.28+dfsg1-5ubuntu3.2"
+        },
+        {
+          "distribution": "ubuntu",
+          "name": "libsmartcols1:amd64",
+          "scope": "os",
+          "source_package": "util-linux",
+          "source_version": "2.39.3-9ubuntu6.7",
+          "version": "2.39.3-9ubuntu6.7"
+        },
+        {
+          "distribution": "ubuntu",
+          "name": "libsqlite3-0:amd64",
+          "scope": "os",
+          "source_package": "sqlite3",
+          "source_version": "3.45.1-1ubuntu2.12",
+          "version": "3.45.1-1ubuntu2.12"
+        },
+        {
+          "distribution": "ubuntu",
+          "name": "libssl3t64:amd64",
+          "scope": "os",
+          "source_package": "openssl",
+          "source_version": "3.0.13-0ubuntu3.18",
+          "version": "3.0.13-0ubuntu3.18"
+        },
+        {
+          "distribution": "ubuntu",
+          "name": "libuuid1:amd64",
+          "scope": "os",
+          "source_package": "util-linux",
+          "source_version": "2.39.3-9ubuntu6.7",
+          "version": "2.39.3-9ubuntu6.7"
+        },
+        {
+          "distribution": "ubuntu",
+          "name": "mount",
+          "scope": "os",
+          "source_package": "util-linux",
+          "source_version": "2.39.3-9ubuntu6.7",
+          "version": "2.39.3-9ubuntu6.7"
+        },
+        {
+          "distribution": "ubuntu",
+          "name": "openssl",
+          "scope": "os",
+          "source_package": "openssl",
+          "source_version": "3.0.13-0ubuntu3.18",
+          "version": "3.0.13-0ubuntu3.18"
+        },
+        {
+          "distribution": "ubuntu",
+          "name": "python3.12",
+          "scope": "os",
+          "source_package": "python3.12",
+          "source_version": "3.12.3-1ubuntu0.18",
+          "version": "3.12.3-1ubuntu0.18"
+        },
+        {
+          "distribution": "ubuntu",
+          "name": "python3.12-minimal",
+          "scope": "os",
+          "source_package": "python3.12",
+          "source_version": "3.12.3-1ubuntu0.18",
+          "version": "3.12.3-1ubuntu0.18"
+        },
+        {
+          "distribution": "ubuntu",
+          "name": "util-linux",
+          "scope": "os",
+          "source_package": "util-linux",
+          "source_version": "2.39.3-9ubuntu6.7",
+          "version": "2.39.3-9ubuntu6.7"
+        }
+      ],
+      "image_id": "sha256:db59a88067bd3aa50600e9464229f3f7ff6a4a234560bab6191e7fe086f52a19",
+      "native_added_matches": [
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "util-linux",
+              "2.39.3-9ubuntu6.7"
+            ]
+          ],
+          "path": "usr/bin/addpart",
+          "sha256": "f96e68730a675b736a39c03c7e8bb81e6531ecf10ed7e04a13d91ef91ffc0282"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "util-linux",
+              "2.39.3-9ubuntu6.7"
+            ]
+          ],
+          "path": "usr/bin/choom",
+          "sha256": "26a0ed0051ad6e742a78524d9242d6e9ae4f34be785bad0410a9f6d636d3dd23"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "util-linux",
+              "2.39.3-9ubuntu6.7"
+            ]
+          ],
+          "path": "usr/bin/chrt",
+          "sha256": "ba1feb67868bccb9fcef9224affb6ab96c1ff060f4836cca5fb97de3fcde65c5"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "util-linux",
+              "2.39.3-9ubuntu6.7"
+            ]
+          ],
+          "path": "usr/bin/delpart",
+          "sha256": "20c188d2c16e1bdcf07fe3d2e182da4774d4aff9f2550f0b2fca8cd9dc64864f"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "util-linux",
+              "2.39.3-9ubuntu6.7"
+            ]
+          ],
+          "path": "usr/bin/dmesg",
+          "sha256": "bcbc00caee25d5792fb68555e63d7d970f24017cd17cc5fac13429ed886e5e1e"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "util-linux",
+              "2.39.3-9ubuntu6.7"
+            ]
+          ],
+          "path": "usr/bin/fallocate",
+          "sha256": "5462423b2e8788da61a340c469280f6641827bcd45742e7eb1cca1e98100884c"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "util-linux",
+              "2.39.3-9ubuntu6.7"
+            ]
+          ],
+          "path": "usr/bin/findmnt",
+          "sha256": "dda5c871d93d7465e1e22eb6900d2193639eb60ac0bee2d2bdcb4d566c66add4"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "util-linux",
+              "2.39.3-9ubuntu6.7"
+            ]
+          ],
+          "path": "usr/bin/flock",
+          "sha256": "e9847382ab90309e9e00955fa480f30e04b07a74c1d03feb3dbb8d7a6999b7ab"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "util-linux",
+              "2.39.3-9ubuntu6.7"
+            ]
+          ],
+          "path": "usr/bin/getopt",
+          "sha256": "98bd7f8899f5220edefb18af2783952caa50cef14223cb2c21d98c136955f3eb"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "util-linux",
+              "2.39.3-9ubuntu6.7"
+            ]
+          ],
+          "path": "usr/bin/hardlink",
+          "sha256": "2aaa4953b448e237863876ba3fd91ef2d51cfb9d5d59d1b8edf847392026b261"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "util-linux",
+              "2.39.3-9ubuntu6.7"
+            ]
+          ],
+          "path": "usr/bin/ionice",
+          "sha256": "92002a59bec84f887fedb6c1d60cb10f498756e23f457a467811121ec2d5b11e"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "util-linux",
+              "2.39.3-9ubuntu6.7"
+            ]
+          ],
+          "path": "usr/bin/ipcmk",
+          "sha256": "48c3ef08e35ff7446e9a51c1eb86790c15e71c8215e46be40803f624229f48ae"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "util-linux",
+              "2.39.3-9ubuntu6.7"
+            ]
+          ],
+          "path": "usr/bin/ipcrm",
+          "sha256": "474d126e717545f4439bf44bdef03d6c5048b443c946d19d1913d4752f0fa43a"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "util-linux",
+              "2.39.3-9ubuntu6.7"
+            ]
+          ],
+          "path": "usr/bin/ipcs",
+          "sha256": "f6c1219406ce262365e75de9e06551aef1bacbf2b9bb3ede5ed22dc138e0d616"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "util-linux",
+              "2.39.3-9ubuntu6.7"
+            ]
+          ],
+          "path": "usr/bin/last",
+          "sha256": "bb8af44f0bc0c63a09e24d6ff68324eff75af66294e5e1df6e75953382405bc8"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "bsdutils",
+              "1:2.39.3-9ubuntu6.7"
+            ]
+          ],
+          "path": "usr/bin/logger",
+          "sha256": "e904234550e85db100b1a95d04839415a506bdea5e389fb8c9c345b1d053666b"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "util-linux",
+              "2.39.3-9ubuntu6.7"
+            ]
+          ],
+          "path": "usr/bin/lsblk",
+          "sha256": "a577ebe669722dc4517ba691972bc281b14c2225d6bd3e5c76ca0ce744597163"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "util-linux",
+              "2.39.3-9ubuntu6.7"
+            ]
+          ],
+          "path": "usr/bin/lscpu",
+          "sha256": "39be63cffa8264e5fcee96b8d15337fa3e19f2035f7eb4b09d61b4b22f0e3752"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "util-linux",
+              "2.39.3-9ubuntu6.7"
+            ]
+          ],
+          "path": "usr/bin/lsipc",
+          "sha256": "0e10099d6bde1fe92e8ac066a03ac28b5cd103dcbf7724aee3f5ce45ab28476a"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "util-linux",
+              "2.39.3-9ubuntu6.7"
+            ]
+          ],
+          "path": "usr/bin/lslocks",
+          "sha256": "6003c6c7f372a4d0d32f5e2d11ab1ba0ded6d9780db7b7138fcfe4b1645b2cf7"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "util-linux",
+              "2.39.3-9ubuntu6.7"
+            ]
+          ],
+          "path": "usr/bin/lslogins",
+          "sha256": "2f1494693a82771e244833315de50752cf640cfe3142d1b148a7cba86214c530"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "util-linux",
+              "2.39.3-9ubuntu6.7"
+            ]
+          ],
+          "path": "usr/bin/lsmem",
+          "sha256": "6d8f86f10980f7815b783c8354b3cd1eb5cea29c3b24be5d69901d97f1cc75fe"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "util-linux",
+              "2.39.3-9ubuntu6.7"
+            ]
+          ],
+          "path": "usr/bin/lsns",
+          "sha256": "bcb4b43cc2b4b03a130d56c85afc591e877a37758e0b15ab124ced5dc1323928"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "util-linux",
+              "2.39.3-9ubuntu6.7"
+            ]
+          ],
+          "path": "usr/bin/mcookie",
+          "sha256": "0700157c17bec04ab2a4d7fcc3a29cdc60807d7553d03ae28dbb6d2eed172ed9"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "util-linux",
+              "2.39.3-9ubuntu6.7"
+            ]
+          ],
+          "path": "usr/bin/mesg",
+          "sha256": "b7a3eb81809e60df1b3224d03ef265068c38f6b67826efe30f1e642810bcf5ce"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "util-linux",
+              "2.39.3-9ubuntu6.7"
+            ]
+          ],
+          "path": "usr/bin/more",
+          "sha256": "74d266ab042a0080b3f46e5a2d6a8a2298a763475361371df1cdd7ba430c4004"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "mount",
+              "2.39.3-9ubuntu6.7"
+            ]
+          ],
+          "path": "usr/bin/mount",
+          "sha256": "6223260062b9042536f85ea6dbc575b4107ed96b5890cbf589289da349f7bbc2"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "util-linux",
+              "2.39.3-9ubuntu6.7"
+            ]
+          ],
+          "path": "usr/bin/mountpoint",
+          "sha256": "ae0067387f8718ace6750f4303cf2866b28c4a6f6343bc0e2ed9165a1b54e3ee"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "util-linux",
+              "2.39.3-9ubuntu6.7"
+            ]
+          ],
+          "path": "usr/bin/namei",
+          "sha256": "b21946e6dd7f047d1a338d3e5b21264e2896d653d7def5f31e313fb6d7323bed"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "util-linux",
+              "2.39.3-9ubuntu6.7"
+            ]
+          ],
+          "path": "usr/bin/nsenter",
+          "sha256": "f88f5d1d56847a3d5a93cde7521009b875b8feb88f345e8e6a73647905e18d00"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "openssl",
+              "3.0.13-0ubuntu3.18"
+            ]
+          ],
+          "path": "usr/bin/openssl",
+          "sha256": "5b85653f2ecdbec051d060903dc86557311f6ebe3f4c33afe57fbeef02f97bce"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "util-linux",
+              "2.39.3-9ubuntu6.7"
+            ]
+          ],
+          "path": "usr/bin/partx",
+          "sha256": "92c9102b2231aef21f4bb046416cc9e0bd8664c7f7816588c002c9f6a3d270c8"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "util-linux",
+              "2.39.3-9ubuntu6.7"
+            ]
+          ],
+          "path": "usr/bin/prlimit",
+          "sha256": "126ce96f87d718eb0660fc3772de85ff21381a418512bd0bce78d0087cb0d12f"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "python3.12-minimal",
+              "3.12.3-1ubuntu0.18"
+            ]
+          ],
+          "path": "usr/bin/python3.12",
+          "sha256": "6aadb2fdb67d93edade833a074619e6be6b060d25ef47b0cebb6f0aa952bd410"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "util-linux",
+              "2.39.3-9ubuntu6.7"
+            ]
+          ],
+          "path": "usr/bin/rename.ul",
+          "sha256": "b7a786fa2eb23ae84975e9fcc0c4034c5aadda04804980d40c69f4d1f64b70c7"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "bsdutils",
+              "1:2.39.3-9ubuntu6.7"
+            ]
+          ],
+          "path": "usr/bin/renice",
+          "sha256": "14834d042d58394c501cd22bcee193c4152d3aab33e8dbe5ba1194c7a4da8f3e"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "util-linux",
+              "2.39.3-9ubuntu6.7"
+            ]
+          ],
+          "path": "usr/bin/resizepart",
+          "sha256": "551ab5691553361518b76f5bdbca2a0cdb914e2d1b49ffa9aac1dc833222ab35"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "util-linux",
+              "2.39.3-9ubuntu6.7"
+            ]
+          ],
+          "path": "usr/bin/rev",
+          "sha256": "4a750bbf6058662f6fce5df159b422943136464e730f42cc02918c2e70d1454e"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "bsdutils",
+              "1:2.39.3-9ubuntu6.7"
+            ]
+          ],
+          "path": "usr/bin/script",
+          "sha256": "c69ad9617f2b94bf4e1a407e4853984c0b5503dd9f081bc8e303bcdf141e00e3"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "bsdutils",
+              "1:2.39.3-9ubuntu6.7"
+            ]
+          ],
+          "path": "usr/bin/scriptlive",
+          "sha256": "a7c5dec9fabbfc740af0aabde2ba3bc5624c6342fa779501b60c89f43692a9b1"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "bsdutils",
+              "1:2.39.3-9ubuntu6.7"
+            ]
+          ],
+          "path": "usr/bin/scriptreplay",
+          "sha256": "98153dd2235a2ee255ed0a6dd2e6028b89b4ac4951f3fb1ce8c38339d2d97831"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "util-linux",
+              "2.39.3-9ubuntu6.7"
+            ]
+          ],
+          "path": "usr/bin/setarch",
+          "sha256": "6bd64d4bcb5da8f73653e2e59c158de430d13ad7e5f21a196116c178022e3a76"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "util-linux",
+              "2.39.3-9ubuntu6.7"
+            ]
+          ],
+          "path": "usr/bin/setpriv",
+          "sha256": "df1abac5f27232153047484a2cf4394aed047a6ca6be55a7654cc0311bae6265"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "util-linux",
+              "2.39.3-9ubuntu6.7"
+            ]
+          ],
+          "path": "usr/bin/setsid",
+          "sha256": "488e3aaf860acec57cbbabe0a1b18da02f66b10de97a61f58d70a56b92910130"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "util-linux",
+              "2.39.3-9ubuntu6.7"
+            ]
+          ],
+          "path": "usr/bin/setterm",
+          "sha256": "e2b7291d09505d7156ab7e461f49d91c24f0ff51bd7e19ea80de376cf6011674"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "util-linux",
+              "2.39.3-9ubuntu6.7"
+            ]
+          ],
+          "path": "usr/bin/su",
+          "sha256": "733113cfea21cbcc41dd6b83e23d0acf8cc96a1164dca8ba3029c83729ce5248"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "util-linux",
+              "2.39.3-9ubuntu6.7"
+            ]
+          ],
+          "path": "usr/bin/taskset",
+          "sha256": "f4219ee81fa5b8bebcab1c1583c27bc649b138ed34c680cbc695ca2c7e1c8840"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "util-linux",
+              "2.39.3-9ubuntu6.7"
+            ]
+          ],
+          "path": "usr/bin/uclampset",
+          "sha256": "9fbefbb806bfbf613dea234d6d28e8ef52e3e69c80322b2c1d2fc614a1e0a7a2"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "mount",
+              "2.39.3-9ubuntu6.7"
+            ]
+          ],
+          "path": "usr/bin/umount",
+          "sha256": "5250d7d6c7d9d432250f53ccd350634be1e11db8ce6b6dd9bbec210166454328"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "util-linux",
+              "2.39.3-9ubuntu6.7"
+            ]
+          ],
+          "path": "usr/bin/unshare",
+          "sha256": "b1c4c685b5b3967076692dc0525894bf975b2b743284374ab591fd326f373043"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "util-linux",
+              "2.39.3-9ubuntu6.7"
+            ]
+          ],
+          "path": "usr/bin/utmpdump",
+          "sha256": "ba93c5941eb9be53241e050612521ca6a0cb7ce7317e3427cfcc01380cd301cc"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "bsdutils",
+              "1:2.39.3-9ubuntu6.7"
+            ]
+          ],
+          "path": "usr/bin/wall",
+          "sha256": "b1d7c7e2cc7985d6f9b754c5441d16df201a05c281ab9664dd043a6d501fd2a0"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "util-linux",
+              "2.39.3-9ubuntu6.7"
+            ]
+          ],
+          "path": "usr/bin/wdctl",
+          "sha256": "e0801b17a8be0c4dbcd93b716ef3a6e6c8f05e8109a559c1338d856ba3edff3a"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "util-linux",
+              "2.39.3-9ubuntu6.7"
+            ]
+          ],
+          "path": "usr/bin/whereis",
+          "sha256": "4d18f91c724f8c74b58ef5dd895e2ea4cf37f454c2a751799a1c04296cc9fc3f"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "libpython3.12-stdlib",
+              "3.12.3-1ubuntu0.18"
+            ]
+          ],
+          "path": "usr/lib/python3.12/lib-dynload/_asyncio.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "90baae689488b57555121206c2f0ba1ba69e6c6e2167c98c4041148e3439c669"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "libpython3.12-stdlib",
+              "3.12.3-1ubuntu0.18"
+            ]
+          ],
+          "path": "usr/lib/python3.12/lib-dynload/_bz2.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "1df35788b08745fde1f3f3d17501b901062277e0038d9a473045480bf2097427"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "libpython3.12-stdlib",
+              "3.12.3-1ubuntu0.18"
+            ]
+          ],
+          "path": "usr/lib/python3.12/lib-dynload/_codecs_cn.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "fc6b251a07100289359baa4b41996b64bfbcfdb5055f9000ac01ac9b60760b61"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "libpython3.12-stdlib",
+              "3.12.3-1ubuntu0.18"
+            ]
+          ],
+          "path": "usr/lib/python3.12/lib-dynload/_codecs_hk.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "f95aeb77001cc4de60e229b83c77f2c7bfc532070ac9bf91126a0d7c739a8729"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "libpython3.12-stdlib",
+              "3.12.3-1ubuntu0.18"
+            ]
+          ],
+          "path": "usr/lib/python3.12/lib-dynload/_codecs_iso2022.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "9c0ad3af7c78bbb37a8c64a6223cb7469b0db0e5b442c07be06cbfae9f1fcc54"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "libpython3.12-stdlib",
+              "3.12.3-1ubuntu0.18"
+            ]
+          ],
+          "path": "usr/lib/python3.12/lib-dynload/_codecs_jp.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "ee829b587c8530ae41b5bb547731df72c2a3f39465263f638b65fdec51cf6d5a"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "libpython3.12-stdlib",
+              "3.12.3-1ubuntu0.18"
+            ]
+          ],
+          "path": "usr/lib/python3.12/lib-dynload/_codecs_kr.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "2c2d677fed9e1c6fdb768253586187a8bd2ca313d390bed66d2083b58818b3bd"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "libpython3.12-stdlib",
+              "3.12.3-1ubuntu0.18"
+            ]
+          ],
+          "path": "usr/lib/python3.12/lib-dynload/_codecs_tw.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "61db773df6982a340bb9c54256373661bc2a1773ec31ef5601690e80a202ae49"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "libpython3.12-stdlib",
+              "3.12.3-1ubuntu0.18"
+            ]
+          ],
+          "path": "usr/lib/python3.12/lib-dynload/_contextvars.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "833286331a00d47adb9ea4f2b782657fb0952111c45b06ba401af2bf2aeda50f"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "libpython3.12-stdlib",
+              "3.12.3-1ubuntu0.18"
+            ]
+          ],
+          "path": "usr/lib/python3.12/lib-dynload/_crypt.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "83a704cc9537c58ba36135f28521dd4cb7ff165a38fa27a0cccf30987eff7842"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "libpython3.12-stdlib",
+              "3.12.3-1ubuntu0.18"
+            ]
+          ],
+          "path": "usr/lib/python3.12/lib-dynload/_ctypes.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "efc9b66227beba4bc48864c5f518b333843bdeda613088cbf63e6cd295cfe560"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "libpython3.12-stdlib",
+              "3.12.3-1ubuntu0.18"
+            ]
+          ],
+          "path": "usr/lib/python3.12/lib-dynload/_ctypes_test.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "8999f29cf4c25d97014a0e8e9524b303889bd67602db06dd4ee46cbd051ece3c"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "libpython3.12-stdlib",
+              "3.12.3-1ubuntu0.18"
+            ]
+          ],
+          "path": "usr/lib/python3.12/lib-dynload/_curses.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "49eecdab7af1e93032a76d1f92118a80695c1f07eeba83e4646ecbe360344858"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "libpython3.12-stdlib",
+              "3.12.3-1ubuntu0.18"
+            ]
+          ],
+          "path": "usr/lib/python3.12/lib-dynload/_curses_panel.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "c6945ac6ea904023fa5f6ff0589e4a4d2a711c121c6ba4ea000391ce0489d529"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "libpython3.12-stdlib",
+              "3.12.3-1ubuntu0.18"
+            ]
+          ],
+          "path": "usr/lib/python3.12/lib-dynload/_dbm.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "e25d38e9ad2909058a052d963a743f2ea21b1d813351569439b73deef58a6610"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "libpython3.12-stdlib",
+              "3.12.3-1ubuntu0.18"
+            ]
+          ],
+          "path": "usr/lib/python3.12/lib-dynload/_decimal.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "78800d4821d09c41f34fd8ac1add54b726106cc4841dce20ba55832e4c4461a6"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "libpython3.12-minimal",
+              "3.12.3-1ubuntu0.18"
+            ]
+          ],
+          "path": "usr/lib/python3.12/lib-dynload/_hashlib.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "be1fcd727f2b0211fea910468baf0da4c30bb876e9aecbd0e3cead5287a92978"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "libpython3.12-stdlib",
+              "3.12.3-1ubuntu0.18"
+            ]
+          ],
+          "path": "usr/lib/python3.12/lib-dynload/_json.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "55b59b4aa61d656882416ab3c91e2a62d821792a536a7851b4cb46fc874b9f0e"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "libpython3.12-stdlib",
+              "3.12.3-1ubuntu0.18"
+            ]
+          ],
+          "path": "usr/lib/python3.12/lib-dynload/_lsprof.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "99efbe298fe148195e9bb4a46f4e89ee521c574acc7015c18638eb497174ac1e"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "libpython3.12-stdlib",
+              "3.12.3-1ubuntu0.18"
+            ]
+          ],
+          "path": "usr/lib/python3.12/lib-dynload/_lzma.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "ff1673ea23dcae0f3cffad0540c47d6f4712931e1c9d1f8d0182974705bf27b7"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "libpython3.12-stdlib",
+              "3.12.3-1ubuntu0.18"
+            ]
+          ],
+          "path": "usr/lib/python3.12/lib-dynload/_multibytecodec.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "0738f19752dc73f348cf30793d843ffb4f7d6f860b131aa174bb1395dded8397"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "libpython3.12-stdlib",
+              "3.12.3-1ubuntu0.18"
+            ]
+          ],
+          "path": "usr/lib/python3.12/lib-dynload/_multiprocessing.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "66d6549dd29c5dfb1f60d8169e7e8acf0e75361b7c725af439bb74fe3969d0bc"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "libpython3.12-stdlib",
+              "3.12.3-1ubuntu0.18"
+            ]
+          ],
+          "path": "usr/lib/python3.12/lib-dynload/_posixshmem.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "a839d1fb36de0154324de2eeeaff9f2309190bd8599b0361042fbf70fb1dc8cd"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "libpython3.12-stdlib",
+              "3.12.3-1ubuntu0.18"
+            ]
+          ],
+          "path": "usr/lib/python3.12/lib-dynload/_queue.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "67e1bf06d7b7a0708ac1b84e573b9c77e2e39d00c82a2470cfb27d1f11162a2f"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "libpython3.12-stdlib",
+              "3.12.3-1ubuntu0.18"
+            ]
+          ],
+          "path": "usr/lib/python3.12/lib-dynload/_sqlite3.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "9d801dfd456525ba10348b520904dd21c1d799e3333c60c22294d1af823d80ba"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "libpython3.12-minimal",
+              "3.12.3-1ubuntu0.18"
+            ]
+          ],
+          "path": "usr/lib/python3.12/lib-dynload/_ssl.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "e4f67fc988923c47d64fcc400ade755c18b9358a4fb9a652307a0d89d744ba9f"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "libpython3.12-stdlib",
+              "3.12.3-1ubuntu0.18"
+            ]
+          ],
+          "path": "usr/lib/python3.12/lib-dynload/_testbuffer.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "1057ed8f48b2f55aee63cb7bc765630dc455c79bfb38e88a0fff5eec9c66b4ae"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "libpython3.12-stdlib",
+              "3.12.3-1ubuntu0.18"
+            ]
+          ],
+          "path": "usr/lib/python3.12/lib-dynload/_testcapi.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "5a45e429ed48179e84f84e54b78da513148dc02b88f2516a774c2d4fa3470023"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "libpython3.12-stdlib",
+              "3.12.3-1ubuntu0.18"
+            ]
+          ],
+          "path": "usr/lib/python3.12/lib-dynload/_testclinic.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "2b9294b0e3e3d07b5e933f236214b4701bf110f2bfd72d515e8c14f8cf10f484"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "libpython3.12-stdlib",
+              "3.12.3-1ubuntu0.18"
+            ]
+          ],
+          "path": "usr/lib/python3.12/lib-dynload/_testimportmultiple.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "1ae1c2b46a41bff8024aced8172d20b8248b2ca0382fba85844c1f3eb6ea1268"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "libpython3.12-stdlib",
+              "3.12.3-1ubuntu0.18"
+            ]
+          ],
+          "path": "usr/lib/python3.12/lib-dynload/_testinternalcapi.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "bd7cf2e26ad06b60be136b39fe734b5435c0dceeff69127ed86dae64c441b49a"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "libpython3.12-stdlib",
+              "3.12.3-1ubuntu0.18"
+            ]
+          ],
+          "path": "usr/lib/python3.12/lib-dynload/_testmultiphase.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "4fbe6faf8c3c2afde79d968e5a9dd7a62c56e3457f926f7e993c9913e366473b"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "libpython3.12-stdlib",
+              "3.12.3-1ubuntu0.18"
+            ]
+          ],
+          "path": "usr/lib/python3.12/lib-dynload/_testsinglephase.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "b3ed88615c6b1feebe7228b707d78daa833ad40081dc6fdc044843444782d833"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "libpython3.12-stdlib",
+              "3.12.3-1ubuntu0.18"
+            ]
+          ],
+          "path": "usr/lib/python3.12/lib-dynload/_xxinterpchannels.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "110f264b22605390eea019dc0ff42b96aea8b05c44c20be18e192e2a5aac48f0"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "libpython3.12-stdlib",
+              "3.12.3-1ubuntu0.18"
+            ]
+          ],
+          "path": "usr/lib/python3.12/lib-dynload/_xxsubinterpreters.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "b5ce9784b81b7cb9f14183687b5c7cd821ca2374e75d09e8dd81d1a10266d0b2"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "libpython3.12-stdlib",
+              "3.12.3-1ubuntu0.18"
+            ]
+          ],
+          "path": "usr/lib/python3.12/lib-dynload/_xxtestfuzz.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "2e160c5d42eada3c3951a4d23792474d6c319592ef6304c1d49981868722740a"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "libpython3.12-stdlib",
+              "3.12.3-1ubuntu0.18"
+            ]
+          ],
+          "path": "usr/lib/python3.12/lib-dynload/_zoneinfo.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "124c01d786bc84231474b49a308e8d8abf0d61a0d309a9e247a515adfafedca9"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "libpython3.12-stdlib",
+              "3.12.3-1ubuntu0.18"
+            ]
+          ],
+          "path": "usr/lib/python3.12/lib-dynload/audioop.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "337116119aabe340f4446f911a5107906acf5d35cfcc99c7dd26cca11dfa479b"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "libpython3.12-stdlib",
+              "3.12.3-1ubuntu0.18"
+            ]
+          ],
+          "path": "usr/lib/python3.12/lib-dynload/mmap.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "2c0434f5c6c3d007599db8132cb37a819a5748fa09e7ee4cf37f508c4d1181c1"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "libpython3.12-stdlib",
+              "3.12.3-1ubuntu0.18"
+            ]
+          ],
+          "path": "usr/lib/python3.12/lib-dynload/ossaudiodev.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "286b9640dfee5e6b0dff9aafeb4562ddcd4c758e9a0511ded4cb7c393391fe12"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "libpython3.12-stdlib",
+              "3.12.3-1ubuntu0.18"
+            ]
+          ],
+          "path": "usr/lib/python3.12/lib-dynload/readline.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "1501922051a66a3d9f080e7353463873c11407280376dd5f3a2a5557f0e68540"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "libpython3.12-stdlib",
+              "3.12.3-1ubuntu0.18"
+            ]
+          ],
+          "path": "usr/lib/python3.12/lib-dynload/resource.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "c9185942fcfbfa071c3f27cd3cbc29e3fe755825544d6d7392d6367335e4048a"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "libpython3.12-stdlib",
+              "3.12.3-1ubuntu0.18"
+            ]
+          ],
+          "path": "usr/lib/python3.12/lib-dynload/termios.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "571ab75f93ad12ccedbfc8e08ea019897014e78db20bee16bfe49da42b6373dd"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "libpython3.12-stdlib",
+              "3.12.3-1ubuntu0.18"
+            ]
+          ],
+          "path": "usr/lib/python3.12/lib-dynload/xxlimited.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "e67bba9a252dbd1d51bc241f58f2e72e31296988194bdf5b22c389a6ac4851b3"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "libpython3.12-stdlib",
+              "3.12.3-1ubuntu0.18"
+            ]
+          ],
+          "path": "usr/lib/python3.12/lib-dynload/xxlimited_35.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "8695566a6ec33d356b57384db71ed8eca972d6608b8bd96332f9f3361b80a3d0"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "libpython3.12-stdlib",
+              "3.12.3-1ubuntu0.18"
+            ]
+          ],
+          "path": "usr/lib/python3.12/lib-dynload/xxsubtype.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "1c19bac43e76c9c725d51ae676d3a8220e009709c668018e37997202c0de2001"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "libssl3t64",
+              "3.0.13-0ubuntu3.18"
+            ]
+          ],
+          "path": "usr/lib/x86_64-linux-gnu/engines-3/afalg.so",
+          "sha256": "2a23c428f5be39857cd511b9ce256f33fecaa3fe146e409e0b3ebd7133053fac"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "libssl3t64",
+              "3.0.13-0ubuntu3.18"
+            ]
+          ],
+          "path": "usr/lib/x86_64-linux-gnu/engines-3/loader_attic.so",
+          "sha256": "e3647990f40d6e723aa5e8b51d5be420666607d0b25d0c7dd043071784383c11"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "libssl3t64",
+              "3.0.13-0ubuntu3.18"
+            ]
+          ],
+          "path": "usr/lib/x86_64-linux-gnu/engines-3/padlock.so",
+          "sha256": "fce2866637b62a88c87db09cb2d0c364f2f1ea932929c203a0d02f2963075033"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "libblkid1",
+              "2.39.3-9ubuntu6.7"
+            ]
+          ],
+          "path": "usr/lib/x86_64-linux-gnu/libblkid.so.1.1.0",
+          "sha256": "5a1189119105390acd80a0680f11bcfca68b87b2a000298ecc7f9146c54e79ba"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "libssl3t64",
+              "3.0.13-0ubuntu3.18"
+            ]
+          ],
+          "path": "usr/lib/x86_64-linux-gnu/libcrypto.so.3",
+          "sha256": "2785b623b3867b92d9c996b65b475a2e7ea048fd62155b80db5fbc1ead88b05e"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "libexpat1",
+              "2.6.1-2ubuntu0.8"
+            ]
+          ],
+          "path": "usr/lib/x86_64-linux-gnu/libexpat.so.1.9.1",
+          "sha256": "c188f9c3e754488b984562e49fcc89db56f558f345bf9b817e44c82e272c2d7e"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "libexpat1",
+              "2.6.1-2ubuntu0.8"
+            ]
+          ],
+          "path": "usr/lib/x86_64-linux-gnu/libexpatw.so.1.9.1",
+          "sha256": "6e686da1bbba35e6099f710de8f1250729f4c08029c5df19f377414758f16ed0"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "libicu74",
+              "74.2-1ubuntu3.2"
+            ]
+          ],
+          "path": "usr/lib/x86_64-linux-gnu/libicudata.so.74.2",
+          "sha256": "bcc988c2d953e23b782e6d4d3945e8fea71810b3dfbf9902ac2671360aad80ed"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "libicu74",
+              "74.2-1ubuntu3.2"
+            ]
+          ],
+          "path": "usr/lib/x86_64-linux-gnu/libicui18n.so.74.2",
+          "sha256": "87074a0be82f1b6f72495cbd405bd10c8a8cc68030b43ec647f238ebabc5a08f"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "libicu74",
+              "74.2-1ubuntu3.2"
+            ]
+          ],
+          "path": "usr/lib/x86_64-linux-gnu/libicuio.so.74.2",
+          "sha256": "a37b84494c7d20ec2e376a5c22c2810f078e4d6842201a89f71491af15739a2d"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "libicu74",
+              "74.2-1ubuntu3.2"
+            ]
+          ],
+          "path": "usr/lib/x86_64-linux-gnu/libicutest.so.74.2",
+          "sha256": "2342bcf1896e618e8bb1924fe6b40656ede5c264480e115412113527cc0c82df"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "libicu74",
+              "74.2-1ubuntu3.2"
+            ]
+          ],
+          "path": "usr/lib/x86_64-linux-gnu/libicutu.so.74.2",
+          "sha256": "c7078673a1e6c300cb042ec1760f1a211931a79286fc6ff5014ce557abea1932"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "libicu74",
+              "74.2-1ubuntu3.2"
+            ]
+          ],
+          "path": "usr/lib/x86_64-linux-gnu/libicuuc.so.74.2",
+          "sha256": "ddc5bb9c75554ca3ab7c5dab7f837f276d7914ebc33683ef0a541eb3d9620b4d"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "libmount1",
+              "2.39.3-9ubuntu6.7"
+            ]
+          ],
+          "path": "usr/lib/x86_64-linux-gnu/libmount.so.1.1.0",
+          "sha256": "20c91557f09f92002a823c23753689de4b20d6fe32283fd42a7bbfb87b96bf56"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "libnghttp2-14",
+              "1.59.0-1ubuntu0.5"
+            ]
+          ],
+          "path": "usr/lib/x86_64-linux-gnu/libnghttp2.so.14.26.0",
+          "sha256": "b516ac4c9e2d50786518eb03701517e677e577002b2351f3100e77abec32c9a8"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "libsasl2-2",
+              "2.1.28+dfsg1-5ubuntu3.2"
+            ]
+          ],
+          "path": "usr/lib/x86_64-linux-gnu/libsasl2.so.2.0.25",
+          "sha256": "d3563d9017796d7304a815c959cfc5f4bb2cd3b9c2779188af4261f6870ce14e"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "libsmartcols1",
+              "2.39.3-9ubuntu6.7"
+            ]
+          ],
+          "path": "usr/lib/x86_64-linux-gnu/libsmartcols.so.1.1.0",
+          "sha256": "67292cc6bfce2d22fb814c1079e5a64142f86fb5c2cb645bf8f86a9863f629ba"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "libsqlite3-0",
+              "3.45.1-1ubuntu2.12"
+            ]
+          ],
+          "path": "usr/lib/x86_64-linux-gnu/libsqlite3.so.0.8.6",
+          "sha256": "fa6d79b17cd5245e288746e4de641e1b75bae90e56aa6287866030efb55a59ba"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "libssl3t64",
+              "3.0.13-0ubuntu3.18"
+            ]
+          ],
+          "path": "usr/lib/x86_64-linux-gnu/libssl.so.3",
+          "sha256": "4d1e02ad7927d724df5b3d59d6ec4f5a04e871fb74daf01c18d0714e2fafed2f"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "libuuid1",
+              "2.39.3-9ubuntu6.7"
+            ]
+          ],
+          "path": "usr/lib/x86_64-linux-gnu/libuuid.so.1.3.0",
+          "sha256": "1f948265b4fb93282cf6cc720a61779cf14a6a063d1e275564589f15dc0bd33b"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "libssl3t64",
+              "3.0.13-0ubuntu3.18"
+            ]
+          ],
+          "path": "usr/lib/x86_64-linux-gnu/ossl-modules/legacy.so",
+          "sha256": "fe287afd950a247a621ec82c6f176f7c76f22c4626cd166a937be109a84e46c2"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "libsasl2-modules-db",
+              "2.1.28+dfsg1-5ubuntu3.2"
+            ]
+          ],
+          "path": "usr/lib/x86_64-linux-gnu/sasl2/libsasldb.so.2.0.25",
+          "sha256": "fd96051d03fe9c30474b6ed2a99a615e8b4ac60899509f0af78d8d0a6b5df7f9"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "util-linux",
+              "2.39.3-9ubuntu6.7"
+            ]
+          ],
+          "path": "usr/sbin/agetty",
+          "sha256": "d1dcfe4e903ef83d1df84975fd2c10ec9a01d58f11456dc9051c0234c3f290e4"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "util-linux",
+              "2.39.3-9ubuntu6.7"
+            ]
+          ],
+          "path": "usr/sbin/blkdiscard",
+          "sha256": "cfd35a13eac55c5371a5ec394aee48e5941e98f3cc3e37781c0cd483e5fdfe55"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "util-linux",
+              "2.39.3-9ubuntu6.7"
+            ]
+          ],
+          "path": "usr/sbin/blkid",
+          "sha256": "684ede79273567764a8bc69c5a0d785e850ac5b9c6da766596ed590c56259c4d"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "util-linux",
+              "2.39.3-9ubuntu6.7"
+            ]
+          ],
+          "path": "usr/sbin/blkzone",
+          "sha256": "c888185ca459ffefc4de44fe0da2c8fb1f333ad12df42653c4ae793f863e1139"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "util-linux",
+              "2.39.3-9ubuntu6.7"
+            ]
+          ],
+          "path": "usr/sbin/blockdev",
+          "sha256": "d882dc722e9c34446ba7c0a78cdc9b08748c2d6526e082494be7f1d967fb6d4f"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "util-linux",
+              "2.39.3-9ubuntu6.7"
+            ]
+          ],
+          "path": "usr/sbin/chcpu",
+          "sha256": "6319a1355e1bc7560fe24d117ca9a4f8b2185a37e40ef3f5dfabe2bac6814525"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "util-linux",
+              "2.39.3-9ubuntu6.7"
+            ]
+          ],
+          "path": "usr/sbin/chmem",
+          "sha256": "ccb086f5329662f588373f75fa7423eb862ce634e123b77d920888e6b331feaa"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "util-linux",
+              "2.39.3-9ubuntu6.7"
+            ]
+          ],
+          "path": "usr/sbin/ctrlaltdel",
+          "sha256": "d81f934f9895292659d0d5f79673c7659934aecb156f3f8efbd90a3bee5aac08"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "util-linux",
+              "2.39.3-9ubuntu6.7"
+            ]
+          ],
+          "path": "usr/sbin/findfs",
+          "sha256": "aa467772a72648f38fbac4725bf9d03349fbe78f5445dd4bf0e46658e2be5218"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "util-linux",
+              "2.39.3-9ubuntu6.7"
+            ]
+          ],
+          "path": "usr/sbin/fsck",
+          "sha256": "f369aaef1edea94034e0f24191cedf8469a29d46d6ec12032677320cb4da3079"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "util-linux",
+              "2.39.3-9ubuntu6.7"
+            ]
+          ],
+          "path": "usr/sbin/fsck.cramfs",
+          "sha256": "0ce9f77858965670f8d30c03b7e2b69897d85330bd7153c655710a51f246cd23"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "util-linux",
+              "2.39.3-9ubuntu6.7"
+            ]
+          ],
+          "path": "usr/sbin/fsck.minix",
+          "sha256": "5cf73a0f0103b1c093201df26a4bf2bb0c5a30cb775f84ce4fd9613071294ba7"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "util-linux",
+              "2.39.3-9ubuntu6.7"
+            ]
+          ],
+          "path": "usr/sbin/fsfreeze",
+          "sha256": "cd56ad7179749af51f8a9a8658575def476ca7fba90aafe741d1ab8a89aab312"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "util-linux",
+              "2.39.3-9ubuntu6.7"
+            ]
+          ],
+          "path": "usr/sbin/fstrim",
+          "sha256": "47c6b8be093794611e89174cdf8de2a4ab00292cc40ea8aacb7dbdecf3d26c86"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "util-linux",
+              "2.39.3-9ubuntu6.7"
+            ]
+          ],
+          "path": "usr/sbin/isosize",
+          "sha256": "d52218342001a3cb46a93e46160a0c3a410180dcafd1809e46e4f193ca61dd8e"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "util-linux",
+              "2.39.3-9ubuntu6.7"
+            ]
+          ],
+          "path": "usr/sbin/ldattach",
+          "sha256": "db742cc4c87b1f0c96b125abc1964a402845d7b5eb61273a111b58da989178c8"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "mount",
+              "2.39.3-9ubuntu6.7"
+            ]
+          ],
+          "path": "usr/sbin/losetup",
+          "sha256": "34ec30accb820f4efee093e0af58f8c660cde5e0ae32f95117329d2f4f200346"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "util-linux",
+              "2.39.3-9ubuntu6.7"
+            ]
+          ],
+          "path": "usr/sbin/mkfs",
+          "sha256": "b825ff9775164fc3dafb5d79c180cd06fb32a6b234b77befa576ec2f655ad407"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "util-linux",
+              "2.39.3-9ubuntu6.7"
+            ]
+          ],
+          "path": "usr/sbin/mkfs.bfs",
+          "sha256": "6c4fda38880853ddb17f8b9bc4e94d54475a8b7f102a184fd53a2522dc202ad6"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "util-linux",
+              "2.39.3-9ubuntu6.7"
+            ]
+          ],
+          "path": "usr/sbin/mkfs.cramfs",
+          "sha256": "7871e66c857fb9614011f0800dd9c926202abc43aeaed9216c274180524d4bf0"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "util-linux",
+              "2.39.3-9ubuntu6.7"
+            ]
+          ],
+          "path": "usr/sbin/mkfs.minix",
+          "sha256": "d1aa902df19de381b7b8787e8d18c541382e45917f6086b320a0454eda5960ba"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "util-linux",
+              "2.39.3-9ubuntu6.7"
+            ]
+          ],
+          "path": "usr/sbin/mkswap",
+          "sha256": "4bcae56e355c6f1b7c0d4678e386229ede6aae756e9a29ba8ef76f2269419890"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "util-linux",
+              "2.39.3-9ubuntu6.7"
+            ]
+          ],
+          "path": "usr/sbin/pivot_root",
+          "sha256": "97a54a6672d2f23328a5e07ffdf0d1b043c1679aefc0d96d1130fd1316adcb82"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "util-linux",
+              "2.39.3-9ubuntu6.7"
+            ]
+          ],
+          "path": "usr/sbin/readprofile",
+          "sha256": "f70a425be83509c19a6b9f5151f9dbe32a7af362f0c1752db02e1639f6455713"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "util-linux",
+              "2.39.3-9ubuntu6.7"
+            ]
+          ],
+          "path": "usr/sbin/rtcwake",
+          "sha256": "ea666e189f2d30f110e035d923d6c876b40e86e8e921a6b7c25cf0263552e355"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "util-linux",
+              "2.39.3-9ubuntu6.7"
+            ]
+          ],
+          "path": "usr/sbin/runuser",
+          "sha256": "17a3294fb2e4a81347a3f3d4900f15f4835cfa7c89416329fc126ffa0af22a60"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "util-linux",
+              "2.39.3-9ubuntu6.7"
+            ]
+          ],
+          "path": "usr/sbin/sulogin",
+          "sha256": "ed5e76c4fc47726012270a5106c19dac65124e2aae07b6169ff5d9257c4f4179"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "util-linux",
+              "2.39.3-9ubuntu6.7"
+            ]
+          ],
+          "path": "usr/sbin/swaplabel",
+          "sha256": "4e00a8c378b557b84dfc598c6eba4d940b7ed2c93ff5e5fc826cf720b16c322b"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "mount",
+              "2.39.3-9ubuntu6.7"
+            ]
+          ],
+          "path": "usr/sbin/swapoff",
+          "sha256": "428bd09599666a5b9e3ae4bdd47c4ecb59c19dc7e00fa65a6e1c8737283a1979"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "mount",
+              "2.39.3-9ubuntu6.7"
+            ]
+          ],
+          "path": "usr/sbin/swapon",
+          "sha256": "33759ccd5f0db3b579b09e4d47de523654000eb26d9c2caa2921e1812a8bcc0a"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "util-linux",
+              "2.39.3-9ubuntu6.7"
+            ]
+          ],
+          "path": "usr/sbin/switch_root",
+          "sha256": "84bee81c135f3115c8988f230d285f5ae9fcdc667d5d4509a4038bc02946190c"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "util-linux",
+              "2.39.3-9ubuntu6.7"
+            ]
+          ],
+          "path": "usr/sbin/wipefs",
+          "sha256": "ea4d9c5c4f7e9e3355f25e1b7d215b34099f29e18fa496733d310f76603dc79f"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "ubuntu",
+              "util-linux",
+              "2.39.3-9ubuntu6.7"
+            ]
+          ],
+          "path": "usr/sbin/zramctl",
+          "sha256": "7a52578e0d1d66b688bcf959cdea0402d236d7b020e250a3736bc8348483ab5e"
+        }
+      ],
+      "native_removed_paths_owned_by_updates": true,
+      "nested_notice_changes": [],
+      "new_notice_archive": {
+        "bytes": 899205,
+        "file": "api-notices.tar.gz",
+        "sha256": "6e84389041ddf94019bfc2b61faa505c028921a9756777fc13d315063d76c611"
+      },
+      "notice_changes": [
+        "api-notices/runtime/evidence.json",
+        "api-notices/runtime/os-packages.tsv",
+        "api-notices/runtime/runtime-license-texts.tar.gz"
+      ]
+    },
+    "caddy": {
+      "added_serialized_packages": [
+        {
+          "package": "libssl3t64",
+          "source_package": "openssl",
+          "source_version": "3.5.10-1~deb13u1",
+          "version": "3.5.10-1~deb13u1"
+        },
+        {
+          "package": "openssl",
+          "source_package": "openssl",
+          "source_version": "3.5.10-1~deb13u1",
+          "version": "3.5.10-1~deb13u1"
+        },
+        {
+          "package": "openssl-provider-legacy",
+          "source_package": "openssl",
+          "source_version": "3.5.10-1~deb13u1",
+          "version": "3.5.10-1~deb13u1"
+        }
+      ],
+      "component_updates": [
+        {
+          "distribution": "debian",
+          "name": "libssl3t64",
+          "scope": "os",
+          "source_package": "openssl",
+          "source_version": "3.5.10-1~deb13u1",
+          "version": "3.5.10-1~deb13u1"
+        },
+        {
+          "distribution": "debian",
+          "name": "openssl",
+          "scope": "os",
+          "source_package": "openssl",
+          "source_version": "3.5.10-1~deb13u1",
+          "version": "3.5.10-1~deb13u1"
+        },
+        {
+          "distribution": "debian",
+          "name": "openssl-provider-legacy",
+          "scope": "os",
+          "source_package": "openssl",
+          "source_version": "3.5.10-1~deb13u1",
+          "version": "3.5.10-1~deb13u1"
+        }
+      ],
+      "image_id": "sha256:9779d2ca30edd0c213d4a2b451c43a1ef66e4cd6fadfff215a71a3f336e01f46",
+      "native_added_matches": [
+        {
+          "authenticated_binary_owners": [
+            [
+              "debian",
+              "openssl",
+              "3.5.10-1~deb13u1"
+            ]
+          ],
+          "path": "usr/bin/openssl",
+          "sha256": "f2c0a1d66c49d2c4ba6988afaa4e44a3218846152c9f2fdfe9e7680e19854a76"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "debian",
+              "libssl3t64",
+              "3.5.10-1~deb13u1"
+            ]
+          ],
+          "path": "usr/lib/x86_64-linux-gnu/engines-3/afalg.so",
+          "sha256": "417cca48ada89fd1022d9ef6cbd31d9e30625f2bc19674dddb1283c821e68bcb"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "debian",
+              "libssl3t64",
+              "3.5.10-1~deb13u1"
+            ]
+          ],
+          "path": "usr/lib/x86_64-linux-gnu/engines-3/loader_attic.so",
+          "sha256": "10e7c1c18b9302774c55e95dd55f3693c9c0f326c56904cea3e3feee67114f82"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "debian",
+              "libssl3t64",
+              "3.5.10-1~deb13u1"
+            ]
+          ],
+          "path": "usr/lib/x86_64-linux-gnu/engines-3/padlock.so",
+          "sha256": "68e5dbc2a4ad75fc20df098cd7b4d38c921bf2c5813f177f5355d7bd5b629aba"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "debian",
+              "libssl3t64",
+              "3.5.10-1~deb13u1"
+            ]
+          ],
+          "path": "usr/lib/x86_64-linux-gnu/libcrypto.so.3",
+          "sha256": "95b6c56e628dbd98abd9b4a3c1b1e9784352d9209a05d29eb31e11aeb20178ab"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "debian",
+              "libssl3t64",
+              "3.5.10-1~deb13u1"
+            ]
+          ],
+          "path": "usr/lib/x86_64-linux-gnu/libssl.so.3",
+          "sha256": "3a1d053113aa86882196c6d649222261e2e12cb5bc279a434952124cc4fcff20"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "debian",
+              "openssl-provider-legacy",
+              "3.5.10-1~deb13u1"
+            ]
+          ],
+          "path": "usr/lib/x86_64-linux-gnu/ossl-modules/legacy.so",
+          "sha256": "85fb605ab4d2a72683d7d80b65dc0073fde913f087218dac30bac9612b0e85a7"
+        }
+      ],
+      "native_removed_paths_owned_by_updates": true,
+      "nested_notice_changes": [],
+      "new_notice_archive": {
+        "bytes": 286821,
+        "file": "caddy-notices.tar.gz",
+        "sha256": "604424474e0d3d161fe28c19f24fccbe843a0d688a2cf406e94c84282dcd9f4c"
+      },
+      "notice_changes": [
+        "caddy-notices/inventory.json",
+        "caddy-notices/original/var/lib/dpkg/status"
+      ]
+    },
+    "postgres": {
+      "added_serialized_packages": [
+        {
+          "package": "libssl3t64",
+          "source_package": "openssl",
+          "source_version": "3.5.10-1~deb13u1",
+          "version": "3.5.10-1~deb13u1"
+        },
+        {
+          "package": "openssl",
+          "source_package": "openssl",
+          "source_version": "3.5.10-1~deb13u1",
+          "version": "3.5.10-1~deb13u1"
+        },
+        {
+          "package": "openssl-provider-legacy",
+          "source_package": "openssl",
+          "source_version": "3.5.10-1~deb13u1",
+          "version": "3.5.10-1~deb13u1"
+        }
+      ],
+      "component_updates": [
+        {
+          "distribution": "debian",
+          "name": "libssl3t64",
+          "scope": "os",
+          "source_package": "openssl",
+          "source_version": "3.5.10-1~deb13u1",
+          "version": "3.5.10-1~deb13u1"
+        },
+        {
+          "distribution": "debian",
+          "name": "openssl",
+          "scope": "os",
+          "source_package": "openssl",
+          "source_version": "3.5.10-1~deb13u1",
+          "version": "3.5.10-1~deb13u1"
+        },
+        {
+          "distribution": "debian",
+          "name": "openssl-provider-legacy",
+          "scope": "os",
+          "source_package": "openssl",
+          "source_version": "3.5.10-1~deb13u1",
+          "version": "3.5.10-1~deb13u1"
+        }
+      ],
+      "image_id": "sha256:0b234abfd4c8a45e61dfa1ffdb0b7b5c0f87f8ebe83bf9695136022e4e2cf39b",
+      "native_added_matches": [
+        {
+          "authenticated_binary_owners": [
+            [
+              "debian",
+              "openssl",
+              "3.5.10-1~deb13u1"
+            ]
+          ],
+          "path": "usr/bin/openssl",
+          "sha256": "f2c0a1d66c49d2c4ba6988afaa4e44a3218846152c9f2fdfe9e7680e19854a76"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "debian",
+              "libssl3t64",
+              "3.5.10-1~deb13u1"
+            ]
+          ],
+          "path": "usr/lib/x86_64-linux-gnu/engines-3/afalg.so",
+          "sha256": "417cca48ada89fd1022d9ef6cbd31d9e30625f2bc19674dddb1283c821e68bcb"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "debian",
+              "libssl3t64",
+              "3.5.10-1~deb13u1"
+            ]
+          ],
+          "path": "usr/lib/x86_64-linux-gnu/engines-3/loader_attic.so",
+          "sha256": "10e7c1c18b9302774c55e95dd55f3693c9c0f326c56904cea3e3feee67114f82"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "debian",
+              "libssl3t64",
+              "3.5.10-1~deb13u1"
+            ]
+          ],
+          "path": "usr/lib/x86_64-linux-gnu/engines-3/padlock.so",
+          "sha256": "68e5dbc2a4ad75fc20df098cd7b4d38c921bf2c5813f177f5355d7bd5b629aba"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "debian",
+              "libssl3t64",
+              "3.5.10-1~deb13u1"
+            ]
+          ],
+          "path": "usr/lib/x86_64-linux-gnu/libcrypto.so.3",
+          "sha256": "95b6c56e628dbd98abd9b4a3c1b1e9784352d9209a05d29eb31e11aeb20178ab"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "debian",
+              "libssl3t64",
+              "3.5.10-1~deb13u1"
+            ]
+          ],
+          "path": "usr/lib/x86_64-linux-gnu/libssl.so.3",
+          "sha256": "3a1d053113aa86882196c6d649222261e2e12cb5bc279a434952124cc4fcff20"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "debian",
+              "openssl-provider-legacy",
+              "3.5.10-1~deb13u1"
+            ]
+          ],
+          "path": "usr/lib/x86_64-linux-gnu/ossl-modules/legacy.so",
+          "sha256": "85fb605ab4d2a72683d7d80b65dc0073fde913f087218dac30bac9612b0e85a7"
+        }
+      ],
+      "native_removed_paths_owned_by_updates": true,
+      "nested_notice_changes": [],
+      "new_notice_archive": {
+        "bytes": 541917,
+        "file": "postgres-notices.tar.gz",
+        "sha256": "22dc5e3237dfa0f94628e082592f0d32dba251ed004cefe84affcb3707160138"
+      },
+      "notice_changes": [
+        "postgres-notices/inventory.json",
+        "postgres-notices/original/var/lib/dpkg/status"
+      ]
+    },
+    "tools": {
+      "added_serialized_packages": [
+        {
+          "package": "libssl3t64",
+          "source_package": "openssl",
+          "source_version": "3.5.10-1~deb13u1",
+          "version": "3.5.10-1~deb13u1"
+        },
+        {
+          "package": "openssl",
+          "source_package": "openssl",
+          "source_version": "3.5.10-1~deb13u1",
+          "version": "3.5.10-1~deb13u1"
+        },
+        {
+          "package": "openssl-provider-legacy",
+          "source_package": "openssl",
+          "source_version": "3.5.10-1~deb13u1",
+          "version": "3.5.10-1~deb13u1"
+        }
+      ],
+      "component_updates": [
+        {
+          "distribution": "debian",
+          "name": "libssl3t64:amd64",
+          "scope": "os",
+          "source_package": "openssl",
+          "source_version": "3.5.10-1~deb13u1",
+          "version": "3.5.10-1~deb13u1"
+        },
+        {
+          "distribution": "debian",
+          "name": "openssl",
+          "scope": "os",
+          "source_package": "openssl",
+          "source_version": "3.5.10-1~deb13u1",
+          "version": "3.5.10-1~deb13u1"
+        },
+        {
+          "distribution": "debian",
+          "name": "openssl-provider-legacy",
+          "scope": "os",
+          "source_package": "openssl",
+          "source_version": "3.5.10-1~deb13u1",
+          "version": "3.5.10-1~deb13u1"
+        }
+      ],
+      "image_id": "sha256:b947c0e2b9a0f7f88dc6d83464a079211cf55c419c53fcc357c4c628eeff5342",
+      "native_added_matches": [
+        {
+          "authenticated_binary_owners": [
+            [
+              "debian",
+              "openssl",
+              "3.5.10-1~deb13u1"
+            ]
+          ],
+          "path": "usr/bin/openssl",
+          "sha256": "f2c0a1d66c49d2c4ba6988afaa4e44a3218846152c9f2fdfe9e7680e19854a76"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "debian",
+              "libssl3t64",
+              "3.5.10-1~deb13u1"
+            ]
+          ],
+          "path": "usr/lib/x86_64-linux-gnu/engines-3/afalg.so",
+          "sha256": "417cca48ada89fd1022d9ef6cbd31d9e30625f2bc19674dddb1283c821e68bcb"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "debian",
+              "libssl3t64",
+              "3.5.10-1~deb13u1"
+            ]
+          ],
+          "path": "usr/lib/x86_64-linux-gnu/engines-3/loader_attic.so",
+          "sha256": "10e7c1c18b9302774c55e95dd55f3693c9c0f326c56904cea3e3feee67114f82"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "debian",
+              "libssl3t64",
+              "3.5.10-1~deb13u1"
+            ]
+          ],
+          "path": "usr/lib/x86_64-linux-gnu/engines-3/padlock.so",
+          "sha256": "68e5dbc2a4ad75fc20df098cd7b4d38c921bf2c5813f177f5355d7bd5b629aba"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "debian",
+              "libssl3t64",
+              "3.5.10-1~deb13u1"
+            ]
+          ],
+          "path": "usr/lib/x86_64-linux-gnu/libcrypto.so.3",
+          "sha256": "95b6c56e628dbd98abd9b4a3c1b1e9784352d9209a05d29eb31e11aeb20178ab"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "debian",
+              "libssl3t64",
+              "3.5.10-1~deb13u1"
+            ]
+          ],
+          "path": "usr/lib/x86_64-linux-gnu/libssl.so.3",
+          "sha256": "3a1d053113aa86882196c6d649222261e2e12cb5bc279a434952124cc4fcff20"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "debian",
+              "openssl-provider-legacy",
+              "3.5.10-1~deb13u1"
+            ]
+          ],
+          "path": "usr/lib/x86_64-linux-gnu/ossl-modules/legacy.so",
+          "sha256": "85fb605ab4d2a72683d7d80b65dc0073fde913f087218dac30bac9612b0e85a7"
+        }
+      ],
+      "native_removed_paths_owned_by_updates": true,
+      "nested_notice_changes": [],
+      "new_notice_archive": {
+        "bytes": 999676,
+        "file": "tools-notices.tar.gz",
+        "sha256": "9e5e25d1efb3c4e41f9082af7753a582deb0450ce8476abd87fe68dd9d7921af"
+      },
+      "notice_changes": [
+        "tools-notices/runtime/evidence.json",
+        "tools-notices/runtime/os-packages.tsv",
+        "tools-notices/runtime/runtime-license-texts.tar.gz"
+      ]
+    },
+    "web": {
+      "added_serialized_packages": [
+        {
+          "package": "libssl3t64",
+          "source_package": "openssl",
+          "source_version": "3.5.10-1~deb13u1",
+          "version": "3.5.10-1~deb13u1"
+        },
+        {
+          "package": "openssl",
+          "source_package": "openssl",
+          "source_version": "3.5.10-1~deb13u1",
+          "version": "3.5.10-1~deb13u1"
+        },
+        {
+          "package": "openssl-provider-legacy",
+          "source_package": "openssl",
+          "source_version": "3.5.10-1~deb13u1",
+          "version": "3.5.10-1~deb13u1"
+        }
+      ],
+      "component_updates": [
+        {
+          "distribution": "debian",
+          "name": "libssl3t64:amd64",
+          "scope": "os",
+          "source_package": "openssl",
+          "source_version": "3.5.10-1~deb13u1",
+          "version": "3.5.10-1~deb13u1"
+        },
+        {
+          "distribution": "debian",
+          "name": "openssl",
+          "scope": "os",
+          "source_package": "openssl",
+          "source_version": "3.5.10-1~deb13u1",
+          "version": "3.5.10-1~deb13u1"
+        },
+        {
+          "distribution": "debian",
+          "name": "openssl-provider-legacy",
+          "scope": "os",
+          "source_package": "openssl",
+          "source_version": "3.5.10-1~deb13u1",
+          "version": "3.5.10-1~deb13u1"
+        }
+      ],
+      "image_id": "sha256:4e78a76112e318b4847e367c3a40ab74798c99ee388953c595e6c89fa68baae2",
+      "native_added_matches": [
+        {
+          "authenticated_binary_owners": [
+            [
+              "debian",
+              "openssl",
+              "3.5.10-1~deb13u1"
+            ]
+          ],
+          "path": "usr/bin/openssl",
+          "sha256": "f2c0a1d66c49d2c4ba6988afaa4e44a3218846152c9f2fdfe9e7680e19854a76"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "debian",
+              "libssl3t64",
+              "3.5.10-1~deb13u1"
+            ]
+          ],
+          "path": "usr/lib/x86_64-linux-gnu/engines-3/afalg.so",
+          "sha256": "417cca48ada89fd1022d9ef6cbd31d9e30625f2bc19674dddb1283c821e68bcb"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "debian",
+              "libssl3t64",
+              "3.5.10-1~deb13u1"
+            ]
+          ],
+          "path": "usr/lib/x86_64-linux-gnu/engines-3/loader_attic.so",
+          "sha256": "10e7c1c18b9302774c55e95dd55f3693c9c0f326c56904cea3e3feee67114f82"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "debian",
+              "libssl3t64",
+              "3.5.10-1~deb13u1"
+            ]
+          ],
+          "path": "usr/lib/x86_64-linux-gnu/engines-3/padlock.so",
+          "sha256": "68e5dbc2a4ad75fc20df098cd7b4d38c921bf2c5813f177f5355d7bd5b629aba"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "debian",
+              "libssl3t64",
+              "3.5.10-1~deb13u1"
+            ]
+          ],
+          "path": "usr/lib/x86_64-linux-gnu/libcrypto.so.3",
+          "sha256": "95b6c56e628dbd98abd9b4a3c1b1e9784352d9209a05d29eb31e11aeb20178ab"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "debian",
+              "libssl3t64",
+              "3.5.10-1~deb13u1"
+            ]
+          ],
+          "path": "usr/lib/x86_64-linux-gnu/libssl.so.3",
+          "sha256": "3a1d053113aa86882196c6d649222261e2e12cb5bc279a434952124cc4fcff20"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "debian",
+              "openssl-provider-legacy",
+              "3.5.10-1~deb13u1"
+            ]
+          ],
+          "path": "usr/lib/x86_64-linux-gnu/ossl-modules/legacy.so",
+          "sha256": "85fb605ab4d2a72683d7d80b65dc0073fde913f087218dac30bac9612b0e85a7"
+        }
+      ],
+      "native_removed_paths_owned_by_updates": true,
+      "nested_notice_changes": [],
+      "new_notice_archive": {
+        "bytes": 847906,
+        "file": "web-notices.tar.gz",
+        "sha256": "c64e9207d2f83191e1e265772f4606a39b427fcbe60daad07e481fcbfcf97e7a"
+      },
+      "notice_changes": [
+        "web-notices/runtime/evidence.json",
+        "web-notices/runtime/os-packages.tsv",
+        "web-notices/runtime/runtime-license-texts.tar.gz"
+      ]
+    }
+  },
+  "payload_binding": {
+    "bytes": 79415,
+    "file": "payload-binding.json",
+    "sha256": "7b7154ed82f408404be297b891fefa703da70d3ccd54de2ff73c3e248537e455"
+  },
+  "revision": "7d9b38761ac7ed4072b9d363a7af81caebd89de6",
+  "source_archive": {
+    "bytes": 152535040,
+    "file": "os-0.1.3-source-updates.tar",
+    "sha256": "89a4f07f9b6226ab791ae00b2bdfe841845012bf001bfaa5f4f326ce3ec4d24f"
+  },
+  "version": "0.1.3"
+}

@@ -31,11 +31,12 @@
 ## Tasks
 
 - [x] Prepare matching version files and release notes, preserve withdrawn local ref, push official tag, create draft and dispatch candidate build.
-- [ ] Add `native_candidate.prepare_native` and real fixture tests: accept a staged candidate with matching source/operator/image identities; reject mismatches and payload leakage.
-- [ ] Extend native source-material validation with a failing acceptance regression and identity/tampering checks; retain legacy validation.
-- [ ] Add new-candidate source orchestration using committed candidate/source-intake identities, existing authenticated staging, source validation and five-image publication primitives. Keep historical v0.1.2 adoption unchanged.
-- [ ] Permit authenticated candidate build provenance in packaging receipts without claiming historical app qualification, and select acceptance identities from authenticated publication metadata.
-- [ ] Download the staged candidate and inspect actual component/notice/native deltas. Bind reviewed materials, acquire changed sources where required and validate complete image-bound coverage before uploading intake assets.
+- [x] Add `native_candidate.prepare_native` and real fixture tests: accept a staged candidate with matching source/operator/image identities; reject mismatches and payload leakage.
+- [x] Extend native source-material validation with a failing acceptance regression and identity/tampering checks; retain legacy validation.
+- [x] Add new-candidate source orchestration using committed candidate/source-intake identities, existing authenticated staging, source validation and five-image publication primitives. Keep historical v0.1.2 adoption unchanged.
+- [x] Permit authenticated candidate build provenance in packaging receipts without claiming historical app qualification, and select acceptance identities from authenticated publication metadata.
+- [x] Download the staged candidate, inspect component/notice/native deltas, acquire changed exact OS sources and validate complete five-image source/native coverage.
+- [ ] Upload the prepared source intake and commit its exact candidate/source-asset identities before dispatching the sources operation.
 - [ ] Produce sources and small installer, run anonymous acquisition, exact-installer fresh acceptance and nonempty online-to-online upgrade.
 - [ ] Review final asset identities and relevant test results, publish the authorized release and verify final public downloads. Update release/status notes with actual evidence and the server upgrade instructions.
 

@@ -1,0 +1,29 @@
+{
+  "archive": {
+    "bytes": 3634165326,
+    "name": "reviewed-source-materials-0.1.3.tar.gz",
+    "sha256": "90ab9b3e6464af8367861d77e3aff07eb173c5f1bac0be7eb8d5b3b825bce676"
+  },
+  "complete": true,
+  "exact_member_hashes_verified": true,
+  "format": 1,
+  "material_members_verified": 445,
+  "parts": [
+    {
+      "bytes": 1700000000,
+      "name": "reviewed-source-materials-0.1.3.tar.gz.part001",
+      "sha256": "96b4f044a4a4523798e761efec82a35af9dc46617940dccdbb3bb2905a4f8dc6"
+    },
+    {
+      "bytes": 1700000000,
+      "name": "reviewed-source-materials-0.1.3.tar.gz.part002",
+      "sha256": "421e58b9189cedb7bb85d32dc295733864c60d4f1a9aac1584e60baf0274138d"
+    },
+    {
+      "bytes": 234165326,
+      "name": "reviewed-source-materials-0.1.3.tar.gz.part003",
+      "sha256": "050d8836c87296c2d865d70954567b38be1f587e154dbc4d3d3c1102defc5ab7"
+    }
+  ],
+  "uploaded": false
+}

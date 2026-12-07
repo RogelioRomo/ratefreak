@@ -191,8 +191,11 @@ actual installer, and executes its CLI for initialization, five-image acquisitio
 preparation, explicit migration, start and status on a disposable standard runner.
 It checks HTTPS setup readiness through an ephemeral operator-managed Caddy
 endpoint using the documented external-ingress path. No local app containers,
-image rebuilds, browser/provider matrix or implicit previous-release upgrade run
-is part of this packaging gate.
+image rebuilds or browser/provider matrix is part of this packaging gate. For
+v0.1.3 and later, the application job also runs fresh application acceptance and
+a nonempty online-to-online upgrade from the exact published v0.1.2 installer,
+checking database rows, artwork and keys. Review the pinned baseline before
+using this gate for another version.
 
 A separate `draft-sources` job first downloads and hashes each final draft source
 asset once, deleting each payload afterward. GitHub limits draft release listings
@@ -208,30 +211,32 @@ large test artifacts. A source download failure keeps qualification incomplete.
 Public summary receipts bind exact installer/operator/source hashes and record
 bytes, elapsed time and access mode. Anonymous source URL/hash verification
 passed after owner-authorized v0.1.2 publication; see the publication record above.
-For future releases, dispatch `release-public-downloads.yml` on main after publication
-against its checked-in v0.1.2 qualified asset inventory. It streams final public URLs
-without download credentials and verifies byte counts and SHA256 hashes.
+The `release-public-downloads.yml` workflow currently selects the checked-in
+v0.1.2 inventory. For another version, call `public_downloads.verify` with that
+version’s reviewed final asset inventory and retain its result. It streams final
+public URLs without download credentials and verifies byte counts and SHA256 hashes.
 
 Retain prior fresh/browser/recovery run `46978773377` and upgrade run
 `46977979852` at their original application/operator scope. The new native
 selection preserves producer identities and migration/backup semantics; focused
 unit checks cover moved helpers, fifth-image refusal and recovery identity.
-The narrower hosted gate proves changed packaging/operator behavior. A genuine
-online-to-online upgrade still requires two real versions. Other Docker-store,
-live-provider and capacity coverage remains bounded by its original evidence.
+The hosted gate proves the recorded packaging/operator behavior; new-version
+application and upgrade acceptance is recorded separately from historical proof.
+Other Docker-store, live-provider and capacity coverage remains bounded by its
+original evidence.
 
 ## Publication checklist
 
-- Verify the source operation's completed receipt and unchanged seven-pack
+- Verify the source operation's completed receipt and exact dependency-pack
   inventory. Review the exact new installer, tooling-source and publication hashes.
 - Verify successful anonymous runtime acquisition and exact-installer hosted
   startup plus authenticated draft source downloads. Record retained versus new
   evidence and remaining coverage limits.
 - Keep the final installer archive, `SHA256SUMS`, packaging sidecar, source metadata
-  and separately uploaded source assets on the existing v0.1.2 draft. Do not
+  and separately uploaded source assets on the selected version’s draft. Do not
   upload internal extracted trees or review envelopes as public downloads.
-- Confirm draft status and present the exact reviewable asset inventory to the
-  owner. Publishing the release requires the owner's separate authorization.
+- Confirm draft status and review the exact asset inventory. Publish only with
+  the owner’s authorization; an existing instruction to publish covers this step.
 - After authorized publication, check all final source URLs anonymously with
   hash closure. Do not claim public source availability from a draft receipt.
 
