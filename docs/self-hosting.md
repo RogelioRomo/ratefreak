@@ -283,8 +283,9 @@ over newer user data.
 
 ### Online release downloads
 
-Release installation is online-only. [v0.1.2 is public](https://github.com/RogelioRomo/ratefreak/releases/tag/v0.1.2); its exact installer and startup/HTTPS passed hosted qualification,
-and final source downloads passed [anonymous verification](release-evidence/2026-12-02-online-only-publication/README.md).
+Release installation is online-only. [v0.1.3 is public](https://github.com/RogelioRomo/ratefreak/releases/tag/v0.1.3).
+Its exact installer passed fresh HTTPS installation and an online upgrade from
+v0.1.2; all 17 final assets passed [anonymous download/hash verification](release-evidence/2026-12-07-pwa-release/README.md).
 Historical 0.1.0/0.1.1 runtime downloads were withdrawn; their sources, notices and evidence remain available. Use this procedure
 when the trusted release supplies a qualified
 `ratefreak-VERSION-linux-amd64-online.tar.gz` and matching `SHA256SUMS`.

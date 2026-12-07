@@ -46,10 +46,24 @@ Use the [release tooling guide](releasing.md) for commands and artifact contract
 [self-hosting](self-hosting.md) for installation/upgrade instructions. Workflows
 prepare/verify artifacts; they do not authorize publication or install updates.
 
-## Current online-only v0.1.2 packaging
+## Current release: v0.1.3
+
+Published 2026-12-07. See the [release evidence](release-evidence/2026-12-07-pwa-release/README.md)
+for exact application/operator/installer/source identities and bounded receipts.
+
+- [x] Official tagged application verification and all-five exact-image source/native coverage.
+- [x] Separate source delivery, small installer and anonymous five-image acquisition.
+- [x] Exact downloaded-CLI fresh HTTPS and real v0.1.2 online upgrade; original
+  rows across 36 tables, migration history, artwork and keys preserved.
+- [x] Owner-authorized publication and anonymous SHA-256 verification of all 17 final assets.
+- [ ] Physical iPhone/iPad and Android PWA acceptance on the owner's HTTPS instance.
+
+<a id="current-online-only-v012-packaging"></a>
+
+## v0.1.2 online-only packaging (historical)
 
 Updated 2026-12-02. Published 0.1.0/0.1.1 evidence above remains historical.
-The current candidate keeps its original tag, app revision, migration, five
+The v0.1.2 candidate keeps its original tag, app revision, migration, five
 published image digests and seven dependency-source packs. Publication and
 anonymous source verification are complete; see the [publication record](release-evidence/2026-12-02-online-only-publication/README.md).
 
@@ -69,8 +83,8 @@ anonymous source verification are complete; see the [publication record](release
 - [x] Prepare the [final draft asset inventory and qualification evidence](release-evidence/2026-12-02-online-only-packaging/README.md)
   for owner review. Public release publication requires separate authorization.
 - [x] Owner authorized publication; all 18 final contract assets passed anonymous URL/hash verification.
-- [ ] At a genuine future release, qualify online-to-online upgrade with two
-  real versions. Other store/provider coverage retains its recorded limits.
+- [x] Online-to-online upgrade with two real versions was subsequently qualified
+  for v0.1.3 above. Other store/provider coverage retains its recorded limits.
 
 Prior browser/recovery run `46978773377` and upgrade run `46977979852` remain
 unchanged app evidence; they do not qualify changed installer bytes. New

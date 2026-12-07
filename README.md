@@ -12,14 +12,14 @@ Internet access is required to download the runtime images; no registry login
 is needed. For local HTTPS testing, see the [self-hosting guide](docs/self-hosting.md#install).
 
 1. From the [latest release](https://github.com/RogelioRomo/ratefreak/releases/latest),
-   download `ratefreak-0.1.2-linux-amd64-online.tar.gz` and `SHA256SUMS`
+   download `ratefreak-0.1.3-linux-amd64-online.tar.gz` and `SHA256SUMS`
    into an empty directory.
 2. Verify and extract the installer:
 
    ```bash
    sha256sum --check --ignore-missing SHA256SUMS
-   tar -xzf ratefreak-0.1.2-linux-amd64-online.tar.gz
-   cd ratefreak-0.1.2-linux-amd64-online
+   tar -xzf ratefreak-0.1.3-linux-amd64-online.tar.gz
+   cd ratefreak-0.1.3-linux-amd64-online
    python3 deploy/release/bundle.py verify-online .
    ```
 

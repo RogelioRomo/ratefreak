@@ -4,8 +4,8 @@ Status: candidate build and full source validation complete. The three reviewed
 source-intake parts are uploaded to the v0.1.3 draft, with exact asset IDs and
 hashes committed in `docs/releases/0.1.3-inputs.json`. Source delivery, installer
 packaging, anonymous runtime acquisition and exact-installer operational
-qualification passed. Authorized GitHub publication and final anonymous asset
-verification remain pending.
+qualification passed. v0.1.3 was published as latest on 2026-12-07 at
+17:38:14 UTC; all 17 final assets passed anonymous public download verification.
 
 Application identity: tag `v0.1.3`, revision
 `7d9b38761ac7ed4072b9d363a7af81caebd89de6`, Linux amd64.
@@ -79,7 +79,7 @@ its exact bindings. The installer is 3,793,936 bytes, SHA-256
 `anonymous-acquisition.json` records the fresh credential-free pull of all five
 exact runtime digests through the distributed operator. The packaging receipt’s
 pending acceptance field describes its original packaging-only scope; later
-operational receipts will establish application acceptance separately.
+operational receipts establish application acceptance separately.
 
 [Operational acceptance 47879399944](https://github.com/RogelioRomo/ratefreak/actions/runs/47879399944)
 passed at qualification commit `8e2ab23`, against the unchanged installer/operator
@@ -101,6 +101,17 @@ only; the exported operator, installer, images and sources remain unchanged.
 unpublished intake parts were retired only after canonical source downloads
 passed. `retired-draft-intake.json` preserves their exact IDs/hashes; local
 originals remain available. Previous published releases were not modified.
+
+## Public publication and downloads
+
+[v0.1.3](https://github.com/RogelioRomo/ratefreak/releases/tag/v0.1.3) was published
+with the owner's existing authorization and marked latest. The frozen tag and
+all 17 final asset IDs/sizes/API digests were reviewed before publication.
+`anonymous-public-downloads.json` records all 17 final HTTPS asset URLs streamed
+without account credentials or a payload cache: 3,637,037,566 bytes, exact SHA-256
+closure, 129.214 seconds. The verified installer is available as
+[ratefreak-0.1.3-linux-amd64-online.tar.gz](https://github.com/RogelioRomo/ratefreak/releases/download/v0.1.3/ratefreak-0.1.3-linux-amd64-online.tar.gz).
+The personal server was not updated by this work.
 
 ## Scope limits
 

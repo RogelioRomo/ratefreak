@@ -1,13 +1,14 @@
 # Versioned releases and announcements
 
-Release installation is online-only on Linux amd64. v0.1.2 is public and latest,
-with owner-authorized publication and final anonymous source verification complete.
-See the [publication record](release-evidence/2026-12-02-online-only-publication/README.md).
-Historical 0.1.0, 0.1.1 and original v0.1.2 receipts retain their original scope.
+Release installation is online-only on Linux amd64. v0.1.3 is public and latest.
+Its official build, image-bound source delivery, anonymous runtime acquisition,
+exact-installer startup/fresh HTTPS and v0.1.2 online upgrade gates passed. See the
+[current release evidence](release-evidence/2026-12-07-pwa-release/README.md)
+for final asset identities and public download verification status.
 
-The qualified release’s source upload, anonymous runtime acquisition, exact-installer
-startup/HTTPS and authenticated source-download gates have passed. See the
-[final inventory and qualification](release-evidence/2026-12-02-online-only-packaging/README.md).
+Historical release receipts retain their original scope. The v0.1.2 publication
+and packaging records remain at [publication](release-evidence/2026-12-02-online-only-publication/README.md)
+and [qualification](release-evidence/2026-12-02-online-only-packaging/README.md).
 
 ## Versions and frozen images
 
