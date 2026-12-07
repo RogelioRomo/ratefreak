@@ -135,9 +135,17 @@ def validate_materials(index, root):
     tool_materials={'delivery-tools-source.tar.gz','delivery-tools.json'}
     if tool_materials & index['materials'].keys():
         if not tool_materials<=index['materials'].keys():raise ValueError('Incomplete tooling source supplement.')
-        from delivery_tools import read_json,validate_payload,identity
+        from delivery_tools import read_json,validate_payload,identity,archive_files,ONLINE_FILES,validate_online_export
         metadata=read_json(root/'delivery-tools.json')
-        validate_payload(metadata,root/'delivery-tools-source.tar.gz')
+        if metadata.get('format')==2:
+            payload=archive_files(root/'delivery-tools-source.tar.gz',ONLINE_FILES)
+            with tempfile.TemporaryDirectory(prefix='ratefreak-native-tool-source-') as temporary:
+                operator=Path(temporary)
+                for name,raw in payload.items():
+                    path=operator/name;path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(raw)
+                validate_online_export(metadata,operator,installation_identity(index))
+        else:
+            validate_payload(metadata,root/'delivery-tools-source.tar.gz')
         if metadata['candidate']!=identity(installation_identity(index)):raise ValueError('Tool source belongs to another candidate.')
     native = coverage['images']['web'].get('native_sidecar')
     if native not in coverage['images']['web']['files']:

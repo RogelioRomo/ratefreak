@@ -148,6 +148,40 @@ image archives. Candidate output is private review material. This v0.1.2 adoptio
 requires no new build or complete CI run; the source operation currently pins
 its original qualified candidate from the retention inventory.
 
+### New application releases
+
+For v0.1.3 and later new candidates, prepare reviewed image-bound source materials
+after inspecting the staged component inventories, notices and serialized image
+layers. Preserve historical review files under distinct names. Leave
+`delivery-tools.json` and `delivery-tools-source.tar.gz` unassigned in the intake:
+the source operation adds the exact current native operator under those names.
+Rebind the web native sidecar only after verifying its binary/profile identity.
+
+Upload the reviewed intake to the existing version draft using the bounded
+`reviewed-source-materials-<VERSION>.tar.gz[.partNNN]` convention. Commit
+`docs/releases/<VERSION>-inputs.json` with exactly `format: 1`, `version`,
+`revision`, `candidate_digest`, and ordered `source_assets` records containing
+string `id` and `sha256` fields. Those identities are checked before source
+acquisition or publication. Dispatch `operation=sources` with that candidate
+digest and matching tag/storage profile.
+
+The new path authenticates the candidate producer, verifies its complete archive
+closure and reviewed source materials, exports the current native operator,
+packages dependency sources, checks all five registry destinations before pushing
+absent exact images, and constructs an online-native installer tree. It uploads
+the separate source assets and retains a small authenticated `sources` envelope.
+Historical v0.1.2 adoption is unchanged. The packaging record preserves the actual
+`candidate` build provenance; it never relabels it as historical `qualified`
+application evidence. Application acceptance remains pending at this stage.
+
+Run `publish-online` using the completed source envelope and reviewed receipt
+hash, then the existing exact-installer acceptance workflow. v0.1.3 also runs fresh
+synthetic application acceptance and a nonempty online-to-online upgrade from
+the exact published v0.1.2 installer, preserving original database rows, artwork
+and keys. The upgrade baseline is explicitly pinned in `online_upgrade.py` and
+must be reviewed for subsequent releases. Publish the GitHub release only after
+the actual installer and upgrade receipts pass, then verify public asset hashes.
+
 ## Online operational qualification
 
 Dispatch `release-acceptance.yml` with exact `publication_digest`,

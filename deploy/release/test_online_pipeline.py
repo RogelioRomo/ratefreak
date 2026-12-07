@@ -42,6 +42,19 @@ class NativePublicationTests(unittest.TestCase):
         self.assertEqual(qualification['source_proof'],self.source_proof)
         self.assertEqual(qualification['original_qualification'],self.original)
 
+    def test_new_candidate_build_provenance_is_retained_without_claiming_app_acceptance(self):
+        self.original['provenance']['kind']='candidate'
+        self.prepare()
+        receipt=json.loads((self.output/'packaging-qualification.json').read_text())
+        self.assertEqual(receipt['original_qualification'],self.original)
+        self.assertEqual(receipt['hosted_acceptance'],'pending separate exact-installer qualification')
+        self.assertEqual(delivery.validate(self.output)['revision'],'a'*40)
+
+    def test_unrelated_source_provenance_cannot_replace_candidate_or_qualified_build(self):
+        self.original['provenance']['kind']='sources'
+        with self.assertRaises(ValueError):self.prepare()
+        self.assertFalse(self.output.exists())
+
     def test_exported_publication_cli_needs_no_offline_or_checkout_modules(self):
         import subprocess,sys
         self.prepare()

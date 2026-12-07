@@ -20,10 +20,7 @@ from ghcr import GhcrStore
 from staging import read_inventory,restore_selected
 from distribution import file_entry
 
-# App-image identity stays frozen; packaging identity is selected explicitly.
-FROZEN_VERSION='0.1.2'
-REVISION='b4d2dbcc753cd3b3e5c276b7c9d738a4c6b2e2e3'
-PUBLIC_REPORTS=('startup.json','source-download-verification.json','journey.json')
+PUBLIC_REPORTS=('startup.json','source-download-verification.json','journey.json','fresh.json','upgrade.json')
 
 
 def public_results(work):
@@ -55,10 +52,12 @@ def restore_online(work,github,ctx,repository,owner):
     store=GhcrStore(REVIEW_REPOSITORY)
     envelope=read_inventory(digest,store)
     origin(envelope['provenance'],github,repository,owner,digest=digest)
-    if any(envelope['provenance'][k]!=v for k,v in {'version':FROZEN_VERSION,'revision':REVISION,'kind':'publication'}.items()):
+    if envelope['provenance']['kind']!='publication':
         raise ValueError('Unexpected frozen publication.')
     target=work/'publication';restore_selected(digest,target,store,set(envelope['files']),maximum=25*1024**2)
     document=online_delivery.validate(target)
+    if any(envelope['provenance'][k]!=document[k] for k in ('version','revision')):
+        raise ValueError('Publication document differs from authenticated producer identity.')
     archive=target/archive_name(document)
     if (file_entry(archive)['sha256']!=installer
             or file_entry(target/'source-delivery-receipt.json')['sha256']!=sources):
@@ -197,7 +196,7 @@ def main(operation):
         'online_release_sha256':file_entry(online/'online-release.json')['sha256'],
         'operator_sha256':document['operator']['sha256'],'source_reference_sha256':document['sources']['sha256'],
         'complete':False,'capacity':capacity,
-        'retained_app_evidence':'fresh/browser/recovery 46978773377; upgrade 46977979852; original operator scope only'}
+        'retained_app_evidence':'historical receipts retain their original image/operator scope'}
     (work/'journey.json').write_text(json.dumps(receipt,indent=2)+'\n')
     if operation=='sources':
         source_receipt=json.loads((work/'publication/source-delivery-receipt.json').read_text())
@@ -206,9 +205,13 @@ def main(operation):
         (work/'source-download-verification.json').write_text(json.dumps(result,indent=2)+'\n')
         receipt['scope']='authenticated draft source downloads only; no application execution'
     else:
-        with docker_credentials(anonymous=True):result=startup(work,online,document,a)
+        with docker_credentials(anonymous=True):
+            result=startup(work,online,document,a)
+            if tuple(map(int,document['version'].split('-')[0].split('+')[0].split('.'))) >= (0,1,3):
+                from online_upgrade import qualify_upgrade
+                qualify_upgrade(work,online,document,a,github)
         (work/'startup.json').write_text(json.dumps(result,indent=2)+'\n')
-        receipt['scope']='exact downloaded CLI fresh startup and HTTPS readiness'
+        receipt['scope']='exact downloaded CLI startup/HTTPS; fresh and online upgrade journeys when recorded'
     receipt.update(complete=True,seconds=round(time.monotonic()-started,3))
     (work/'journey.json').write_text(json.dumps(receipt,indent=2)+'\n')
     summary(public_results(work))
@@ -242,7 +245,7 @@ def maintenance(a,work,root):
         c=a.Client(fixture['origin'],Path(fixture['ca']));c.token()
         c.call('auth/register','POST',{'email':handle+'@example.test','password':state['password'],'handle':handle,'displayName':'Synthetic maintenance fixture'},201)
     common=types.ModuleType('common')
-    common.__dict__.update(BASE=work,ROOT=ROOT,REVISION=REVISION,a=a,root=root,config=config,command=command,env=env,
+    common.__dict__.update(BASE=work,ROOT=ROOT,REVISION=selection['revision'],a=a,root=root,config=config,command=command,env=env,
         fixture=fixture,state=state,images=images,references=references,sql=sql,cli=cli,client=client,
         Path=Path,json=json,subprocess=subprocess,argparse=argparse,os=os,sys=sys,export_record_script=export_record_script)
     sys.modules['common']=common

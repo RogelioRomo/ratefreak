@@ -105,7 +105,7 @@ class NativeDeliveryAcceptanceTests(unittest.TestCase):
              'APPROVED_INSTALLER_SHA256':file_entry(fixture.output/archive_name(fixture.f.f.manifest))['sha256'],
              'APPROVED_SOURCE_RECEIPT_SHA256':file_entry(fixture.sources/'source-delivery-receipt.json')['sha256']}
         work=fixture.f.root/'hosted';work.mkdir()
-        with patch.dict(os.environ,env),patch.object(a,'FROZEN_VERSION','0.1.0'),patch.object(a,'REVISION','a'*40), \
+        with patch.dict(os.environ,env), \
                 patch.object(a,'GhcrStore',return_value=store),patch.object(a,'origin'), \
                 patch.object(a,'acceptance_module',return_value=acceptance):
             selected,downloaded,document=a.restore_online(work,None,{},None,None)

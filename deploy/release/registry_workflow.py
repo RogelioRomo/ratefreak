@@ -362,6 +362,9 @@ def prepare_online_source_delivery(work,root,store,github,ctx,repository,owner,p
     import online_delivery
     digest=os.environ.get('CANDIDATE_DIGEST','')
     retained=read_manifest(root/'docs/release-evidence/2026-12-02-online-only-packaging/source-retention.json')
+    if proof['version']!=retained['version']:
+        from native_release import prepare_sources
+        return prepare_sources(work,root,store,github,ctx,repository,owner,proof)
     if (digest!=retained['original_qualification']['digest']
             or any(proof[k]!=retained[k] for k in ('version','revision'))):
         raise ValueError('Source adoption requires the exact retained qualified release.')

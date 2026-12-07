@@ -26,7 +26,12 @@ def _proof(value, kind, document):
 
 
 def packaging_receipt(document, online, sources, qualification, source_proof):
-    _proof(qualification,'qualified',document); _proof(source_proof,'sources',document)
+    # New native releases retain their authenticated build proof. App acceptance
+    # follows against the final installer; never relabel a candidate as qualified.
+    build_kind='candidate' if (isinstance(qualification,dict)
+        and isinstance(qualification.get('provenance'),dict)
+        and qualification['provenance'].get('kind')=='candidate') else 'qualified'
+    _proof(qualification,build_kind,document); _proof(source_proof,'sources',document)
     if read_manifest(online/'delivery-tools.json')['maintainer_revision']!=source_proof['provenance']['workflow_revision']:
         raise ValueError('Source producer operator commit differs from the exported tooling.')
     return {'format':1,'kind':'online-packaging-qualification',
