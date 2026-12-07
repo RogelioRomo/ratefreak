@@ -40,7 +40,9 @@ def qualify_upgrade(work, online, document, acceptance, github):
     acceptance.run_online(online,work/'fresh-acceptance',execution_identities=records)
     acceptance.run_online(online,work/'upgrade-acceptance',baseline=old['images'],
         baseline_reference_images=old['reference_images'],
-        baseline_identity={k:prior[k] for k in ('version','revision')},execution_identities=records)
+        baseline_identity={k:prior[k] for k in ('version','revision')},execution_identities=records,
+        baseline_registry_digests={r:i['manifest_digest'] for g in ('images','reference_images')
+                                  for r,i in prior[g].items()})
     for name in ('fresh','upgrade'):
         source=work/('fresh-acceptance' if name=='fresh' else 'upgrade-acceptance')/'acceptance.json'
         receipt=json.loads(source.read_text())

@@ -219,7 +219,7 @@ def acquire_online(directory,inspect_image=None,pull_image=None,tag_image=None,*
 
 
 def run_online(directory,reports,*,baseline=None,keep=False,baseline_reference_images=None,baseline_identity=None,
-               anonymous=False,inspect_image=None,pull_image=None,tag_image=None,execution_identities=None,execution_sha256=None):
+               anonymous=False,inspect_image=None,pull_image=None,tag_image=None,execution_identities=None,execution_sha256=None,baseline_registry_digests=None):
     selected=acquire_online(directory,inspect_image,pull_image,tag_image,anonymous=anonymous)
     if execution_identities and (any(selected['selection'].get(k)!=execution_identities['candidate'].get(k) for k in ('version','revision','platform'))
             or any(selected['selection'][k]!=execution_identities['candidate'][k] for k in ('producer_images','producer_reference_images'))):
@@ -228,10 +228,11 @@ def run_online(directory,reports,*,baseline=None,keep=False,baseline_reference_i
     if execution_sha256:selected['acquisition']['offline_execution_proof_sha256']=execution_sha256
     registry_digests={role:image['manifest_digest'] for values in selected['acquisition']['mapping'].values() for role,image in values.items()}
     return run(selected['images'],reports,baseline,keep,selected['reference_images'],baseline_reference_images,baseline_identity,
-               acquisition=selected['acquisition'],execution_identities=records,registry_digests=registry_digests)
+               acquisition=selected['acquisition'],execution_identities=records,registry_digests=registry_digests,
+               baseline_registry_digests=baseline_registry_digests)
 
 
-def run(identities,reports,baseline=None,keep=False,reference_images=None,baseline_reference_images=None,baseline_identity=None,legacy_three_image_baseline=False,*,acquisition=None,execution_identities=None,execution_sha256=None,registry_digests=None):
+def run(identities,reports,baseline=None,keep=False,reference_images=None,baseline_reference_images=None,baseline_identity=None,legacy_three_image_baseline=False,*,acquisition=None,execution_identities=None,execution_sha256=None,registry_digests=None,baseline_registry_digests=None):
     if baseline is not None and reference_images is not None and not legacy_three_image_baseline:
         if (not isinstance(baseline_reference_images,dict) or set(baseline_reference_images)!={'postgres','caddy'}
                 or not isinstance(baseline_identity,dict) or not isinstance(baseline_identity.get('version'),str)
@@ -248,7 +249,7 @@ def run(identities,reports,baseline=None,keep=False,reference_images=None,baseli
     initial_record=(execution_identities.get('baseline') if baseline else candidate_record) if execution_identities else None
     if baseline and initial_record and any(initial_record.get(k)!=baseline_identity.get(k) for k in ('version','revision')):
         raise ValueError('Published baseline identity differs from execution proof.')
-    selection=image_selection(baseline or identities,'release-baseline' if baseline else 'release-proof',initial_references,initial_record,registry_digests if not baseline else None)
+    selection=image_selection(baseline or identities,'release-baseline' if baseline else 'release-proof',initial_references,initial_record,baseline_registry_digests if baseline else registry_digests)
     operator.write_state(root/'release-selection.json',selection)
     # An isolated edge with its own CA/port; no host 80/443 or developer web port.
     caddy={'image':initial_references['caddy'] if initial_references is not None else 'caddy:2@sha256:ce773ec7a742ce15ee6bf2bb5f65882b9e2a4487b10733e6f1484f86e6b5d8bc','entrypoint':['/bin/sh','/etc/ratefreak/edge-entrypoint.sh'],

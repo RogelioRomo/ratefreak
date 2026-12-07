@@ -196,6 +196,34 @@ class BackupPreservationTests(unittest.TestCase):
             with patch.object(a.subprocess,'check_output',return_value=json.dumps(actual)),self.assertRaises(AssertionError):
                 a.verify_backup_storage(root,['docker','compose'],{})
 
+class OnlineBaselineRegistryProofTests(unittest.TestCase):
+    def test_upgrade_selection_keeps_independently_verified_baseline_registry_ids(self):
+        import image_identity
+        from test_image_identity import ImageIdentityTests
+        fixture=ImageIdentityTests();fixture.setUp();self.addCleanup(fixture.doCleanups)
+        manifest,record,metadata=fixture.execution_fixture()
+        registry={r:'sha256:'+'f'*64 for r in ('api','web','tools','postgres','caddy')}
+        for role,binding in record['identity_bindings'].items():binding['additional_ids']=[registry[role]]
+        with self.assertRaisesRegex(ValueError,'unproved registry identity'):
+            image_identity.verify_execution_record(record)
+        image_identity.verify_execution_record(record,registry_digests=registry)
+        apps={r:v['id'] for r,v in record['images'].items()}
+        refs={r:v['id'] for r,v in record['reference_images'].items()}
+        class SelectionReached(Exception):pass
+        def write(path,selected):
+            self.assertEqual(selected['producer_images'],record['producer_images'])
+            raise SelectionReached()
+        socket=MagicMock();socket.__enter__.return_value.getsockname.return_value=('127.0.0.1',44444)
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory)/'instance';root.mkdir()
+            with patch.object(a.tempfile,'mkdtemp',return_value=str(root)),patch.object(a.socket,'socket',return_value=socket), \
+                 patch.object(a.operator,'initialize',return_value={}),patch.object(a.operator,'execute',return_value=json.dumps([metadata])), \
+                 patch.object(a.operator,'write_state',side_effect=write),self.assertRaises(SelectionReached):
+                a.run(apps,Path(directory)/'reports',baseline=apps,reference_images=refs,
+                    baseline_reference_images=refs,baseline_identity={k:record[k] for k in ('version','revision')},
+                    execution_identities={'candidate':record,'baseline':record},baseline_registry_digests=registry)
+
+
 class BaselineRequirementsTests(unittest.TestCase):
     def test_missing_baseline_references_or_identity_fails_before_startup(self):
         apps={name:'sha256:'+'a'*64 for name in ['api','web','tools']};refs={name:'sha256:'+'b'*64 for name in ['postgres','caddy']}
@@ -253,17 +281,19 @@ class OnlineAcquisitionTests(unittest.TestCase):
         self.assertTrue(hasattr(a,'run_online'),'online acceptance harness entry missing')
         baseline={role:'sha256:'+'f'*64 for role in ('api','web','tools')}
         baseline_refs={role:'sha256:'+'e'*64 for role in ('postgres','caddy')}
+        baseline_registry={role:'sha256:'+'d'*64 for role in ('api','web','tools','postgres','caddy')}
         def pull(reference):self.available[reference]=self.images[reference]
         def tag(source,target):self.available[target]=self.available[source]
         seen=[]
-        def acceptance(images,reports,baseline=None,keep=False,reference_images=None,baseline_reference_images=None,baseline_identity=None,legacy_three_image_baseline=False,*,acquisition=None,execution_identities=None,registry_digests=None):
+        def acceptance(images,reports,baseline=None,keep=False,reference_images=None,baseline_reference_images=None,baseline_identity=None,legacy_three_image_baseline=False,*,acquisition=None,execution_identities=None,registry_digests=None,baseline_registry_digests=None):
+            self.assertEqual(baseline_registry_digests,baseline_registry if baseline else None)
             self.assertEqual(execution_identities['candidate']['producer_images'],self.f.f.index['images'])
             self.assertEqual(set(registry_digests),{'api','web','tools','postgres','caddy'})
             seen.append((images,reference_images,baseline,baseline_reference_images,baseline_identity,acquisition))
             return 'fixture',{'acquisition':acquisition}
         with patch.object(a,'run',side_effect=acceptance):
             for previous in [None,baseline]:
-                a.run_online(self.f.out,Path('reports'),baseline=previous,baseline_reference_images=baseline_refs if previous else None,baseline_identity={'version':'0.1.1','revision':'b'*40} if previous else None,inspect_image=self.available.get,pull_image=pull,tag_image=tag)
+                a.run_online(self.f.out,Path('reports'),baseline=previous,baseline_reference_images=baseline_refs if previous else None,baseline_identity={'version':'0.1.1','revision':'b'*40} if previous else None,inspect_image=self.available.get,pull_image=pull,tag_image=tag,baseline_registry_digests=baseline_registry if previous else None)
         self.assertEqual([row[2] for row in seen],[None,baseline])
         self.assertEqual(seen[1][3],baseline_refs);self.assertEqual(seen[1][4]['version'],'0.1.1')
         for row in seen:
