@@ -121,6 +121,19 @@ class NativeSourceOperationTests(unittest.TestCase):
             self.assertFalse(path.name in forbidden or path.name.startswith('dependency-sources-'),str(path))
         self.assertTrue((self.work/'source-assets/delivery-tools-source.tar.gz').is_file())
 
+    def test_native_source_archive_needs_runtime_files_without_legacy_loader(self):
+        # Current online-only Git exports deliberately omit the retired loader.
+        from source_delivery_fixture import unpack
+        archive=self.fixture.f.f.root/'installation.tar.gz'
+        payload=unpack(archive.read_bytes())
+        del payload['deploy/self-host/release_bundle.py']
+        archive.write_bytes(delivery_tools.deterministic_source(payload))
+        self.fixture.candidate['files']['installation.tar.gz']=file_entry(archive)
+        (self.fixture.f.f.root/'candidate-manifest.json').write_text(json.dumps(self.fixture.candidate))
+        result,publication,upload,stage=self.operation()
+        self.assertEqual(result,{'staged':True})
+        publication.assert_called_once();upload.assert_called_once();stage.assert_called_once()
+
     def test_changed_committed_intake_stops_before_network_access(self):
         self.intake['candidate_digest']='sha256:'+'d'*64
         self.intake_path.write_text(json.dumps(self.intake))

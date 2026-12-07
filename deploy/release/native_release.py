@@ -29,8 +29,7 @@ def prepare_sources(work, root, store, github, ctx, repository, owner, proof):
     from staging import read_inventory,restore_directory,stage_directory
     from image_transport import validate_bundle,archive_proof
     from prepare import source_evidence,copy_snapshot
-    from online_adoption import _frozen_tools
-    from delivery_tools import RUNTIME_FILES,entry,build_online_tools
+    from delivery_tools import RUNTIME_FILES,archive_files,entry,build_online_tools
     from distribution import package_sources,write_json
     from registry import publish_images
     from source_delivery import prepare_online_sources,upload_online_sources
@@ -68,7 +67,7 @@ def prepare_sources(work, root, store, github, ctx, repository, owner, proof):
             raise ValueError('Reviewed new-candidate material must leave current operator names unassigned.')
     for name in ('source-inventory.json','reference-inventory.json'):
         copy_snapshot(candidate_dir/name,materials/name)
-    original=_frozen_tools(candidate_dir/'installation.tar.gz')
+    original=archive_files(candidate_dir/'installation.tar.gz',RUNTIME_FILES,exact=False)
     runtime={name:entry(original[name]) for name in RUNTIME_FILES}
     operator=work/'tooling/operator'
     build_online_tools(root,ctx['workflow_sha'],candidate,runtime,operator)
