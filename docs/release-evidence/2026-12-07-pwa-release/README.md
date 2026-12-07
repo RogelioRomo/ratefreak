@@ -1,8 +1,9 @@
 # v0.1.3 PWA release evidence
 
-Status: candidate build and full source validation complete. Local upload archive
-prepared; nothing uploaded after the candidate build. Source delivery, installer
-qualification and publication remain pending at the owner’s request to stop.
+Status: candidate build and full source validation complete. The three reviewed
+source-intake parts are uploaded to the v0.1.3 draft, with exact asset IDs and
+hashes committed in `docs/releases/0.1.3-inputs.json`. Source delivery, installer
+qualification and publication are in progress.
 
 Application identity: tag `v0.1.3`, revision
 `7d9b38761ac7ed4072b9d363a7af81caebd89de6`, Linux amd64.
@@ -47,8 +48,10 @@ This establishes source/notice closure, with no new security-audit claim.
 `source-intake-packaging.json` records the local upload package: 3,634,165,326
 compressed bytes in three parts. Every part hash and the concatenated archive
 hash was checked, then all 445 regular archive members were streamed and matched
-against the validated material hashes. No source intake was uploaded. The next
-step is the explicit draft upload and committed source-asset selection.
+against the validated material hashes. On resumption, all three local part hashes
+were checked again and uploaded sizes/API digests were matched before committing
+the exact source-asset selection. The packaging receipt records the local
+pre-upload verification; the committed input selection records the uploaded IDs.
 
 ## Scope limits
 
