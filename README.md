@@ -36,8 +36,8 @@ is needed. For local HTTPS testing, see the [self-hosting guide](docs/self-hosti
 
 4. Open your site at `/setup`. Read `$RATEFREAK_INSTANCE/secrets/setup`
    privately on the host and use it to create the first administrator.
-   Save your recovery code and complete the
-   [post-setup steps](docs/self-hosting.md#install).
+   Save your recovery code, then follow the short
+   [after setup checklist](docs/self-hosting.md#after-setup).
 
 The installer is about **3.8 MB**; the five runtime images need additional
 bandwidth and disk space. Metadata providers and Google/GitHub sign-in are

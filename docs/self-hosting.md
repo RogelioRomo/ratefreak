@@ -104,11 +104,66 @@ by installation/startup. See the [fresh-install verification](release-security-r
 Visit `/setup` over HTTPS. Read `secrets/setup` privately on the operator host and
 enter it in first-run setup to create the initial Admin. Save the recovery code
 privately. Setup never reopens on upgrade or staff removal; ordinary registration
-remains unprivileged. After setup completes, stop writers and add `RATEFREAK_SETUP_SECRET_DISABLED: 'true'`
-to the API environment in your private instance override; then run explicit
-`migrate` and `start` to accept that configuration. The reference entrypoint will
-remove the setup secret from the API process environment. Existing completed setup
-also rejects it permanently. Keep secrets out of screenshots, support tickets and logs.
+remains unprivileged. Continue with the [after setup checklist](#after-setup).
+
+## After setup
+
+Once you have created your administrator account, finish these steps. Run commands
+from the extracted installer, using the same `RATEFREAK_INSTANCE` as installation.
+
+### 1. Save your recovery code and disable the setup secret
+
+Keep your recovery code somewhere private and accessible if you lose your password.
+Keep secrets out of screenshots, support tickets and logs.
+
+Stop the app:
+
+```bash
+python3 deploy/self-host/ratefreak.py --instance-dir "$RATEFREAK_INSTANCE" stop
+```
+
+Create or edit `$RATEFREAK_INSTANCE/compose.override.yaml` and add the following.
+If the file already exists, merge this setting into its API environment section;
+preserve your other settings.
+
+```yaml
+services:
+  api:
+    environment:
+      RATEFREAK_SETUP_SECRET_DISABLED: 'true'
+```
+
+Protect the file, accept the configuration and restart:
+
+```bash
+chmod 600 "$RATEFREAK_INSTANCE/compose.override.yaml"
+python3 deploy/self-host/ratefreak.py --instance-dir "$RATEFREAK_INSTANCE" migrate
+python3 deploy/self-host/ratefreak.py --instance-dir "$RATEFREAK_INSTANCE" start
+```
+
+This removes the setup secret from the API process environment. Completed setup
+already rejects the secret permanently; this step removes its runtime exposure too.
+
+### 2. Start using RateFreak
+
+Sign in, add a custom catalog item and try your library, ratings and collections.
+Local accounts and custom entries work immediately without provider credentials.
+On your phone, you can also install the site as a PWA from your browser.
+
+### 3. Choose what to configure next
+
+| What you want | Where to go |
+| --- | --- |
+| Search external catalogs | [Provider configuration](#provider-configuration-and-image-cache); review the [provider requirements](provider-agreement-evidence.md) before enabling an adapter |
+| Use Google/GitHub sign-in or your own reverse proxy | [Optional configuration](#existing-reverse-proxy-and-other-infrastructure) |
+| Protect your data | [Backups and restore](#backup-and-isolated-restore): arrange protected off-host backups and verify recovery; backups are manual unless you schedule them |
+| Enable account deletion | [Storage and account deletion](#storage-and-account-deletion): configure independent erasure-journal protection first |
+| Install a newer version | [Online release upgrades](#online-release-downloads) |
+
+Providers and Google/GitHub sign-in are optional and default off. Account deletion
+stays unavailable until you configure and acknowledge independent journal protection.
+The rest of this guide is a reference for operating your own server; return to the
+sections you need as you configure it.
 
 ## Storage and account deletion
 
