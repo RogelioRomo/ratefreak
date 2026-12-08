@@ -45,7 +45,8 @@ loopback settings are not a production proxy configuration.
 
 ## Make a focused change
 
-Start a branch from the current default branch. For substantial changes, explain
+Start a feature branch from `develop`, the default branch, and target your pull
+request at `develop`. For substantial changes, explain
 the problem and proposed approach in an issue before investing in implementation.
 Keep unrelated refactors and dependency upgrades separate from a bug fix.
 
@@ -120,7 +121,8 @@ keyboard navigation and both themes. Automated tests do not replace testing
 changed authentication, proxy, private-artwork or operator flows at their actual
 boundary. Use disposable accounts/databases for acceptance work.
 
-There is no repository CI workflow configured at the time this guide was added.
+The Verify workflow runs on pull requests and pushes to `develop` and `main`.
+Its `verify` check must pass before merging into either protected branch.
 Include local verification results in the pull request. Test totals in older
 documents are dated evidence, not a fixed target or proof of your change.
 
@@ -158,6 +160,25 @@ State remaining limitations without presenting unrun checks as passing.
 
 The maintainer reviews integration and release decisions. Opening a pull request
 does not publish images, deploy an instance or authorize a production migration.
+
+## Integration and releases
+
+`develop` contains integrated changes for testing. `main` contains changes accepted
+for release. Both branches require pull requests, passing `verify` CI with an
+up-to-date branch, and resolved review conversations. Direct pushes, force pushes
+and branch deletion are blocked, with no bypass permissions. Required approvals
+are zero so the sole maintainer can merge their own pull requests; contributors
+without write access cannot merge changes.
+
+After testing the combined changes on `develop`, the maintainer opens a release
+pull request from `develop` to `main`. Use **Create a merge commit** for promotion
+and any synchronization between these long-lived branches to preserve their
+shared history. Bring urgent fixes merged into `main` back into `develop` through
+a pull request before the next promotion.
+
+Publishing remains a separate maintainer operation from trusted `main`, using
+an exact version tag and the release qualification procedure. Self-hosters should
+install published releases, rather than running the development branch.
 
 For shared build identity, candidate preparation, release notes and update-check
 behavior, see [the release guide](docs/releasing.md). The read-only Verify workflow
