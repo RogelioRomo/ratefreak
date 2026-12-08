@@ -45,8 +45,9 @@ loopback settings are not a production proxy configuration.
 
 ## Make a focused change
 
-Start a feature branch from `develop`, the default branch, and target your pull
-request at `develop`. For substantial changes, explain
+`main` is the repository's default branch. Start a feature branch from `develop`
+and explicitly select `develop` as the base when opening your pull request.
+For substantial changes, explain
 the problem and proposed approach in an issue before investing in implementation.
 Keep unrelated refactors and dependency upgrades separate from a bug fix.
 
