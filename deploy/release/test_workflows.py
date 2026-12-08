@@ -42,6 +42,20 @@ class RegistryTrustTests(unittest.TestCase):
     def test_owner_dispatch_binds_repository_ids_and_main_workflow_revision(self):
         self.assertEqual(self.validate()['actor_id'],'7')
 
+    def test_develop_default_keeps_release_dispatch_bound_to_main(self):
+        self.repository['default_branch']='develop'
+        self.assertEqual(self.validate()['actor_id'],'7')
+        with self.assertRaises(ValueError):
+            self.validate(ref='refs/heads/develop')
+        self.run['head_branch']='develop'
+        with self.assertRaises(ValueError):
+            self.validate()
+
+    def test_unexpected_default_branch_is_rejected(self):
+        self.repository['default_branch']='untrusted'
+        with self.assertRaises(ValueError):
+            self.validate()
+
     def test_actor_trigger_ref_repository_and_workflow_substitution_are_rejected(self):
         for changes in [{'actor':'other'},{'triggering_actor':'other'},{'actor_id':'8'},{'repository_id':'43'},{'ref':'refs/tags/v0.1.2'},{'workflow_sha':'b'*40},{'workflow_ref':'other/repo/file@refs/heads/main'},{'event_name':'push'},{'run_id':'124'},{'run_attempt':'2'}]:
             with self.subTest(changes=changes),self.assertRaises(ValueError):self.validate(**changes)
