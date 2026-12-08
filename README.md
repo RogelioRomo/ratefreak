@@ -4,6 +4,8 @@ A self-hosted home for your movies, TV shows, music, games and books.
 Track your library, rate and review favorites, create collections and follow
 other people on your instance.
 
+![RateFreak home page](https://res.cloudinary.com/dkktgzgff/image/upload/v1796693446/home_page_logged_out_okmpev.png)
+
 ## Install with an AI assistant
 
 Copy this prompt into an assistant that can read web pages. An assistant with

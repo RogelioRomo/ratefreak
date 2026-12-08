@@ -12,7 +12,8 @@ and [qualification](release-evidence/2026-12-02-online-only-packaging/README.md)
 
 ## Promote tested changes
 
-Contributions target `develop`, the default branch. After testing the integrated
+`main` remains the default branch. Contributions target `develop`; explicitly
+select it as the pull request base. After testing the integrated
 changes, open a pull request from `develop` to `main`, wait for required `verify`
 CI and resolve review conversations, then use **Create a merge commit**. Preserve
 the shared history of these branches; do not squash or rebase release promotions.
@@ -21,7 +22,7 @@ See the [contribution workflow](../CONTRIBUTING.md#integration-and-releases).
 
 Tag the accepted application revision on `main` and follow the qualification and
 publication steps below. Manual release workflows must still be dispatched with
-`--ref main`, even though GitHub defaults to `develop`. Merging a pull request
+`--ref main` so the release branch is explicit. Merging a pull request
 does not publish a release or update any self-hosted server.
 
 ## Versions and frozen images
