@@ -10,6 +10,20 @@ Historical release receipts retain their original scope. The v0.1.2 publication
 and packaging records remain at [publication](release-evidence/2026-12-02-online-only-publication/README.md)
 and [qualification](release-evidence/2026-12-02-online-only-packaging/README.md).
 
+## Promote tested changes
+
+Contributions target `develop`, the default branch. After testing the integrated
+changes, open a pull request from `develop` to `main`, wait for required `verify`
+CI and resolve review conversations, then use **Create a merge commit**. Preserve
+the shared history of these branches; do not squash or rebase release promotions.
+Bring any urgent `main` fixes back into `develop` through a merge pull request.
+See the [contribution workflow](../CONTRIBUTING.md#integration-and-releases).
+
+Tag the accepted application revision on `main` and follow the qualification and
+publication steps below. Manual release workflows must still be dispatched with
+`--ref main`, even though GitHub defaults to `develop`. Merging a pull request
+does not publish a release or update any self-hosted server.
+
 ## Versions and frozen images
 
 Root `VERSION` is authoritative and matches `web/package.json`. Preserve the

@@ -156,7 +156,7 @@ def validate_registry_dispatch(context, repository, owner, run, main_revision, *
     if workflow_path not in {'.github/workflows/release-registry.yml','.github/workflows/release-measurement.yml','.github/workflows/release-acceptance.yml','.github/workflows/release-public-downloads.yml'}:
         raise ValueError('Unexpected delivery workflow.')
     if (repository.get('full_name')!='RogelioRomo/ratefreak' or repository.get('visibility')!='public'
-            or repository.get('default_branch')!='main' or owner.get('login')!='RogelioRomo'
+            or repository.get('default_branch') not in {'main','develop'} or owner.get('login')!='RogelioRomo'
             or context.get('repository')!=repository['full_name']
             or context.get('repository_id')!=str(repository.get('id'))
             or context.get('actor')!='RogelioRomo' or context.get('triggering_actor')!='RogelioRomo'
