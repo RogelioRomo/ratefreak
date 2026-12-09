@@ -16,7 +16,9 @@ it('shows private recent ratings with artwork before Following and Community',as
  setup();const section=await screen.findByRole('region',{name:'Recently rated'});
  expect(await within(section).findByRole('link',{name:/Year Zero/})).toHaveAttribute('href','/catalog/'+rated.media.id);
  expect(within(section).getByRole('img',{name:'Artwork for Year Zero'})).toHaveAttribute('src',cover);
- expect(within(section).getByText('Your rating: 0.0 / 5')).toBeVisible();
+ expect(within(section).getByRole('img', { name: 'Your rating: 0.0 / 5' })).toBeVisible();
+ expect(within(section).getByText('0.0')).toBeVisible();
+ expect(within(section).queryByText('0.0 / 5')).not.toBeInTheDocument();
  expect(section.compareDocumentPosition(screen.getByRole('navigation',{name:'Feed'})) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
 });
 it('shows useful empty state without blocking the feeds',async()=>{
@@ -25,22 +27,22 @@ it('shows useful empty state without blocking the feeds',async()=>{
  expect(screen.getByRole('link',{name:'Following'})).toBeVisible();
 });
 it('conceals stale ratings on refetch failure and offers independent retry',async()=>{
- const view=setup();await screen.findByText('Your rating: 0.0 / 5');
+ const view=setup();await screen.findByRole('img', { name: 'Your rating: 0.0 / 5' });
  fetchMock.mockImplementation(async(url:unknown)=>String(url).includes('/ratings/recent')?Response.json({}, {status:503}):Response.json({items:[],nextCursor:null,hasFollowees:true}));
  await act(async()=>{await view.client.refetchQueries({queryKey:['personal','owner','recent-ratings']});});
  await waitFor(()=>expect(screen.queryByRole('link',{name:/Year Zero/})).not.toBeInTheDocument());
  const section=screen.getByRole('region',{name:'Recently rated'});expect(within(section).getByText('Recently rated unavailable.')).toBeVisible();
  fetchMock.mockImplementation(async()=>Response.json({items:[rated]}));fireEvent.click(within(section).getByRole('button',{name:'Retry'}));
- expect(await screen.findByText('Your rating: 0.0 / 5')).toBeVisible();
+ expect(await screen.findByRole('img', { name: 'Your rating: 0.0 / 5' })).toBeVisible();
 });
 it('does not reuse private ratings across account transitions, errors or logout',async()=>{
- const view=setup();await screen.findByText('Your rating: 0.0 / 5');fetchMock.mockImplementation(()=>new Promise(()=>{}));
- session={...session,account:{...account,id:'other'}};view.update();expect(screen.queryByText('Your rating: 0.0 / 5')).not.toBeInTheDocument();
+ const view=setup();await screen.findByRole('img', { name: 'Your rating: 0.0 / 5' });fetchMock.mockImplementation(()=>new Promise(()=>{}));
+ session={...session,account:{...account,id:'other'}};view.update();expect(screen.queryByRole('img', { name: 'Your rating: 0.0 / 5' })).not.toBeInTheDocument();
  session={...session,account:undefined,isTransitioning:true};view.update();expect(screen.queryByRole('region',{name:'Recently rated'})).not.toBeInTheDocument();
  session={...session,isTransitioning:false,error:new Error('session')};view.update();expect(screen.queryByRole('region',{name:'Recently rated'})).not.toBeInTheDocument();
  session={...session,error:null,account:null};view.update();expect(screen.queryByRole('region',{name:'Recently rated'})).not.toBeInTheDocument();
 });
 it('refreshes the session after an unauthorized recent-rating request',async()=>{
  fetchMock.mockImplementation(async(url:unknown)=>String(url).includes('/ratings/recent')?Response.json({}, {status:401}):Response.json({items:[],nextCursor:null,hasFollowees:true}));setup();
- await waitFor(()=>expect(session.refresh).toHaveBeenCalledTimes(1));expect(screen.queryByText('Your rating: 0.0 / 5')).not.toBeInTheDocument();
+ await waitFor(()=>expect(session.refresh).toHaveBeenCalledTimes(1));expect(screen.queryByRole('img', { name: 'Your rating: 0.0 / 5' })).not.toBeInTheDocument();
 });

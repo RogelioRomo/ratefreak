@@ -5,6 +5,9 @@ import {buildIdentity} from "./shared/build/identity";
 
 const nextConfig: NextConfig = {
   output: "standalone",
+  allowedDevOrigins: process.env.NODE_ENV === "development" && process.env.RATEFREAK_WEB_ORIGIN
+    ? [new URL(process.env.RATEFREAK_WEB_ORIGIN).hostname]
+    : [],
   env: {RATEFREAK_BUILD_VERSION: buildIdentity.version, RATEFREAK_BUILD_REVISION: buildIdentity.revision, RATEFREAK_BUILD_OFFICIAL: String(buildIdentity.official)},
   images: providerImageConfig,
   cacheComponents: true,

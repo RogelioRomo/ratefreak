@@ -1,5 +1,6 @@
 'use client';
 import Link from 'next/link';
+import { RatingStars } from '@/components/ui/rating-stars';
 import { useEffect } from 'react';
 import { LoadingState } from '@/components/ui/loading-state';
 import { ErrorState } from '@/components/ui/error-state';
@@ -21,9 +22,9 @@ export function RecentlyRated({ accountId }: { accountId: string }) {
       : recent.data.items.length ? <ul className={styles.grid}>{recent.data.items.map(({ media, score }) => <li key={media.id}>
         <Link href={`/catalog/${media.id}`} className={styles.item}>
           <div className={styles.cover}><MediaArtwork reference={media.imageReference} title={media.title} type={media.type} sizes="(max-width: 36rem) 40vw, (max-width: 60rem) 22vw, 160px" /></div>
-          <h3>{media.title}</h3>
+          <h3 title={media.title}>{media.title}</h3>
         </Link>
-        <p className={styles.type}>{mediaLabels[media.type]}</p><p className={styles.score}>Your rating: {score.toFixed(1)} / 5</p>
+        <p className={styles.type}>{mediaLabels[media.type]}</p><div className={styles.score}><RatingStars value={score} label="Your rating" showMaximum={false} /></div>
       </li>)}</ul>
       : <div className={styles.empty}><p>Rate something to start your collection of opinions.</p><Link href="/catalog">Browse the catalog</Link></div>}
   </section>;

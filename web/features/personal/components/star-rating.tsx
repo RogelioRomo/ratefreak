@@ -13,11 +13,8 @@ export function StarRating({ value, onChange, disabled = false }: StarRatingProp
   setPreview(null);
   onChange(Math.max(0, Math.min(5, (value ?? 0) + change)));
  }
- return <fieldset className={styles.control} disabled={disabled} onPointerLeave={() => setPreview(null)} aria-describedby={`${name}-hint`}>
+ return <fieldset className={styles.control} disabled={disabled} onPointerLeave={() => setPreview(null)}>
   <legend>Your score</legend>
-  <label className={styles.zero} onPointerEnter={event => { if (!disabled && event.pointerType !== "touch") setPreview(0); }}>
-   <input type="radio" name={name} value="0" checked={value === 0} onChange={() => { setPreview(null); onChange(0); }} aria-label="0 stars" required />0 stars
-  </label>
   <div className={styles.stars} onPointerLeave={() => setPreview(null)}>
    {Array.from({ length: 5 }, (_, index) => {
     const fill = Math.max(0, Math.min(1, (displayed ?? 0) - index));
@@ -25,7 +22,7 @@ export function StarRating({ value, onChange, disabled = false }: StarRatingProp
      <IconStarFilled className={styles.empty} size={36} aria-hidden="true" />
      <span className={`${styles.fill} ${fill === 1 ? styles.full : fill === 0.5 ? styles.halfFilled : styles.unfilled}`}><IconStarFilled size={36} aria-hidden="true" /></span>
      {[0.5, 1].map(half => { const score = index + half; return <label className={`${styles.half} ${half === 1 ? styles.right : styles.left}`} key={half} title={label(score)} onPointerEnter={event => { if (!disabled && event.pointerType !== "touch") setPreview(score); }}>
-      <input type="radio" name={name} value={score} aria-label={label(score)} checked={value === score} required onFocus={() => setPreview(null)} onChange={() => { setPreview(null); onChange(score); }} />
+      <input type="radio" name={name} value={score} aria-label={label(score)} checked={value === score} onFocus={() => setPreview(null)} onChange={() => { setPreview(null); onChange(score); }} />
      </label>; })}
     </span>;
    })}
@@ -35,6 +32,6 @@ export function StarRating({ value, onChange, disabled = false }: StarRatingProp
    <p className={styles.value} aria-live="polite" aria-atomic="true">{displayed === null ? "Not rated" : `${displayed.toFixed(1)} / 5`}</p>
    <Button variant="secondary" className={styles.step} aria-label="Increase rating by 0.5 stars" disabled={disabled || (value !== null && value >= 5)} onClick={() => step(0.5)}><IconPlus size={18} aria-hidden="true" /><span>0.5</span></Button>
   </div>
-  <p id={`${name}-hint`} className={styles.hint}>Choose a half or full star.<span className={styles.touchHint}> Use − and + for half-star steps.</span> Use arrow keys on the stars to adjust.</p>
+
  </fieldset>;
 }

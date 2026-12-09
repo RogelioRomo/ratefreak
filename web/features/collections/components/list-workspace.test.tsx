@@ -38,9 +38,9 @@ it("requires explicit confirmation before clearing unavailable memberships", asy
   return Response.json(details);
  });
  mount(<CollectionDetailScreen id={id} />);
- const remove = await screen.findByRole("button", {name: "Remove unavailable memberships"});
+ const remove = await screen.findByRole("button", {name: "Remove unavailable items"});
  expect(remove).toBeDisabled();
- fireEvent.click(screen.getByRole("checkbox", {name: "Remove all unavailable memberships from this list"}));fireEvent.click(remove);
+ fireEvent.click(screen.getByRole("checkbox", {name: "I want to remove all currently unavailable items from this collection"}));fireEvent.click(remove);
  await screen.findByText("Unavailable memberships removed. Catalog items and contributions remain.");
  expect(fetchMock.mock.calls.find(([, init]) => init?.method === "DELETE")?.[0]).toContain(`/collections/${id}/unavailable-items?expectedRevision=1`);
 });

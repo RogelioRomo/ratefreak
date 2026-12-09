@@ -47,3 +47,9 @@
 .valueList dd { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.75; }
 .picker { display: grid; gap: 1rem; min-width: 0; border-block: 1px solid var(--border); padding-block: 1.5rem; }
 .picker > button { justify-self: start; }
+
+.itemSummary { display: grid; grid-template-columns: minmax(1.5rem, auto) 4rem minmax(0, 1fr); align-items: center; gap: 1rem; min-width: 0; }
+.position { font: 500 2rem/1 var(--font-editorial); font-variant-numeric: tabular-nums; color: var(--muted); }
+.artwork { display: block; width: 4rem; }
+.itemDetails { min-width: 0; }
+@media (max-width: 32rem) { .itemSummary { gap: .625rem; } .itemDetails .title { font-size: 1.25rem; } }
