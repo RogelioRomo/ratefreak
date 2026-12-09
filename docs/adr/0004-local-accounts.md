@@ -18,7 +18,7 @@ Passwords: 12–128 characters, upper/lowercase and digit, at least four unique
 characters. Five failed attempts lock an account for 15 minutes. Failed logins
 use one generic 401 response. Registration does not sign the user in.
 
-Sessions: eight-hour non-sliding browser cookies, HttpOnly, host-only, SameSite=Lax,
+Sessions: twelve-hour sliding browser cookies, HttpOnly, host-only, SameSite=Lax,
 Secure outside Development; __Host- prefix in production. Logout invalidates all
 sessions for the account by changing its security stamp, validated on every request.
 This is simple and immediate, at the cost of a database lookup per authenticated
