@@ -129,3 +129,14 @@ it('keeps the title continuation when login is needed for personal actions', () 
  setup(<PersonalControls mediaId={id} loginReturnTo={continuation}/>);
  expect(screen.getByRole('link',{name:'Log in to track, rate or review'})).toHaveAttribute('href',`/login?${new URLSearchParams({returnTo:continuation})}`);
 });
+
+it('saves an empty star selection as zero after removing a rating',async()=>{
+ setup(<PersonalControls mediaId={id}/>);
+ fireEvent.click(await screen.findByRole('button',{name:'Remove rating'}));
+ await screen.findByText('Rating removed.');
+ expect(screen.queryByRole('radio',{name:'0 stars'})).not.toBeInTheDocument();
+ fireEvent.click(screen.getByRole('button',{name:'Save rating'}));
+ await screen.findByText('Rating saved.');
+ const body=JSON.parse(String(mock.mock.calls.filter(([url,o])=>String(url).endsWith('/rating')&&o?.method==='PUT').at(-1)?.[1]?.body));
+ expect(body.score).toBe(0);
+});

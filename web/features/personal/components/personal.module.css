@@ -92,3 +92,8 @@
 }
 
 .recovery { border: 1px solid var(--border); border-radius: var(--radius-small); padding: 1rem; display: grid; gap: 1rem; line-height: 1.6; }
+
+/* Native WebKit date controls must shrink to their grid track. */
+.form input[type="date"] { display: block; appearance: none; max-width: 100%; overflow: hidden; }
+.form input[type="date"]::-webkit-date-and-time-value { min-width: 0; text-align: left; }
+.form input[type="date"]::-webkit-datetime-edit { min-width: 0; padding: 0; }

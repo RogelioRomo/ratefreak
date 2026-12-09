@@ -6,11 +6,11 @@ import unittest
 class BaselineTests(unittest.TestCase):
     def test_exact_published_baseline_asset_is_selected(self):
         from online_upgrade import baseline_asset
-        row={'id':17,'name':'ratefreak-0.1.2-linux-amd64-online.tar.gz',
-             'size':3821120,'digest':'sha256:ba953ce85d78ebc3e4d63ccc1b4fae0e3b8221173b2613c2dc26faa7759c1998'}
-        release={'tag_name':'v0.1.2','draft':False,'prerelease':False,'assets':[row]}
+        row={'id':17,'name':'ratefreak-0.1.3-linux-amd64-online.tar.gz',
+             'size':3793936,'digest':'sha256:e6fe9d35d6663ea870dbdceeccaf3f359971b8a8ed2681ced80fbbc27cd326d4'}
+        release={'tag_name':'v0.1.3','draft':False,'prerelease':False,'assets':[row]}
         self.assertEqual(baseline_asset(release),row)
-        for mutate in [lambda r:r.update(draft=True),lambda r:r.update(tag_name='v0.1.3'),
+        for mutate in [lambda r:r.update(draft=True),lambda r:r.update(tag_name='v0.1.4'),
                        lambda r:r['assets'][0].update(digest='sha256:'+'f'*64),
                        lambda r:r['assets'].append(copy.deepcopy(row))]:
             changed=copy.deepcopy(release);mutate(changed)
@@ -28,8 +28,8 @@ class QualificationTests(unittest.TestCase):
             prior={'version':q.BASELINE_VERSION,'revision':q.BASELINE_REVISION,
                 'images':{r:{'manifest_digest':'sha256:'+str(i)*64} for i,r in enumerate(('api','web','tools'),1)},
                 'reference_images':{r:{'manifest_digest':'sha256:'+str(i)*64} for i,r in enumerate(('postgres','caddy'),4)}}
-            old={'images':{'api':'old'},'reference_images':{'postgres':'old'},'selection':{'version':'0.1.2'}}
-            current={'selection':{'version':'0.1.3'}}
+            old={'images':{'api':'old'},'reference_images':{'postgres':'old'},'selection':{'version':'0.1.3'}}
+            current={'selection':{'version':'0.1.4'}}
             acceptance=MagicMock();acceptance.acquire_online.side_effect=[old,current]
             def run(directory,reports,**kwargs):
                 reports.mkdir()

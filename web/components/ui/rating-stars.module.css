@@ -1,0 +1,5 @@
+.rating { display: inline-flex; align-items: center; flex-wrap: wrap; gap: .5rem; font-size: .8125rem; font-variant-numeric: tabular-nums; }
+.stars { display: inline-flex; flex: none; gap: .125rem; }
+.star { position: relative; display: inline-flex; color: var(--input-border); }
+.fill { position: absolute; inset: 0 auto 0 0; overflow: hidden; color: var(--accent); }
+.fill svg { display: block; max-width: none; }
