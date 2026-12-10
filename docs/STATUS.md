@@ -1,6 +1,6 @@
 # Current project status
 
-Updated: 2026-12-07. See the [documentation index](README.md) for current guides.
+Updated: 2026-12-10. See the [documentation index](README.md) for current guides.
 
 The first-release product scope and online-only release implementation are
 integrated into `main`. Implementation and qualification of the
@@ -29,6 +29,14 @@ were removed from GitHub Releases. Historical sources, notices, public
 qualification records, tags and GHCR images remain available. The original
 v0.1.1 notices and manifest are now standalone assets. Historical manifests and
 checksums still describe withdrawn runtime files; use v0.1.3 for installation.
+
+## Next release: 0.1.5
+
+[0.1.5](releases/0.1.5.md) is being prepared with rating, collection, mobile and
+session improvements plus the Identity/runtime security update. It supersedes
+the unpublished 0.1.4 candidate while preserving that tag and its evidence.
+Fresh candidate, source delivery, installer and v0.1.3 upgrade qualification
+remain required before publication. v0.1.3 remains the latest stable release.
 
 ## Current instructions
 
