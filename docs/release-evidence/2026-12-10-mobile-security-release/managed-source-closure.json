@@ -1,0 +1,33 @@
+{
+  "all_passed": true,
+  "format": 1,
+  "sources": [
+    {
+      "commit": "70751fcf866e05a69b085a8d9e233b5da81aef80",
+      "complete_source_files": 183023,
+      "git_tree": "12741fa28ed25f382a172aa1d7811eb27b76060a",
+      "name": "dotnet-10.0.16",
+      "overlay_files": 983,
+      "passed": true,
+      "source_manifest_equal": true
+    },
+    {
+      "commit": "0b8c9d697dcf0fca2d107cb79517c56d3f9ae940",
+      "complete_source_files": 942,
+      "git_tree": "fd4bf5d279ebe3ae5f8387095f5d2c901feb1ee3",
+      "name": "openapi-2.13.0",
+      "overlay_files": 0,
+      "passed": true,
+      "source_manifest_equal": null
+    },
+    {
+      "commit": "4e13299d4b0ec96bd4df9954ef646bd2d1b5bf2a",
+      "complete_source_files": 1169,
+      "git_tree": "6f82df66b3cdf8b33cb6cb8719f0b22861f9dd0a",
+      "name": "newtonsoft-13.0.4",
+      "overlay_files": 0,
+      "passed": true,
+      "source_manifest_equal": null
+    }
+  ]
+}

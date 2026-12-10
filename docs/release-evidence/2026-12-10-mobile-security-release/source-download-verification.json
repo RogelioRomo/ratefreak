@@ -1,0 +1,66 @@
+{
+  "access_mode": "authenticated-draft",
+  "anonymous_public_access": "deferred until owner-approved publication",
+  "assets": {
+    "delivery-tools-source.tar.gz": {
+      "bytes": 43833,
+      "sha256": "83e1b5843c6aa9a707bf4beee29d4cab32fa1cac9caa7a8757baee169584f47a"
+    },
+    "delivery-tools.json": {
+      "bytes": 6900,
+      "sha256": "80d2ccacf174c49939278a425ec7ceaba703f5ad3fda1bc76a27ee6b93b578ca"
+    },
+    "dependency-sources-001.tar.gz": {
+      "bytes": 532750088,
+      "sha256": "e34638243bb606fcbc8f25165ab9f2dfce7a6b476aae2f78b3cd22e077d41b5b"
+    },
+    "dependency-sources-002.tar.gz": {
+      "bytes": 491485487,
+      "sha256": "af875a14f771479a2049c3d4c27cf35b49589d0ef593c08088e259da44c115b0"
+    },
+    "dependency-sources-003.tar.gz": {
+      "bytes": 376302337,
+      "sha256": "dcbf2499eb17f1ce7a79056b67ea4f0ed53cfd43fd980b052c574681c5821a8f"
+    },
+    "dependency-sources-004.tar.gz": {
+      "bytes": 156493475,
+      "sha256": "a7054a0256a1cad16ea72a2962c53d7b0b997cca2932a8ee965c676a55e4ee18"
+    },
+    "dependency-sources-005.tar.gz": {
+      "bytes": 1040211711,
+      "sha256": "fda8cd543a8f6363ff8691047ea2b5a95da378d16288bb995bf365a358ddce3c"
+    },
+    "dependency-sources-006.tar.gz": {
+      "bytes": 2273435,
+      "sha256": "02c5f0c5a5fbc429b90c1c7f7591b7b37e8cccabf3320296f3eea346da6870ae"
+    },
+    "dependency-sources-007.tar.gz": {
+      "bytes": 679185236,
+      "sha256": "fcf476a7c5b5513d343fec297b1ab572d745a9c0adb1e9dc7c64aa316d40965d"
+    },
+    "dependency-sources-008.tar.gz": {
+      "bytes": 514873825,
+      "sha256": "4d085dcf703d895982f279db07a721874853b5847f1423976bafa2738ee0dece"
+    },
+    "dependency-sources-009.tar.gz": {
+      "bytes": 484257158,
+      "sha256": "cf35b941eda41c345b3e96511bc24c8c9ecb8192d45ee233aa673681c016e6ff"
+    },
+    "dependency-sources-010.tar.gz": {
+      "bytes": 403311064,
+      "sha256": "70d0d2f6bec7237b8e2a5e2c7383d7ce5f3f333ac71cfdb4a88361387c53ed78"
+    },
+    "sources-manifest.json": {
+      "bytes": 258807,
+      "sha256": "90d33b77d02cc3a736878b8ceb2775365571547cd77334b30fd24d6c7bbdb199"
+    }
+  },
+  "bytes": 4681453356,
+  "complete": true,
+  "installer_sha256": "692eaceab47f94292ed62192d21ee5ac1206f627ec875a847ad5ab713fb5bf3a",
+  "operator_sha256": "80d2ccacf174c49939278a425ec7ceaba703f5ad3fda1bc76a27ee6b93b578ca",
+  "publication_digest": "sha256:50c5f770124b4a4d3fe229d9d1caac3839b68337148b1f77a6830a769ad9570c",
+  "seconds": 160.516,
+  "source_receipt_sha256": "d6f97640135ece2bace9b797085630ec90d8eb519f5eea0362e1b47c540d7621",
+  "source_reference_sha256": "92ab6ec8461e5f35c01e98c8dbc29e603b078019ff3c71dd06f85aa95ec31803"
+}

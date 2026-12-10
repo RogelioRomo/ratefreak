@@ -1,0 +1,13 @@
+{
+  "all_baseline_material_hashes_verified": true,
+  "bytes": 4812241988,
+  "complete": true,
+  "coverage_sha256": "f0fa362b663b8f88f94e98a7932e08cb0e531ee4c9b903ad034b303210372453",
+  "managed_review_sha256": "b0eefb2c0ba905113460d8712c38c77acc4b6a5b5d6973c2d38cab3f5b42bb14",
+  "materials": 869,
+  "os_review_sha256": "568995dbf56117baafabfa12e8dfad87d56bdf980ba7984aef277baf9cbe81ef",
+  "reference_coverage_sha256": "60143a03e91f6ef9782d9a49a7f9d7d6cc773161ca05c449fed9b147443ed735",
+  "revision": "ef2dc2b32aa8532786dc9c069a003f6829f3c0c2",
+  "unexplained_source_deltas": 0,
+  "version": "0.1.5"
+}

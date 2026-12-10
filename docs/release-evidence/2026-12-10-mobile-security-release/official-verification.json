@@ -1,0 +1,98 @@
+{
+  "checks": [
+    {
+      "check": "restore",
+      "exitCode": 0
+    },
+    {
+      "check": "tools",
+      "exitCode": 0
+    },
+    {
+      "check": "web-install",
+      "exitCode": 0
+    },
+    {
+      "check": "UnitTests",
+      "exitCode": 0
+    },
+    {
+      "check": "ProviderContractTests",
+      "exitCode": 0
+    },
+    {
+      "check": "IntegrationTests",
+      "exitCode": 0
+    },
+    {
+      "check": "operator",
+      "exitCode": 0
+    },
+    {
+      "check": "release",
+      "exitCode": 0
+    },
+    {
+      "check": "compliance",
+      "exitCode": 0
+    },
+    {
+      "check": "web-lint",
+      "exitCode": 0
+    },
+    {
+      "check": "web-typecheck",
+      "exitCode": 0
+    },
+    {
+      "check": "web-test",
+      "exitCode": 0
+    },
+    {
+      "check": "web-build",
+      "exitCode": 0
+    },
+    {
+      "check": "api-publish",
+      "exitCode": 0
+    },
+    {
+      "check": "model",
+      "exitCode": 0
+    }
+  ],
+  "complete": true,
+  "identity": {
+    "dirty": false,
+    "official": true,
+    "revision": "ef2dc2b32aa8532786dc9c069a003f6829f3c0c2",
+    "version": "0.1.5"
+  },
+  "schema": 1,
+  "tests": [
+    {
+      "executed": 532,
+      "failed": 0,
+      "passed": 532,
+      "skipped": 0,
+      "suite": "IntegrationTests",
+      "total": 532
+    },
+    {
+      "executed": 235,
+      "failed": 0,
+      "passed": 235,
+      "skipped": 0,
+      "suite": "ProviderContractTests",
+      "total": 235
+    },
+    {
+      "executed": 62,
+      "failed": 0,
+      "passed": 62,
+      "skipped": 0,
+      "suite": "UnitTests",
+      "total": 62
+    }
+  ]
+}

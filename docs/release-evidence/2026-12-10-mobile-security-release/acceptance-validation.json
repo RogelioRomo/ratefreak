@@ -1,0 +1,11 @@
+{
+  "acceptance_run": "48670838293",
+  "baseline_version": "0.1.3",
+  "complete": true,
+  "installer_sha256": "692eaceab47f94292ed62192d21ee5ac1206f627ec875a847ad5ab713fb5bf3a",
+  "original_table_count": 36,
+  "publication_digest": "sha256:50c5f770124b4a4d3fe229d9d1caac3839b68337148b1f77a6830a769ad9570c",
+  "revision": "ef2dc2b32aa8532786dc9c069a003f6829f3c0c2",
+  "source_assets": 13,
+  "version": "0.1.5"
+}
