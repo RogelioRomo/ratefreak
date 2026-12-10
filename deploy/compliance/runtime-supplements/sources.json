@@ -5,19 +5,19 @@
       "api",
       "tools"
     ],
-    "review": "docs/runtime-security-update-2026-11-23.md",
-    "sha256": "23c626fe846ae657133314560324857ca01fb753002e95e67514974072fcae0f",
+    "review": "docs/runtime-security-update-2026-12-10.md",
+    "sha256": "e712a1ee383ca4da89ff09f56d86a6972971e8d74abe5c6bc08cfac20bee57fa",
     "targets": [
       {
-        "path": "/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.15/.version",
-        "sha256": "c46367f32817df0e4d3a953e7f836d256db8f569d78763b39f67e5c3eb5f94e9"
+        "path": "/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.16/.version",
+        "sha256": "023af0d2c984f08616742242f2fb0915aa36d6c1e36d88c8ae5e8e883d7afa3c"
       },
       {
-        "path": "/usr/share/dotnet/shared/Microsoft.AspNetCore.App/10.0.15/.version",
-        "sha256": "c46367f32817df0e4d3a953e7f836d256db8f569d78763b39f67e5c3eb5f94e9"
+        "path": "/usr/share/dotnet/shared/Microsoft.AspNetCore.App/10.0.16/.version",
+        "sha256": "023af0d2c984f08616742242f2fb0915aa36d6c1e36d88c8ae5e8e883d7afa3c"
       }
     ],
-    "url": "https://github.com/dotnet/dotnet/tree/8e0f8ed2312954727f8919d7d1c2f78b483b4ee7"
+    "url": "https://github.com/dotnet/dotnet/tree/70751fcf866e05a69b085a8d9e233b5da81aef80"
   },
   {
     "file": "SKIA-REDISTRIBUTION-NOTICES.txt",

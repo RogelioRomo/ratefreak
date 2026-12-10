@@ -15,7 +15,7 @@ python3 -m unittest discover -s deploy/compliance -p 'test_*.py'
 dependency closure includes installed optional dependencies; unavailable optional
 platform binaries are omitted. Required unresolved dependencies stop collection.
 NuGet collection with `--assets` uses the restored API graph and explicitly requested additional
-packages (`--include-package dotnet-ef/10.0.2` in the tools image); build-only dependencies and other-platform native assets are
+packages (`--include-package dotnet-ef/10.0.16` in the tools image); build-only dependencies and other-platform native assets are
 included as a conservative notice superset. Test dependencies are excluded unless
 their project assets are explicitly supplied. The tool package's bundled content
 is covered by recursively collected texts; this does not audit its binary closure.
@@ -77,6 +77,32 @@ archives are retained locally in `.local/release-compliance/native-sources/`,
 outside Git. They are not published automatically. Missing Rust crate sources,
 platform toolchains, source-delivery obligations and reproducibility are described
 in [the release evidence](../../docs/release-compliance-verification.md).
+
+## Microsoft NuGet update review — 2026-12-10
+
+The ASP.NET Core/EF Core references and dotnet-ef now select 10.0.16.
+Their exact NuGet repository metadata identifies dotnet/dotnet commit
+`70751fcf866e05a69b085a8d9e233b5da81aef80`; the retrieved root MIT
+license is byte-identical to the retained Microsoft supplements. The restored
+API graph plus dotnet-ef contains 36 packages with no missing primary license
+texts. All 12 changed package records still declare MIT; the other 24 package
+records are unchanged.
+
+ASP.NET Core OpenApi 10.0.16 requires Microsoft.OpenApi >= 2.13.0 and < 3.0.0,
+so the prior direct 2.7.5 pin fails restore with NU1605. Its required minimum is
+now pinned at 2.13.0, whose repository commit is
+`0b8c9d697dcf0fca2d107cb79517c56d3f9ae940`; its exact retrieved license
+is also byte-identical to the retained supplement. EF Core Design 10.0.16
+requires Newtonsoft.Json >= 13.0.4, advancing that transitive package from
+13.0.3. Its NuGet repository commit is
+`4e13299d4b0ec96bd4df9954ef646bd2d1b5bf2a`; its packaged MIT license
+is collected directly. Other direct dependency pins are unchanged. NuGet audit
+remains enabled, with no added suppressions.
+
+This review verifies package metadata and collected notice texts. Matching
+source archives/closures for these three new repository commits, final image
+inventories and source-delivery coverage must be refreshed by the release owner;
+prior source bindings do not establish coverage of the updated packages.
 
 On dependency updates, recollect notices, review changed provenance/licenses,
 refresh native source evidence, build images and verify their actual payloads.
