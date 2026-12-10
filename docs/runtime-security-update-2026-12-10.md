@@ -45,3 +45,13 @@ ASP.NET OpenApi10.0.16 requires Microsoft.OpenApi>=2.13.0 and<3.0.0,
 so the direct reference moves to2.13.0. EF Design also selects Newtonsoft.Json
 13.0.4 transitively. Fresh source closures for these exact versions and the
 changed framework commit remain mandatory during candidate source review.
+
+## Release qualification follow-up
+
+The earlier pending statements describe the initial local update stage. Official 0.1.5
+candidate verification, complete source closure, anonymous image acquisition,
+exact-installer fresh HTTPS and the genuine v0.1.3 upgrade subsequently passed. Version
+0.1.5 is public and latest; all published asset hashes were verified anonymously. See
+the [completed release
+evidence](release-evidence/2026-12-10-mobile-security-release/README.md). The server was
+not deployed or updated by this work.

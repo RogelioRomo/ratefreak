@@ -1,10 +1,11 @@
 # Versioned releases and announcements
 
-Release installation is online-only on Linux amd64. v0.1.3 is public and latest.
-Its official build, image-bound source delivery, anonymous runtime acquisition,
-exact-installer startup/fresh HTTPS and v0.1.2 online upgrade gates passed. See the
-[current release evidence](release-evidence/2026-12-07-pwa-release/README.md)
-for final asset identities and public download verification status.
+[v0.1.5](https://github.com/RogelioRomo/ratefreak/releases/tag/v0.1.5) is public and
+latest. The Linux amd64 online installer is **3,865,750 bytes**. Fresh HTTPS
+installation and a v0.1.3-to-v0.1.5 online upgrade passed. All **23** published assets
+passed anonymous download and SHA-256 verification (20 canonical assets plus 3 retained
+source-intake parts).
+See [current release evidence](release-evidence/2026-12-10-mobile-security-release/README.md).
 
 Historical release receipts retain their original scope. The v0.1.2 publication
 and packaging records remain at [publication](release-evidence/2026-12-02-online-only-publication/README.md)
@@ -103,8 +104,8 @@ Only this registry-workflow job has `contents: write`, guarded by exact
 `operation=sources` plus the owner/public/main admission. Stage and installer publication keep
 `contents: read`. All three producer jobs may write their own GHCR envelopes.
 
-The separate draft assets are `sources-manifest.json`, all seven
-`dependency-sources-NNN.tar.gz` files, `delivery-tools.json`,
+The separate draft assets are `sources-manifest.json`, every indexed
+`dependency-sources-NNN.tar.gz` file, `delivery-tools.json`,
 `delivery-tools-source.tar.gz`, `source-reference.json`,
 `source-delivery-receipt.json`, `DEPENDENCY-SOURCES.md` and `SOURCE-SHA256SUMS`.
 The receipt binds candidate/image identities, exact index/reference/operator
@@ -191,10 +192,10 @@ Historical v0.1.2 adoption is unchanged. The packaging record preserves the actu
 application evidence. Application acceptance remains pending at this stage.
 
 Run `publish-online` using the completed source envelope and reviewed receipt
-hash, then the existing exact-installer acceptance workflow. v0.1.3 also runs fresh
-synthetic application acceptance and a nonempty online-to-online upgrade from
-the exact published v0.1.2 installer, preserving original database rows, artwork
-and keys. The upgrade baseline is explicitly pinned in `online_upgrade.py` and
+hash, then the exact-installer acceptance workflow. v0.1.5 passed fresh synthetic
+application acceptance and a nonempty online-to-online upgrade from the exact
+published v0.1.3 installer, preserving original database rows, artwork and keys. The
+upgrade baseline is explicitly pinned in `online_upgrade.py` and
 must be reviewed for subsequent releases. Publish the GitHub release only after
 the actual installer and upgrade receipts pass, then verify public asset hashes.
 
@@ -209,7 +210,8 @@ It checks HTTPS setup readiness through an ephemeral operator-managed Caddy
 endpoint using the documented external-ingress path. No local app containers,
 image rebuilds or browser/provider matrix is part of this packaging gate. For
 v0.1.3 and later, the application job also runs fresh application acceptance and
-a nonempty online-to-online upgrade from the exact published v0.1.2 installer,
+a nonempty online-to-online upgrade from the pinned published baseline (v0.1.3
+for the v0.1.5 qualification),
 checking database rows, artwork and keys. Review the pinned baseline before
 using this gate for another version.
 

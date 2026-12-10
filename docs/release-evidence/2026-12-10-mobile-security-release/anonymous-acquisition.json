@@ -1,0 +1,42 @@
+{
+  "anonymous_full_digest_pulls": true,
+  "operational_qualification": "remaining live matrix pending; not GitHub release authorization",
+  "packaged_online_acquisition": {
+    "anonymous": true,
+    "format": 1,
+    "kind": "online-operator-acquisition",
+    "observed_images": {
+      "api": "sha256:32b6f6be4149f577ad2ba72acffd516d36e52a8f0393eb712a4f9c9875048763",
+      "tools": "sha256:119d880408325dbfa627bc91bfd51cccc16f6dd9f43fa88dc09dec2e96f513f1",
+      "web": "sha256:b3c7ca1eaa15f3e16a2e0b37f33821de0939765f978f8c9136eab84795d99e97"
+    },
+    "observed_reference_images": {
+      "caddy": "sha256:fe9b674b7d174dbee1cf0ab2bc089303f4d2a7f25829871f2a2acf223d47db18",
+      "postgres": "sha256:b225667545ad14cea6b1c8a3d0f3fe5278bdf3b8f02b8fff5814783bf85a61cf"
+    },
+    "online_release_sha256": "3716765049cc0c9db9691f02b42844ff12f2707c7cb81467ddd503bb88293078",
+    "packaged_pull_release": true,
+    "packaged_verify_online": true,
+    "producer_images": {
+      "api": "sha256:32b6f6be4149f577ad2ba72acffd516d36e52a8f0393eb712a4f9c9875048763",
+      "tools": "sha256:119d880408325dbfa627bc91bfd51cccc16f6dd9f43fa88dc09dec2e96f513f1",
+      "web": "sha256:b3c7ca1eaa15f3e16a2e0b37f33821de0939765f978f8c9136eab84795d99e97"
+    },
+    "producer_reference_images": {
+      "caddy": "sha256:fe9b674b7d174dbee1cf0ab2bc089303f4d2a7f25829871f2a2acf223d47db18",
+      "postgres": "sha256:b225667545ad14cea6b1c8a3d0f3fe5278bdf3b8f02b8fff5814783bf85a61cf"
+    },
+    "registry_digests": {
+      "api": "sha256:79a251ccc0fc5917bdf9429f920886da8a251b71c7ed3ee0df5a63e015b87551",
+      "caddy": "sha256:a9ae56fca114e5710972c6f7f7034842ce20cd9dee4f41e801dc0f9c5528cab1",
+      "postgres": "sha256:7241d8896dfc3f9eba038e62352bacdd2eeac7cae6b64469339c51da619c9116",
+      "tools": "sha256:73fffadfb0600a456a4f2d4c6b10efccac95b7bf240f8d93a500330d4be31d17",
+      "web": "sha256:bd7f8f5670e250d58e2c824166b745865bbf52d088d8ca9453dd677377a936ad"
+    },
+    "revision": "ef2dc2b32aa8532786dc9c069a003f6829f3c0c2",
+    "tool_metadata_sha256": "80d2ccacf174c49939278a425ec7ceaba703f5ad3fda1bc76a27ee6b93b578ca",
+    "version": "0.1.5"
+  },
+  "publication_digest": "sha256:50c5f770124b4a4d3fe229d9d1caac3839b68337148b1f77a6830a769ad9570c",
+  "source_delivery": "separate authenticated draft operation"
+}
