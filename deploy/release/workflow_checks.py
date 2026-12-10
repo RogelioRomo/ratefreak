@@ -181,22 +181,29 @@ def validate_registry_dispatch(context, repository, owner, run, main_revision, *
     return {key:context[key] for key in ('actor','triggering_actor','actor_id','repository','repository_id','run_id','run_attempt','workflow_sha')}
 
 
+class PendingStagedRun(ValueError):
+    """The authenticated current publication has not become live in the API yet."""
+
+
 def validate_staged_run(proof, run, repository, owner, *, current_run=None):
     from staging import validate_provenance
     validate_provenance(proof)
     same_live_run = (isinstance(current_run,dict) and proof['kind']=='publication'
                     and proof['run_id']==current_run.get('run_id') and proof['run_attempt']==current_run.get('run_attempt')
-                    and proof['workflow_revision']==current_run.get('workflow_sha')
-                    and run.get('status')=='in_progress' and run.get('conclusion') is None)
+                    and proof['workflow_revision']==current_run.get('workflow_sha'))
     if (proof['repository_id']!=str(repository.get('id')) or proof['repository']!=repository.get('full_name')
             or proof['actor_id']!=str(owner.get('id')) or owner.get('login')!='RogelioRomo'
             or proof['run_id']!=str(run.get('id')) or proof['run_attempt']!=str(run.get('run_attempt'))
             or proof['workflow_revision']!=run.get('head_sha') or run.get('path')!='.github/workflows/release-registry.yml'
             or run.get('event')!='workflow_dispatch' or run.get('head_branch')!='main'
-            or not (same_live_run or run.get('status')=='completed' and run.get('conclusion')=='success')
             or run.get('repository',{}).get('id')!=repository.get('id') or run.get('head_repository',{}).get('id')!=repository.get('id')
             or run.get('actor',{}).get('id')!=owner.get('id') or run.get('triggering_actor',{}).get('id')!=owner.get('id')):
         raise ValueError('Staged content does not match a successful trusted owner workflow attempt.')
+    if same_live_run and run.get('status')=='queued' and run.get('conclusion') is None:
+        raise PendingStagedRun('Current publication attempt still reports queued; fresh metadata is required.')
+    if not (same_live_run and run.get('status')=='in_progress' and run.get('conclusion') is None
+            or run.get('status')=='completed' and run.get('conclusion')=='success'):
+        raise ValueError('Staged workflow attempt is not successful or live: status='+str(run.get('status'))+', conclusion='+str(run.get('conclusion')))
     return proof
 
 

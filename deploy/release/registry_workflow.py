@@ -27,7 +27,7 @@ from image_transport import validate_bundle
 from runner_storage import CapacityPolicy,disposable_builder,cleanup_owned_resources,OWNER_PATTERN
 from staging import stage_directory,restore_directory
 from versioning import git,validate_version
-from workflow_checks import validate_registry_dispatch,validate_staged_run
+from workflow_checks import validate_registry_dispatch,validate_staged_run,PendingStagedRun
 
 REVIEW_REPOSITORY='ghcr.io/rogelioromo/ratefreak-review'
 
@@ -37,7 +37,11 @@ class GitHub:
         self.token=token;self.opener=urllib.request.build_opener(CredentialSafeRedirect())
     def request(self,path,accept='application/vnd.github+json'):
         if path not in {'/repos/RogelioRomo/ratefreak','/users/RogelioRomo'} and not path.startswith('/repos/RogelioRomo/ratefreak/'):raise ValueError('Unexpected GitHub API path.')
-        return open_request(self.opener,urllib.request.Request('https://api.github.com'+path,headers={'Accept':accept,'Authorization':'Bearer '+self.token,'User-Agent':'RateFreak-release-delivery'}),timeout=120)
+        headers={'Accept':accept,'Authorization':'Bearer '+self.token,'User-Agent':'RateFreak-release-delivery'}
+        if re.fullmatch(r'/repos/RogelioRomo/ratefreak/actions/runs/[1-9][0-9]*/attempts/[1-9][0-9]*',path):
+            # The guard may have observed queued just before the consumer starts.
+            headers['Cache-Control']='no-cache'
+        return open_request(self.opener,urllib.request.Request('https://api.github.com'+path,headers=headers),timeout=120)
     def get(self,path):
         with self.request(path) as response:raw=response.read(4*1024*1024+1)
         if len(raw)>4*1024*1024:raise ValueError('Oversized GitHub API response.')
@@ -310,8 +314,15 @@ def context(github, *, workflow_path='.github/workflows/release-registry.yml'):
 
 
 def origin(proof,github,repository,owner,*,digest,current_run=None):
-    run=github.get('/repos/RogelioRomo/ratefreak/actions/runs/'+proof['run_id']+'/attempts/'+proof['run_attempt'])
-    validate_staged_run(proof,run,repository,owner,current_run=current_run)
+    for attempt in range(7):
+        run=github.get('/repos/RogelioRomo/ratefreak/actions/runs/'+proof['run_id']+'/attempts/'+proof['run_attempt'])
+        try:
+            validate_staged_run(proof,run,repository,owner,current_run=current_run)
+            break
+        except PendingStagedRun:
+            # Only a matching current publication can request a refresh.
+            if attempt==6:raise
+            time.sleep(10)
     if github.producer_receipt(proof)!={'format':1,'digest':digest,'provenance':proof}:
         raise ValueError('Staged envelope differs from its independently retrieved producer receipt.')
     return proof

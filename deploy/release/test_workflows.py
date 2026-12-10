@@ -77,6 +77,27 @@ class RegistryTrustTests(unittest.TestCase):
         self.run['conclusion']='failure'
         with self.assertRaises(ValueError):workflow_checks.validate_staged_run(proof,self.run,self.repository,self.owner)
 
+    def test_live_publication_waits_only_for_the_exact_authenticated_attempt(self):
+        proof={'repository':'RogelioRomo/ratefreak','repository_id':'42','run_id':'123','run_attempt':'1','actor_id':'7','workflow_revision':'a'*40,'revision':'b'*40,'version':'0.1.4','kind':'publication'}
+        queued={**self.run,'status':'queued','conclusion':None}
+        with self.assertRaises(workflow_checks.PendingStagedRun):
+            workflow_checks.validate_staged_run(proof,queued,self.repository,self.owner,current_run=self.context)
+        for changes in [{'run_attempt':2},{'head_sha':'c'*40},{'actor':{'id':8}},
+                {'repository':{'id':43}},{'path':'other.yml'},
+                {'status':'completed','conclusion':'failure'},
+                {'status':'completed','conclusion':'cancelled'}]:
+            with self.subTest(changes=changes),self.assertRaises(ValueError) as error:
+                workflow_checks.validate_staged_run(proof,{**queued,**changes},self.repository,self.owner,current_run=self.context)
+            self.assertNotIsInstance(error.exception,workflow_checks.PendingStagedRun)
+        for context in [None,{**self.context,'run_attempt':'2'}, {**self.context,'workflow_sha':'c'*40}]:
+            with self.subTest(context=context),self.assertRaises(ValueError) as error:
+                workflow_checks.validate_staged_run(proof,queued,self.repository,self.owner,current_run=context)
+            self.assertNotIsInstance(error.exception,workflow_checks.PendingStagedRun)
+        for kind in ['candidate','sources']:
+            with self.subTest(kind=kind),self.assertRaises(ValueError) as error:
+                workflow_checks.validate_staged_run({**proof,'kind':kind},queued,self.repository,self.owner,current_run=self.context)
+            self.assertNotIsInstance(error.exception,workflow_checks.PendingStagedRun)
+
 class RegistryWorkflowPolicyTests(unittest.TestCase):
     def registry_file(self):return Path(__file__).resolve().parents[2]/'.github/workflows/release-registry.yml'
 

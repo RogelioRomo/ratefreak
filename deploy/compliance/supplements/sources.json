@@ -53,16 +53,16 @@
   },
   {
     "file": "dotnet-LICENSE.txt",
-    "url": "https://raw.githubusercontent.com/dotnet/dotnet/44525024595742ebe09023abe709df51de65009b/LICENSE.TXT",
-    "retrieved": "2026-11-13",
+    "url": "https://raw.githubusercontent.com/dotnet/dotnet/70751fcf866e05a69b085a8d9e233b5da81aef80/LICENSE.TXT",
+    "retrieved": "2026-12-10",
     "sha256": "ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b",
     "packages": [
-      "Microsoft.EntityFrameworkCore@10.0.2",
-      "Microsoft.EntityFrameworkCore.Abstractions@10.0.2",
-      "Microsoft.EntityFrameworkCore.Analyzers@10.0.2",
-      "Microsoft.EntityFrameworkCore.Design@10.0.2",
-      "Microsoft.EntityFrameworkCore.Relational@10.0.2",
-      "dotnet-ef@10.0.2"
+      "Microsoft.EntityFrameworkCore@10.0.16",
+      "Microsoft.EntityFrameworkCore.Abstractions@10.0.16",
+      "Microsoft.EntityFrameworkCore.Analyzers@10.0.16",
+      "Microsoft.EntityFrameworkCore.Design@10.0.16",
+      "Microsoft.EntityFrameworkCore.Relational@10.0.16",
+      "dotnet-ef@10.0.16"
     ],
     "primary_license": true
   },
@@ -156,11 +156,11 @@
   },
   {
     "file": "upstream-4b954e876d67-LICENSE.txt",
-    "url": "https://raw.githubusercontent.com/Microsoft/OpenAPI.NET/99fc3f830ca7a8e95f9db48babdf06118ecfa50f/LICENSE",
-    "retrieved": "2026-11-13",
+    "url": "https://raw.githubusercontent.com/Microsoft/OpenAPI.NET/0b8c9d697dcf0fca2d107cb79517c56d3f9ae940/LICENSE",
+    "retrieved": "2026-12-10",
     "sha256": "5d177f23ecfeb0ea8e050b6a5a16355e1ae9a0b286436ca8f83ed08b3795be6b",
     "packages": [
-      "Microsoft.OpenApi@2.7.5"
+      "Microsoft.OpenApi@2.13.0"
     ],
     "primary_license": true
   },
@@ -176,14 +176,14 @@
   },
   {
     "file": "upstream-825827aa26de-LICENSE.txt",
-    "url": "https://raw.githubusercontent.com/dotnet/dotnet/44525024595742ebe09023abe709df51de65009b/LICENSE.TXT",
-    "retrieved": "2026-11-13",
+    "url": "https://raw.githubusercontent.com/dotnet/dotnet/70751fcf866e05a69b085a8d9e233b5da81aef80/LICENSE.TXT",
+    "retrieved": "2026-12-10",
     "sha256": "ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b",
     "packages": [
-      "Microsoft.AspNetCore.Authentication.Google@10.0.2",
-      "Microsoft.AspNetCore.Identity.EntityFrameworkCore@10.0.2",
-      "Microsoft.AspNetCore.OpenApi@10.0.2",
-      "Microsoft.Extensions.DependencyModel@10.0.2"
+      "Microsoft.AspNetCore.Authentication.Google@10.0.16",
+      "Microsoft.AspNetCore.Identity.EntityFrameworkCore@10.0.16",
+      "Microsoft.AspNetCore.OpenApi@10.0.16",
+      "Microsoft.Extensions.DependencyModel@10.0.16"
     ],
     "primary_license": true
   },
