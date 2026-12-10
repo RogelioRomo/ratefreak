@@ -239,6 +239,29 @@ class ProducerReceiptTests(unittest.TestCase):
         with self.assertRaises(ValueError):driver.origin(proof,GitHub(),trust.repository,trust.owner,digest=substitution)
         with self.assertRaises(ValueError):driver.origin({**proof,'kind':'publication'},GitHub(),trust.repository,trust.owner,digest=genuine)
 
+    def test_live_origin_refreshes_queued_attempt_before_receipt_validation(self):
+        from test_workflows import RegistryTrustTests
+        trust=RegistryTrustTests();trust.setUp()
+        proof={'repository':'RogelioRomo/ratefreak','repository_id':'42','run_id':'123','run_attempt':'1','actor_id':'7','workflow_revision':'a'*40,'revision':'b'*40,'version':'0.1.4','kind':'publication'}
+        digest='sha256:'+'c'*64
+        queued={**trust.run,'status':'queued','conclusion':None}
+        running={**queued,'status':'in_progress'}
+        client=driver.GitHub('ephemeral')
+        def response(request,**kwargs):
+            self.assertEqual(request.get_header('Cache-control'),'no-cache')
+            return io.BytesIO(json.dumps(runs.pop(0)).encode())
+        for runs,expected_calls,succeeds in [([queued,running],2,True),([queued]*7,7,False),
+                ([{**queued,'head_sha':'d'*40}],1,False),
+                ([{**queued,'status':'completed','conclusion':'failure'}],1,False)]:
+            with self.subTest(succeeds=succeeds,expected_calls=expected_calls),patch.object(client.opener,'open',side_effect=response) as opened,patch.object(client,'producer_receipt',return_value={'format':1,'digest':digest,'provenance':proof}) as receipt,patch.object(driver.time,'sleep'):
+                if succeeds:
+                    driver.origin(proof,client,trust.repository,trust.owner,digest=digest,current_run=trust.context)
+                    receipt.assert_called_once_with(proof)
+                else:
+                    with self.assertRaises(ValueError):driver.origin(proof,client,trust.repository,trust.owner,digest=digest,current_run=trust.context)
+                    receipt.assert_not_called()
+                self.assertEqual(opened.call_count,expected_calls)
+
     def test_producer_receipt_is_bounded_and_bound_to_the_authenticated_artifact(self):
         import hashlib,zipfile
         from test_staging import PROVENANCE
