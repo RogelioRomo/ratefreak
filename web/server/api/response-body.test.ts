@@ -14,7 +14,7 @@ it("accepts a chunked body exactly at the limit", async () => {
 
 it.each([undefined, "1", "invalid"])("counts actual bytes with content-length %s and cancels overflow", async length => {
   let cancelled = false;
-  const headers = length === undefined ? {} : { "Content-Length": length };
+  const headers: HeadersInit = length === undefined ? {} : { "Content-Length": length };
   const response = new Response(new ReadableStream({ start(controller) {
     controller.enqueue(new Uint8Array([1, 2, 3]));
     controller.enqueue(new Uint8Array([4, 5]));
