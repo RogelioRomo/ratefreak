@@ -85,9 +85,13 @@ complete lock graph in the implementation plan before adding write paths.
 
 ## Item lifecycle and contributions
 
-Only the creator edits a user-created item. Provider/system items retain existing
-trusted import behavior. Staff roles do not become creators or receive ordinary
-owner editing permissions.
+Only the creator edits a user-created item. Admins and moderators may correct
+provider/system item titles, descriptions and artwork, and archive or restore
+them through the item management screen. The API checks current staff roles for
+every mutation. Provider categories and identities remain fixed. Archiving removes
+an item from the visible catalog while preserving contributions; restoring a
+provider item returns it to public visibility. Staff roles do not become creators
+or receive ordinary owner editing permissions for other users’ custom items.
 
 Publish is explicit and requires an active public category. Unpublishing preserves
 everyone's ratings, reviews, comments, library rows and collection memberships.

@@ -25,7 +25,7 @@ public sealed class MusicBrainzMediaProvider(HttpClient client,IOptions<MusicBra
             throw new MediaProviderException(ProviderFailure.InvalidResponse);
         var items=new List<ExternalMediaResult>();
         foreach (var row in rows.EnumerateArray()) { var mapped=MusicBrainzMapping.Map(row,type); if(mapped is not null) items.Add(mapped); }
-        return new("musicbrainz",page,items);
+        return new("musicbrainz",page,items) { TotalPages = json.RootElement.TryGetProperty("count", out var total) && total.TryGetInt32(out var count) ? Math.Clamp((int)Math.Ceiling(count / 20d), 1, 500) : 1 };
     }
     public async Task<ExternalMediaResult?> GetDetailsAsync(string externalId,string type,CancellationToken cancellationToken)
     {

@@ -86,3 +86,35 @@ it("restores a non-first default value when resetting the form", async () => {
   await waitFor(() => expect(new FormData(screen.getByRole("form") as HTMLFormElement).get("scope")).toBe("mine"));
   expect(screen.getByRole("combobox")).toHaveTextContent("My collections");
 });
+
+it("closes an open dropdown when its trigger is clicked again", async () => {
+  render(<Choices />);
+  const trigger = screen.getByRole("combobox");
+  fireEvent.click(trigger);
+  expect(await screen.findByRole("listbox")).toBeVisible();
+  fireEvent.click(trigger);
+  await waitFor(() => expect(screen.queryByRole("listbox")).not.toBeInTheDocument());
+  expect(trigger).toHaveTextContent("All types");
+});
+
+it("keeps the first mouse click open, then closes on the second press", async () => {
+  render(<Choices />);
+  const trigger = screen.getByRole("combobox");
+  fireEvent.pointerDown(trigger, { pointerType: "mouse", button: 0, ctrlKey: false });
+  fireEvent.click(trigger);
+  expect(await screen.findByRole("listbox")).toBeVisible();
+  fireEvent.pointerDown(trigger, { pointerType: "mouse", button: 0, ctrlKey: false });
+  fireEvent.click(trigger);
+  await waitFor(() => expect(screen.queryByRole("listbox")).not.toBeInTheDocument());
+});
+
+it("toggles on repeated touch clicks", async () => {
+  render(<Choices />);
+  const trigger = screen.getByRole("combobox");
+  for (const shouldOpen of [true, false, true, false]) {
+    fireEvent.pointerDown(trigger, { pointerType: "touch", button: 0 });
+    fireEvent.pointerUp(trigger, { pointerType: "touch", button: 0 });
+    fireEvent.click(trigger);
+    await waitFor(() => shouldOpen ? expect(screen.getByRole("listbox")).toBeVisible() : expect(screen.queryByRole("listbox")).toBeNull());
+  }
+});

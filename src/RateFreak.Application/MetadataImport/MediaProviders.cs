@@ -7,7 +7,10 @@ namespace RateFreak.Application.MetadataImport;
 
 public sealed record ExternalMediaResult(string Provider, string ExternalId, string Type, string Title,
     string? Description, DateOnly? ReleaseDate, string? ImageReference, JsonElement Metadata);
-public sealed record ExternalSearchPage(string Provider, int Page, IReadOnlyList<ExternalMediaResult> Items);
+public sealed record ExternalSearchPage(string Provider, int Page, IReadOnlyList<ExternalMediaResult> Items)
+{
+    public int TotalPages { get; init; } = 1;
+}
 public sealed record ProviderCapability(string Name, bool Enabled, IReadOnlyList<string> SupportedTypes,
     string Attribution, string AttributionUrl);
 

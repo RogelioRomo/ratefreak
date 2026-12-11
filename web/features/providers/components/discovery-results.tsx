@@ -1,8 +1,8 @@
 'use client';
+import { Pagination } from "@/components/ui/pagination";
 import Link from 'next/link';
 import { BrowseLink, useBrowseRestoration } from '@/shared/navigation/browse-navigation';
 import { useCallback, useEffect, useState } from 'react';
-import { IconArrowLeft, IconArrowRight } from '@tabler/icons-react';
 import { MediaArtwork, supportedArtwork } from '@/features/catalog/components/media-artwork';
 import { MusicMetadata } from '@/features/catalog/components/music-metadata';
 import { mediaLabels } from '@/features/catalog/query/filters';
@@ -33,7 +33,7 @@ export function DiscoveryResults({ data, filters }: DiscoveryResultsProps) {
       if (onlyArtwork && (!row.supported || availability[row.id] === false || (availability[row.id] === undefined && !active.has(row.id)))) return null;
       return <DiscoveryResult key={row.id} source={discoveryHref(filters)} item={row.item} identity={row.identity} id={row.id} checking={onlyArtwork && active.has(row.id)} hidden={onlyArtwork && availability[row.id] !== true} onResolved={resolved} />;
     })}</ul>
-    <nav className={styles.pagination} aria-label="Provider pages">{filters.page > 1 ? <Link href={discoveryHref({ ...filters, page: filters.page - 1 })}><IconArrowLeft size={18} aria-hidden="true" />Previous</Link> : <span>Previous</span>}<span>Page {filters.page}</span>{data.items.length > 0 && filters.page < 500 ? <Link href={discoveryHref({ ...filters, page: filters.page + 1 })}>Next<IconArrowRight size={18} aria-hidden="true" /></Link> : <span>Next</span>}</nav>
+    <Pagination page={filters.page} totalPages={data.totalPages} label="Provider pages" href={page => discoveryHref({ ...filters, page })} />
   </section>;
 }
 

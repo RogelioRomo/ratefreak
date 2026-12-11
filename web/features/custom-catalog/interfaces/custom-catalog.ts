@@ -1,6 +1,6 @@
 import type { MediaDetails } from "@/features/catalog/interfaces/media-details";
 export interface Category { id: string; name: string; scope: "public" | "private"; revision: number; isHidden?: boolean; isSeeded?: boolean; creatorUserId?: string | null; }
-export interface CategoryPage { items: Category[]; page: number; pageSize: number; totalCount: number; }
+export interface CategoryPage { items: Category[]; page: number; pageSize: number; totalPages?: number; totalCount: number; }
 export interface CustomItem extends MediaDetails { category: Category; creatorUserId: string; visibility: "private" | "public"; revision: number; isArchived: boolean; isHidden: boolean; }
 export interface ItemInput { title: string; description: string | null; categoryId: string; visibility: "private" | "public"; }
 export interface CategoryPickerProps { viewer: string; value: string; onChange: (id: string) => void; selected?: Category; disabled?: boolean; }

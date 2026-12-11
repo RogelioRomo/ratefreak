@@ -12,6 +12,6 @@ export interface NotificationPage {
   items: NotificationItem[];
   page: number;
   pageSize: number;
-  totalCount: number;
+  totalPages?: number; totalCount: number;
   unreadCount: number;
 }
