@@ -1,4 +1,5 @@
 "use client";
+import { Pagination } from "@/components/ui/pagination";
 import { safeBrowseReturnTo } from "@/shared/navigation/browse-return";
 import { Avatar } from "@/features/profiles/components/avatar";
 import Link from "next/link";
@@ -39,7 +40,7 @@ export function PublicReviews({ mediaId }: MediaActivityProps) {
       <div hidden={reviews.error instanceof ApiError && reviews.error.status === 404} inert={reviews.error instanceof ApiError && reviews.error.status === 404}>
       <p className={styles.hint}>{reviews.data.totalCount} {reviews.data.totalCount === 1 ? "review" : "reviews"}</p>
       {!reviews.data.items.length ? <div className={styles.empty}><p>{page > 1 ? "No reviews on this page." : "No reviews yet. Yours could be the first."}</p>{page > 1 && <Link className={styles.link} href={href(1)}>First review page</Link>}</div> : <ul className={styles.reviewList} aria-busy={reviews.isFetching}>{reviews.data.items.map(review => <li key={review.id}><ReviewEntry review={review} available={!(reviews.error instanceof ApiError && reviews.error.status === 404)} /></li>)}</ul>}
-      <nav className={styles.pagination} aria-label="Review pages">{page > 1 ? <Link href={href(page - 1)}>Previous reviews</Link> : <span>Previous reviews</span>}<span>Page {page}</span>{page < Math.ceil(reviews.data.totalCount / 20) && page < 10000 ? <Link href={href(page + 1)}>Next reviews</Link> : <span>Next reviews</span>}</nav>
+      <Pagination page={page} totalPages={reviews.data.totalPages} label="Review pages" href={href} />
       </div>
     </>}
   </section>;

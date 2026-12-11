@@ -30,7 +30,7 @@ public sealed class TmdbMediaProvider(HttpClient client, IOptions<TmdbOptions> o
             var mapped = Map(item, type);
             if (mapped is not null) items.Add(mapped);
         }
-        return new ExternalSearchPage("tmdb", page, items);
+        return new ExternalSearchPage("tmdb", page, items) { TotalPages = json.RootElement.TryGetProperty("total_pages", out var total) && total.TryGetInt32(out var pages) ? Math.Clamp(pages, 1, 500) : 1 };
     }
 
     public async Task<ExternalMediaResult?> GetDetailsAsync(string externalId, string type, CancellationToken cancellationToken)

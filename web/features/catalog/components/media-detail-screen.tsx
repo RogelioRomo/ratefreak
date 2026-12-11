@@ -41,7 +41,7 @@ export function MediaDetailScreen({ id }: MediaDetailScreenProps) {
           <p className={styles.type}>{media.data.category?.name ?? mediaLabels[media.data.type]}</p>
           <h1>{media.data.title}</h1>
           <a className={styles.activityShortcut} href="#title-activity">Track, rate or review</a>
-          {media.data.creatorUserId === viewer && <Link href={`/catalog/${id}/edit`}>Manage item</Link>}
+          {(media.data.canManage || media.data.creatorUserId === viewer) && <Link className={styles.manageLink} href={`/catalog/${id}/edit`}>Manage item</Link>}
           {media.data.type === "book" ? <BookMetadata metadata={media.data.metadata} externalId={media.data.externalIds?.find(identity => identity.provider === "openlibrary" && identity.namespace === "work")?.externalId} />
             : media.data.type === "song" || media.data.type === "album" ? <MusicMetadata metadata={media.data.metadata} />
             : media.data.type !== "custom" && <p className={styles.date}>{media.data.releaseDate ? <time dateTime={media.data.releaseDate}>{new Date(`${media.data.releaseDate}T00:00:00Z`).toLocaleDateString("en", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" })}</time> : "Release date unavailable"}</p>}

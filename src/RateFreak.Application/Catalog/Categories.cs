@@ -3,7 +3,10 @@ using System.Text.Json.Serialization;
 namespace RateFreak.Application.Catalog;
 
 public sealed record CategorySummary(Guid Id, string Name, string Scope, long Revision, bool IsHidden = false, bool IsSeeded = false, Guid? CreatorUserId = null);
-public sealed record CategoryPage(IReadOnlyList<CategorySummary> Items, int Page, int PageSize, int TotalCount);
+public sealed record CategoryPage(IReadOnlyList<CategorySummary> Items, int Page, int PageSize, int TotalCount)
+{
+    public int TotalPages => Math.Clamp((int)Math.Ceiling(TotalCount / (double)Math.Max(1, PageSize)), 1, 10000);
+}
 [JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
 public sealed record CategoryCreate(string? Name, string? Scope);
 [JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]

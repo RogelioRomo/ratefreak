@@ -27,7 +27,7 @@ it('opens the selected community/media view and resets paging on filter change',
 it('appends bounded pages without duplicate pairs and Back resumes the requested slice',async()=>{
  const next={...entry,media:{...entry.media,id:'b1111111-1111-1111-1111-111111111111',title:'The Left Hand of Darkness'},review:null,score:0};
  fetchMock.mockImplementation(async(url:unknown)=>Response.json(String(url).includes('cursor=next')?{items:[entry,next],nextCursor:null,hasFollowees:true}:{items:[entry],nextCursor:'next',hasFollowees:true}));
- const view=setup();fireEvent.click(await screen.findByRole('button',{name:'Load more'}));expect(route.push).toHaveBeenCalledWith('/?cursor=next');route.query='cursor=next';view.update();
+ const view=setup();fireEvent.click(await screen.findByRole('button',{name:'Load more'}));expect(route.push).toHaveBeenCalledWith('/?cursor=next', {scroll:false});route.query='cursor=next';view.update();
  await screen.findByRole('link',{name:'The Left Hand of Darkness'});expect(screen.getAllByRole('link',{name:'Dune'})).toHaveLength(1);expect(screen.getByLabelText('0 out of 5 stars')).toBeVisible();
  route.query='';view.update();await waitFor(()=>expect(screen.queryByRole('link',{name:'The Left Hand of Darkness'})).not.toBeInTheDocument());
 });

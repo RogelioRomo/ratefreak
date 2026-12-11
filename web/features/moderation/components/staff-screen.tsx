@@ -51,7 +51,7 @@ function AccountDirectory({filters}:{filters:StaffAccountFilters}){
     <div className={styles.roleAction}><StaffRoleEditor key={`${account.id}:${account.isAdmin}:${account.isModerator}:${query.dataUpdatedAt}`} account={account} available={staff.active&&!query.isFetching&&!query.isError} onSaved={()=>onSaved(account)} onReload={reload} onBegin={()=>setSaved('')}/></div>
     <Link href={`/moderation/audit?targetType=account&targetId=${account.id}`} aria-label={`Audit history for @${account.handle}`}>View appointment history</Link>
    </li>)}</ul>:<p>{filters.page>1?'No accounts on this page.':filters.staffOnly?'No staff accounts match. Choose All accounts to find someone to appoint.':'No accounts match this search.'}</p>}
-   <StaffPaging page={filters.page} total={query.data.totalCount} href={page=>`/moderation/staff?${staffAccountParams({...filters,page})}`}/>
+   <StaffPaging page={filters.page} totalPages={query.data.totalPages} href={page=>`/moderation/staff?${staffAccountParams({...filters,page})}`}/>
   </div>}
  </>;
 }

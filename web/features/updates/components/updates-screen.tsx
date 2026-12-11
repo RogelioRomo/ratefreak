@@ -1,4 +1,5 @@
 'use client';
+import { IconArrowLeft } from "@tabler/icons-react";
 import {useEffect,useLayoutEffect,useRef,useState} from 'react';
 import Link from 'next/link';
 import {useStaff} from '@/features/moderation/query/context';
@@ -61,6 +62,6 @@ function UpdatesContent(){
       <p><a href={`https://github.com/RogelioRomo/ratefreak/blob/${data.latestVersion?`v${encodeURIComponent(data.latestVersion)}`:'main'}/docs/self-hosting.md#upgrade`}>Upgrade instructions</a> · <a href="https://github.com/RogelioRomo/ratefreak/releases">All releases</a></p>
       {!data.enabled&&<p className={styles.meta}>When enabled, this server contacts GitHub and shares its network address and RateFreak version. Account and instance data are not sent.</p>}
     </section>}
-    <p><Link href="/account">Back to account</Link></p>
+    <p><Link href="/account"><IconArrowLeft size={18} aria-hidden="true" />Back to account</Link></p>
   </div>;
 }

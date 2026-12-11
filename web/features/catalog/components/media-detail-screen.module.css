@@ -12,6 +12,8 @@
 .missing p { margin-top: 1.5rem; line-height: 1.6; color: var(--muted); }
 
 .activityShortcut { display: inline-flex; align-items: center; min-height: 2.75rem; margin-top: 1rem; color: var(--accent); }
+.manageLink { display: flex; align-items: center; width: fit-content; min-height: 2.75rem; color: #91b9ee; }
+:global(html[data-theme="light"]) .manageLink { color: #215caa; }
 @media (max-width: 40rem) {
   .detail { grid-template-columns: minmax(0, 1fr) clamp(5rem, 25vw, 8rem); gap: 1.25rem 1rem; }
   .content { display: contents; }
