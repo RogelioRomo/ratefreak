@@ -1,0 +1,14 @@
+{
+  "anonymous_acquisition": "passed",
+  "complete": true,
+  "installer": {
+    "bytes": 3865750,
+    "name": "ratefreak-0.1.5-linux-amd64-online.tar.gz",
+    "sha256": "692eaceab47f94292ed62192d21ee5ac1206f627ec875a847ad5ab713fb5bf3a"
+  },
+  "packaging_run": "48669631553",
+  "publication_digest": "sha256:50c5f770124b4a4d3fe229d9d1caac3839b68337148b1f77a6830a769ad9570c",
+  "revision": "ef2dc2b32aa8532786dc9c069a003f6829f3c0c2",
+  "source_receipt_sha256": "d6f97640135ece2bace9b797085630ec90d8eb519f5eea0362e1b47c540d7621",
+  "version": "0.1.5"
+}

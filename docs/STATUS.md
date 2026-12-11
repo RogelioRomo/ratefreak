@@ -7,36 +7,23 @@ integrated into `main`. Implementation and qualification of the
 [online-only release plan](superpowers/plans/2026-12-02-online-only-release.md)
 are complete.
 
-## Current release: 0.1.3
+## Current release: 0.1.5
 
-[v0.1.3](https://github.com/RogelioRomo/ratefreak/releases/tag/v0.1.3) is public
-and marked latest on GitHub. It includes PWA installation, mobile navigation,
-loading/retry feedback, review-draft recovery and touch-rating improvements.
-Installation supports single-host Linux amd64 and online acquisition of five
-images by immutable GHCR digest. The installer is **3,793,936 bytes**; runtime
-images are additional downloads. Seven dependency source packs and matching
-operator sources are separate release assets.
+[v0.1.5](https://github.com/RogelioRomo/ratefreak/releases/tag/v0.1.5) is public and
+latest. The Linux amd64 online installer is **3,865,750 bytes**. Fresh HTTPS
+installation and a v0.1.3-to-v0.1.5 online upgrade passed. All **23** published assets
+passed anonymous download and SHA-256 verification (20 canonical assets plus 3 retained
+source-intake parts).
 
-The official application build passed all 15 verification checks and 829 backend
-tests. The exact downloaded installer passed anonymous five-image acquisition,
-fresh HTTPS installation and a genuine v0.1.2-to-v0.1.3 online upgrade, preserving
-original rows across 36 tables, migration history, artwork and keys. All 17 final
-release assets passed anonymous public download and SHA-256 verification. See the
-[release evidence](release-evidence/2026-12-07-pwa-release/README.md).
+Includes rating/collection/mobile refinements, 12-hour sliding sessions and the ASP.NET
+Core/Identity runtime security update. See the [release
+evidence](release-evidence/2026-12-10-mobile-security-release/README.md).
 
 The five v0.1.0 runtime image archives and the v0.1.1 combined offline installer
 were removed from GitHub Releases. Historical sources, notices, public
 qualification records, tags and GHCR images remain available. The original
 v0.1.1 notices and manifest are now standalone assets. Historical manifests and
-checksums still describe withdrawn runtime files; use v0.1.3 for installation.
-
-## Next release: 0.1.5
-
-[0.1.5](releases/0.1.5.md) is being prepared with rating, collection, mobile and
-session improvements plus the Identity/runtime security update. It supersedes
-the unpublished 0.1.4 candidate while preserving that tag and its evidence.
-Fresh candidate, source delivery, installer and v0.1.3 upgrade qualification
-remain required before publication. v0.1.3 remains the latest stable release.
+checksums still describe withdrawn runtime files; use v0.1.5 for installation.
 
 ## Current instructions
 
@@ -77,7 +64,7 @@ and the [architecture decisions](adr/).
 
 Physical iPhone/iPad and Android acceptance remains outstanding: installation,
 standalone safe areas, keyboards, back gestures, deep links, OAuth returns,
-interrupted connections and updates with unsaved work. The v0.1.3 checks did not
+interrupted connections and updates with unsaved work. The v0.1.5 checks did not
 repeat the full historical browser, recovery, live-provider, Docker storage-backend
 or capacity matrix; existing evidence retains its recorded limits.
 

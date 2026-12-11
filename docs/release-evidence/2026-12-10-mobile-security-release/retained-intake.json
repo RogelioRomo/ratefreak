@@ -1,0 +1,27 @@
+{
+  "assets": [
+    {
+      "bytes": 1700000000,
+      "id": 862555614,
+      "name": "reviewed-source-materials-0.1.5.tar.gz.part001",
+      "sha256": "2525571aab146cbd2a5be20f33dd9b19735323d4d597ef217b6dca4a340dbbf2"
+    },
+    {
+      "bytes": 1700000000,
+      "id": 862570814,
+      "name": "reviewed-source-materials-0.1.5.tar.gz.part002",
+      "sha256": "a742bf006174469fa97221a554809f2733c1dda41b04875f1ab25d101928b0f2"
+    },
+    {
+      "bytes": 1284810236,
+      "id": 862581830,
+      "name": "reviewed-source-materials-0.1.5.tar.gz.part003",
+      "sha256": "f5183bc8908d8ebd6e8aa315564fa1eed3e8984cf0ad88dffce1fe7ef809977f"
+    }
+  ],
+  "format": 1,
+  "reason": "Redundant reviewed intake retained without deletion. Canonical source assets independently downloaded and hash-verified; all 23 assets are included in final public verification.",
+  "release_id": 477133263,
+  "retained": true,
+  "version": "0.1.5"
+}

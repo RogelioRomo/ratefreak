@@ -1,0 +1,746 @@
+{
+  "acquisition_complete_sha256": "561b453f61fa25f2d33ecee3052ecd95dbb65309f42ca2dd018b9a6c8c0f293f",
+  "adapter": {
+    "bytes": 17707,
+    "file": "os-adapter/finalize_os_review.py",
+    "sha256": "4a2644b7ea5a64cdd0945e10a68e404a844d6b50d7824dee3051fcfb5eb35e23"
+  },
+  "all_layer_audit_sha256": "73f920133e2f13993d571ad878f6614f71d81e0e8ac6c24056a11250cb9c8c66",
+  "api_layer_files_sha256": "6524c5c877e2975e9814d2388eb48ffc565b2325e7e04e9b625af4c722d4dd8b",
+  "baseline_all_layer_audit_sha256": "b466666e87f06e493d994eba48101206d6a2ed124909c89d9109d4f7da2f6508",
+  "baseline_api_layer_files_sha256": "d7d2e41d5807a7400fb6b31d7ef5b5b17a7075005110e11eb5bf74275e496536",
+  "baseline_manifest_sha256": "e5e6325fcc5dbe7217daa66fac050fc428a32e488f6248a09865f0db5c11da2a",
+  "binaries": [
+    {
+      "bytes": 258902,
+      "file": "os-updates/ubuntu/tar_1.35+dfsg-3ubuntu0.5_amd64.deb",
+      "package": "tar",
+      "sha256": "179af9f65a1823b510bd298b4007b7948b339c939e5e2bd48c1d441051c4d8ef",
+      "version": "1.35+dfsg-3ubuntu0.5"
+    },
+    {
+      "bytes": 1947398,
+      "file": "os-updates/ubuntu-openssl-snapshot-dec02/libssl3t64_3.0.13-0ubuntu3.17_amd64.deb",
+      "package": "libssl3t64",
+      "sha256": "39d433d97273dab1943ae15ad362d8c3dcd7c7f77135c67a15fd6a079dd7bc46",
+      "version": "3.0.13-0ubuntu3.17"
+    }
+  ],
+  "candidate_manifest_sha256": "a2e65a6461437dbbe96e20235fff16a4cdcf4c2a6b0510e1d762a2901a65d41b",
+  "comparison_sha256": "72c6dfa3509a36cd4cea4405707f58fa70f88a104a3442774ce74244fb1f639e",
+  "complete_source_clearance": false,
+  "format": 1,
+  "images": {
+    "api": {
+      "authenticated_notices": [
+        {
+          "authenticated_binary_owners": [
+            [
+              "tar",
+              "1.35+dfsg-3ubuntu0.5"
+            ]
+          ],
+          "path": "usr/share/doc/tar/copyright",
+          "sha256": "a0a44d41b2a045eb5946a8952487151cfa6ff0cd080bbf4b2eec220751d23024",
+          "unchanged_from_baseline": true
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "libssl3t64",
+              "3.0.13-0ubuntu3.17"
+            ]
+          ],
+          "path": "usr/share/doc/libssl3t64/copyright",
+          "sha256": "6a7da622fe0637a334d2a8fc470852d2ffb77d9a2b2f930f854e32a41ad6ef35",
+          "unchanged_from_baseline": true
+        }
+      ],
+      "component_updates": [
+        {
+          "added": [
+            "os",
+            "tar",
+            "1.35+dfsg-3ubuntu0.5"
+          ],
+          "baseline_effective_tar": {
+            "bytes": 440264,
+            "layer": 0,
+            "path": "usr/bin/tar",
+            "sha256": "3ee2c3c0b4dd9aacebfd2f0fbae44bad36348203acff78a44888dd58c05f811c"
+          },
+          "candidate_effective_tar": {
+            "bytes": 444360,
+            "layer": 6,
+            "path": "usr/bin/tar",
+            "sha256": "c5040264a2663f3e0fe0963c4518d54e6292f1a84a7279144ac00ed1079d9df5"
+          },
+          "disposition": "PASS final tar update authenticated; removed component identity is superseded, not an unexplained deletion",
+          "old_payload_retained_in_lower_layer": true,
+          "removed": [
+            "os",
+            "tar",
+            "1.35+dfsg-3ubuntu0.4"
+          ]
+        }
+      ],
+      "image_id": "sha256:32b6f6be4149f577ad2ba72acffd516d36e52a8f0393eb712a4f9c9875048763",
+      "native_additions": [
+        {
+          "authenticated_binary_owners": [
+            [
+              "tar",
+              "1.35+dfsg-3ubuntu0.5"
+            ]
+          ],
+          "candidate_layer_occurrences": [
+            {
+              "bytes": 444360,
+              "layer": 6,
+              "path": "usr/bin/tar",
+              "sha256": "c5040264a2663f3e0fe0963c4518d54e6292f1a84a7279144ac00ed1079d9df5"
+            }
+          ],
+          "disposition": "PASS exact authenticated package payload; includes retained lower-layer OpenSSL .17",
+          "path": "usr/bin/tar",
+          "sha256": "c5040264a2663f3e0fe0963c4518d54e6292f1a84a7279144ac00ed1079d9df5"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "libssl3t64",
+              "3.0.13-0ubuntu3.17"
+            ]
+          ],
+          "candidate_layer_occurrences": [
+            {
+              "bytes": 22976,
+              "layer": 0,
+              "path": "usr/lib/x86_64-linux-gnu/engines-3/afalg.so",
+              "sha256": "d594f86ce623d00d876201d663872e41754cbd71eb037c1b35a2e810247da45f"
+            }
+          ],
+          "disposition": "PASS exact authenticated package payload; includes retained lower-layer OpenSSL .17",
+          "path": "usr/lib/x86_64-linux-gnu/engines-3/afalg.so",
+          "sha256": "d594f86ce623d00d876201d663872e41754cbd71eb037c1b35a2e810247da45f"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "libssl3t64",
+              "3.0.13-0ubuntu3.17"
+            ]
+          ],
+          "candidate_layer_occurrences": [
+            {
+              "bytes": 56192,
+              "layer": 0,
+              "path": "usr/lib/x86_64-linux-gnu/engines-3/loader_attic.so",
+              "sha256": "c698a028dabbe3aa3ec20ee54ac510cd26aa367749f62059f16b3b5950f41fe4"
+            }
+          ],
+          "disposition": "PASS exact authenticated package payload; includes retained lower-layer OpenSSL .17",
+          "path": "usr/lib/x86_64-linux-gnu/engines-3/loader_attic.so",
+          "sha256": "c698a028dabbe3aa3ec20ee54ac510cd26aa367749f62059f16b3b5950f41fe4"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "libssl3t64",
+              "3.0.13-0ubuntu3.17"
+            ]
+          ],
+          "candidate_layer_occurrences": [
+            {
+              "bytes": 26848,
+              "layer": 0,
+              "path": "usr/lib/x86_64-linux-gnu/engines-3/padlock.so",
+              "sha256": "3a188a6663f5f01862a348a4f00ffe65a1954f6b9596a723b8f42e0106a4c966"
+            }
+          ],
+          "disposition": "PASS exact authenticated package payload; includes retained lower-layer OpenSSL .17",
+          "path": "usr/lib/x86_64-linux-gnu/engines-3/padlock.so",
+          "sha256": "3a188a6663f5f01862a348a4f00ffe65a1954f6b9596a723b8f42e0106a4c966"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "libssl3t64",
+              "3.0.13-0ubuntu3.17"
+            ]
+          ],
+          "candidate_layer_occurrences": [
+            {
+              "bytes": 5309400,
+              "layer": 0,
+              "path": "usr/lib/x86_64-linux-gnu/libcrypto.so.3",
+              "sha256": "752eeb4617a42b19d1e72eb4e69e1b504d2aba2da9e8b4236a10e7e1adb0dc8b"
+            }
+          ],
+          "disposition": "PASS exact authenticated package payload; includes retained lower-layer OpenSSL .17",
+          "path": "usr/lib/x86_64-linux-gnu/libcrypto.so.3",
+          "sha256": "752eeb4617a42b19d1e72eb4e69e1b504d2aba2da9e8b4236a10e7e1adb0dc8b"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "libssl3t64",
+              "3.0.13-0ubuntu3.17"
+            ]
+          ],
+          "candidate_layer_occurrences": [
+            {
+              "bytes": 696512,
+              "layer": 0,
+              "path": "usr/lib/x86_64-linux-gnu/libssl.so.3",
+              "sha256": "094ff1976957cb7caac9adceb4f68a5b9e2c7bf50be70e68a71792f8855b09ab"
+            }
+          ],
+          "disposition": "PASS exact authenticated package payload; includes retained lower-layer OpenSSL .17",
+          "path": "usr/lib/x86_64-linux-gnu/libssl.so.3",
+          "sha256": "094ff1976957cb7caac9adceb4f68a5b9e2c7bf50be70e68a71792f8855b09ab"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "libssl3t64",
+              "3.0.13-0ubuntu3.17"
+            ]
+          ],
+          "candidate_layer_occurrences": [
+            {
+              "bytes": 129256,
+              "layer": 0,
+              "path": "usr/lib/x86_64-linux-gnu/ossl-modules/legacy.so",
+              "sha256": "51d69efe601fddb90ef55d1c856b5a117d8f453be45a88a5be96b91d0f882cb3"
+            }
+          ],
+          "disposition": "PASS exact authenticated package payload; includes retained lower-layer OpenSSL .17",
+          "path": "usr/lib/x86_64-linux-gnu/ossl-modules/legacy.so",
+          "sha256": "51d69efe601fddb90ef55d1c856b5a117d8f453be45a88a5be96b91d0f882cb3"
+        },
+        {
+          "authenticated_binary_owners": [
+            [
+              "tar",
+              "1.35+dfsg-3ubuntu0.5"
+            ]
+          ],
+          "candidate_layer_occurrences": [
+            {
+              "bytes": 56024,
+              "layer": 6,
+              "path": "usr/sbin/rmt-tar",
+              "sha256": "682673590254996e864b9eb20327b97dce2da95cc3d6d387b38d9ddb592ec67a"
+            }
+          ],
+          "disposition": "PASS exact authenticated package payload; includes retained lower-layer OpenSSL .17",
+          "path": "usr/sbin/rmt-tar",
+          "sha256": "682673590254996e864b9eb20327b97dce2da95cc3d6d387b38d9ddb592ec67a"
+        }
+      ],
+      "native_removals": [
+        {
+          "baseline_effective_file": {
+            "bytes": 1005368,
+            "layer": 6,
+            "path": "usr/bin/openssl",
+            "sha256": "5b85653f2ecdbec051d060903dc86557311f6ebe3f4c33afe57fbeef02f97bce"
+          },
+          "baseline_removed_occurrences": [
+            {
+              "bytes": 1005368,
+              "layer": 1,
+              "path": "usr/bin/openssl",
+              "sha256": "b4f547c0f16272d1cc7f870330a6f2c243710c335e7a99c734ff7a0c6fdb2503"
+            }
+          ],
+          "candidate_effective_file": {
+            "bytes": 1005368,
+            "layer": 1,
+            "path": "usr/bin/openssl",
+            "sha256": "5b85653f2ecdbec051d060903dc86557311f6ebe3f4c33afe57fbeef02f97bce"
+          },
+          "disposition": "PASS removed superseded lower-layer bytes; effective final bytes unchanged from baseline",
+          "path": "usr/bin/openssl",
+          "removed_sha256": "b4f547c0f16272d1cc7f870330a6f2c243710c335e7a99c734ff7a0c6fdb2503"
+        },
+        {
+          "baseline_effective_file": {
+            "bytes": 22976,
+            "layer": 6,
+            "path": "usr/lib/x86_64-linux-gnu/engines-3/afalg.so",
+            "sha256": "2a23c428f5be39857cd511b9ce256f33fecaa3fe146e409e0b3ebd7133053fac"
+          },
+          "baseline_removed_occurrences": [
+            {
+              "bytes": 22976,
+              "layer": 0,
+              "path": "usr/lib/x86_64-linux-gnu/engines-3/afalg.so",
+              "sha256": "24750fef21c3a4df0daaeb54b5faf1adbf8cbe92f5f8df574a69ab526a4ea270"
+            }
+          ],
+          "candidate_effective_file": {
+            "bytes": 22976,
+            "layer": 1,
+            "path": "usr/lib/x86_64-linux-gnu/engines-3/afalg.so",
+            "sha256": "2a23c428f5be39857cd511b9ce256f33fecaa3fe146e409e0b3ebd7133053fac"
+          },
+          "disposition": "PASS removed superseded lower-layer bytes; effective final bytes unchanged from baseline",
+          "path": "usr/lib/x86_64-linux-gnu/engines-3/afalg.so",
+          "removed_sha256": "24750fef21c3a4df0daaeb54b5faf1adbf8cbe92f5f8df574a69ab526a4ea270"
+        },
+        {
+          "baseline_effective_file": {
+            "bytes": 56192,
+            "layer": 6,
+            "path": "usr/lib/x86_64-linux-gnu/engines-3/loader_attic.so",
+            "sha256": "e3647990f40d6e723aa5e8b51d5be420666607d0b25d0c7dd043071784383c11"
+          },
+          "baseline_removed_occurrences": [
+            {
+              "bytes": 56192,
+              "layer": 0,
+              "path": "usr/lib/x86_64-linux-gnu/engines-3/loader_attic.so",
+              "sha256": "c8e9c33bc895b72f7f35dd69ac55337e4dc049119d6a39d4df63214c93c932d2"
+            }
+          ],
+          "candidate_effective_file": {
+            "bytes": 56192,
+            "layer": 1,
+            "path": "usr/lib/x86_64-linux-gnu/engines-3/loader_attic.so",
+            "sha256": "e3647990f40d6e723aa5e8b51d5be420666607d0b25d0c7dd043071784383c11"
+          },
+          "disposition": "PASS removed superseded lower-layer bytes; effective final bytes unchanged from baseline",
+          "path": "usr/lib/x86_64-linux-gnu/engines-3/loader_attic.so",
+          "removed_sha256": "c8e9c33bc895b72f7f35dd69ac55337e4dc049119d6a39d4df63214c93c932d2"
+        },
+        {
+          "baseline_effective_file": {
+            "bytes": 26848,
+            "layer": 6,
+            "path": "usr/lib/x86_64-linux-gnu/engines-3/padlock.so",
+            "sha256": "fce2866637b62a88c87db09cb2d0c364f2f1ea932929c203a0d02f2963075033"
+          },
+          "baseline_removed_occurrences": [
+            {
+              "bytes": 26848,
+              "layer": 0,
+              "path": "usr/lib/x86_64-linux-gnu/engines-3/padlock.so",
+              "sha256": "8e66cf43cc3338989830b849ef89d7efc0d800a3cdc39e230ab6753b4e016da2"
+            }
+          ],
+          "candidate_effective_file": {
+            "bytes": 26848,
+            "layer": 1,
+            "path": "usr/lib/x86_64-linux-gnu/engines-3/padlock.so",
+            "sha256": "fce2866637b62a88c87db09cb2d0c364f2f1ea932929c203a0d02f2963075033"
+          },
+          "disposition": "PASS removed superseded lower-layer bytes; effective final bytes unchanged from baseline",
+          "path": "usr/lib/x86_64-linux-gnu/engines-3/padlock.so",
+          "removed_sha256": "8e66cf43cc3338989830b849ef89d7efc0d800a3cdc39e230ab6753b4e016da2"
+        },
+        {
+          "baseline_effective_file": {
+            "bytes": 5309400,
+            "layer": 6,
+            "path": "usr/lib/x86_64-linux-gnu/libcrypto.so.3",
+            "sha256": "2785b623b3867b92d9c996b65b475a2e7ea048fd62155b80db5fbc1ead88b05e"
+          },
+          "baseline_removed_occurrences": [
+            {
+              "bytes": 5309400,
+              "layer": 0,
+              "path": "usr/lib/x86_64-linux-gnu/libcrypto.so.3",
+              "sha256": "6866ed711dab8927e1bf82bf1cd30e828bdfc34f3cc1e83b1c9eb01ce6c37d9a"
+            }
+          ],
+          "candidate_effective_file": {
+            "bytes": 5309400,
+            "layer": 1,
+            "path": "usr/lib/x86_64-linux-gnu/libcrypto.so.3",
+            "sha256": "2785b623b3867b92d9c996b65b475a2e7ea048fd62155b80db5fbc1ead88b05e"
+          },
+          "disposition": "PASS removed superseded lower-layer bytes; effective final bytes unchanged from baseline",
+          "path": "usr/lib/x86_64-linux-gnu/libcrypto.so.3",
+          "removed_sha256": "6866ed711dab8927e1bf82bf1cd30e828bdfc34f3cc1e83b1c9eb01ce6c37d9a"
+        },
+        {
+          "baseline_effective_file": {
+            "bytes": 30795392,
+            "layer": 6,
+            "path": "usr/lib/x86_64-linux-gnu/libicudata.so.74.2",
+            "sha256": "e0d2bcedfdcc59a2e8e1fd6391b3a5b25b23ee9a42141d920feb9dd1d625c3ec"
+          },
+          "baseline_removed_occurrences": [
+            {
+              "bytes": 30795392,
+              "layer": 1,
+              "path": "usr/lib/x86_64-linux-gnu/libicudata.so.74.2",
+              "sha256": "ddbb3718b8bd9cbd780e5ab08b4503c30a6c4fa0706ebe5d074ed6b596c1714e"
+            }
+          ],
+          "candidate_effective_file": {
+            "bytes": 30795392,
+            "layer": 1,
+            "path": "usr/lib/x86_64-linux-gnu/libicudata.so.74.2",
+            "sha256": "e0d2bcedfdcc59a2e8e1fd6391b3a5b25b23ee9a42141d920feb9dd1d625c3ec"
+          },
+          "disposition": "PASS removed superseded lower-layer bytes; effective final bytes unchanged from baseline",
+          "path": "usr/lib/x86_64-linux-gnu/libicudata.so.74.2",
+          "removed_sha256": "ddbb3718b8bd9cbd780e5ab08b4503c30a6c4fa0706ebe5d074ed6b596c1714e"
+        },
+        {
+          "baseline_effective_file": {
+            "bytes": 3455304,
+            "layer": 6,
+            "path": "usr/lib/x86_64-linux-gnu/libicui18n.so.74.2",
+            "sha256": "6868a94445128bb0dbb33d37318f9c18dfd742acc0310692e05dd7e09926f141"
+          },
+          "baseline_removed_occurrences": [
+            {
+              "bytes": 3455304,
+              "layer": 1,
+              "path": "usr/lib/x86_64-linux-gnu/libicui18n.so.74.2",
+              "sha256": "3550b194eb2cf2e6f798f033eb9ca279d498c21296b4a18790ce158d2023e47b"
+            }
+          ],
+          "candidate_effective_file": {
+            "bytes": 3455304,
+            "layer": 1,
+            "path": "usr/lib/x86_64-linux-gnu/libicui18n.so.74.2",
+            "sha256": "6868a94445128bb0dbb33d37318f9c18dfd742acc0310692e05dd7e09926f141"
+          },
+          "disposition": "PASS removed superseded lower-layer bytes; effective final bytes unchanged from baseline",
+          "path": "usr/lib/x86_64-linux-gnu/libicui18n.so.74.2",
+          "removed_sha256": "3550b194eb2cf2e6f798f033eb9ca279d498c21296b4a18790ce158d2023e47b"
+        },
+        {
+          "baseline_effective_file": {
+            "bytes": 59560,
+            "layer": 6,
+            "path": "usr/lib/x86_64-linux-gnu/libicuio.so.74.2",
+            "sha256": "96e9524c6d137a10c603c46a861a2ee50407df23fcfc117f1955cfa80a88fdc0"
+          },
+          "baseline_removed_occurrences": [
+            {
+              "bytes": 59560,
+              "layer": 1,
+              "path": "usr/lib/x86_64-linux-gnu/libicuio.so.74.2",
+              "sha256": "750b18b8bd63c4b60dd346de67fee24d08cc8da3dfc4cc3f709e514dc57a8493"
+            }
+          ],
+          "candidate_effective_file": {
+            "bytes": 59560,
+            "layer": 1,
+            "path": "usr/lib/x86_64-linux-gnu/libicuio.so.74.2",
+            "sha256": "96e9524c6d137a10c603c46a861a2ee50407df23fcfc117f1955cfa80a88fdc0"
+          },
+          "disposition": "PASS removed superseded lower-layer bytes; effective final bytes unchanged from baseline",
+          "path": "usr/lib/x86_64-linux-gnu/libicuio.so.74.2",
+          "removed_sha256": "750b18b8bd63c4b60dd346de67fee24d08cc8da3dfc4cc3f709e514dc57a8493"
+        },
+        {
+          "baseline_effective_file": {
+            "bytes": 77328,
+            "layer": 6,
+            "path": "usr/lib/x86_64-linux-gnu/libicutest.so.74.2",
+            "sha256": "de57b55fdc0dc32c4d133e32fee85182626daf69fd292742db001282b95df53c"
+          },
+          "baseline_removed_occurrences": [
+            {
+              "bytes": 77328,
+              "layer": 1,
+              "path": "usr/lib/x86_64-linux-gnu/libicutest.so.74.2",
+              "sha256": "549175dea22826a6d4c1a145d4e5796a6d38ccfd3b07f55be8e6250b5033c6e5"
+            }
+          ],
+          "candidate_effective_file": {
+            "bytes": 77328,
+            "layer": 1,
+            "path": "usr/lib/x86_64-linux-gnu/libicutest.so.74.2",
+            "sha256": "de57b55fdc0dc32c4d133e32fee85182626daf69fd292742db001282b95df53c"
+          },
+          "disposition": "PASS removed superseded lower-layer bytes; effective final bytes unchanged from baseline",
+          "path": "usr/lib/x86_64-linux-gnu/libicutest.so.74.2",
+          "removed_sha256": "549175dea22826a6d4c1a145d4e5796a6d38ccfd3b07f55be8e6250b5033c6e5"
+        },
+        {
+          "baseline_effective_file": {
+            "bytes": 224224,
+            "layer": 6,
+            "path": "usr/lib/x86_64-linux-gnu/libicutu.so.74.2",
+            "sha256": "f04986c198b9690ee6e512e232d2a1eff951fb1676fcf0c516cd7ac3125cd3c4"
+          },
+          "baseline_removed_occurrences": [
+            {
+              "bytes": 224224,
+              "layer": 1,
+              "path": "usr/lib/x86_64-linux-gnu/libicutu.so.74.2",
+              "sha256": "a93f8890099fe32aa569d5fe22e0537d632b144069da8b03a67d50401434b753"
+            }
+          ],
+          "candidate_effective_file": {
+            "bytes": 224224,
+            "layer": 1,
+            "path": "usr/lib/x86_64-linux-gnu/libicutu.so.74.2",
+            "sha256": "f04986c198b9690ee6e512e232d2a1eff951fb1676fcf0c516cd7ac3125cd3c4"
+          },
+          "disposition": "PASS removed superseded lower-layer bytes; effective final bytes unchanged from baseline",
+          "path": "usr/lib/x86_64-linux-gnu/libicutu.so.74.2",
+          "removed_sha256": "a93f8890099fe32aa569d5fe22e0537d632b144069da8b03a67d50401434b753"
+        },
+        {
+          "baseline_effective_file": {
+            "bytes": 2140336,
+            "layer": 6,
+            "path": "usr/lib/x86_64-linux-gnu/libicuuc.so.74.2",
+            "sha256": "9ccc3a068a5324d6c937f6846dc7d593446eeea73396bfa505e98af0619258d9"
+          },
+          "baseline_removed_occurrences": [
+            {
+              "bytes": 2140336,
+              "layer": 1,
+              "path": "usr/lib/x86_64-linux-gnu/libicuuc.so.74.2",
+              "sha256": "7560aadde38e5f4237a47a1ddd5891f9b36768a77a60faae30beee003ac01901"
+            }
+          ],
+          "candidate_effective_file": {
+            "bytes": 2140336,
+            "layer": 1,
+            "path": "usr/lib/x86_64-linux-gnu/libicuuc.so.74.2",
+            "sha256": "9ccc3a068a5324d6c937f6846dc7d593446eeea73396bfa505e98af0619258d9"
+          },
+          "disposition": "PASS removed superseded lower-layer bytes; effective final bytes unchanged from baseline",
+          "path": "usr/lib/x86_64-linux-gnu/libicuuc.so.74.2",
+          "removed_sha256": "7560aadde38e5f4237a47a1ddd5891f9b36768a77a60faae30beee003ac01901"
+        },
+        {
+          "baseline_effective_file": {
+            "bytes": 696512,
+            "layer": 6,
+            "path": "usr/lib/x86_64-linux-gnu/libssl.so.3",
+            "sha256": "4d1e02ad7927d724df5b3d59d6ec4f5a04e871fb74daf01c18d0714e2fafed2f"
+          },
+          "baseline_removed_occurrences": [
+            {
+              "bytes": 696512,
+              "layer": 0,
+              "path": "usr/lib/x86_64-linux-gnu/libssl.so.3",
+              "sha256": "a40e7b67489bbd257e432c700ff8f6a1ad796425b5eccecdc2930127fdd86624"
+            }
+          ],
+          "candidate_effective_file": {
+            "bytes": 696512,
+            "layer": 1,
+            "path": "usr/lib/x86_64-linux-gnu/libssl.so.3",
+            "sha256": "4d1e02ad7927d724df5b3d59d6ec4f5a04e871fb74daf01c18d0714e2fafed2f"
+          },
+          "disposition": "PASS removed superseded lower-layer bytes; effective final bytes unchanged from baseline",
+          "path": "usr/lib/x86_64-linux-gnu/libssl.so.3",
+          "removed_sha256": "a40e7b67489bbd257e432c700ff8f6a1ad796425b5eccecdc2930127fdd86624"
+        },
+        {
+          "baseline_effective_file": {
+            "bytes": 129256,
+            "layer": 6,
+            "path": "usr/lib/x86_64-linux-gnu/ossl-modules/legacy.so",
+            "sha256": "fe287afd950a247a621ec82c6f176f7c76f22c4626cd166a937be109a84e46c2"
+          },
+          "baseline_removed_occurrences": [
+            {
+              "bytes": 129256,
+              "layer": 0,
+              "path": "usr/lib/x86_64-linux-gnu/ossl-modules/legacy.so",
+              "sha256": "e639c7121825222dc720bd38aa1fca3ddcedd7d1213dc72ce006b8ccf541b547"
+            }
+          ],
+          "candidate_effective_file": {
+            "bytes": 129256,
+            "layer": 1,
+            "path": "usr/lib/x86_64-linux-gnu/ossl-modules/legacy.so",
+            "sha256": "fe287afd950a247a621ec82c6f176f7c76f22c4626cd166a937be109a84e46c2"
+          },
+          "disposition": "PASS removed superseded lower-layer bytes; effective final bytes unchanged from baseline",
+          "path": "usr/lib/x86_64-linux-gnu/ossl-modules/legacy.so",
+          "removed_sha256": "e639c7121825222dc720bd38aa1fca3ddcedd7d1213dc72ce006b8ccf541b547"
+        }
+      ],
+      "serialized_os_additions": [
+        {
+          "disposition": "PASS exact signed binary and complete DSC source closure",
+          "row": [
+            "libssl3t64",
+            "3.0.13-0ubuntu3.17",
+            "openssl"
+          ]
+        },
+        {
+          "disposition": "PASS exact signed binary and complete DSC source closure",
+          "row": [
+            "tar",
+            "1.35+dfsg-3ubuntu0.5",
+            "tar"
+          ]
+        }
+      ],
+      "serialized_os_removals": [
+        {
+          "baseline_final": {
+            "layer": 6,
+            "package_record": {
+              "Architecture": "all",
+              "Package": "ca-certificates",
+              "Source": null,
+              "Version": "20261130ubuntu0.24.04.1"
+            }
+          },
+          "candidate_final": {
+            "layer": 6,
+            "package_record": {
+              "Architecture": "all",
+              "Package": "ca-certificates",
+              "Source": null,
+              "Version": "20261130ubuntu0.24.04.1"
+            }
+          },
+          "disposition": "PASS removal of historical serialized version; newer final package identity retained unchanged",
+          "removed": [
+            "ca-certificates",
+            "20260816ubuntu0.24.04.2",
+            "ca-certificates"
+          ]
+        },
+        {
+          "baseline_final": {
+            "layer": 6,
+            "package_record": {
+              "Architecture": "amd64",
+              "Package": "libicu74",
+              "Source": "icu",
+              "Version": "74.2-1ubuntu3.3"
+            }
+          },
+          "candidate_final": {
+            "layer": 6,
+            "package_record": {
+              "Architecture": "amd64",
+              "Package": "libicu74",
+              "Source": "icu",
+              "Version": "74.2-1ubuntu3.3"
+            }
+          },
+          "disposition": "PASS removal of historical serialized version; newer final package identity retained unchanged",
+          "removed": [
+            "libicu74",
+            "74.2-1ubuntu3.1",
+            "icu"
+          ]
+        },
+        {
+          "baseline_final": {
+            "layer": 6,
+            "package_record": {
+              "Architecture": "amd64",
+              "Package": "libssl3t64",
+              "Source": "openssl",
+              "Version": "3.0.13-0ubuntu3.18"
+            }
+          },
+          "candidate_final": {
+            "layer": 6,
+            "package_record": {
+              "Architecture": "amd64",
+              "Package": "libssl3t64",
+              "Source": "openssl",
+              "Version": "3.0.13-0ubuntu3.18"
+            }
+          },
+          "disposition": "PASS removal of historical serialized version; newer final package identity retained unchanged",
+          "removed": [
+            "libssl3t64",
+            "3.0.13-0ubuntu3.16",
+            "openssl"
+          ]
+        },
+        {
+          "baseline_final": {
+            "layer": 6,
+            "package_record": {
+              "Architecture": "amd64",
+              "Package": "openssl",
+              "Source": null,
+              "Version": "3.0.13-0ubuntu3.18"
+            }
+          },
+          "candidate_final": {
+            "layer": 6,
+            "package_record": {
+              "Architecture": "amd64",
+              "Package": "openssl",
+              "Source": null,
+              "Version": "3.0.13-0ubuntu3.18"
+            }
+          },
+          "disposition": "PASS removal of historical serialized version; newer final package identity retained unchanged",
+          "removed": [
+            "openssl",
+            "3.0.13-0ubuntu3.16",
+            "openssl"
+          ]
+        }
+      ]
+    },
+    "caddy": {
+      "image_id": "sha256:fe9b674b7d174dbee1cf0ab2bc089303f4d2a7f25829871f2a2acf223d47db18",
+      "os_delta_count": 0
+    },
+    "postgres": {
+      "image_id": "sha256:b225667545ad14cea6b1c8a3d0f3fe5278bdf3b8f02b8fff5814783bf85a61cf",
+      "os_delta_count": 0
+    },
+    "tools": {
+      "image_id": "sha256:119d880408325dbfa627bc91bfd51cccc16f6dd9f43fa88dc09dec2e96f513f1",
+      "os_delta_count": 0
+    },
+    "web": {
+      "image_id": "sha256:b3c7ca1eaa15f3e16a2e0b37f33821de0939765f978f8c9136eab84795d99e97",
+      "os_delta_count": 0
+    }
+  },
+  "limitations": [
+    "Uses main-provided all-layer audit and hash-bound regular-file inventories; does not independently rescan images or execute them.",
+    "Retained lower-layer .17 bytes remain present; provenance PASS does not mean patched or security-cleared.",
+    "Historical receipts/archive remain unchanged; this supplement closes only their deferred OS rows."
+  ],
+  "managed_review": "Excluded; main reports PASS. This adapter does not approve managed/framework deltas.",
+  "prior_reviewed_deltas_sha256": "faa9ad4a9b65304575d497843a443b1d5e69b9f36d75145b4174b5b96663658c",
+  "remaining_os_rows": [],
+  "revision": "ef2dc2b32aa8532786dc9c069a003f6829f3c0c2",
+  "scope": "OS component/native/serialized-package additions AND removals only; source identity and provenance, not security clearance. Managed/framework decisions remain external.",
+  "source_archive": {
+    "bytes": 27013120,
+    "file": "os-0.1.5-source-updates.tar",
+    "sha256": "03fc4ecd7adb09003a1b7e21262705108ce2e0e653057b7272754cc83ae3747b"
+  },
+  "sources": [
+    {
+      "receipt": {
+        "receipt": "ubuntu/acquisition.json",
+        "sha256": "f2ec788cfbb3847cc9db1c289272229231cae75311d4e144c74aa304934f5c09"
+      },
+      "source_package": "tar",
+      "source_version": "1.35+dfsg-3ubuntu0.5"
+    },
+    {
+      "receipt": {
+        "receipt": "ubuntu-openssl-snapshot-dec02/acquisition.json",
+        "sha256": "100dea057f38e85cce91ae769d81e2e9ce92bc7e8c65d678730e5fd952864496"
+      },
+      "source_package": "openssl",
+      "source_version": "3.0.13-0ubuntu3.17"
+    }
+  ],
+  "status": "PASS",
+  "version": "0.1.5"
+}
