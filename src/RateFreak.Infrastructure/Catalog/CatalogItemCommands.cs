@@ -16,7 +16,7 @@ internal sealed class CatalogItemCommands(RateFreakDbContext db) : ICatalogItemC
         if (id is null || await db.CategoryAliases.AnyAsync(a => a.SourceCategoryId == id, ct)) return null;
         return await db.Categories.SingleOrDefaultAsync(c => c.Id == id && !c.IsHidden && (c.Scope == "public" || !publishing && c.Scope == "private" && c.OwnerUserId == actor), ct);
     }
-    private void Audit(Guid actor, Guid id, string action) => db.Add(new ModerationEvent { ActorId = actor, TargetType = "item", TargetId = id, Action = action, Reason = "Creator catalog " + action });
+    private void Audit(Guid actor, Guid id, string action) => db.Add(new ModerationEvent { ActorId = actor, TargetType = "item", TargetId = id, Action = action, Reason = "Catalog " + action });
     private static bool Valid(string? title, string? description)
     {
         if (title is null || description?.Any(c => char.IsControl(c) && c is not ('\n' or '\r' or '\t')) == true) return false;
@@ -24,7 +24,7 @@ internal sealed class CatalogItemCommands(RateFreakDbContext db) : ICatalogItemC
     }
     public async Task<MediaDetails?> ManageAsync(Guid actorId, Guid id, CancellationToken ct)
     {
-        var item = await db.MediaItems.AsNoTracking().Include(m => m.Category).Where(CatalogAccess.Manageable(actorId)).SingleOrDefaultAsync(m => m.Id == id, ct);
+        var item = await db.MediaItems.AsNoTracking().Include(m => m.Category).Where(CatalogAccess.Editable(actorId, await CatalogAccess.IsStaffAsync(db, actorId, ct))).SingleOrDefaultAsync(m => m.Id == id, ct);
         if (item is null) return null;
         using var metadata = JsonDocument.Parse(item.Metadata);
         return new(item.Id, item.MediaType, item.Title, item.Description, item.ReleaseDate, item.ImageReference, metadata.RootElement.Clone(), item.CreatedAt, item.UpdatedAt, [])
@@ -46,8 +46,9 @@ internal sealed class CatalogItemCommands(RateFreakDbContext db) : ICatalogItemC
         if (request.ExpectedRevision is null or <= 0 || !Valid(request.Title, request.Description)) return Result(CatalogStatus.Invalid);
         await using var tx = await db.Database.BeginTransactionAsync(ct); await ModerationLock.AcquireAsync(db, ct);
         if (!await db.Users.AnyAsync(u => u.Id == actorId, ct)) return Result(CatalogStatus.Forbidden);
-        var item = await db.MediaItems.AsNoTracking().SingleOrDefaultAsync(m => m.Id == id && m.CreatorUserId == actorId && m.Provenance == "user", ct);
+        var item = await db.MediaItems.AsNoTracking().Where(CatalogAccess.Editable(actorId, await CatalogAccess.IsStaffAsync(db, actorId, ct))).SingleOrDefaultAsync(m => m.Id == id, ct);
         if (item is null) return Result(CatalogStatus.NotFound); if (item.Revision != request.ExpectedRevision) return Result(CatalogStatus.Conflict);
+        if (item.Provenance == "system" && request.CategoryId != item.CategoryId) return Result(CatalogStatus.Invalid);
         var category = await CategoryAsync(actorId, request.CategoryId, item.Visibility == "public", ct); if (category is null) return Result(CatalogStatus.Invalid);
         await db.MediaItems.Where(m => m.Id == id).ExecuteUpdateAsync(s => s.SetProperty(m => m.Title, request.Title!.Trim()).SetProperty(m => m.Description, request.Description).SetProperty(m => m.CategoryId, category.Id).SetProperty(m => m.Revision, m => m.Revision + 1).SetProperty(m => m.UpdatedAt, DateTimeOffset.UtcNow), ct);
         Audit(actorId, id, "edit"); await db.SaveChangesAsync(ct); var result = await ManageAsync(actorId, id, ct); await tx.CommitAsync(ct); return new(CatalogStatus.Success, result);
@@ -57,11 +58,12 @@ internal sealed class CatalogItemCommands(RateFreakDbContext db) : ICatalogItemC
         if (request.ExpectedRevision is null or <= 0 || action is not ("publish" or "unpublish" or "archive" or "restore")) return Result(CatalogStatus.Invalid);
         await using var tx = await db.Database.BeginTransactionAsync(ct); await ModerationLock.AcquireAsync(db, ct);
         if (!await db.Users.AnyAsync(u => u.Id == actorId, ct)) return Result(CatalogStatus.Forbidden);
-        var item = await db.MediaItems.AsNoTracking().SingleOrDefaultAsync(m => m.Id == id && m.CreatorUserId == actorId && m.Provenance == "user", ct);
+        var item = await db.MediaItems.AsNoTracking().Where(CatalogAccess.Editable(actorId, await CatalogAccess.IsStaffAsync(db, actorId, ct))).SingleOrDefaultAsync(m => m.Id == id, ct);
         if (item is null) return Result(CatalogStatus.NotFound); if (item.Revision != request.ExpectedRevision) return Result(CatalogStatus.Conflict);
+        if (item.Provenance == "system" && action is not ("archive" or "restore")) return Result(CatalogStatus.Invalid);
         if (action == "publish" && (item.IsArchived || item.IsHidden || await CategoryAsync(actorId, item.CategoryId, true, ct) is null)) return Result(CatalogStatus.Invalid);
         var archived = action == "archive" || action != "restore" && item.IsArchived;
-        var visibility = action == "publish" ? "public" : action is "unpublish" or "restore" ? "private" : item.Visibility;
+        var visibility = action == "publish" ? "public" : action == "restore" && item.Provenance == "system" ? "public" : action is "unpublish" or "restore" ? "private" : item.Visibility;
         await db.MediaItems.Where(m => m.Id == id).ExecuteUpdateAsync(s => s.SetProperty(m => m.IsArchived, archived).SetProperty(m => m.Visibility, visibility).SetProperty(m => m.Revision, m => m.Revision + 1).SetProperty(m => m.UpdatedAt, DateTimeOffset.UtcNow), ct);
         Audit(actorId, id, action); await db.SaveChangesAsync(ct); var result = await ManageAsync(actorId, id, ct); await tx.CommitAsync(ct); return new(CatalogStatus.Success, result);
     }

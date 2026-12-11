@@ -66,3 +66,19 @@ it('clears cached feed pages after making a catalog item private',async()=>{
  render(<QueryClientProvider client={client}><SessionContext.Provider value={{account:{id,handle:'gardener',displayName:'Gardener',email:'a@example.test',createdAt:'2026-01-01'},isLoading:false,isTransitioning:false,error:null,refresh:vi.fn(),runExclusive:fn=>fn(),changeIdentity:vi.fn()}}><ItemEditor initial={{...saved,visibility:'public'}} viewer={id} active/></SessionContext.Provider></QueryClientProvider>);
  fireEvent.click(screen.getByRole('button',{name:'Make private'}));await waitFor(()=>expect(client.getQueryData(feedKey)).toBeUndefined());
 });
+
+it("lets staff remove a provider item and restore it without custom visibility controls", async () => {
+  const provider = { ...saved, type: "movie" as const, provenance: "system", visibility: "public" as const };
+  fetchMock.mockImplementation(async (url) => String(url).includes("auth/csrf") ? Response.json({ requestToken: "csrf" }) : Response.json({ ...provider, isArchived: String(url).endsWith("/archive"), revision: 2 }));
+  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  render(<QueryClientProvider client={client}><SessionContext.Provider value={{ account: { id: "staff", handle: "moderator", displayName: "Moderator", email: "staff@example.test", createdAt: "2026-01-01" }, isLoading: false, isTransitioning: false, error: null, refresh: vi.fn(), runExclusive: fn => fn(), changeIdentity: vi.fn() }}><ItemEditor initial={provider} viewer="staff" active /></SessionContext.Provider></QueryClientProvider>);
+  expect(screen.queryByRole("combobox", { name: "Category" })).toBeNull();
+  expect(screen.queryByRole("button", { name: "Make private" })).toBeNull();
+  expect(screen.getByRole("button", { name: "Upload image" })).toBeVisible();
+  fireEvent.click(screen.getByRole("button", { name: "Remove from catalog" }));
+  fireEvent.click(await screen.findByRole("button", { name: "Restore item" }));
+  await screen.findByRole("button", { name: "Remove from catalog" });
+  const paths = fetchMock.mock.calls.map(([url]) => String(url));
+  expect(paths).toContain(`/api/v1/media/${id}/archive`);
+  expect(paths).toContain(`/api/v1/media/${id}/restore`);
+});

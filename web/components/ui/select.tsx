@@ -17,6 +17,7 @@ export function Select({ children, value, defaultValue, disabled, required, name
   const initialValue = String(defaultValue ?? options.find(option => !option.props.disabled)?.props.value ?? "");
   const [uncontrolled, setUncontrolled] = useState(initialValue);
   const [container, setContainer] = useState<HTMLDivElement | null>(null);
+  const ignoreTriggerClick = useRef(false);
   const [open, setOpen] = useState(false);
   const [invalid, setInvalid] = useState(false);
   const selected = String(value ?? uncontrolled);
@@ -68,12 +69,31 @@ export function Select({ children, value, defaultValue, disabled, required, name
         "aria-describedby": [props["aria-describedby"], invalid ? errorId : undefined].filter(Boolean).join(" ") || undefined,
         "aria-invalid": invalid || props["aria-invalid"],
         "aria-required": required,
-      }} ref={trigger} className={[styles.trigger, className].filter(Boolean).join(" ")}>
+      }} ref={trigger} onPointerDown={event => {
+        // Use click for both mouse and touch so the trigger consistently toggles.
+        event.preventDefault();
+      }} onClick={event => {
+        event.preventDefault();
+        if (ignoreTriggerClick.current) {
+          ignoreTriggerClick.current = false;
+          return;
+        }
+        if (native.current?.matches(":disabled") || container?.closest("[hidden], [inert]")) return;
+        trigger.current?.focus();
+        setOpen(previous => !previous);
+      }} className={[styles.trigger, className].filter(Boolean).join(" ")}>
         <SelectPrimitive.Value placeholder="Choose an option" />
         <SelectPrimitive.Icon asChild><IconChevronDown size={18} stroke={1.75} aria-hidden="true" /></SelectPrimitive.Icon>
       </SelectPrimitive.Trigger>
       <SelectPrimitive.Portal container={container}>
-        <SelectPrimitive.Content position="popper" sideOffset={6} collisionPadding={12} className={styles.content}>
+        <SelectPrimitive.Content onPointerDownOutside={event => {
+          const pointer = event.detail.originalEvent;
+          const rect = trigger.current?.getBoundingClientRect();
+          if (rect && pointer.clientX >= rect.left && pointer.clientX <= rect.right && pointer.clientY >= rect.top && pointer.clientY <= rect.bottom) {
+            ignoreTriggerClick.current = true;
+            window.setTimeout(() => { ignoreTriggerClick.current = false; }, 500);
+          }
+        }} position="popper" sideOffset={6} collisionPadding={12} className={styles.content}>
           <SelectPrimitive.ScrollUpButton className={styles.scrollButton}><IconChevronUp size={16} aria-hidden="true" /></SelectPrimitive.ScrollUpButton>
           <SelectPrimitive.Viewport className={styles.viewport}>
             {options.map(option => <SelectPrimitive.Item key={optionValue(option)} value={encode(optionValue(option))} data-value={optionValue(option)} disabled={option.props.disabled} className={styles.option}>

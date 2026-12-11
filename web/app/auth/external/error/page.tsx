@@ -1,3 +1,4 @@
+import { IconArrowLeft } from "@tabler/icons-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AuthPanel } from "@/features/auth/components/auth-panel";
@@ -7,6 +8,6 @@ export default function ExternalErrorPage() {
   return <AuthPanel title="Let’s try that again." description="Your provider sign-in couldn’t be completed.">
     <div className={styles.success}><p>The request may have expired or been cancelled. Start a new sign-in to continue.</p>
     <p>If you already have an account with that email, log in to it first, then link Google or GitHub from account settings.</p>
-    <p><Link href="/login">Back to login</Link></p><p><Link href="/account">Go to account settings</Link></p></div>
+    <p><Link href="/login"><IconArrowLeft size={18} aria-hidden="true" />Back to login</Link></p><p><Link href="/account">Go to account settings</Link></p></div>
   </AuthPanel>;
 }

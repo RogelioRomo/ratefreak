@@ -1,4 +1,5 @@
 "use client";
+import { IconArrowLeft } from "@tabler/icons-react";
 import Link from "next/link";
 import { useEffect } from "react";
 import type { ComponentProps } from "react";
@@ -40,5 +41,5 @@ export function BrowseReturnLink({ fallback, className, children }: { fallback: 
   const source = search.getAll("returnTo").length === 1 ? safeBrowseReturnTo(search.get("returnTo")) : null;
   const href = source ?? fallback;
   const label = href.startsWith("/library") ? "Back to library" : href.startsWith("/catalog/discover") ? "Back to discovery" : "Back to catalog";
-  return <Link className={className} href={href} scroll={positions.has(href) ? false : undefined}>{children}{label}</Link>;
+  return <Link className={className} href={href} scroll={positions.has(href) ? false : undefined}>{children ?? <IconArrowLeft size={18} aria-hidden="true" />}{label}</Link>;
 }

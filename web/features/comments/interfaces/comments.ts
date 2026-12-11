@@ -1,7 +1,7 @@
 import type { ReviewAuthor, ReviewDetails } from "@/features/personal/interfaces/personal";
 export interface CommentInput { body: string; isSpoiler: boolean }
 export interface CommentDetails extends CommentInput { id: string; reviewId: string; author: ReviewAuthor; createdAt: string; updatedAt: string }
-export interface CommentPage { items: CommentDetails[]; page: number; pageSize: number; totalCount: number }
+export interface CommentPage { items: CommentDetails[]; page: number; pageSize: number; totalPages?: number; totalCount: number }
 export interface DiscussionProps { reviewId: string }
 export interface DiscussionPageProps { params: Promise<{ id: string }> }
 export interface CommentListProps extends DiscussionProps { page: number; enabled?: boolean }

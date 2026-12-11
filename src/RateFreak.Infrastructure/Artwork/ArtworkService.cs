@@ -16,7 +16,7 @@ internal sealed class ArtworkService(RateFreakDbContext db, IArtworkStorage stor
     {
         if (!options.Value.Enabled) return new(CatalogStatus.Unavailable);
         if (expectedRevision <= 0) return new(CatalogStatus.Invalid);
-        if (!await db.MediaItems.AnyAsync(m => m.Id == itemId && m.CreatorUserId == actorId, ct)) return new(CatalogStatus.NotFound);
+        if (!await db.MediaItems.Where(CatalogAccess.Editable(actorId, await CatalogAccess.IsStaffAsync(db, actorId, ct))).AnyAsync(m => m.Id == itemId, ct)) return new(CatalogStatus.NotFound);
         DecodedArtwork decoded;
         try { decoded = await decoder.DecodeAsync(input, ct); } catch (ArgumentException) { return new(CatalogStatus.Invalid); }
         string? oldKey = null;
@@ -26,7 +26,7 @@ internal sealed class ArtworkService(RateFreakDbContext db, IArtworkStorage stor
             await using (var tx = await db.Database.BeginTransactionAsync(ct))
             {
                 await ModerationLock.AcquireAsync(db, ct);
-                var item = await db.MediaItems.AsNoTracking().SingleOrDefaultAsync(m => m.Id == itemId && m.CreatorUserId == actorId, ct);
+                var item = await db.MediaItems.AsNoTracking().Where(CatalogAccess.Editable(actorId, await CatalogAccess.IsStaffAsync(db, actorId, ct))).SingleOrDefaultAsync(m => m.Id == itemId, ct);
                 if (item is null) return new(CatalogStatus.NotFound); if (item.Revision != expectedRevision) { await storage.DeleteAsync(staged.Key, ct); return new(CatalogStatus.Conflict); }
                 var asset = await db.Set<ArtworkAsset>().SingleOrDefaultAsync(a => a.ItemId == itemId, ct); oldKey = asset?.StorageKey;
                 asset ??= new ArtworkAsset { ItemId = itemId }; if (db.Entry(asset).State == EntityState.Detached) db.Add(asset);
@@ -54,7 +54,7 @@ internal sealed class ArtworkService(RateFreakDbContext db, IArtworkStorage stor
         await using (var tx = await db.Database.BeginTransactionAsync(ct))
         {
             await ModerationLock.AcquireAsync(db, ct);
-            var item = await db.MediaItems.AsNoTracking().SingleOrDefaultAsync(m => m.Id == itemId && m.CreatorUserId == actorId, ct);
+            var item = await db.MediaItems.AsNoTracking().Where(CatalogAccess.Editable(actorId, await CatalogAccess.IsStaffAsync(db, actorId, ct))).SingleOrDefaultAsync(m => m.Id == itemId, ct);
             if (item is null) return new(CatalogStatus.NotFound); if (item.Revision != expectedRevision) return new(CatalogStatus.Conflict);
             var asset = await db.Set<ArtworkAsset>().SingleOrDefaultAsync(a => a.ItemId == itemId, ct); key = asset?.StorageKey;
             if (asset is not null) db.Remove(asset);

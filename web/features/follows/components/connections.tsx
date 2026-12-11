@@ -1,4 +1,5 @@
 "use client";
+import { Pagination } from "@/components/ui/pagination";
 import { Avatar } from "@/features/profiles/components/avatar";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -25,7 +26,7 @@ export function Connections({ userId, handle }: ConnectionsProps) {
   {!filters ? <><p role="alert">Invalid connection filters.</p><Link href={`/users/${handle}`}>Reset connections</Link></> : list.isPending ? <LoadingState label="Loading connections…" /> : list.isError ? <ErrorState title="Connections unavailable" description="The account may be missing, or requests may be limited. Wait and try again." onRetry={() => void list.refetch()} /> : <>
    <p className={styles.summary}>{filters.direction === "followers" ? "Followers" : "Following"}: {list.data.totalCount}</p>
    {list.data.items.length ? <ul className={styles.list}>{list.data.items.map(user => <li key={user.id}><Avatar reference={user.avatarUrl} /><Link href={`/users/${user.handle}`}>{user.displayName}</Link><p>@{user.handle}</p></li>)}</ul> : <p>{filters.page === 1 ? "No connections to show yet." : "No connections on this page."}</p>}
-   <nav className={styles.paging} aria-label="Connection pages">{filters.page > 1 && <Link href={connectionHref(handle, { ...filters, page: filters.page - 1 })}>Previous</Link>}{filters.page < 10000 && filters.page * 20 < list.data.totalCount && <Link href={connectionHref(handle, { ...filters, page: filters.page + 1 })}>Next</Link>}{filters.page > 1 && !list.data.items.length && <Link href={connectionHref(handle, { ...filters, page: 1 })}>First page</Link>}</nav>
+   <Pagination page={filters.page} totalPages={list.data.totalPages} label="Connection pages" href={page => connectionHref(handle, { ...filters, page })} />
   </>}
  </div>;
 }

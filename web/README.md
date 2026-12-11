@@ -624,3 +624,14 @@ On small screens, secondary library filters collapse behind **Filters and sort**
 search and submission remain visible. Existing selections still apply while the
 filters are collapsed. Title artwork is compact, with a **Track, rate or review**
 shortcut below the title; provider previews put importing before long descriptions.
+
+Numbered pagination uses the API's `totalPages` field, including provider searches,
+with icon controls for first, previous, next and last pages. The API bounds totals
+to reachable pages (10,000 for local lists, 500 for provider search). Activity feeds
+retain cursor-based loading.
+
+Catalog detail responses include `canManage`. Admins and moderators can manage
+provider items from the detail page: correct the title, description or artwork,
+and remove or restore the item in the catalog. Removal archives the item and
+preserves ratings and collection memberships. The API checks current staff roles
+for each edit; custom items remain editable by their creators.

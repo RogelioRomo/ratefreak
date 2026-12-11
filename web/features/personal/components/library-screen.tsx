@@ -1,4 +1,5 @@
 "use client";
+import { Pagination } from "@/components/ui/pagination";
 import { safeBrowseReturnTo } from "@/shared/navigation/browse-return";
 import { useBrowseRestoration } from "@/shared/navigation/browse-navigation";
 import { Select } from "@/components/ui/select";
@@ -99,7 +100,7 @@ function LibraryContent({ accountId }: LibraryContentProps) {
     {library.isError && library.data && isRecoverableReadError(library.error) && <ReadErrorState error={library.error} title="Library unavailable." description="We couldn’t refresh your library. Showing the previous list; your unsaved changes are kept." onRetry={() => void library.refetch()} />}
     {library.isPending ? <LoadingState layout="library" label="Loading your library…" /> : !library.data || (library.isError && !isRecoverableReadError(library.error)) ? <ReadErrorState error={library.error} returnTo="/library" title="Library unavailable." description="Please wait if requests are limited, then try again." onRetry={() => void library.refetch()} /> : !library.data.items.length ? <LibraryEmpty filters={filters} /> : <>
       <ul className={styles.libraryList} aria-busy={library.isFetching}>{library.data.items.map(item => <LibraryRow key={item.media.id} item={item} source={source} accountId={accountId} onSaved={saved} onSaving={() => setMessage("")} />)}</ul>
-      <nav className={styles.pagination} aria-label="Library pages">{filters.page > 1 ? <Link href={href(filters.page - 1)}>Previous</Link> : <span>Previous</span>}<span>Page {filters.page}</span>{filters.page < Math.ceil(library.data.totalCount / 20) && filters.page < 10000 ? <Link href={href(filters.page + 1)}>Next</Link> : <span>Next</span>}</nav>
+      <Pagination page={filters.page} totalPages={library.data.totalPages} label="Library pages" href={href} />
     </>}
   </>;
 }

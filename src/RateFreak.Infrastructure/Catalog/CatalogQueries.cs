@@ -47,7 +47,7 @@ internal sealed class CatalogQueries(RateFreakDbContext context) : ICatalogQueri
         using var metadata = JsonDocument.Parse(item.Metadata);
         var result = new MediaDetails(item.Id, item.MediaType, item.Title, item.Description, item.ReleaseDate,
             MusicBrainzArtwork.Album(item.ImageReference, item.MediaType == "album" ? mappings.FirstOrDefault(e => e.Provider == "musicbrainz" && e.Namespace == "release-group")?.ExternalId : null), metadata.RootElement.Clone(), item.CreatedAt, item.UpdatedAt, mappings)
-        { Category = new(item.Category.Id, item.Category.Name, item.Category.Scope, item.Category.Revision, item.Category.IsHidden, item.Category.IsSeeded, item.Category.OwnerUserId), CreatorUserId = item.CreatorUserId, Provenance = item.Provenance, Visibility = item.Visibility, IsArchived = item.IsArchived, IsHidden = item.IsHidden, Revision = item.Revision };
+        { CanManage = viewerId is Guid actor && (item.Provenance == "user" && item.CreatorUserId == actor || item.Provenance == "system" && await CatalogAccess.IsStaffAsync(context, actor, cancellationToken)), Category = new(item.Category.Id, item.Category.Name, item.Category.Scope, item.Category.Revision, item.Category.IsHidden, item.Category.IsSeeded, item.Category.OwnerUserId), CreatorUserId = item.CreatorUserId, Provenance = item.Provenance, Visibility = item.Visibility, IsArchived = item.IsArchived, IsHidden = item.IsHidden, Revision = item.Revision };
         await tx.CommitAsync(cancellationToken); return result;
     }
 }

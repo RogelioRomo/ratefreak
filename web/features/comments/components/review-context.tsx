@@ -1,4 +1,5 @@
 "use client";
+import { IconArrowLeft } from "@tabler/icons-react";
 import { Avatar } from "@/features/profiles/components/avatar";
 import Link from "next/link";
 import { ReportControl } from "@/features/reporting/components/report-control";
@@ -11,5 +12,5 @@ export function ReviewContext({ review, available = true }: ReviewContextProps) 
  return <section className={styles.context} aria-label="Original review"><h2><Avatar reference={review.author.avatarUrl} />Review by <Link href={`/users/${review.author.handle}`}>{review.author.displayName}</Link></h2><p className={styles.meta}>@{review.author.handle} · <time dateTime={review.createdAt}>{review.createdAt.slice(0, 10)}</time></p>
  {review.isSpoiler && <Button variant="secondary" aria-expanded={revealed} onClick={() => setRevealed(!revealed)}>{revealed ? "Hide review spoilers" : "Show review spoilers"}</Button>}
  {(!review.isSpoiler || revealed) && <p className={styles.body}>{review.body}</p>}
- <ReportControl target={{type:"review",id:review.id,authorId:review.author.id}} available={available}/><div className={styles.actions}><Link href={`/catalog/${review.mediaId}`}>Back to title</Link></div></section>;
+ <ReportControl target={{type:"review",id:review.id,authorId:review.author.id}} available={available}/><div className={styles.actions}><Link href={`/catalog/${review.mediaId}`}><IconArrowLeft size={18} aria-hidden="true" />Back to title</Link></div></section>;
 }

@@ -12,3 +12,8 @@ it("uses bounded paging and deletes membership without deleting the catalog item
  mock.mockResolvedValueOnce(Response.json({ items: [], page: 2, pageSize: 20, totalCount: 0 })); const signal = new AbortController().signal; await getItems(id.toUpperCase(), 2, signal); await deleteItem(id, id, 8, signal);
  expect(mock.mock.calls[0][0]).toBe(`/api/v1/collections/${id}/items?page=2&pageSize=20`); expect(mock.mock.calls.filter(([, o]) => o?.method === "DELETE").map(([url]) => url)).toEqual([`/api/v1/collections/${id}/items/${id}?expectedRevision=8`]);
 });
+
+it("preserves the API page count for collection entries", async () => {
+ mock.mockResolvedValueOnce(Response.json({ items: [], page: 2, pageSize: 20, totalCount: 83, totalPages: 5 }));
+ expect((await getItems(id, 2, new AbortController().signal)).totalPages).toBe(5);
+});

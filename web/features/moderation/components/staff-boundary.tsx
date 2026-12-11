@@ -1,4 +1,5 @@
 'use client';
+import { IconArrowLeft } from "@tabler/icons-react";
 import Link from 'next/link';
 import {usePathname,useSearchParams} from 'next/navigation';
 import {useQueryClient} from '@tanstack/react-query';
@@ -29,6 +30,6 @@ function AccountBoundary({accountId,active,children}:StaffBoundaryProps&{account
   try{await getReports({status:'open',page:1},controller.signal);if(latest.current&&!controller.signal.aborted)store.allow(accountId);}
   catch{if(!controller.signal.aborted)setError('Staff access could not be verified. Wait if requests are limited, then try again.');}
   finally{request.current=null;setBusy(false);}
- }}>Check staff access again</Button><p><Link href="/account">Back to account</Link></p></div>;
+ }}>Check staff access again</Button><p><Link href="/account"><IconArrowLeft size={18} aria-hidden="true" />Back to account</Link></p></div>;
  return <StaffContext.Provider value={{accountId,active}}>{!active&&<p role="status">Checking your session. Staff content is concealed.</p>}<div hidden={!active} inert={!active}>{children}</div></StaffContext.Provider>;
 }

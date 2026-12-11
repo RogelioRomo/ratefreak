@@ -1,7 +1,7 @@
 "use client";
+import { Pagination } from "@/components/ui/pagination";
 import { BrowseLink, useBrowseRestoration } from "@/shared/navigation/browse-navigation";
 import Link from "next/link";
-import { IconArrowLeft, IconArrowRight } from "@tabler/icons-react";
 import type { CatalogResultsProps } from "../interfaces/component-props";
 import { catalogHref, mediaLabels } from "../query/filters";
 import { MediaArtwork } from "./media-artwork";
@@ -10,7 +10,7 @@ import styles from "./catalog-results.module.css";
 export function CatalogResults({ data, filters }: CatalogResultsProps) {
   const source = catalogHref(filters);
   useBrowseRestoration(source, true);
-  const pages = Math.ceil(data.totalCount / filters.pageSize);
+  const pages = (data.totalPages ?? 1);
   if (!data.items.length) {
     const outOfRange = filters.page > 1;
     const filtered = !!(filters.q || filters.type);
@@ -30,10 +30,6 @@ export function CatalogResults({ data, filters }: CatalogResultsProps) {
       </BrowseLink>
       <p className={styles.meta}>{mediaLabels[item.type]}{item.releaseDate ? ` · ${item.releaseDate.slice(0, 4)}` : ""}</p>
     </li>)}</ul>
-    <nav className={styles.pagination} aria-label="Catalog pages">
-      {filters.page > 1 ? <Link href={catalogHref({ ...filters, page: filters.page - 1 })} rel="prev"><IconArrowLeft size={18} aria-hidden="true" />Previous</Link> : <span>Previous</span>}
-      <span>Page {filters.page}</span>
-      {filters.page < pages && filters.page < 10000 ? <Link href={catalogHref({ ...filters, page: filters.page + 1 })} rel="next">Next<IconArrowRight size={18} aria-hidden="true" /></Link> : <span>Next</span>}
-    </nav>
+    <Pagination page={filters.page} totalPages={data.totalPages} label="Catalog pages" href={page => catalogHref({ ...filters, page })} />
   </section>;
 }

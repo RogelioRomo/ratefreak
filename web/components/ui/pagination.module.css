@@ -1,0 +1,6 @@
+.pagination { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: .375rem; margin-block: 1.5rem; }
+.slot { display: flex; align-items: center; gap: .375rem; }
+.pagination a, .pagination button { display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; min-height: 2.75rem; padding: .5rem; border: 1px solid var(--input-border); border-radius: var(--radius-small); background: var(--input-surface); color: var(--foreground); cursor: pointer; }
+.pagination button:disabled { opacity: .4; cursor: default; }
+.pagination a:hover, .pagination button:hover:enabled { border-color: var(--accent); }
+.status { padding-inline: .375rem; font-size: .875rem; white-space: nowrap; }

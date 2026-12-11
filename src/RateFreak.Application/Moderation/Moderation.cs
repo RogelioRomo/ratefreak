@@ -20,7 +20,10 @@ public sealed record ReportDetail(ReportSummary Report, string? Details, Moderat
 public sealed record ModerationAuditEntry(Guid Id, DateTimeOffset CreatedAt, Guid? ActorId, string ActorKind,
     string Action, string TargetType, Guid TargetId, Guid? ReportId, string Reason,
     bool? Before, bool? After, DateTimeOffset? ReviewedUpdatedAt);
-public sealed record ModerationPage<T>(IReadOnlyList<T> Items, int Page, int PageSize, int TotalCount);
+public sealed record ModerationPage<T>(IReadOnlyList<T> Items, int Page, int PageSize, int TotalCount)
+{
+    public int TotalPages => Math.Clamp((int)Math.Ceiling(TotalCount / (double)Math.Max(1, PageSize)), 1, 10000);
+}
 public enum ModerationStatus { Success, NotFound, Conflict, Forbidden, Invalid }
 public sealed record ModerationResult(ModerationStatus Status, object? Value = null);
 public interface IModerationService

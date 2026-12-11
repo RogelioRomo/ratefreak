@@ -1,7 +1,7 @@
 "use client";
+import { Pagination } from "@/components/ui/pagination";
 import { ApiError } from "@/shared/api/api-error";
 import { useState } from "react";
-import Link from "next/link";
 import { ErrorState } from "@/components/ui/error-state";
 import { RefreshStatus } from "@/components/ui/refresh-status";
 import { LoadingState } from "@/components/ui/loading-state";
@@ -22,6 +22,6 @@ export function CommentList({ reviewId, page, enabled = true }: CommentListProps
   <div hidden={missing} inert={missing}>
   <p className={styles.hint}>Comments: {comments.data.totalCount} · Oldest first</p>
   {comments.data.items.length ? <ul className={styles.list} aria-busy={comments.isFetching}>{comments.data.items.map(comment => <li key={comment.id}><CommentCard comment={comment} enabled={enabled && !missing} onDeleted={() => setMessage("Comment deleted.")} /></li>)}</ul> : <p>{page === 1 ? "No comments yet." : "No comments on this page."}</p>}
-  <nav className={styles.paging} aria-label="Comment pages">{page > 1 && <Link href={discussionHref(reviewId, page - 1)}>Previous comments</Link>}{page * 20 < comments.data.totalCount && page < 10000 && <Link href={discussionHref(reviewId, page + 1)}>Next comments</Link>}{page > 1 && !comments.data.items.length && <Link href={discussionHref(reviewId)}>First comment page</Link>}</nav>
+  <Pagination page={page} totalPages={comments.data.totalPages} label="Comment pages" href={page => discussionHref(reviewId, page)} />
  </div></>;
 }

@@ -55,13 +55,15 @@ public sealed partial class IgdbTests
         {
             var body=await request.Content!.ReadAsStringAsync(ct);
             Assert.Contains("search \"a\\\"; where id=1; \\\\b\";",body);
-            Assert.Contains("game_type = (0,8,9)",body);Assert.Contains("version_parent = null",body);Assert.Contains("limit 20; offset 20;",body);
+            Assert.Contains("game_type = (0,8,9)",body);Assert.Contains("version_parent = null",body);
+            if (request.RequestUri!.AbsolutePath.EndsWith("/count", StringComparison.Ordinal)) return Json("{\"count\":41}");
+            Assert.Contains("limit 20; offset 20;",body);
             return Json("["+Game+","+Game.Replace("1942","1943").Replace("\"game_type\":0","\"game_type\":1")+"]");
         });
         using var authHandler=new Handler((_,_)=>Task.FromResult(Json(TokenJson)));
         using var games=new HttpClient(handler);using var auth=new HttpClient(authHandler);using var session=new IgdbSession(TimeProvider.System);
         var page=await Provider(games,auth,session).SearchAsync("a\"; where id=1; \\b","video_game",2,Ct);
-        Assert.Equal(2,page.Page);Assert.Single(page.Items);
+        Assert.Equal(2,page.Page);Assert.Equal(3,page.TotalPages);Assert.Single(page.Items);
     }
 
     [Theory]

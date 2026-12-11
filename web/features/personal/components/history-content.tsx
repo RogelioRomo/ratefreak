@@ -1,4 +1,5 @@
 "use client";
+import { Pagination } from "@/components/ui/pagination";
 import Link from "next/link";
 import { useEffect, useRef, type MouseEvent } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -28,7 +29,7 @@ export function HistoryContent({ accountId }: HistoryContentProps) {
   useEffect(() => { if (unauthorized) void refresh().catch(() => {}); }, [unauthorized, refresh]);
   const data = history.data;
   const page = filters?.page ?? 1;
-  const lastPage = data ? Math.max(1, Math.ceil(data.totalCount / 20)) : 1;
+  const lastPage = data ? (data.totalPages ?? 1) : 1;
   const repairedHref = data && filters ? historyHref({ ...filters, year: data.year, page: lastPage }) : null;
   useEffect(() => {
     if (history.isFetching) return;
@@ -80,6 +81,6 @@ export function HistoryContent({ accountId }: HistoryContentProps) {
     {data.missingDateCount > 0 && <p className={styles.missing}>{data.missingDateCount} completed {data.missingDateCount === 1 ? "title has" : "titles have"} no completion date across your library. They aren’t included in dated totals. <Link href="/library?status=completed">Review completed titles</Link></p>}
     <p ref={results} tabIndex={-1} aria-label="History results" className={personal.summary}>{data.totalCount} {data.totalCount === 1 ? "title" : "titles"} · {period} · Page {page}</p>
     {data.items.length ? <HistoryTimeline items={data.items} /> : <section className={personal.empty}><h2>No dated completions in this period.</h2><p>Choose another period, or add a completion date to a completed title.</p><Link className={personal.link} href="/library">Open your library</Link></section>}
-    {lastPage > 1 && <nav className={personal.pagination} aria-label="History pages">{page > 1 ? <Link onClick={prepareNavigation} href={href(page - 1)}>Previous</Link> : <span>Previous</span>}<span>Page {page} of {lastPage}</span>{page < lastPage && page < 10000 ? <Link onClick={prepareNavigation} href={href(page + 1)}>Next</Link> : <span>Next</span>}</nav>}
+    {lastPage > 1 && <Pagination page={page} totalPages={data.totalPages} label="History pages" href={href} onNavigate={prepareNavigation} />}
   </div></>;
 }

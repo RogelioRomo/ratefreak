@@ -13,11 +13,15 @@ public sealed record MediaDetails(Guid Id, string Type, string Title, string? De
     public Guid? CreatorUserId { get; init; }
     public string Provenance { get; init; } = "system";
     public string Visibility { get; init; } = "public";
+    public bool CanManage { get; init; }
     public bool IsArchived { get; init; }
     public bool IsHidden { get; init; }
     public long Revision { get; init; } = 1;
 }
-public sealed record CatalogPage(IReadOnlyList<MediaSummary> Items, int Page, int PageSize, int TotalCount);
+public sealed record CatalogPage(IReadOnlyList<MediaSummary> Items, int Page, int PageSize, int TotalCount)
+{
+    public int TotalPages => Math.Clamp((int)Math.Ceiling(TotalCount / (double)Math.Max(1, PageSize)), 1, 10000);
+}
 
 public interface ICatalogQueries
 {

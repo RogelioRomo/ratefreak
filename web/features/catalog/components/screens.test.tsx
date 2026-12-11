@@ -9,14 +9,14 @@ import { MediaDetailScreen } from "./media-detail-screen";
 vi.mock("@/features/personal/components/title-activity", () => ({ TitleActivity: () => <textarea aria-label="Review draft" /> }));
 vi.mock("@/features/custom-catalog/api/custom-catalog", async importOriginal => ({
   ...await importOriginal<typeof import("@/features/custom-catalog/api/custom-catalog")>(),
-  getCategories: async () => ({ items: [{ id: "b1111111-1111-1111-1111-111111111111", name: "Board games", scope: "public", revision: 1 }], page: 1, pageSize: 100, totalCount: 1 }),
+  getCategories: async () => ({ items: [{ id: "b1111111-1111-1111-1111-111111111111", name: "Board games", scope: "public", revision: 1 }], page: 1, pageSize: 100, totalPages:1,totalCount: 1 }),
 }));
 const route = vi.hoisted(() => ({ query: "", push: vi.fn() }));
 vi.mock("next/navigation", () => ({ useSearchParams: () => new URLSearchParams(route.query), useRouter: () => ({ push: route.push }) }));
 const fetchMock = vi.fn<typeof fetch>();
 const id = "a1111111-1111-1111-1111-111111111111";
 const item = { id, type: "movie", title: "A very long title ".repeat(12), releaseDate: null, imageReference: null };
-const page = { items: [item], totalCount: 42, page: 1, pageSize: 20 };
+const page = { items: [item], totalPages:3,totalCount: 42, page: 1, pageSize: 20 };
 function setup(child = <CatalogScreen />) {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: 0 } } });
   const wrapper = ({ children }: { children: React.ReactNode }) => <QueryClientProvider client={client}>{children}</QueryClientProvider>;
@@ -178,4 +178,12 @@ it("returns to the originating filtered library and rejects unsupported destinat
   route.query = "returnTo=https%3A%2F%2Fevil.test";
   view.rerender(<MediaDetailScreen id={id} />);
   expect(screen.getByRole("link", { name: "Back to catalog" })).toHaveAttribute("href", "/catalog");
+});
+
+it.each([true, false])("uses API management permission for provider items: %s", async canManage => {
+  fetchMock.mockResolvedValue(Response.json({ ...item, description: null, metadata: {}, externalIds: [], createdAt: "2026-11-08", updatedAt: "2026-11-08", provenance: "system", canManage }));
+  setup(<MediaDetailScreen id={id} />);
+  await screen.findByRole("heading", { name: item.title.trim() });
+  if (canManage) expect(screen.getByRole("link", { name: "Manage item" })).toHaveAttribute("href", `/catalog/${id}/edit`);
+  else expect(screen.queryByRole("link", { name: "Manage item" })).not.toBeInTheDocument();
 });

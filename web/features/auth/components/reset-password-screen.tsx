@@ -1,4 +1,5 @@
 "use client";
+import { IconArrowLeft } from "@tabler/icons-react";
 
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
@@ -55,6 +56,6 @@ function ResetForm() {
       <Button type="submit">{mutation.isPending ? "Resetting password…" : "Reset password"}</Button>
     </fieldset>
     <p>If you no longer have a code, use a previously linked sign-in provider. Admins cannot recover access for you.</p>
-    <p className={styles.footer}><Link href="/login">Back to login</Link></p>
+    <p className={styles.footer}><Link href="/login"><IconArrowLeft size={18} aria-hidden="true" />Back to login</Link></p>
   </form></AuthEntry>;
 }
