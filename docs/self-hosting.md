@@ -234,6 +234,36 @@ access and use TLS on upstream links across hosts. Keep API/database ports and
 private health endpoints inaccessible publicly. Network membership and host-admin
 access are part of the trust boundary.
 
+### HTTP security headers
+
+Next.js sets a global Content Security Policy, `X-Frame-Options: DENY`,
+`X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer` and a
+Permissions Policy disabling camera, microphone, geolocation, payment and USB.
+Preserve these headers at external ingress, including on API and artwork routes.
+The policy blocks embedding, objects, base URLs and inline event handlers;
+scripts, API connections, fonts and workers are restricted to the application.
+Inline scripts and styles remain permitted for Next.js cached/streamed pages,
+early theme initialization and component styles. This is a baseline policy,
+not strict script-injection protection. A nonce policy requires a separate
+rendering/caching migration; see the [Next.js CSP guide](https://nextjs.org/docs/app/guides/content-security-policy).
+Only development builds allow script evaluation and hot-reload WebSockets.
+
+The bundled Caddy edge sets `Strict-Transport-Security: max-age=31536000`
+on HTTPS responses. External HTTPS proxies must set that header themselves;
+it is intentionally absent from portable application builds and HTTP development.
+Neither `includeSubDomains` nor `preload` is enabled: operators must assess all
+subdomains before extending this policy. HSTS makes browsers require HTTPS for
+this hostname for one year after a successful trusted HTTPS response.
+
+Before release, check the headers on pages, API errors, artwork, service workers
+and redirects in an isolated HTTPS deployment. Exercise theme startup, password
+and external login, cover rendering, avatar previews, PWA/offline behavior and
+export downloads with disposable accounts. Check the browser console for blocked
+resources and preserve existing no-store and separate Set-Cookie headers.
+Ordinary API proxy responses are capped at 8 MiB of actual body bytes, including
+chunked or decompressed responses; excess bodies are cancelled and return 502.
+Account ZIP exports keep their separate 256 MiB streaming limit.
+
 The default package uses private single-host HTTP between Next and API, with
 separate ingress/API keys. API `BrowserProxy__AllowPrivateHttp=true` plus the fixed
 HTTPS `BrowserProxy__PublicOrigin` lets an authenticated Next service describe that
@@ -455,9 +485,12 @@ Viewing book covers causes the browser to contact Open Library and any provider
 redirect destinations directly, sharing its IP address and normal connection
 metadata with those services. Images use `referrerPolicy="no-referrer"`.
 Operators should disclose this external image delivery in their privacy notice.
-If adding a Content Security Policy, permit `https://covers.openlibrary.org` in
-`img-src` and review actual provider redirect destinations; the repository does
-not ship a CSP. Source attribution remains linked beside provider details.
+The shipped Content Security Policy permits `https://covers.openlibrary.org`,
+`https://coverartarchive.org`, `https://archive.org` and HTTPS subdomains of
+`archive.org` for images only. TMDB/IGDB covers use same-origin managed routes.
+Provider redirects outside this allowlist are blocked; review any necessary
+additional image origins before changing the policy. Source attribution remains
+linked beside provider details.
 A missing or blocked image shows the normal accessible artwork fallback.
 
 During the first provider-lifecycle preparation with this package, stop web

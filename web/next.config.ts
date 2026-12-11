@@ -1,10 +1,14 @@
 import type { NextConfig } from "next";
 import { providerImageConfig } from "./shared/artwork/provider-images";
+import { securityHeaders } from "./server/security/headers";
 
 import {buildIdentity} from "./shared/build/identity";
 
 const nextConfig: NextConfig = {
   output: "standalone",
+  async headers() {
+    return [{ source: "/:path*", headers: securityHeaders(process.env.NODE_ENV === "development") }];
+  },
   allowedDevOrigins: process.env.NODE_ENV === "development" && process.env.RATEFREAK_WEB_ORIGIN
     ? [new URL(process.env.RATEFREAK_WEB_ORIGIN).hostname]
     : [],

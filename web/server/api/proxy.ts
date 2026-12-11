@@ -21,6 +21,7 @@ import { isAllowedRoute } from "./route-policy";
 import { clientAttributionHeaders } from "./client-attribution";
 import { validateMutation } from "./mutation-guard";
 import { readRequestBody } from "./request-body";
+import { readResponseBody, UpstreamResponseTooLarge } from "./response-body";
 import { ApiError } from "@/shared/api/api-error";
 
 export function proxyProblem(status: number, title: string): Response {
@@ -155,11 +156,13 @@ export async function proxyRequest(request: Request, path: readonly string[]): P
       return new Response(exportStream(upstream, controller, cleanup), { status: upstream.status, headers: responseHeaders });
     }
     // Read within the timeout so slow response bodies cannot outlive the budget.
-    const body = upstream.status === 204 ? null : await upstream.arrayBuffer();
+    const body = upstream.status === 204 ? null : await readResponseBody(upstream, controller.signal);
     controller.signal.throwIfAborted();
     return new Response(body, { status: upstream.status, headers: responseHeaders });
   } catch (error) {
+    controller.abort(error);
     request.signal.throwIfAborted();
+    if (error instanceof UpstreamResponseTooLarge) return proxyProblem(502, error.message);
     if (error instanceof ApiError) return proxyProblem(error.status, "Request body is too large.");
     return timedOut ? proxyProblem(504, "The API timed out.") : proxyProblem(502, "The API is unavailable.");
   } finally {

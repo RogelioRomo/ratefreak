@@ -1,7 +1,9 @@
 using System.Data;
+using System.Diagnostics;
 using System.IO.Compression;
 using System.Text.Json;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging;
 using RateFreak.Application.Identity;
 using RateFreak.Domain.Catalog;
 using RateFreak.Infrastructure.Catalog;
@@ -28,12 +30,16 @@ internal sealed partial class AccountDataService
         if (!OperatingSystem.IsWindows()) fileOptions.UnixCreateMode = UnixFileMode.UserRead | UnixFileMode.UserWrite;
         var file = new FileStream(path, fileOptions);
         var coordinated = false;
+        var coordinationWait = Stopwatch.StartNew();
+        Stopwatch? coordinationHeld = null;
         try
         {
             await db.Database.OpenConnectionAsync(ct);
             // Acquire before BEGIN: a repeatable-read snapshot taken while waiting for an xact lock could be stale.
             await db.Database.ExecuteSqlRawAsync("SELECT pg_advisory_lock(734188290134)", ct);
             coordinated = true;
+            coordinationWait.Stop();
+            coordinationHeld = Stopwatch.StartNew();
             await using var snapshot = await db.Database.BeginTransactionAsync(IsolationLevel.RepeatableRead, ct);
             // Database reads start only after catalog coordination; local artwork remains stable until archive is finished.
             var account = await db.Users.AsNoTracking().Where(u => u.Id == userId && u.SecurityStamp == stamp)
@@ -92,7 +98,14 @@ internal sealed partial class AccountDataService
                 {
                     if (coordinated) await db.Database.ExecuteSqlRawAsync("SELECT pg_advisory_unlock(734188290134)", CancellationToken.None);
                 }
-                finally { await db.Database.CloseConnectionAsync(); }
+                finally
+                {
+                    coordinationHeld?.Stop();
+                    await db.Database.CloseConnectionAsync();
+                    // Timing values only: never log account IDs, grants or archive contents.
+                    logger.LogInformation("Account export coordination: acquired {Acquired}, wait {WaitMilliseconds} ms, held {HeldMilliseconds} ms",
+                        coordinated, coordinationWait.Elapsed.TotalMilliseconds, coordinationHeld?.Elapsed.TotalMilliseconds ?? 0);
+                }
             }
             catch { await file.DisposeAsync(); throw; }
         }
