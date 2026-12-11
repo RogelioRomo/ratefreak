@@ -170,6 +170,15 @@ cleanup schedule means retention expiration occurs on the next successful sweep;
 the process must be running and monitored. Do not put credentials, confirmation
 grants, export bodies or authored text in logs.
 
+Each export reaching archive generation logs `Account export coordination`
+at Information level with `Acquired`, `WaitMilliseconds` and `HeldMilliseconds`.
+The wait includes opening the database connection and acquiring coordination;
+held time ends when coordination release is attempted, before connection close.
+Failed or cancelled attempts also report timings. These fields contain no
+account identifier, grant or archive contents. Watch sustained wait/hold times
+alongside request timeouts before changing lock scope: the lock keeps database
+snapshots and artwork files consistent throughout ZIP generation.
+
 ## Profile avatar export and erasure
 
 Account ZIP exports include `avatar.json` and the current re-encoded image at
