@@ -1,4 +1,5 @@
 "use client";
+import { Pagination } from "@/components/ui/pagination";
 import { Select } from "@/components/ui/select";
 import Link from "next/link";
 import { useEffect } from "react";
@@ -37,6 +38,6 @@ function CollectionResults({viewer, active}: CollectionSessionState) {
       : query.isPending ? <LoadingState layout="list" label="Loading collections…"/>
       : query.isError ? <ReadErrorState error={query.error} returnTo="/collections" title="Collections unavailable." description="If requests are limited, wait before trying again." onRetry={() => void query.refetch()}/>
       : !query.data.items.length ? <section className={styles.empty}><h2>{filters.page > 1 ? "This page has no collections." : "No collections yet."}</h2>{filters.page > 1 ? <Link className={styles.link} href={collectionHref({...filters,page:1})}>Go to first page</Link> : <p>Create a collection to begin organizing your interests.</p>}</section>
-      : <><p className={styles.summary}>{query.data.totalCount} {query.data.totalCount === 1 ? "collection" : "collections"} · Page {filters.page}</p><div aria-busy={query.isFetching}><CollectionList items={query.data.items}/></div><nav className={styles.pagination} aria-label="Collection pages">{filters.page > 1 ? <Link href={collectionHref({...filters,page:filters.page-1})}>Previous</Link> : <span>Previous</span>}<span>Page {filters.page}</span>{filters.page < Math.ceil(query.data.totalCount/20) && filters.page < 10000 ? <Link href={collectionHref({...filters,page:filters.page+1})}>Next</Link> : <span>Next</span>}</nav></>}
+      : <><p className={styles.summary}>{query.data.totalCount} {query.data.totalCount === 1 ? "collection" : "collections"} · Page {filters.page}</p><div aria-busy={query.isFetching}><CollectionList items={query.data.items}/></div><Pagination page={filters.page} totalPages={query.data.totalPages} label="Collection pages" href={page => collectionHref({ ...filters, page })} /></>}
   </>;
 }

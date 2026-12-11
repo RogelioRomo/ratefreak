@@ -31,7 +31,9 @@ public sealed class IgdbMediaProvider(HttpClient games, HttpClient auth, IOption
             var mapped = IgdbMapping.Map(row);
             if (mapped is not null) items.Add(mapped);
         }
-        return new("igdb", page, items);
+        using var countJson = await RequestAsync($"search \"{literal}\"; where game_type = (0,8,9) & version_parent = null;", cancellationToken, "games/count");
+        if (!countJson.RootElement.TryGetProperty("count", out var total) || !total.TryGetInt32(out var count) || count < 0) throw Invalid();
+        return new("igdb", page, items) { TotalPages = Math.Clamp((int)Math.Ceiling(count / 20d), 1, 500) };
     }
     public async Task<ExternalMediaResult?> GetDetailsAsync(string externalId, string type, CancellationToken cancellationToken)
     {
@@ -47,7 +49,7 @@ public sealed class IgdbMediaProvider(HttpClient games, HttpClient auth, IOption
         if (json.RootElement.ValueKind != JsonValueKind.Array || json.RootElement.GetArrayLength() > max) throw Invalid();
         return json.RootElement;
     }
-    private async Task<JsonDocument> RequestAsync(string body, CancellationToken caller)
+    private async Task<JsonDocument> RequestAsync(string body, CancellationToken caller, string endpoint = "games")
     {
         caller.ThrowIfCancellationRequested();
         if (!settings.Enabled) throw new MediaProviderException(ProviderFailure.Disabled);
@@ -61,7 +63,7 @@ public sealed class IgdbMediaProvider(HttpClient games, HttpClient auth, IOption
             {
                 var token = session.CachedToken ?? await TokenAsync(deadline.Token);
                 await session.PaceAsync(deadline.Token);
-                using var request = new HttpRequestMessage(HttpMethod.Post, "https://api.igdb.com/v4/games");
+                using var request = new HttpRequestMessage(HttpMethod.Post, "https://api.igdb.com/v4/" + endpoint);
                 request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token);
                 request.Headers.Add("Client-ID", settings.ClientId);
                 request.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));

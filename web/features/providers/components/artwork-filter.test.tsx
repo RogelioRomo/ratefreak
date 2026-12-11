@@ -14,7 +14,7 @@ const base:ExternalMedia={provider:'musicbrainz',externalId:'3bd76d40-7f0e-36b7-
 let items:ExternalMedia[];let fetchMock:ReturnType<typeof vi.fn>;
 const session:SessionContextValue={account:{id:"reader",handle:"reader",displayName:"Reader",email:"reader@example.test",createdAt:"2026-01-01"},isLoading:false,isTransitioning:false,error:null,refresh:async()=>{},runExclusive:async fn=>fn(),changeIdentity:async()=>{}};
 function setup(){return render(<QueryClientProvider client={new QueryClient({defaultOptions:{queries:{retry:false,gcTime:0}}})}><SessionContext.Provider value={session}><DiscoveryScreen/></SessionContext.Provider></QueryClientProvider>);}
-beforeEach(()=>{route.query='q=music&provider=musicbrainz&type=album&page=2';route.push.mockReset();items=[base,{...base,externalId:'df86f3ac-6da2-3e5c-b4ba-5f8abb29ce51',title:'Broken cover',imageReference:cover.replace('3bd76d40-7f0e-36b7-9348-91a33afee20e','df86f3ac-6da2-3e5c-b4ba-5f8abb29ce51')},{...base,externalId:'b7ffd2af-418f-4be2-bdd1-22f8b48613da',title:'No cover',imageReference:null}];fetchMock=vi.fn(async(url:unknown)=>Response.json(String(url).endsWith('/providers')?caps:{provider:'musicbrainz',page:2,items}));vi.stubGlobal('fetch',fetchMock);});
+beforeEach(()=>{route.query='q=music&provider=musicbrainz&type=album&page=2';route.push.mockReset();items=[base,{...base,externalId:'df86f3ac-6da2-3e5c-b4ba-5f8abb29ce51',title:'Broken cover',imageReference:cover.replace('3bd76d40-7f0e-36b7-9348-91a33afee20e','df86f3ac-6da2-3e5c-b4ba-5f8abb29ce51')},{...base,externalId:'b7ffd2af-418f-4be2-bdd1-22f8b48613da',title:'No cover',imageReference:null}];fetchMock=vi.fn(async(url:unknown)=>Response.json(String(url).endsWith('/providers')?caps:{provider:'musicbrainz',page:2,totalPages:3,items}));vi.stubGlobal('fetch',fetchMock);});
 afterEach(()=>vi.useRealTimers());
 it.each(['album','song'] as const)('defaults %s to showing only successfully loaded images',async type=>{
  route.query=`q=music&provider=musicbrainz&type=${type}&page=2`;items=items.map(item=>({...item,type}));setup();
@@ -24,13 +24,13 @@ it.each(['album','song'] as const)('defaults %s to showing only successfully loa
  fireEvent.load(image);fireEvent.error(screen.getByAltText('Artwork for Broken cover'));
  expect(await screen.findByRole('link',{name:'Loads a cover'})).toBeVisible();
  expect(screen.queryByRole('link',{name:'Broken cover'})).not.toBeInTheDocument();expect(screen.queryByRole('link',{name:'No cover'})).not.toBeInTheDocument();
- expect(screen.getByRole('link',{name:'Next'})).toHaveAttribute('href',`/catalog/discover?q=music&provider=musicbrainz&type=${type}&page=3`);
+ expect(screen.getByRole('link',{name:'Next page'})).toHaveAttribute('href',`/catalog/discover?q=music&provider=musicbrainz&type=${type}&page=3`);
 });
 it('shows all results when opted out and never forwards the UI setting to the API',async()=>{
  route.query+='&artwork=all';setup();expect(await screen.findByRole('link',{name:'No cover'})).toBeVisible();
  expect(screen.getByRole('checkbox',{name:'Only show results with artwork'})).not.toBeChecked();expect(screen.getByAltText('Artwork for Loads a cover')).toHaveAttribute('loading','lazy');
  expect(fetchMock.mock.calls.filter(([url])=>String(url).includes('/external/search')).every(([url])=>!String(url).includes('artwork='))).toBe(true);
- expect(screen.getByRole('link',{name:'Next'})).toHaveAttribute('href','/catalog/discover?q=music&provider=musicbrainz&type=album&page=3&artwork=all');
+ expect(screen.getByRole('link',{name:'Next page'})).toHaveAttribute('href','/catalog/discover?q=music&provider=musicbrainz&type=album&page=3&artwork=all');
 });
 it('submits the unchecked filter at page one',async()=>{
  setup();fireEvent.click(await screen.findByRole('checkbox',{name:'Only show results with artwork'}));fireEvent.click(screen.getByRole('button',{name:'Search providers'}));
@@ -39,7 +39,7 @@ it('submits the unchecked filter at page one',async()=>{
 it('keeps Next and offers Show all results when every cover is missing',async()=>{
  items=items.map(item=>({...item,imageReference:null}));setup();
  expect(await screen.findByText('No covers loaded on this page.')).toBeVisible();
- expect(screen.getByRole('link',{name:'Next'})).toHaveAttribute('href','/catalog/discover?q=music&provider=musicbrainz&type=album&page=3');
+ expect(screen.getByRole('link',{name:'Next page'})).toHaveAttribute('href','/catalog/discover?q=music&provider=musicbrainz&type=album&page=3');
  expect(screen.getByRole('link',{name:'Show all results'})).toHaveAttribute('href','/catalog/discover?q=music&provider=musicbrainz&type=album&page=2&artwork=all');
 });
 it('checks only four covers at a time and advances as checks finish',async()=>{

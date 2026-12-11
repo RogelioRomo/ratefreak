@@ -9,7 +9,10 @@ public sealed record LibraryRequest(string? Status, DateOnly? StartedAt, DateOnl
 public sealed record RatingRequest(decimal? Score, bool? IsShared = null);
 [JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
 public sealed record ReviewRequest(string? Body, bool IsSpoiler = false);
-public sealed record PersonalPage<T>(IReadOnlyList<T> Items, int Page, int PageSize, int TotalCount);
+public sealed record PersonalPage<T>(IReadOnlyList<T> Items, int Page, int PageSize, int TotalCount)
+{
+    public int TotalPages => Math.Clamp((int)Math.Ceiling(TotalCount / (double)Math.Max(1, PageSize)), 1, 10000);
+}
 public sealed record LibraryQuery(string? Status, string? Type, int Page, int PageSize, string? Search = null, string? Sort = null);
 [JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
 public sealed record LibraryStatusRequest(string? Status, string? ExpectedStatus);

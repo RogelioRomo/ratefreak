@@ -7,7 +7,7 @@ export interface CollectionSummary {
   createdAt: string; updatedAt: string;
 }
 export interface CollectionDetails { collection: CollectionSummary; }
-export interface CollectionPage { items: CollectionSummary[]; page: number; pageSize: number; totalCount: number; }
+export interface CollectionPage { items: CollectionSummary[]; page: number; pageSize: number; totalPages?: number; totalCount: number; }
 export interface CollectionFilters { scope: "all" | "mine"; page: number; pageSize: 20; }
 export interface CollectionCreate { name: string; description: string | null; visibility: CollectionVisibility; }
 export interface CollectionUpdate extends CollectionCreate { expectedRevision: number; }

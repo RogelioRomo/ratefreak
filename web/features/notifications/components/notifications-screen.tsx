@@ -1,4 +1,5 @@
 "use client";
+import { Pagination } from "@/components/ui/pagination";
 import { Avatar } from "@/features/profiles/components/avatar";
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -29,7 +30,7 @@ function Inbox({ accountId }: { accountId: string }) {
   const query = useNotifications(accountId, page); const write = usePersonalWrite(); const { refresh } = useSession();
   const unauthorized = query.error instanceof ApiError && query.error.status === 401;
   useEffect(() => { if (unauthorized) void refresh().catch(() => {}); }, [unauthorized, refresh]);
-  const validPage = Math.max(1, Math.ceil((query.data?.totalCount ?? 0) / 20));
+  const validPage = (query.data?.totalPages ?? 1);
   if (query.data && !query.isFetching && page > validPage) setPage(validPage);
   async function perform(operation: (signal: AbortSignal) => Promise<void>, success: string) {
     setMessage("");
@@ -58,7 +59,7 @@ function Inbox({ accountId }: { accountId: string }) {
           <Button variant="secondary" disabled={write.pending} onClick={() => void perform(signal => deleteNotification(item.id, signal), "Notification deleted.")}>Delete notification</Button>
         </div>
       </li>)}</ul>}
-      {query.data.totalCount > 20 && <nav className={styles.pagination} aria-label="Notification pages"><Button variant="secondary" disabled={page === 1 || write.pending} onClick={() => setPage(page - 1)}>Previous</Button><span>Page {page} of {validPage}</span><Button variant="secondary" disabled={page >= validPage || page >= 10000 || write.pending} onClick={() => setPage(page + 1)}>Next</Button></nav>}
+      {query.data.totalCount > 20 && <Pagination page={page} totalPages={query.data.totalPages} label="Notification pages" onPageChange={setPage} disabled={write.pending} />}
     </>}
     {confirm && <ClearInboxDialog pending={write.pending} onCancel={() => setConfirm(false)} onConfirm={() => void perform(clearNotifications, "Inbox cleared.")} />}
   </>;

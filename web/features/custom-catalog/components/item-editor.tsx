@@ -20,13 +20,14 @@ export function ItemEditor({ initial, viewer, active }: ItemEditorProps) {
     const result = await write.run(async signal => { const item = await operation(signal); signal.throwIfAborted(); setSaved(item); await resetFeeds(client); signal.throwIfAborted(); void client.invalidateQueries({ predicate: q => ["catalog", "categories", "personal", "community", "collections", "review-discussion", "comments", "custom-items"].includes(String(q.queryKey[0])) }); return item; });
     return result;
   };
+  const provider = saved?.provenance === "system";
   const input = { title: title.trim(), description: description.trim() || null, categoryId, visibility };
   return <div className={styles.form}>
     <form className={styles.form} aria-label={saved ? "Edit item" : "Create item"} onSubmit={async event => { event.preventDefault(); if (disabled || needsReload) return; setValidation(""); if (!input.title || !categoryId) { setValidation("Enter a title and choose a category."); return; } await run(signal => saved ? updateItem(saved.id, saved.revision, input, signal) : createItem(input, signal)); }}>
       {saved && <p className={styles.hint}>Correct this item’s details. For a different subject, <Link href="/catalog/new">create another item</Link> so existing ratings keep their meaning.</p>}
       <div className={styles.field}><label htmlFor="custom-title">Title</label><input id="custom-title" value={title} onChange={e => setTitle(e.target.value)} maxLength={300} required disabled={disabled} /></div>
       <div className={styles.field}><label htmlFor="custom-description">Description</label><textarea id="custom-description" value={description} onChange={e => setDescription(e.target.value)} maxLength={20000} rows={5} disabled={disabled} /></div>
-      <CategoryPicker viewer={viewer} value={categoryId} onChange={setCategoryId} selected={saved?.category} disabled={disabled} />
+      {!provider && <CategoryPicker viewer={viewer} value={categoryId} onChange={setCategoryId} selected={saved?.category} disabled={disabled} />}
       {!saved && <div className={styles.field}><label htmlFor="item-visibility">Item visibility</label><Select id="item-visibility" value={visibility} onChange={e => setVisibility(e.target.value as "private" | "public")} disabled={disabled}><option value="private">Private — only you</option><option value="public">Public — publish to the catalog</option></Select></div>}
       <div className={styles.actions}><Button type="submit" disabled={disabled || needsReload}>{write.pending ? "Saving…" : saved ? "Save changes" : "Create item"}</Button>{saved && !saved.isArchived && <Link href={`/catalog/${saved.id}`}>View item</Link>}<Link href="/catalog/mine">My items</Link></div>
     </form>
@@ -36,14 +37,14 @@ export function ItemEditor({ initial, viewer, active }: ItemEditorProps) {
     {saved && <>
       <p role="status">Item saved · {saved.isArchived ? "Archived" : saved.visibility === "private" ? "Private" : "Public"}</p>
       <section className={styles.section} aria-labelledby="item-image-heading"><h2 id="item-image-heading">Item image</h2>
-        {saved.imageReference && <div className={styles.preview}><MediaArtwork reference={saved.imageReference} title={saved.title} type="custom" /></div>}
+        {saved.imageReference && <div className={styles.preview}><MediaArtwork reference={saved.imageReference} title={saved.title} type={saved.type} /></div>}
         <div className={styles.field}><label htmlFor="item-image">Item image</label><input id="item-image" type="file" accept="image/jpeg,image/png,image/webp" disabled={disabled} onChange={e => { const next = e.target.files?.[0] ?? null; if (next && next.size > 5 * 1024 * 1024) { setValidation("Choose an image no larger than 5 MiB."); setFile(null); } else { setValidation(""); setFile(next); } }} /></div>
         <p className={styles.hint}>One JPEG, PNG or WebP image, up to 5 MiB. It follows this item’s visibility.</p>
         <div className={styles.actions}><Button type="button" disabled={disabled || !file || needsReload} onClick={() => void run(signal => uploadImage(saved, file!, signal))}>Upload image</Button>{saved.imageReference && <Button type="button" variant="secondary" disabled={disabled || needsReload} onClick={() => void run(signal => removeImage(saved, signal))}>Remove image</Button>}</div>
       </section>
-      <section className={styles.section} aria-labelledby="item-access-heading"><h2 id="item-access-heading">Visibility and availability</h2><p className={styles.hint}>Making an item private hides it from everyone else and preserves their contributions. Archive keeps the item and its ratings; restoring makes it private.</p><div className={styles.actions}>
-        {!saved.isArchived && <Button type="button" variant="secondary" disabled={disabled || needsReload} onClick={() => void run(signal => changeItemState(saved, saved.visibility === "public" ? "unpublish" : "publish", signal))}>{saved.visibility === "public" ? "Make private" : "Publish item"}</Button>}
-        <Button type="button" variant="secondary" disabled={disabled || needsReload} onClick={() => void run(signal => changeItemState(saved, saved.isArchived ? "restore" : "archive", signal))}>{saved.isArchived ? "Restore item" : "Archive item"}</Button>
+      <section className={styles.section} aria-labelledby="item-access-heading"><h2 id="item-access-heading">Visibility and availability</h2><p className={styles.hint}>{provider ? "Remove this item from the catalog while preserving existing ratings and collection memberships. You can restore it later." : "Making an item private hides it from everyone else and preserves their contributions. Archive keeps the item and its ratings; restoring makes it private."}</p><div className={styles.actions}>
+        {!provider && !saved.isArchived && <Button type="button" variant="secondary" disabled={disabled || needsReload} onClick={() => void run(signal => changeItemState(saved, saved.visibility === "public" ? "unpublish" : "publish", signal))}>{saved.visibility === "public" ? "Make private" : "Publish item"}</Button>}
+        <Button type="button" variant="secondary" disabled={disabled || needsReload} onClick={() => void run(signal => changeItemState(saved, saved.isArchived ? "restore" : "archive", signal))}>{saved.isArchived ? "Restore item" : provider ? "Remove from catalog" : "Archive item"}</Button>
       </div></section>
     </>}
   </div>;

@@ -53,3 +53,7 @@
 .artwork { display: block; width: 4rem; }
 .itemDetails { min-width: 0; }
 @media (max-width: 32rem) { .itemSummary { gap: .625rem; } .itemDetails .title { font-size: 1.25rem; } }
+
+.iconButton { display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; min-height: 2.75rem; padding: .5rem; }
+.unavailable > summary { cursor: pointer; font-weight: 600; padding-block: .5rem; }
+.unavailable[open] > summary { margin-bottom: 1rem; }

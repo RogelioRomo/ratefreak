@@ -22,7 +22,7 @@ public sealed class OpenLibraryMediaProvider(HttpClient client, IOptions<OpenLib
         var literal = "\"" + query.Trim().Replace("\\", "\\\\", StringComparison.Ordinal).Replace("\"", "\\\"", StringComparison.Ordinal) + "\"";
         using var json = await GetJsonAsync($"search.json?q={Uri.EscapeDataString(literal)}&fields=key,title,author_key,author_name,first_publish_year,cover_i&limit=20&page={page.ToString(CultureInfo.InvariantCulture)}", cancellationToken);
         if (json is null || json.RootElement.ValueKind != JsonValueKind.Object || !json.RootElement.TryGetProperty("docs", out var docs) || docs.ValueKind != JsonValueKind.Array || docs.GetArrayLength() > 20) throw OpenLibraryMapping.Invalid();
-        return new("openlibrary", page, docs.EnumerateArray().Select(row => OpenLibraryMapping.Map(row, search: true).Result()).ToArray());
+        return new("openlibrary", page, docs.EnumerateArray().Select(row => OpenLibraryMapping.Map(row, search: true).Result()).ToArray()) { TotalPages = json.RootElement.TryGetProperty("numFound", out var total) && total.TryGetInt32(out var count) ? Math.Clamp((int)Math.Ceiling(count / 20d), 1, 500) : 1 };
     }
 
     public async Task<ExternalMediaResult?> GetDetailsAsync(string externalId, string type, CancellationToken cancellationToken)

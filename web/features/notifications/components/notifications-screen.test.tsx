@@ -12,7 +12,7 @@ const item={id:"n1",kind:"follow" as const,actor:{id:"actor",handle:"reader",dis
 const account={id:"owner",handle:"owner",displayName:"Owner",email:"owner@example.test",createdAt:"2026-01-01"};
 function setup(signedIn=true, totalCount=1){
  const client=new QueryClient({defaultOptions:{queries:{retry:false},mutations:{retry:false}}});
- api.getNotifications.mockResolvedValue({items:[item],page:1,pageSize:20,totalCount,unreadCount:1}); api.getUnreadCount.mockResolvedValue({unreadCount:1});
+ api.getNotifications.mockResolvedValue({items:[item],page:1,pageSize:20,totalPages:Math.max(1,Math.ceil(totalCount/20)),totalCount,unreadCount:1}); api.getUnreadCount.mockResolvedValue({unreadCount:1});
  const session={account:signedIn?account:null,error:null,isLoading:false,isTransitioning:false,refresh:async()=>{},runExclusive:async<T,>(fn:()=>Promise<T>)=>fn(),changeIdentity:async()=>{}};
  const view=render(<QueryClientProvider client={client}><SessionContext.Provider value={session}><NotificationReadProvider><NotificationLink/><NotificationsScreen/></NotificationReadProvider></SessionContext.Provider></QueryClientProvider>);
  return {client,view,session};
@@ -46,9 +46,9 @@ it("shows a recoverable mutation error",async()=>{
 it("moves back to a valid page after deleting its final entry",async()=>{
  setup(true,21); await screen.findByRole("link",{name:"Reader started following you."});
  let deleted=false;
- api.getNotifications.mockImplementation(async(page:number)=>({items:page===2?(deleted?[]:[{...item,id:"last"}]):[item],page,pageSize:20,totalCount:deleted?20:21,unreadCount:1}));
+ api.getNotifications.mockImplementation(async(page:number)=>({items:page===2?(deleted?[]:[{...item,id:"last"}]):[item],page,pageSize:20,totalPages:deleted?1:2,totalCount:deleted?20:21,unreadCount:1}));
  api.deleteNotification.mockImplementation(async()=>{deleted=true;});
- fireEvent.click(screen.getByRole("button",{name:"Next"}));
+ fireEvent.click(screen.getByRole("button",{name:"Next page"}));
  await waitFor(()=>expect(screen.getByText("Page 2 of 2")).toBeVisible());
  fireEvent.click(screen.getByRole("button",{name:"Delete notification"}));
  await waitFor(()=>expect(api.getNotifications).toHaveBeenLastCalledWith(1,expect.any(AbortSignal)));

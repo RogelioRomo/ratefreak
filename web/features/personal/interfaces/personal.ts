@@ -3,7 +3,7 @@ export type TrackingStatus = "planned" | "in_progress" | "completed" | "paused" 
 export interface TrackingInput { status: TrackingStatus; startedAt: string | null; completedAt: string | null; }
 export type LibrarySort = "recently_added" | "recently_completed" | "title" | "highest_rated" | "lowest_rated";
 export interface LibraryItem extends TrackingInput { ownRating?: number | null; media: MediaSummary; createdAt: string; updatedAt: string; }
-export interface PersonalPage<T> { items: T[]; page: number; pageSize: number; totalCount: number; }
+export interface PersonalPage<T> { items: T[]; page: number; pageSize: number; totalPages?: number; totalCount: number; }
 export interface LibraryFilters { q?: string; sort?: LibrarySort; status: TrackingStatus | ""; type: string; page: number; pageSize: number; }
 export interface RatingDetails { id: string; mediaId: string; score: number; createdAt: string; updatedAt: string; isShared: boolean; sharedAt: string | null; }
 export interface RatingAggregate { count: number; average: number | null; }
