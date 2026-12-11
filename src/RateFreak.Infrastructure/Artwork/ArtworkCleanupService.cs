@@ -33,10 +33,12 @@ public sealed class ArtworkCleanupService(IServiceScopeFactory scopes, IOptions<
         {
             var storage = new FileArtworkStorage(options); var root = storage.Root();
             using var scope = scopes.CreateScope(); var db = scope.ServiceProvider.GetRequiredService<RateFreakDbContext>();
+            var batch = NextBatch(root).ToArray();
+            var keys = batch.Select(Path.GetFileName).Where(k => k is not null).Cast<string>().ToArray();
             await using var tx = await db.Database.BeginTransactionAsync(ct); await ModerationLock.AcquireAsync(db, ct);
-            // If the database is unavailable, no files are removed.
-            var referenced = (await db.Set<ArtworkAsset>().Select(a => a.StorageKey).ToListAsync(ct)).ToHashSet(StringComparer.Ordinal);
-            foreach (var path in NextBatch(root))
+            // Bound the reference query to this batch. A failed query never permits deletion.
+            var referenced = (await db.Set<ArtworkAsset>().Where(a => keys.Contains(a.StorageKey)).Select(a => a.StorageKey).ToListAsync(ct)).ToHashSet(StringComparer.Ordinal);
+            foreach (var path in batch)
             {
                 ct.ThrowIfCancellationRequested(); var key = Path.GetFileName(path);
                 if (File.GetLastWriteTimeUtc(path) > DateTime.UtcNow.AddHours(-24) || referenced.Contains(key) || new FileInfo(path).LinkTarget is not null) continue;

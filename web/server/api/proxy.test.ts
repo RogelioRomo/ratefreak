@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { proxyRequest } from "./proxy";
+import { maxResponseBytes } from "./response-body";
 
 const fetchMock = vi.fn<typeof fetch>();
 const makeRequest = (path = "users/me", init?: RequestInit) => new Request(`http://web.test/api/v1/${path}`, init);
@@ -13,6 +14,20 @@ beforeEach(() => {
 afterEach(() => vi.useRealTimers());
 
 describe("proxy isolation", () => {
+  it("rejects oversized upstream responses, cancels work and withholds cookies", async () => {
+    let cancelled = false;
+    fetchMock.mockResolvedValue(new Response(new ReadableStream({ cancel() { cancelled = true; } }), {
+      headers: { "Content-Length": String(maxResponseBytes + 1), "Set-Cookie": "ratefreak.session=unexpected" },
+    }));
+    const response = await proxyRequest(makeRequest(), ["users", "me"]);
+    expect(response.status).toBe(502);
+    expect(await response.json()).toMatchObject({ title: "The API response is too large." });
+    expect(response.headers.get("Cache-Control")).toBe("no-store");
+    expect(response.headers.has("Set-Cookie")).toBe(false);
+    expect(cancelled).toBe(true);
+    expect(fetchMock.mock.calls[0][1]?.signal?.aborted).toBe(true);
+  });
+
   it.each([200, 401, 429])("relays %i without caching or forwarding identity headers", async (status) => {
     fetchMock.mockResolvedValue(new Response('{"title":"Example"}', {
       status, headers: { "Content-Type": "application/problem+json", "Retry-After": "60", "Content-Length": "19", "Content-Encoding": "gzip" },
