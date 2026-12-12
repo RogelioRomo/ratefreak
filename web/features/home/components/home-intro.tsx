@@ -20,7 +20,7 @@ export function HomeIntro() {
         <figure className={styles.visual}>
           <CultureArtwork />
           <figcaption className={styles.formats}>
-            <span>Movies</span><span>Television</span><span>Music</span><span>Games</span>
+            <span>Movies</span><span>Television</span><span>Music</span><span>Games</span><span>Anything</span>
           </figcaption>
         </figure>
       </section>
