@@ -72,6 +72,9 @@ scanner result does not establish that an installation has no vulnerabilities.
 ## Dependency findings and release decisions
 
 Apply available, compatible vendor security fixes and verify the changed artifacts.
+Use official third-party releases; wait for the shipping project's update rather
+than maintaining custom builds or dependency patches. Keep unresolved findings
+visible and assess deployment exposure while waiting.
 Assess CVEs against actual deployment exposure, attack prerequisites and impact,
 using vendor assessments and scanner results as evidence. Findings assessed as
 low practical risk may receive a documented risk acceptance; a low scanner label

@@ -2,11 +2,11 @@
 import json
 import shutil
 
-BASELINE_VERSION='0.1.3'
-BASELINE_REVISION='7d9b38761ac7ed4072b9d363a7af81caebd89de6'
-BASELINE_NAME='ratefreak-0.1.3-linux-amd64-online.tar.gz'
-BASELINE_BYTES=3793936
-BASELINE_SHA256='e6fe9d35d6663ea870dbdceeccaf3f359971b8a8ed2681ced80fbbc27cd326d4'
+BASELINE_VERSION='0.1.5'
+BASELINE_REVISION='ef2dc2b32aa8532786dc9c069a003f6829f3c0c2'
+BASELINE_NAME='ratefreak-0.1.5-linux-amd64-online.tar.gz'
+BASELINE_BYTES=3865750
+BASELINE_SHA256='692eaceab47f94292ed62192d21ee5ac1206f627ec875a847ad5ab713fb5bf3a'
 
 
 def baseline_asset(release):

@@ -6952,7 +6952,7 @@
           "A compatible vendor fix, revised vendor assessment or exploitation evidence becomes available."
         ],
         "primaryAdvisory": "https://pkg.go.dev/vuln/GO-2026-7051",
-        "requiredNextStep": "Qualify a patched edge containing x/net >=0.64.0 (and a current patched Go toolchain), or a proven pre-IDNA TLS-name guard. Five bounded handshakes establish increasing rejection cost, not a shared-service outage; do not risk-accept this path from the HTTP host matcher alone."
+        "requiredNextStep": "Wait for an official Caddy release containing x/net >=0.64.0 and a patched Go toolchain, then qualify that artifact and behavior. Owner policy excludes custom builds and dependency overrides. While waiting, keep this finding open and assess actual exposure and supported configuration mitigations. Five bounded handshakes establish increasing rejection cost, not a shared-service outage; do not risk-accept this path from the HTTP host matcher alone."
       }
     },
     {
