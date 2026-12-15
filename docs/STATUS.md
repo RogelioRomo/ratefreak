@@ -1,6 +1,6 @@
 # Current project status
 
-Updated: 2026-12-10. See the [documentation index](README.md) for current guides.
+Updated: 2026-12-15. See the [documentation index](README.md) for current guides.
 
 The first-release product scope and online-only release implementation are
 integrated into `main`. Implementation and qualification of the
@@ -26,6 +26,13 @@ v0.1.1 notices and manifest are now standalone assets. Historical manifests and
 checksums still describe withdrawn runtime files; use v0.1.5 for installation.
 
 ## Current instructions
+
+The [0.1.6 security candidate](security-candidate-0.1.6-2026-12-15.md) has passed
+local normal-pipeline builds, exact-image fresh/0.1.5-upgrade acceptance and the
+confined browser/backup/restore drill. It is not published or deployed. Promotion
+to `main`, the official tagged build and final online-installer qualification
+remain pending. Caddy TLS/IDNA GO-2026-7051 remains open pending an official update;
+local qualification does not approve release with that finding.
 
 - Follow the [online installation and upgrade guide](self-hosting.md#online-release-downloads).
   Verify the installer and acquire the complete digest-pinned image set before

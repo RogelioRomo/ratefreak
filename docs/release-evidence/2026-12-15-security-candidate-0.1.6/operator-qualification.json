@@ -1,0 +1,16 @@
+{
+  "chromiumUiAndOffline": true,
+  "httpsSecurityHeaders": true,
+  "freshCliInstall": true,
+  "realMigrationBundle": true,
+  "writersGuard": true,
+  "coordinatedBackup": true,
+  "freshRestore": true,
+  "pendingRestoreBlocksStart": true,
+  "wrongDatabaseRejected": true,
+  "idempotentReplay": true,
+  "erasedOwnerAbsent": true,
+  "restoredAdminLogin": true,
+  "independentPoliciesPreserved": true,
+  "changedOverrideBlocksStart": true
+}

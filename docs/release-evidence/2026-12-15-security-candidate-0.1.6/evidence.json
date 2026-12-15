@@ -1,0 +1,134 @@
+{
+  "date": "2026-12-15",
+  "version": "0.1.6",
+  "candidateRevision": "33a1bf6b60384497b5ecc43415b35695382168c7",
+  "qualificationHarnessRevision": "2100234db147e781c53f10d2db60af8c9f306c6c",
+  "branch": "security/remaining-validation",
+  "scope": "Local normal-pipeline candidate and synthetic acceptance; no official main tag, registry publication, hosted installer qualification or live deployment.",
+  "normalPreparerPassed": true,
+  "backendPassed": 837,
+  "operatorTestsPassed": 111,
+  "releaseTestsPassed": 316,
+  "complianceTestsPassed": 20,
+  "frontendChecksPassed": [
+    "lint",
+    "typecheck",
+    "test",
+    "build"
+  ],
+  "targetedPostFixAcceptanceTestsPassed": 29,
+  "baselinePinTestsPassed": 2,
+  "imageIds": {
+    "api": "sha256:8cfefce936cadfe02c306ad2cc84a3202c485cb73401e90ae4d7deb45114fffd",
+    "tools": "sha256:b18ebf6883bbabdd695cc9e783c983a0ae297a67afb8f74973a371dc4ac05627",
+    "web": "sha256:15c2520bbabd0ecb317e8d489fa84338bff1953d9ba0871a2f11d402234d378f",
+    "caddy": "sha256:9211be6bd13a4af2d11da9bbb0553a0eab4ef7380852ffe2c6c3b87bad8372f2",
+    "postgres": "sha256:2c9dc1b8761f104699cb6b0dadc4d49de425503235dc17fde4bbf07f9ca2a418"
+  },
+  "baseline": {
+    "version": "0.1.5",
+    "revision": "ef2dc2b32aa8532786dc9c069a003f6829f3c0c2",
+    "installerBytes": 3865750,
+    "installerSha256": "692eaceab47f94292ed62192d21ee5ac1206f627ec875a847ad5ab713fb5bf3a"
+  },
+  "nativeReview": {
+    "rawMatches": 1348,
+    "componentAdvisoryPairs": 227,
+    "newComponentAdvisoryPairs": 0,
+    "acceptedLowPracticalRisk": 222,
+    "affectedComponentAbsent": 3,
+    "compiledBranchExcluded": 1,
+    "open": [
+      [
+        "golang.org/x/net",
+        "GO-2026-7051"
+      ]
+    ],
+    "caddyAction": "Await official Caddy release; no custom build or dependency override."
+  },
+  "sourcePacks": {
+    "count": 12,
+    "bytes": 5090050288,
+    "materialCount": 892,
+    "operatorSourceVerified": true
+  },
+  "corrections": [
+    {
+      "kind": "fixture",
+      "detail": "Explicit UID/GID 10001 for capability-dropped Caddy to read fixture-owned ingress key; original fixture root UID lacked DAC override. Images unchanged."
+    },
+    {
+      "kind": "acceptance harness",
+      "detail": "Wait for HTTPS setup/status after upgrading Caddy; Compose startup alone preceded the TLS listener. Initial first post-upgrade auth GET reset; targeted complete upgrade rerun passed."
+    },
+    {
+      "kind": "scanner wrapper",
+      "detail": "Expand gzip candidate archive before Grype docker-archive input; compressed archives rejected by that input handler."
+    },
+    {
+      "kind": "source assembler",
+      "detail": "Handle a null optional Source field in serialized dpkg records; use package name as the source identity fallback."
+    }
+  ],
+  "sourcePackScratchCorrection": "The initial reconstruction exhausted the 4 GiB /tmp tmpfs; the same completed pack bytes passed reconstruction on candidate-local disk scratch.",
+  "cleanup": {
+    "syntheticAcceptanceDirectoriesRemoved": 3,
+    "confinedFixtureContainersVolumesRemoved": true,
+    "personalDevelopmentDatabaseUnchanged": true
+  },
+  "localArtifacts": ".local/security-candidate-0.1.6/",
+  "files": {
+    "scan-summary.json": {
+      "sha256": "3ffae1a40c3b2ec55db584f2cf85a62a41d4a3324e1f28f5909da8c6e0898935",
+      "bytes": 1644
+    },
+    "verification.json": {
+      "sha256": "15867b44c952e7434a08a6e36de1207011238423addf635755f5866c7437f2b8",
+      "bytes": 1592
+    },
+    "candidate-manifest.json": {
+      "sha256": "222792abbcda41b84cd56a9bfc8e3762e65373b8f914d7811a1632a777a33937",
+      "bytes": 3561
+    },
+    "sources-manifest.json": {
+      "sha256": "919d7ad0f42bfa21b6f3e7290eb6ea7edaeef87cad03cc01fcf95316aac7f654",
+      "bytes": 264153
+    },
+    "source-pack-validation.json": {
+      "sha256": "4e0a2332e71af7893ac1284ed72ceb2674d39648621594091c493b10b4a37557",
+      "bytes": 2242
+    },
+    "upgrade-acceptance.json": {
+      "sha256": "0e2c43371d84021a001dd9b3177835c596c3d7e86894878cfb9fb464c6fb7c58",
+      "bytes": 1519
+    },
+    "source-delta-binding.json": {
+      "sha256": "28077bbd0593c7142f8ee628cbcdc4f393e1a63a18a8f86b6862b38c8cf2cdff",
+      "bytes": 14599
+    },
+    "scan-comparison.json": {
+      "sha256": "e1f272ca81ef61a8ad6d33a5d066660dd35ac1b9c0f95b2d5fb171419522abc7",
+      "bytes": 2435
+    },
+    "native-inventory.json": {
+      "sha256": "0a487ab2bd723bff4a6ba59eeb5dbfa65cdd215692a47a6432f31e8c8ddcd5a4",
+      "bytes": 862598
+    },
+    "retained-source-integrity.json": {
+      "sha256": "d9fe37e6331ee6452b144fb516b83a30b95882f8536e63871e68e330f8419de4",
+      "bytes": 238
+    },
+    "operator-qualification.json": {
+      "sha256": "cb7845c8d212c83ce5a43218cf8945d96996e638097be4706485acd8182f026b",
+      "bytes": 437
+    },
+    "source-review.json": {
+      "sha256": "d2ac5d51a4f3fb93d705cac74aef7908730af4165d41122260c55a7374547758",
+      "bytes": 548
+    },
+    "fresh-acceptance.json": {
+      "sha256": "3e6392903e10a2b53375b0f5094960f344c7658a2ff6562cde9a8382c5b00a02",
+      "bytes": 690
+    }
+  }
+}
