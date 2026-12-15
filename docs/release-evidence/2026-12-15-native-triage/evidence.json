@@ -1,0 +1,529 @@
+{
+  "date": "2026-12-15",
+  "sourceCommit": "0cf67bbcc9ecd6da0a868260d3f5e2b1c5faaece",
+  "localImages": {
+    "api": {
+      "imageId": "sha256:adf6bd30e1133aface7e579bc72129c00425cf4888e8b9d599bb2562a4d410ae",
+      "elfFiles": 830,
+      "installedPackages": 125,
+      "probeSha256": "44736365faa62b56dccbf18729c9b2961231af99999e68d6ba3ca1cdd680748d",
+      "libstdcxx": [
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33",
+          "sha256": "a0a19f42e7000e42d63823b037626f771c2ee79be75869aed9bb16b011cc70e1"
+        }
+      ],
+      "saslPlugins": [
+        "/usr/lib/x86_64-linux-gnu/sasl2/libsasldb.so.2.0.25"
+      ],
+      "pythonLibxml2Bindings": [],
+      "tpm2daemon": []
+    },
+    "web": {
+      "imageId": "sha256:ca4d610615338417f5fd44cb975323dfb838954e2c63442363e59b177a01958a",
+      "elfFiles": 717,
+      "installedPackages": 95,
+      "probeSha256": "bbee8120c4f47f5d0955d4b4f71157bc14a512bb3566f18e8fc1bad83b5d5216",
+      "libstdcxx": [
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33",
+          "sha256": "972bb2a18b71140dab0240f8a1f68ab3fb1d56bcd4c4f824a91b70888faf5a00"
+        }
+      ],
+      "saslPlugins": [],
+      "pythonLibxml2Bindings": [],
+      "tpm2daemon": []
+    },
+    "tools": {
+      "imageId": "sha256:0e1d4767321ff11e56efa407e3d700553d13e7fac0ea3fdc22ec66f5d94c3b4c",
+      "elfFiles": 839,
+      "installedPackages": 113,
+      "probeSha256": "3be9e6b28f553de9f06d8c5afd2820dff087c769a2f9b9a8efd9a546bee5a7ad",
+      "libstdcxx": [
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33",
+          "sha256": "972bb2a18b71140dab0240f8a1f68ab3fb1d56bcd4c4f824a91b70888faf5a00"
+        }
+      ],
+      "saslPlugins": [
+        "/usr/lib/x86_64-linux-gnu/sasl2/libsasldb.so.2.0.25"
+      ],
+      "pythonLibxml2Bindings": [],
+      "tpm2daemon": []
+    },
+    "caddy": {
+      "imageId": "sha256:59fca32e662a99a5ec143ff1ada266ca78ed8b48e46fec44d956559d780b17d2",
+      "elfFiles": 657,
+      "installedPackages": 80,
+      "probeSha256": "4499c60e7ecf781c021cd92e646bf384cbc9f569a1ba361992b3a112dc64d60c",
+      "libstdcxx": [
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33",
+          "sha256": "972bb2a18b71140dab0240f8a1f68ab3fb1d56bcd4c4f824a91b70888faf5a00"
+        }
+      ],
+      "saslPlugins": [],
+      "pythonLibxml2Bindings": [],
+      "tpm2daemon": []
+    },
+    "postgres": {
+      "imageId": "sha256:0b48d4e830d852ec9d7dfabe35444ce6659b3829d6de6c55a700b3a4ef4f3d85",
+      "elfFiles": 1006,
+      "installedPackages": 145,
+      "probeSha256": "dba02eec12dbaf5769e08be0ba7fdd9c969d3d5dfa9548deced346e42e4d99e2",
+      "libstdcxx": [
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33",
+          "sha256": "972bb2a18b71140dab0240f8a1f68ab3fb1d56bcd4c4f824a91b70888faf5a00"
+        }
+      ],
+      "saslPlugins": [
+        "/usr/lib/x86_64-linux-gnu/sasl2/libsasldb.so.2.0.25"
+      ],
+      "pythonLibxml2Bindings": [],
+      "tpm2daemon": []
+    }
+  },
+  "nativeRebinding": {
+    "web": {
+      "old": 45,
+      "same": [
+        "/app/node_modules/.pnpm/@img+sharp-linux-x64@0.35.5/node_modules/@img/sharp-linux-x64/lib/sharp-linux-x64-0.35.5.node",
+        "/app/node_modules/.pnpm/@img+sharp-libvips-linux-x64@1.3.4/node_modules/@img/sharp-libvips-linux-x64/lib/libvips-cpp.so.8.18.7",
+        "/usr/bin/apt-cache",
+        "/usr/bin/apt-get",
+        "/usr/bin/apt-config",
+        "/usr/bin/apt-mark",
+        "/usr/bin/apt-cdrom",
+        "/usr/bin/apt",
+        "/usr/lib/x86_64-linux-gnu/libapt-private.so.0.0.0",
+        "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33",
+        "/usr/lib/x86_64-linux-gnu/libapt-pkg.so.7.0.0",
+        "/usr/lib/apt/apt-extracttemplates",
+        "/usr/lib/apt/apt-helper",
+        "/usr/lib/apt/methods/cdrom",
+        "/usr/lib/apt/methods/copy",
+        "/usr/lib/apt/methods/gpgv",
+        "/usr/lib/apt/methods/http",
+        "/usr/lib/apt/methods/file",
+        "/usr/lib/apt/methods/sqv",
+        "/usr/lib/apt/methods/rred",
+        "/usr/lib/apt/methods/store",
+        "/usr/lib/apt/methods/mirror",
+        "/usr/lib/apt/solvers/dump",
+        "/bin/apt-cache",
+        "/bin/apt-get",
+        "/bin/apt-config",
+        "/bin/apt-mark",
+        "/bin/apt-cdrom",
+        "/bin/apt",
+        "/lib/x86_64-linux-gnu/libapt-private.so.0.0.0",
+        "/lib/x86_64-linux-gnu/libstdc++.so.6.0.33",
+        "/lib/x86_64-linux-gnu/libapt-pkg.so.7.0.0",
+        "/lib/apt/apt-extracttemplates",
+        "/lib/apt/apt-helper",
+        "/lib/apt/methods/cdrom",
+        "/lib/apt/methods/copy",
+        "/lib/apt/methods/gpgv",
+        "/lib/apt/methods/http",
+        "/lib/apt/methods/file",
+        "/lib/apt/methods/sqv",
+        "/lib/apt/methods/rred",
+        "/lib/apt/methods/store",
+        "/lib/apt/methods/mirror",
+        "/lib/apt/solvers/dump"
+      ],
+      "changed": [
+        "/usr/local/bin/node"
+      ],
+      "missing": []
+    },
+    "tools": {
+      "old": 75,
+      "same": [
+        "/app/runtimes/linux-arm/native/libSkiaSharp.so",
+        "/app/runtimes/linux-musl-arm64/native/libSkiaSharp.so",
+        "/app/runtimes/linux-arm64/native/libSkiaSharp.so",
+        "/app/runtimes/linux-x64/native/libSkiaSharp.so",
+        "/app/runtimes/linux-musl-x64/native/libSkiaSharp.so",
+        "/app/runtimes/linux-musl-riscv64/native/libSkiaSharp.so",
+        "/app/runtimes/linux-musl-arm/native/libSkiaSharp.so",
+        "/app/runtimes/linux-riscv64/native/libSkiaSharp.so",
+        "/app/runtimes/linux-musl-loongarch64/native/libSkiaSharp.so",
+        "/app/runtimes/linux-x86/native/libSkiaSharp.so",
+        "/app/runtimes/linux-loongarch64/native/libSkiaSharp.so",
+        "/usr/bin/apt-cache",
+        "/usr/bin/apt-get",
+        "/usr/bin/apt-config",
+        "/usr/bin/apt-mark",
+        "/usr/bin/apt-cdrom",
+        "/usr/bin/apt",
+        "/usr/lib/x86_64-linux-gnu/libapt-private.so.0.0.0",
+        "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33",
+        "/usr/lib/x86_64-linux-gnu/libapt-pkg.so.7.0.0",
+        "/usr/lib/x86_64-linux-gnu/libicutest.so.76.1",
+        "/usr/lib/x86_64-linux-gnu/libicuio.so.76.1",
+        "/usr/lib/x86_64-linux-gnu/libicuuc.so.76.1",
+        "/usr/lib/x86_64-linux-gnu/libicutu.so.76.1",
+        "/usr/lib/x86_64-linux-gnu/libicui18n.so.76.1",
+        "/usr/lib/apt/apt-extracttemplates",
+        "/usr/lib/apt/apt-helper",
+        "/usr/lib/apt/methods/cdrom",
+        "/usr/lib/apt/methods/copy",
+        "/usr/lib/apt/methods/gpgv",
+        "/usr/lib/apt/methods/http",
+        "/usr/lib/apt/methods/file",
+        "/usr/lib/apt/methods/sqv",
+        "/usr/lib/apt/methods/rred",
+        "/usr/lib/apt/methods/store",
+        "/usr/lib/apt/methods/mirror",
+        "/usr/lib/apt/solvers/dump",
+        "/bin/apt-cache",
+        "/bin/apt-get",
+        "/bin/apt-config",
+        "/bin/apt-mark",
+        "/bin/apt-cdrom",
+        "/bin/apt",
+        "/lib/x86_64-linux-gnu/libapt-private.so.0.0.0",
+        "/lib/x86_64-linux-gnu/libstdc++.so.6.0.33",
+        "/lib/x86_64-linux-gnu/libapt-pkg.so.7.0.0",
+        "/lib/x86_64-linux-gnu/libicutest.so.76.1",
+        "/lib/x86_64-linux-gnu/libicuio.so.76.1",
+        "/lib/x86_64-linux-gnu/libicuuc.so.76.1",
+        "/lib/x86_64-linux-gnu/libicutu.so.76.1",
+        "/lib/x86_64-linux-gnu/libicui18n.so.76.1",
+        "/lib/apt/apt-extracttemplates",
+        "/lib/apt/apt-helper",
+        "/lib/apt/methods/cdrom",
+        "/lib/apt/methods/copy",
+        "/lib/apt/methods/gpgv",
+        "/lib/apt/methods/http",
+        "/lib/apt/methods/file",
+        "/lib/apt/methods/sqv",
+        "/lib/apt/methods/rred",
+        "/lib/apt/methods/store",
+        "/lib/apt/methods/mirror",
+        "/lib/apt/solvers/dump"
+      ],
+      "changed": [
+        "/app/efbundle",
+        "/usr/share/dotnet/dotnet"
+      ],
+      "missing": [
+        "/usr/share/dotnet/host/fxr/10.0.15/libhostfxr.so",
+        "/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.15/libhostpolicy.so",
+        "/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.15/createdump",
+        "/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.15/libmscordbi.so",
+        "/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.15/libclrgc.so",
+        "/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.15/libmscordaccore.so",
+        "/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.15/libclrjit.so",
+        "/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.15/libclrgcexp.so",
+        "/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.15/libcoreclrtraceptprovider.so",
+        "/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.15/libcoreclr.so"
+      ]
+    },
+    "postgres": {
+      "old": 30,
+      "same": [
+        "/usr/bin/apt",
+        "/usr/bin/apt-cache",
+        "/usr/bin/apt-cdrom",
+        "/usr/bin/apt-config",
+        "/usr/bin/apt-get",
+        "/usr/bin/apt-mark",
+        "/usr/lib/apt/apt-extracttemplates",
+        "/usr/lib/apt/apt-helper",
+        "/usr/lib/apt/methods/cdrom",
+        "/usr/lib/apt/methods/copy",
+        "/usr/lib/apt/methods/file",
+        "/usr/lib/apt/methods/gpgv",
+        "/usr/lib/apt/methods/http",
+        "/usr/lib/apt/methods/mirror",
+        "/usr/lib/apt/methods/rred",
+        "/usr/lib/apt/methods/sqv",
+        "/usr/lib/apt/methods/store",
+        "/usr/lib/apt/solvers/dump",
+        "/usr/lib/postgresql/17/lib/llvmjit.so",
+        "/usr/lib/x86_64-linux-gnu/libLLVM.so.19.1",
+        "/usr/lib/x86_64-linux-gnu/libapt-pkg.so.7.0.0",
+        "/usr/lib/x86_64-linux-gnu/libapt-private.so.0.0.0",
+        "/usr/lib/x86_64-linux-gnu/libicui18n.so.76.1",
+        "/usr/lib/x86_64-linux-gnu/libicuio.so.76.1",
+        "/usr/lib/x86_64-linux-gnu/libicutest.so.76.1",
+        "/usr/lib/x86_64-linux-gnu/libicutu.so.76.1",
+        "/usr/lib/x86_64-linux-gnu/libicuuc.so.76.1",
+        "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33",
+        "/usr/lib/x86_64-linux-gnu/libz3.so.4"
+      ],
+      "changed": [
+        "/usr/bin/pzstd"
+      ],
+      "missing": []
+    }
+  },
+  "nodeSourceArchiveSha256": "8ee4652b61182ed3770d20d2d2e3ac9cdab571328ebd3f0289359ae2392fbbdd",
+  "nodePreprocessing": {
+    "gnu++14": {
+      "exit": 0,
+      "errors": "",
+      "sha256": "1708ecb92f6f15d95b517f51bce45de7ed3d0923e0970bf7168b2acaa03fceba",
+      "writePaddingMentions": 3,
+      "bytes": 3814574
+    },
+    "gnu++20": {
+      "exit": 0,
+      "errors": "",
+      "sha256": "67298863ce52e4bad72bae577f109ba7e2320422f5633323a9864c20a7bbfb3b",
+      "writePaddingMentions": 0,
+      "bytes": 4622313
+    }
+  },
+  "nodeNoGnuPbdsParallelOrWideBitsetMatches": true,
+  "nodeDiagnosticDefaults": {
+    "print-maglev-graph": "type: bool  default: --no-print-maglev-graph",
+    "print-maglev-graphs": "type: bool  default: --no-print-maglev-graphs",
+    "trace-maglev-regalloc": "type: bool  default: --no-trace-maglev-regalloc"
+  },
+  "caddyAdapt": {
+    "adminDisabled": true,
+    "exactHostMatchers": [
+      "ratefreaks.win"
+    ],
+    "configuredHandlers": [
+      "headers",
+      "reverse_proxy",
+      "static_response",
+      "subroute"
+    ],
+    "noRequestBodyLimitHandler": true,
+    "noTemplateOrTracingHandler": true,
+    "noAcmeServerHandler": true,
+    "configSha256": "1c8f92283187e1b696f4d5d66495306f71f2fc39d2cf536f82dd7bd258ea9c3e"
+  },
+  "goSourceBinding": {
+    "matchedModules": [
+      "cel.dev/cel-go",
+      "cel.dev/expr",
+      "cloud.google.com/go/auth",
+      "cloud.google.com/go/auth/oauth2adapt",
+      "cloud.google.com/go/compute/metadata",
+      "dario.cat/mergo",
+      "filippo.io/bigmod",
+      "filippo.io/edwards25519",
+      "github.com/BurntSushi/toml",
+      "github.com/DeRuina/timberjack",
+      "github.com/KimMachineGun/automemlimit",
+      "github.com/Masterminds/goutils",
+      "github.com/Masterminds/semver/v3",
+      "github.com/Masterminds/sprig/v3",
+      "github.com/alecthomas/chroma/v2",
+      "github.com/antlr4-go/antlr/v4",
+      "github.com/aryann/difflib",
+      "github.com/beorn7/perks",
+      "github.com/bits-and-blooms/bitset",
+      "github.com/caddyserver/caddy/v2",
+      "github.com/caddyserver/certmagic",
+      "github.com/caddyserver/zerossl",
+      "github.com/ccoveille/go-safecast/v2",
+      "github.com/cenkalti/backoff/v5",
+      "github.com/cespare/xxhash/v2",
+      "github.com/chzyer/readline",
+      "github.com/cloudflare/circl",
+      "github.com/coreos/go-oidc/v3",
+      "github.com/cpuguy83/go-md2man/v2",
+      "github.com/dlclark/regexp2/v2",
+      "github.com/dunglas/go-urlpattern",
+      "github.com/dunglas/httpsfv",
+      "github.com/dustin/go-humanize",
+      "github.com/felixge/httpsnoop",
+      "github.com/fxamacker/cbor/v2",
+      "github.com/go-chi/chi/v5",
+      "github.com/go-jose/go-jose/v3",
+      "github.com/go-jose/go-jose/v4",
+      "github.com/go-logr/logr",
+      "github.com/go-logr/stdr",
+      "github.com/google/certificate-transparency-go",
+      "github.com/google/go-tpm",
+      "github.com/google/go-tspi",
+      "github.com/google/s2a-go",
+      "github.com/google/uuid",
+      "github.com/googleapis/enterprise-certificate-proxy",
+      "github.com/googleapis/gax-go/v2",
+      "github.com/grpc-ecosystem/grpc-gateway/v2",
+      "github.com/huandu/xstrings",
+      "github.com/klauspost/compress",
+      "github.com/klauspost/cpuid/v2",
+      "github.com/libdns/libdns",
+      "github.com/manifoldco/promptui",
+      "github.com/mattn/go-colorable",
+      "github.com/mattn/go-isatty",
+      "github.com/mgutz/ansi",
+      "github.com/mholt/acmez/v3",
+      "github.com/miekg/dns",
+      "github.com/mitchellh/copystructure",
+      "github.com/mitchellh/go-ps",
+      "github.com/mitchellh/reflectwalk",
+      "github.com/munnerz/goautoneg",
+      "github.com/nlnwa/whatwg-url",
+      "github.com/pbnjay/memory",
+      "github.com/pires/go-proxyproto",
+      "github.com/pkg/errors",
+      "github.com/prometheus/client_golang",
+      "github.com/prometheus/client_model",
+      "github.com/prometheus/common",
+      "github.com/prometheus/otlptranslator",
+      "github.com/prometheus/procfs",
+      "github.com/quic-go/qpack",
+      "github.com/quic-go/quic-go",
+      "github.com/rs/xid",
+      "github.com/russross/blackfriday/v2",
+      "github.com/shopspring/decimal",
+      "github.com/shurcooL/sanitized_anchor_name",
+      "github.com/sirupsen/logrus",
+      "github.com/slackhq/nebula",
+      "github.com/smallstep/certificates",
+      "github.com/smallstep/cli-utils",
+      "github.com/smallstep/go-attestation",
+      "github.com/smallstep/linkedca",
+      "github.com/smallstep/nosql",
+      "github.com/smallstep/pkcs7",
+      "github.com/smallstep/scep",
+      "github.com/smallstep/truststore",
+      "github.com/spf13/cast",
+      "github.com/spf13/cobra",
+      "github.com/spf13/pflag",
+      "github.com/tailscale/tscert",
+      "github.com/urfave/cli",
+      "github.com/x448/float16",
+      "github.com/yuin/goldmark",
+      "github.com/yuin/goldmark-highlighting/v2",
+      "github.com/zeebo/blake3",
+      "go.etcd.io/bbolt",
+      "go.opentelemetry.io/auto/sdk",
+      "go.opentelemetry.io/contrib/bridges/prometheus",
+      "go.opentelemetry.io/contrib/exporters/autoexport",
+      "go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp",
+      "go.opentelemetry.io/contrib/propagators/autoprop",
+      "go.opentelemetry.io/contrib/propagators/aws",
+      "go.opentelemetry.io/contrib/propagators/b3",
+      "go.opentelemetry.io/contrib/propagators/jaeger",
+      "go.opentelemetry.io/contrib/propagators/ot",
+      "go.opentelemetry.io/otel",
+      "go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploggrpc",
+      "go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp",
+      "go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc",
+      "go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp",
+      "go.opentelemetry.io/otel/exporters/otlp/otlptrace",
+      "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc",
+      "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp",
+      "go.opentelemetry.io/otel/exporters/prometheus",
+      "go.opentelemetry.io/otel/exporters/stdout/stdoutlog",
+      "go.opentelemetry.io/otel/exporters/stdout/stdoutmetric",
+      "go.opentelemetry.io/otel/exporters/stdout/stdouttrace",
+      "go.opentelemetry.io/otel/log",
+      "go.opentelemetry.io/otel/metric",
+      "go.opentelemetry.io/otel/sdk",
+      "go.opentelemetry.io/otel/sdk/log",
+      "go.opentelemetry.io/otel/sdk/metric",
+      "go.opentelemetry.io/otel/trace",
+      "go.opentelemetry.io/proto/otlp",
+      "go.step.sm/crypto",
+      "go.uber.org/automaxprocs",
+      "go.uber.org/multierr",
+      "go.uber.org/zap",
+      "go.uber.org/zap/exp",
+      "go.yaml.in/yaml/v3",
+      "golang.org/x/crypto",
+      "golang.org/x/crypto/x509roots/fallback",
+      "golang.org/x/exp",
+      "golang.org/x/net",
+      "golang.org/x/oauth2",
+      "golang.org/x/sync",
+      "golang.org/x/term",
+      "golang.org/x/text",
+      "golang.org/x/time",
+      "google.golang.org/api",
+      "google.golang.org/genproto/googleapis/api",
+      "google.golang.org/genproto/googleapis/rpc",
+      "google.golang.org/grpc",
+      "google.golang.org/protobuf",
+      "gopkg.in/yaml.v3"
+    ],
+    "changedModules": [
+      "golang.org/x/sys"
+    ],
+    "modulesWithoutPriorSource": []
+  },
+  "tlsIdna": {
+    "boundedConnections": 5,
+    "maxInputBytes": 6227,
+    "results": [
+      {
+        "unicodeCodepoints": 0,
+        "requestBytes": 92,
+        "responseBytes": 1141,
+        "responseRecordType": 22,
+        "milliseconds": 0.385
+      },
+      {
+        "unicodeCodepoints": 256,
+        "requestBytes": 851,
+        "responseBytes": 7,
+        "responseRecordType": 21,
+        "milliseconds": 1.673
+      },
+      {
+        "unicodeCodepoints": 512,
+        "requestBytes": 1619,
+        "responseBytes": 7,
+        "responseRecordType": 21,
+        "milliseconds": 3.926
+      },
+      {
+        "unicodeCodepoints": 1024,
+        "requestBytes": 3155,
+        "responseBytes": 7,
+        "responseRecordType": 21,
+        "milliseconds": 16.876
+      },
+      {
+        "unicodeCodepoints": 2048,
+        "requestBytes": 6227,
+        "responseBytes": 7,
+        "responseRecordType": 21,
+        "milliseconds": 57.191
+      }
+    ]
+  },
+  "kev": {
+    "catalogDate": "2026-12-15T17:48:53.3599Z",
+    "cveIdsIncludingGoAliasesChecked": 205,
+    "matchingIds": []
+  },
+  "sourceHashes": {
+    "deploy/self-host/compose.yaml": "eba3444a1aa42424fec1c68292c57e6c096dca1289ab29e9a8b5009864f50d4f",
+    "deploy/self-host/compose.caddy.yaml": "417d98c62b41aa3863d4305772e92d557e5e3cf054b4ec665683db2c1d21f497",
+    "deploy/self-host/entrypoint.py": "38a7e245e517004d97cc0e5715e3d26edd9b2c22b2d45b635d7f28093801cfb4",
+    "deploy/self-host/maintenance.py": "658d54dd1b25fe5c63233462798aa197ae03959ea369e1807092df9993415c72",
+    "deploy/self-host/Caddyfile": "1c8f92283187e1b696f4d5d66495306f71f2fc39d2cf536f82dd7bd258ea9c3e",
+    "docs/security-risk-policy.md": "ce3367f43f2931499de18287a4a237bc329dda4860f204b1aee99164d1f6e138"
+  },
+  "rawScanSha256": {
+    "api": "60d940835e67a4873ebaa3117e2ba21d0ea8ea0054e034f0ae989043e2569b1f",
+    "web": "fde205b6d44507f5a3e5bca70b5ccd8538e9ab558f754c743ce2c01bb4a5c7aa",
+    "tools": "d9be22b34cd77542bec6c5aa9a629026f33ad4c578e89239957fe016db1c3cbb",
+    "caddy": "82965f8d2eb95ff6c8f71c179a344b00a4c408c5549a4136620c6b32ada51b0a",
+    "postgres": "5a94aa1131a465a065d2f4478229fde6f69aa1b51d409e0365121943aec7e907"
+  },
+  "executionBounds": {
+    "nativeArchiveParser": "networkless bwrap; 2 CPUs; 2 GiB address space; NPROC512; 64 MiB scratch; CPU180s; wall240s; no target payload execution",
+    "nodePreprocessor": "networkless bwrap; 2 CPUs; 4 GiB address space; NPROC512; 256 MiB scratch; CPU180s; wall240s",
+    "tlsProbe": "isolated network-none shared loopback; 1 CPU/container; 256 MiB/container; PIDs64; CPU30s; five handshakes; 6227-byte maximum input; no shared/live services"
+  },
+  "limitations": [
+    "ELF symbols, lexical searches and source/binary rebinding supplement practical-risk decisions; they are not a whole-program proof or compiler attestation.",
+    "146 current Caddy module hashes bind to retained verified module source archives; x/sys differs from the earlier combined source inventory and has no match in this advisory set.",
+    "No CISA KEV match is not proof that no exploitation exists.",
+    "The actual homelab and production Caddy/Cloudflare topology were not probed."
+  ]
+}
