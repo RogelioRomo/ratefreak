@@ -21,7 +21,7 @@ class PublicReportTests(unittest.TestCase):
             root=Path(temp);raw=root/'raw';raw.mkdir();public=root/'public'
             (raw/'verification.json').write_text(json.dumps({'checks':[], 'complete':False}))
             (raw/'IntegrationTests.trx').write_text('''<TestRun xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
-              <TestDefinitions><UnitTest id="one"><TestMethod class="RateFreak.IntegrationTests.AccountTests" name="Account_flow" /></UnitTest></TestDefinitions>
+              <TestDefinitions><UnitTest id="one"><TestMethod className="RateFreak.IntegrationTests.AccountTests" name="Account_flow" /></UnitTest></TestDefinitions>
               <Results><UnitTestResult testId="one" testName="private-fixture-value" outcome="Failed"><Output><ErrorInfo><Message>System.InvalidOperationException: private secret /home/private
               Npgsql.NpgsqlException: Host=private-host;Password=private-password
               privateSecretException</Message><StackTrace>/home/private/source.cs</StackTrace></ErrorInfo></Output></UnitTestResult></Results>
@@ -34,3 +34,16 @@ class PublicReportTests(unittest.TestCase):
             text=(public/'verification.json').read_text()
             self.assertNotIn('private',text)
             self.assertNotIn('Password',text)
+
+    def test_docker_failure_exports_status_and_fixed_reason_without_response_body(self):
+        from verify import failure_diagnostics
+        import xml.etree.ElementTree as ET
+        tree=ET.fromstring('''<TestRun><UnitTestResult outcome="Failed"><Message>
+          Docker.DotNet.DockerApiException: Docker API responded with status code=BadRequest,
+          response={"message":"client version 1.41 is too old. Minimum supported API version is 1.44 private-password /home/private"}
+          </Message></UnitTestResult></TestRun>''')
+        result=failure_diagnostics(tree,'IntegrationTests')['samples'][0]
+        self.assertEqual(result['dockerStatus'],['BadRequest'])
+        self.assertEqual(result['dockerReasons'],['api-version-too-old'])
+        self.assertEqual(result['dockerApiVersions'],['1.41','1.44'])
+        self.assertNotIn('private',json.dumps(result))
