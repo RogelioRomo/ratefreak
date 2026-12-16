@@ -1,0 +1,9 @@
+{
+  "complete": true,
+  "revision": "0d1d3c0329f712cd078699431cb4eda9c0077815",
+  "source_payload_assets": 16,
+  "source_receipt_sha256": "cb3fc6ba6d7ff2b8ed2ce0e14360c0da3bc76a0bbbdaa3b1e7a1e21a7bb8c8b4",
+  "source_run": "49885800825",
+  "sources_digest": "sha256:f2cd45c0a5f4a76aaabcb8376c8b6366ac089d07328823bfe6819e57b89bbf07",
+  "version": "0.1.6"
+}

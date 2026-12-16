@@ -1,11 +1,11 @@
 # Versioned releases and announcements
 
-[v0.1.5](https://github.com/RogelioRomo/ratefreak/releases/tag/v0.1.5) is public and
-latest. The Linux amd64 online installer is **3,865,750 bytes**. Fresh HTTPS
-installation and a v0.1.3-to-v0.1.5 online upgrade passed. All **23** published assets
-passed anonymous download and SHA-256 verification (20 canonical assets plus 3 retained
-source-intake parts).
-See [current release evidence](release-evidence/2026-12-10-mobile-security-release/README.md).
+[v0.1.6](https://github.com/RogelioRomo/ratefreak/releases/tag/v0.1.6) is public and
+latest. The Linux amd64 online installer is **3,869,498 bytes**. Fresh HTTPS
+installation and a **0.1.5 → 0.1.6** online upgrade passed. All **27** published
+assets passed anonymous download and SHA-256 verification (23 canonical assets
+plus four retained source-intake parts).
+See [current release evidence](release-evidence/2026-12-16-release-0.1.6/README.md).
 
 Historical release receipts retain their original scope. The v0.1.2 publication
 and packaging records remain at [publication](release-evidence/2026-12-02-online-only-publication/README.md)
@@ -192,11 +192,11 @@ Historical v0.1.2 adoption is unchanged. The packaging record preserves the actu
 application evidence. Application acceptance remains pending at this stage.
 
 Run `publish-online` using the completed source envelope and reviewed receipt
-hash, then the exact-installer acceptance workflow. v0.1.5 passed fresh synthetic
+hash, then the exact-installer acceptance workflow. v0.1.6 passed fresh synthetic
 application acceptance and a nonempty online-to-online upgrade from the exact
-published v0.1.3 installer, preserving original database rows, artwork and keys. The
+published v0.1.5 installer, preserving original database rows, artwork and keys. The
 upgrade baseline is explicitly pinned in `online_upgrade.py`: published v0.1.5
-for the upcoming v0.1.6 candidate. It must be reviewed for subsequent releases.
+for the completed v0.1.6 qualification. It must be reviewed for subsequent releases.
 Publish the GitHub release only after
 the actual installer and upgrade receipts pass, then verify public asset hashes.
 

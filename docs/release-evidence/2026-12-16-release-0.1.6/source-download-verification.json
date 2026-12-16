@@ -1,0 +1,78 @@
+{
+  "access_mode": "authenticated-draft",
+  "anonymous_public_access": "deferred until owner-approved publication",
+  "assets": {
+    "delivery-tools-source.tar.gz": {
+      "bytes": 43920,
+      "sha256": "09e166d22ab23eab7ca0ece45340f1198e7b8098b71716dc0b0110b4287c7e43"
+    },
+    "delivery-tools.json": {
+      "bytes": 6900,
+      "sha256": "929eadeacfb3b41ca4ac15792ad80bac834cc8783d4231d9db361ff1f7b75d30"
+    },
+    "dependency-sources-001.tar.gz": {
+      "bytes": 66747717,
+      "sha256": "07dadcbd7cde4f75bd8da14905de0126f35dc09aaee66ec21b47e654238ec47c"
+    },
+    "dependency-sources-002.tar.gz": {
+      "bytes": 483231729,
+      "sha256": "5128ca374cce404eef925db788810782700b665bb99799ad52f9a31c79cf6f42"
+    },
+    "dependency-sources-003.tar.gz": {
+      "bytes": 491236090,
+      "sha256": "1ef10ece1afc51bb654fab8367a4f3c062be432863d08a7769c049fea64a69fd"
+    },
+    "dependency-sources-004.tar.gz": {
+      "bytes": 474219303,
+      "sha256": "02648437437df305a995b41877fdfa5e4ad9b907983ed97c83bd361e407e4f51"
+    },
+    "dependency-sources-005.tar.gz": {
+      "bytes": 449214877,
+      "sha256": "e3573543c3be906b63f76aa747237d5cf67eb2ed0d624d5581add9fe0ae93b8c"
+    },
+    "dependency-sources-006.tar.gz": {
+      "bytes": 1040211711,
+      "sha256": "fda8cd543a8f6363ff8691047ea2b5a95da378d16288bb995bf365a358ddce3c"
+    },
+    "dependency-sources-007.tar.gz": {
+      "bytes": 2583681,
+      "sha256": "97aa32b14aeb2a2c03caa1d77b383f6b47559d01729a8f799b297b6e658864a0"
+    },
+    "dependency-sources-008.tar.gz": {
+      "bytes": 679185236,
+      "sha256": "fcf476a7c5b5513d343fec297b1ab572d745a9c0adb1e9dc7c64aa316d40965d"
+    },
+    "dependency-sources-009.tar.gz": {
+      "bytes": 514874709,
+      "sha256": "05851f29bfcd92c168d887fb445343f6527871516ff45ddf1d3b23fff319f2ac"
+    },
+    "dependency-sources-010.tar.gz": {
+      "bytes": 488107424,
+      "sha256": "6f6b2643c255eb802374193c8020708c61c0933de0ca3511f69fda78c5757a46"
+    },
+    "dependency-sources-011.tar.gz": {
+      "bytes": 402472656,
+      "sha256": "af83f9ae76bb8bd260c438fb2ec61f22231e6e010445e045c81045e075604d33"
+    },
+    "dependency-sources-012.tar.gz": {
+      "bytes": 403311000,
+      "sha256": "9df92e82bf5104c36af820de0e99434e6de5e179a1c76b15de0c85674ba1944d"
+    },
+    "dependency-sources-013.tar.gz": {
+      "bytes": 201236408,
+      "sha256": "30aac54975697cd062a214ec1147a5aeca1805ac646156c883b706bd5fdfe77f"
+    },
+    "sources-manifest.json": {
+      "bytes": 274193,
+      "sha256": "73b17508cc6c65d71eb7cbe167a9f80f4197e604c294ce883333398c7cbde22b"
+    }
+  },
+  "bytes": 5696957554,
+  "complete": true,
+  "installer_sha256": "3dd738872cde5312c9aa9e89690cd00859ea3799978062d61d04babe7bc6e4ef",
+  "operator_sha256": "929eadeacfb3b41ca4ac15792ad80bac834cc8783d4231d9db361ff1f7b75d30",
+  "publication_digest": "sha256:055062f08d61e8428070a169d4b893f24e8429776f4d42626861814c3d9624c9",
+  "seconds": 97.903,
+  "source_receipt_sha256": "cb3fc6ba6d7ff2b8ed2ce0e14360c0da3bc76a0bbbdaa3b1e7a1e21a7bb8c8b4",
+  "source_reference_sha256": "2641a73be81550866392ee46e704581d2758a5e7ff0230c0ec19cb9b50322a9f"
+}
