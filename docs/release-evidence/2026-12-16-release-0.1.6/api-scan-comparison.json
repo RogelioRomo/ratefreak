@@ -1,0 +1,11 @@
+{
+  "addedComponentAdvisories": [],
+  "baselineScanSha256": "f6995598d7e16799397bd4f9ae9bcad1493deaedd47564e589e5c25421dc0c47",
+  "currentScanSha256": "add3eeb63c0f6558224f53a57500fac74c4eef3fda263f3858936397b93d3fa8",
+  "format": 1,
+  "rawMatches": 161,
+  "removedComponentAdvisories": [],
+  "revision": "0d1d3c0329f712cd078699431cb4eda9c0077815",
+  "scope": "Changed API archive scanned offline using retained 2026-12-15 advisory database; unchanged payloads in other roles retain prior component review scope. Not a fresh advisory-database review.",
+  "version": "0.1.6"
+}

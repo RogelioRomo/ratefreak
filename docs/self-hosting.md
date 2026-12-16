@@ -368,14 +368,14 @@ over newer user data.
 
 ### Online release downloads
 
-[v0.1.5](https://github.com/RogelioRomo/ratefreak/releases/tag/v0.1.5) is public and
-latest. The Linux amd64 online installer is **3,865,750 bytes**. Fresh HTTPS
-installation and a v0.1.3-to-v0.1.5 online upgrade passed. All **23** published assets
-passed anonymous download and SHA-256 verification (20 canonical assets plus 3 retained
-source-intake parts).
-The three retained reviewed-source-materials intake parts are not needed for
+[v0.1.6](https://github.com/RogelioRomo/ratefreak/releases/tag/v0.1.6) is public and
+latest. The Linux amd64 online installer is **3,869,498 bytes**. Fresh HTTPS
+installation and a **0.1.5 → 0.1.6** online upgrade passed. All **27** published
+assets passed anonymous download and SHA-256 verification (23 canonical assets
+plus four retained source-intake parts).
+The four retained reviewed-source-materials intake parts are not needed for
 installation. See [current
-evidence](release-evidence/2026-12-10-mobile-security-release/README.md).
+evidence](release-evidence/2026-12-16-release-0.1.6/README.md).
 Historical 0.1.0/0.1.1 runtime downloads were withdrawn; their sources, notices and evidence remain available. Use this procedure
 when the trusted release supplies a qualified
 `ratefreak-VERSION-linux-amd64-online.tar.gz` and matching `SHA256SUMS`.

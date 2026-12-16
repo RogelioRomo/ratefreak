@@ -1,0 +1,476 @@
+{
+  "comparisonSha256": "bec8f22f8811987373bbf96c9f80f5911f1c76f609d6e426c72e01b79ca4c16e",
+  "format": 1,
+  "images": {
+    "api": {
+      "imageId": "sha256:e3a014d4da2ba4b353c7c3ea070ca1970ac8a64af857872dd53bf0fa8955b203",
+      "nativeBindings": [
+        {
+          "path": "usr/bin/perl",
+          "sha256": "ac80d83d7d6174dac8bd2f4e2d9571ce1b6c3dc7dd1b05845585b02d8e63b4a2",
+          "signedPackageOwners": [
+            "perl-base"
+          ]
+        },
+        {
+          "path": "usr/bin/python3.12",
+          "sha256": "665275d9e92ca17f6d04903b20c235ff1071d121c0a920ce1e08b6f234c7091a",
+          "signedPackageOwners": [
+            "python3.12-minimal"
+          ]
+        },
+        {
+          "path": "usr/lib/python3.12/lib-dynload/_asyncio.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "8a5308e76e56b68cee55e4ec417d31ff56df7b7aa0b167707db726ebfa7298da",
+          "signedPackageOwners": [
+            "libpython3.12-stdlib"
+          ]
+        },
+        {
+          "path": "usr/lib/python3.12/lib-dynload/_bz2.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "225e2bc6f63407a99de5a5c7b287267cfbf31ee648c93b8ed3dd4407b1dbf93e",
+          "signedPackageOwners": [
+            "libpython3.12-stdlib"
+          ]
+        },
+        {
+          "path": "usr/lib/python3.12/lib-dynload/_codecs_cn.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "7a30117cd966d830f0d72fff8124089588f1bb9d278b414c930c8245157d9b9b",
+          "signedPackageOwners": [
+            "libpython3.12-stdlib"
+          ]
+        },
+        {
+          "path": "usr/lib/python3.12/lib-dynload/_codecs_hk.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "6c10532baf450fb10e582ceeb14024210d0585ecf05380fc34edf08d723b5613",
+          "signedPackageOwners": [
+            "libpython3.12-stdlib"
+          ]
+        },
+        {
+          "path": "usr/lib/python3.12/lib-dynload/_codecs_iso2022.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "a4d4b5a8cc379e2f6a506ed5e638be84285ca195984967cabd6756e5c78bafbf",
+          "signedPackageOwners": [
+            "libpython3.12-stdlib"
+          ]
+        },
+        {
+          "path": "usr/lib/python3.12/lib-dynload/_codecs_jp.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "1ccc2008a5e901a8ce7a276e0c3e7f57de4bb63b66f499f78895f810b0f545ad",
+          "signedPackageOwners": [
+            "libpython3.12-stdlib"
+          ]
+        },
+        {
+          "path": "usr/lib/python3.12/lib-dynload/_codecs_kr.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "b36494f3bad86ca6a50b42943ef47794f52ef3fc0e1e76978c1a11a6e7893f0d",
+          "signedPackageOwners": [
+            "libpython3.12-stdlib"
+          ]
+        },
+        {
+          "path": "usr/lib/python3.12/lib-dynload/_codecs_tw.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "9c0529b3ef770eb5658269a13b7081a65b014102f7e92c3933aba8cc5e4877f6",
+          "signedPackageOwners": [
+            "libpython3.12-stdlib"
+          ]
+        },
+        {
+          "path": "usr/lib/python3.12/lib-dynload/_contextvars.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "5eb0afc1c2176fde467ae99299496350ab810519a9691c1290878801bfe8ce86",
+          "signedPackageOwners": [
+            "libpython3.12-stdlib"
+          ]
+        },
+        {
+          "path": "usr/lib/python3.12/lib-dynload/_crypt.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "dd36df2b21cf7bdab7b4674387ca5d933c162c3af474ba05f91ab5e5c24a08b9",
+          "signedPackageOwners": [
+            "libpython3.12-stdlib"
+          ]
+        },
+        {
+          "path": "usr/lib/python3.12/lib-dynload/_ctypes.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "54f3e2b3b871c8fdee6376371779133f03d2d70cb803642dff1fa2ecc536eaec",
+          "signedPackageOwners": [
+            "libpython3.12-stdlib"
+          ]
+        },
+        {
+          "path": "usr/lib/python3.12/lib-dynload/_ctypes_test.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "63cbdb24401c80e8ff3db4586b4bd6f840a46973367b0ff3cf945b25bd203659",
+          "signedPackageOwners": [
+            "libpython3.12-stdlib"
+          ]
+        },
+        {
+          "path": "usr/lib/python3.12/lib-dynload/_curses.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "cbd3d58d213c087dfba4b77095bd712e0bfb3728adfea17a11ba6afc4f6ba7f4",
+          "signedPackageOwners": [
+            "libpython3.12-stdlib"
+          ]
+        },
+        {
+          "path": "usr/lib/python3.12/lib-dynload/_curses_panel.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "55932023f5c2c4caefd5fd0cb407e69c6fc670b7b835d31c5077ff448c258d75",
+          "signedPackageOwners": [
+            "libpython3.12-stdlib"
+          ]
+        },
+        {
+          "path": "usr/lib/python3.12/lib-dynload/_dbm.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "1c45201acd6308af4c9fd86d47e8ce89789326e3de6657ec94403484a5f730eb",
+          "signedPackageOwners": [
+            "libpython3.12-stdlib"
+          ]
+        },
+        {
+          "path": "usr/lib/python3.12/lib-dynload/_decimal.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "f10da889b1a290fe5008615d5cd43b0b2f51d21a596cd6107f3bf8b2537ea37a",
+          "signedPackageOwners": [
+            "libpython3.12-stdlib"
+          ]
+        },
+        {
+          "path": "usr/lib/python3.12/lib-dynload/_hashlib.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "162ddd48185bf1b41b802291370e0beaaa88ea5c495f02d052b0c9a3a06a02b8",
+          "signedPackageOwners": [
+            "libpython3.12-minimal"
+          ]
+        },
+        {
+          "path": "usr/lib/python3.12/lib-dynload/_json.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "f1ed63104b81c517bb1a2b28ce40a1dec69b55027b6570003fe43351b79c20a9",
+          "signedPackageOwners": [
+            "libpython3.12-stdlib"
+          ]
+        },
+        {
+          "path": "usr/lib/python3.12/lib-dynload/_lsprof.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "110fdaa66c69146b55ed143061a6efb1dab83680cddc506be836fd6aad6e3971",
+          "signedPackageOwners": [
+            "libpython3.12-stdlib"
+          ]
+        },
+        {
+          "path": "usr/lib/python3.12/lib-dynload/_lzma.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "3c90bd99919d5f9a678161c2dc43adbd1478e17a17773b7fc61e47d30be87e6c",
+          "signedPackageOwners": [
+            "libpython3.12-stdlib"
+          ]
+        },
+        {
+          "path": "usr/lib/python3.12/lib-dynload/_multibytecodec.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "85f3b596134cab88fdb9ea6443e585dfd773defe2104a1f1f36c08a1313d690c",
+          "signedPackageOwners": [
+            "libpython3.12-stdlib"
+          ]
+        },
+        {
+          "path": "usr/lib/python3.12/lib-dynload/_multiprocessing.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "bba56b9d39cd3a61857bf2aa3c54518611e88617612d414aab9dac561c222f4a",
+          "signedPackageOwners": [
+            "libpython3.12-stdlib"
+          ]
+        },
+        {
+          "path": "usr/lib/python3.12/lib-dynload/_posixshmem.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "bf81a71bc314340fa6d3019be34d3e8c4b2eccba2df4541b2cdb3fed8ee7e1dc",
+          "signedPackageOwners": [
+            "libpython3.12-stdlib"
+          ]
+        },
+        {
+          "path": "usr/lib/python3.12/lib-dynload/_queue.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "38411b814b51130eb61a3c6d7400061f1ac1fb15c827554aff1b75c09b85b9f5",
+          "signedPackageOwners": [
+            "libpython3.12-stdlib"
+          ]
+        },
+        {
+          "path": "usr/lib/python3.12/lib-dynload/_sqlite3.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "da20936518c76982ac13663b5a9d83c87bbbc802d2cf8fa8bbc46a054cd2b976",
+          "signedPackageOwners": [
+            "libpython3.12-stdlib"
+          ]
+        },
+        {
+          "path": "usr/lib/python3.12/lib-dynload/_ssl.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "ac08e8d41e75f57c642f28975ddd4f6da5c212f0b1241ef4b0c91c2072b2f574",
+          "signedPackageOwners": [
+            "libpython3.12-minimal"
+          ]
+        },
+        {
+          "path": "usr/lib/python3.12/lib-dynload/_testbuffer.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "2061bc93661ff103ea80f1f755092e9addd71023285cca57e8931d1cc3445aec",
+          "signedPackageOwners": [
+            "libpython3.12-stdlib"
+          ]
+        },
+        {
+          "path": "usr/lib/python3.12/lib-dynload/_testcapi.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "4d83d4594eefab9d60f8ad8010feb4c6086cea211b9bf5c48f0287cf1cb62ae2",
+          "signedPackageOwners": [
+            "libpython3.12-stdlib"
+          ]
+        },
+        {
+          "path": "usr/lib/python3.12/lib-dynload/_testclinic.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "887d48641c8fc14831051487ceb9b3fcc3d5ce00f065d166fd22ae8f6ec024c7",
+          "signedPackageOwners": [
+            "libpython3.12-stdlib"
+          ]
+        },
+        {
+          "path": "usr/lib/python3.12/lib-dynload/_testimportmultiple.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "559c4569ebd4541979ec1eb33568b7988fe0a15a2bb35b992f582ea99c47112f",
+          "signedPackageOwners": [
+            "libpython3.12-stdlib"
+          ]
+        },
+        {
+          "path": "usr/lib/python3.12/lib-dynload/_testinternalcapi.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "9af9125f2e48a807510ced74fc8a084d84fe801f88049a595d5a7bd51057c086",
+          "signedPackageOwners": [
+            "libpython3.12-stdlib"
+          ]
+        },
+        {
+          "path": "usr/lib/python3.12/lib-dynload/_testmultiphase.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "411f69a3bdb66bc6d5e86dbd22cca07834316ab63925920e863c8655e1ff2fea",
+          "signedPackageOwners": [
+            "libpython3.12-stdlib"
+          ]
+        },
+        {
+          "path": "usr/lib/python3.12/lib-dynload/_testsinglephase.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "8b59f2ab13f45ab4dea62a81992434f3a3d26571cc13fadcc2790fb53e7abc30",
+          "signedPackageOwners": [
+            "libpython3.12-stdlib"
+          ]
+        },
+        {
+          "path": "usr/lib/python3.12/lib-dynload/_xxinterpchannels.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "1d39a1163ccb3b281b1d753a1086d6d472b7b9efeca2f2ebf15c782b16943d11",
+          "signedPackageOwners": [
+            "libpython3.12-stdlib"
+          ]
+        },
+        {
+          "path": "usr/lib/python3.12/lib-dynload/_xxsubinterpreters.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "3597a8f8ea4cc00c1f59f74c4f65d5dca46228178c5723d69efe4daf40061dec",
+          "signedPackageOwners": [
+            "libpython3.12-stdlib"
+          ]
+        },
+        {
+          "path": "usr/lib/python3.12/lib-dynload/_xxtestfuzz.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "ff9dbf6900cf85594a4e807ea7a0905d857891db3757964d87fed76083b3946a",
+          "signedPackageOwners": [
+            "libpython3.12-stdlib"
+          ]
+        },
+        {
+          "path": "usr/lib/python3.12/lib-dynload/_zoneinfo.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "f0fc6812eb3c6ad278477602fa20ca0e30d635dda2551f2a94304ac1ac67f24f",
+          "signedPackageOwners": [
+            "libpython3.12-stdlib"
+          ]
+        },
+        {
+          "path": "usr/lib/python3.12/lib-dynload/audioop.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "87bf65a075281f059da2ba6232a92f5053f550bdbc1b1541248a37d4444a6ef3",
+          "signedPackageOwners": [
+            "libpython3.12-stdlib"
+          ]
+        },
+        {
+          "path": "usr/lib/python3.12/lib-dynload/mmap.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "6ea70747d77a73d77f288088fdf23d0a298cd935dd2058fa11bd3fc598146e4a",
+          "signedPackageOwners": [
+            "libpython3.12-stdlib"
+          ]
+        },
+        {
+          "path": "usr/lib/python3.12/lib-dynload/ossaudiodev.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "7eaafd985c19e6ddd7a2562b33e82b51406a2476718d64b6a5d0f1a5d302e22a",
+          "signedPackageOwners": [
+            "libpython3.12-stdlib"
+          ]
+        },
+        {
+          "path": "usr/lib/python3.12/lib-dynload/readline.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "2b77fbe492aee600a8278a23061570811741ccbfb00a272f91c9823e71f5c2bb",
+          "signedPackageOwners": [
+            "libpython3.12-stdlib"
+          ]
+        },
+        {
+          "path": "usr/lib/python3.12/lib-dynload/resource.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "f3505c8cb58e82c3fb62d3e393fbcbb8dbdfb339c1a1cbc463f9db64fa332df4",
+          "signedPackageOwners": [
+            "libpython3.12-stdlib"
+          ]
+        },
+        {
+          "path": "usr/lib/python3.12/lib-dynload/termios.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "3a25c4fc9a728fa9b8abf7394b793876064504e92c33d60c4708cdaf81ffdc28",
+          "signedPackageOwners": [
+            "libpython3.12-stdlib"
+          ]
+        },
+        {
+          "path": "usr/lib/python3.12/lib-dynload/xxlimited.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "33764773452c8d0c5913c27e59e17a72153bbead8a387925655774691f2e0b0c",
+          "signedPackageOwners": [
+            "libpython3.12-stdlib"
+          ]
+        },
+        {
+          "path": "usr/lib/python3.12/lib-dynload/xxlimited_35.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "4b4fc0b8fd591864016ace4dd24b970f4fc9561f2824fa7b647875cd10112b9e",
+          "signedPackageOwners": [
+            "libpython3.12-stdlib"
+          ]
+        },
+        {
+          "path": "usr/lib/python3.12/lib-dynload/xxsubtype.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "96258602028643e7c2b336da559c51c9743afe2fd9d74dba58c66acafffaaa3a",
+          "signedPackageOwners": [
+            "libpython3.12-stdlib"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/perl-base/auto/Cwd/Cwd.so",
+          "sha256": "4f9df17559d572de5fe497b4a8695fa4bdb3c86026501665318efce8446a7bcb",
+          "signedPackageOwners": [
+            "perl-base"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/perl-base/auto/Fcntl/Fcntl.so",
+          "sha256": "336a2aaac4f0febd48d6188dcb3f7608dfa1a3ddf8499f2b8b01baaf81ee2562",
+          "signedPackageOwners": [
+            "perl-base"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/perl-base/auto/File/Glob/Glob.so",
+          "sha256": "5e6e0c6e03c98bf85b80604f4db8e8c1a5b70046da790d45ab8f0330cba07629",
+          "signedPackageOwners": [
+            "perl-base"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/perl-base/auto/Hash/Util/Util.so",
+          "sha256": "730364300af705a7df74cfb1ce3b470aba5b1709a1f855c5b473dd0eaf0b89a6",
+          "signedPackageOwners": [
+            "perl-base"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/perl-base/auto/IO/IO.so",
+          "sha256": "6521bbeb8d0afede7f991ed101574fb04ad5e09296b4b3ede7199059320347a0",
+          "signedPackageOwners": [
+            "perl-base"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/perl-base/auto/List/Util/Util.so",
+          "sha256": "274139e0466307ff095e39a1d70771d38a53e01b8ed82f37bced6a6b1341fe0d",
+          "signedPackageOwners": [
+            "perl-base"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/perl-base/auto/POSIX/POSIX.so",
+          "sha256": "a7d4ff469a9744d178484fad415350cd563a3494ddbf4ead2625f709f319b8b5",
+          "signedPackageOwners": [
+            "perl-base"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/perl-base/auto/Socket/Socket.so",
+          "sha256": "d4639afa25ffbac4bfc6e433a05a7bc415b1164f81f4abbda560eb8651b7f8c2",
+          "signedPackageOwners": [
+            "perl-base"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/perl-base/auto/attributes/attributes.so",
+          "sha256": "813736ee06954e0eaf431867f424a84d5370af53484846af679598158d362866",
+          "signedPackageOwners": [
+            "perl-base"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/perl-base/auto/re/re.so",
+          "sha256": "f3366b57ee86c81cb0cb26c1f6e5c4f853e328d5e414df588d6536da759dae73",
+          "signedPackageOwners": [
+            "perl-base"
+          ]
+        }
+      ],
+      "noticeChanges": [],
+      "signedPackages": [
+        [
+          "ubuntu",
+          "libpython3.12-minimal",
+          "3.12.3-1ubuntu0.19"
+        ],
+        [
+          "ubuntu",
+          "libpython3.12-stdlib",
+          "3.12.3-1ubuntu0.19"
+        ],
+        [
+          "ubuntu",
+          "perl-base",
+          "5.38.2-3.2ubuntu0.8"
+        ],
+        [
+          "ubuntu",
+          "python3.12",
+          "3.12.3-1ubuntu0.19"
+        ],
+        [
+          "ubuntu",
+          "python3.12-minimal",
+          "3.12.3-1ubuntu0.19"
+        ]
+      ],
+      "unchangedFontsAndWasm": true
+    },
+    "caddy": {
+      "imageId": "sha256:553171c4d75cdd414741410f7eaf2f2967c6e7154bf59fdcc92adc4f91efbea6",
+      "nativeBindings": [],
+      "noticeChanges": [],
+      "signedPackages": [],
+      "unchangedFontsAndWasm": true
+    },
+    "postgres": {
+      "imageId": "sha256:886cb8cdb6ec62d9e3666fa31313adb3b7af8be0e3a920cc351ea66b296879ff",
+      "nativeBindings": [],
+      "noticeChanges": [],
+      "signedPackages": [],
+      "unchangedFontsAndWasm": true
+    },
+    "tools": {
+      "imageId": "sha256:72ef514b5a342d20659de086757aea66da92112445d3165f6d2630ac15aa0e51",
+      "nativeBindings": [],
+      "noticeChanges": [],
+      "signedPackages": [],
+      "unchangedFontsAndWasm": true
+    },
+    "web": {
+      "imageId": "sha256:0f6fd0dcd26271ce25fec8879952aa82e2aa5d04fe35df49f58041fa40ca032a",
+      "nativeBindings": [],
+      "noticeChanges": [],
+      "signedPackages": [],
+      "unchangedFontsAndWasm": true
+    }
+  },
+  "revision": "0d1d3c0329f712cd078699431cb4eda9c0077815",
+  "version": "0.1.6"
+}
