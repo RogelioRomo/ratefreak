@@ -23,26 +23,15 @@ jobs:
           package-manager-cache: false
       - name: Install pinned pnpm
         run: npm install --global pnpm@10.28.2
-      - name: Configure Docker Hub cache for test images
-        # Both test images are available in Google's public Docker Hub cache.
-        # Avoid Docker Hub's shared-runner IP login throttling on cache hits.
-        run: |
-          sudo python3 - <<'PY'
-          import json
-          from pathlib import Path
-          path = Path('/etc/docker/daemon.json')
-          config = json.loads(path.read_text()) if path.exists() else {}
-          mirror = 'https://mirror.gcr.io'
-          config['registry-mirrors'] = [mirror] + [value for value in config.get('registry-mirrors', []) if value != mirror]
-          path.parent.mkdir(parents=True, exist_ok=True)
-          path.write_text(json.dumps(config) + '\n')
-          PY
-          sudo systemctl restart docker
-      - name: Check Docker test dependencies
+      - name: Load verified test images without Docker Hub fallback
+        # linux/amd64 manifests independently matched against the original images.
+        # Tag locally for Testcontainers' default pull-if-missing policy.
         run: |
           docker version --format 'Client={{.Client.Version}} Server={{.Server.Version}} API={{.Server.APIVersion}} MinimumAPI={{.Server.MinAPIVersion}}'
-          docker pull postgres:17
-          docker pull testcontainers/ryuk:0.14.0
+          docker pull mirror.gcr.io/library/postgres@sha256:453e9d90d9d4b57b9d83871a4dcbf0e1f54e1e5b86d7fbe88164610933e64d66
+          docker tag mirror.gcr.io/library/postgres@sha256:453e9d90d9d4b57b9d83871a4dcbf0e1f54e1e5b86d7fbe88164610933e64d66 postgres:17
+          docker pull mirror.gcr.io/testcontainers/ryuk@sha256:f0456560ea5b4acdbed0da0efc33b5f9dd6bc1e59f2337106826dcb5b0b0e981
+          docker tag mirror.gcr.io/testcontainers/ryuk@sha256:f0456560ea5b4acdbed0da0efc33b5f9dd6bc1e59f2337106826dcb5b0b0e981 testcontainers/ryuk:0.14.0
       - name: Verify source
         run: python3 deploy/release/verify.py --report-directory "$RUNNER_TEMP/verification-raw" --public-report-directory "$RUNNER_TEMP/verification"
       - name: Retain verification reports
