@@ -1,0 +1,37 @@
+{
+  "format": 1,
+  "version": "0.1.6",
+  "releaseId": 485249942,
+  "draft": true,
+  "assets": [
+    {
+      "id": 891935399,
+      "name": "reviewed-source-materials-0.1.6.tar.gz.part001",
+      "state": "uploaded",
+      "size": 1700000000,
+      "digest": "sha256:703c3b505319c4208ae9bf9a726a53ace917b9cc5b53a298cbc08eb1cac70707"
+    },
+    {
+      "id": 891935402,
+      "name": "reviewed-source-materials-0.1.6.tar.gz.part002",
+      "state": "uploaded",
+      "size": 1700000000,
+      "digest": "sha256:24c2b67a4c49bea58ed08191c8d0bf61aa1b2e6594a4db8591c9cf07d632edbc"
+    },
+    {
+      "id": 891935406,
+      "name": "reviewed-source-materials-0.1.6.tar.gz.part003",
+      "state": "uploaded",
+      "size": 1700000000,
+      "digest": "sha256:d526fc32e6a771f934328a68d5265d0efcdcc18642f4bc7d8f990585da92cd4b"
+    },
+    {
+      "id": 891935401,
+      "name": "reviewed-source-materials-0.1.6.tar.gz.part004",
+      "state": "uploaded",
+      "size": 600583262,
+      "digest": "sha256:19ad3a7d76d94beeec84116a29ffe4b03aa0d4918b75f296d911bf2ecb39ee91"
+    }
+  ],
+  "allUploadedSizesAndHashesMatch": true
+}
