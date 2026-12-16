@@ -25,14 +25,17 @@ jobs:
         run: npm install --global pnpm@10.28.2
       - name: Load verified test images without Docker Hub fallback
         # linux/amd64 manifests independently matched against the original images.
-        # Tag locally for Testcontainers' default pull-if-missing policy.
+        # Tag PostgreSQL locally; select Ryuk's exact reference below.
         run: |
           docker version --format 'Client={{.Client.Version}} Server={{.Server.Version}} API={{.Server.APIVersion}} MinimumAPI={{.Server.MinAPIVersion}}'
           docker pull mirror.gcr.io/library/postgres@sha256:453e9d90d9d4b57b9d83871a4dcbf0e1f54e1e5b86d7fbe88164610933e64d66
           docker tag mirror.gcr.io/library/postgres@sha256:453e9d90d9d4b57b9d83871a4dcbf0e1f54e1e5b86d7fbe88164610933e64d66 postgres:17
           docker pull mirror.gcr.io/testcontainers/ryuk@sha256:f0456560ea5b4acdbed0da0efc33b5f9dd6bc1e59f2337106826dcb5b0b0e981
-          docker tag mirror.gcr.io/testcontainers/ryuk@sha256:f0456560ea5b4acdbed0da0efc33b5f9dd6bc1e59f2337106826dcb5b0b0e981 testcontainers/ryuk:0.14.0
       - name: Verify source
+        env:
+          # Ryuk's built-in reference pins a manifest-list digest; a local tag
+          # alone cannot satisfy that reference on a clean Docker daemon.
+          TESTCONTAINERS_RYUK_CONTAINER_IMAGE: mirror.gcr.io/testcontainers/ryuk@sha256:f0456560ea5b4acdbed0da0efc33b5f9dd6bc1e59f2337106826dcb5b0b0e981
         run: python3 deploy/release/verify.py --report-directory "$RUNNER_TEMP/verification-raw" --public-report-directory "$RUNNER_TEMP/verification"
       - name: Retain verification reports
         if: always()

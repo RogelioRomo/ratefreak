@@ -1,4 +1,5 @@
 from pathlib import Path
+import re
 import tempfile
 import unittest
 import workflow_checks
@@ -12,6 +13,15 @@ class WorkflowTests(unittest.TestCase):
     def test_repository_workflows_are_read_only_and_pinned(self):
         root=Path(__file__).resolve().parents[2]
         for name in ['ci.yml']:workflow_checks.check(root/'.github/workflows'/name)
+    def test_ci_preloads_the_exact_ryuk_reference_selected_by_testcontainers(self):
+        root=Path(__file__).resolve().parents[2]
+        text=(root/'.github/workflows/ci.yml').read_text()
+        selected=re.search(r'^\s+TESTCONTAINERS_RYUK_CONTAINER_IMAGE:\s*(\S+)\s*$',text,re.MULTILINE)
+        self.assertIsNotNone(selected,'A version tag alone does not satisfy Testcontainers\' built-in digest reference')
+        reference=selected.group(1)
+        self.assertRegex(reference,r'^mirror\.gcr\.io/testcontainers/ryuk@sha256:[a-f0-9]{64}$')
+        pulls=re.findall(r'^\s+docker pull (\S+)\s*$',text,re.MULTILINE)
+        self.assertIn(reference,pulls,'The exact selected Ryuk digest must be preloaded')
     def test_artifact_provenance_rejects_fork_or_wrong_workflow_or_ref(self):
         artifact={'id':10,'name':'candidate-review-3-1','expired':False,'workflow_run':{'id':3}}
         run={'id':3,'path':'.github/workflows/release-candidate.yml','event':'workflow_dispatch','status':'completed','head_branch':'main','head_repository':{'full_name':'owner/repo'}}
