@@ -15,3 +15,22 @@ class PublicReportTests(unittest.TestCase):
             self.assertNotIn('private',text);self.assertNotIn('/home',text);self.assertNotIn('computerName',text)
             self.assertEqual(json.loads(text)['tests'][0]['passed'],2)
             self.assertEqual([p.name for p in public.iterdir()],['verification.json'])
+
+    def test_failed_tests_export_only_methods_and_known_exception_types(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp);raw=root/'raw';raw.mkdir();public=root/'public'
+            (raw/'verification.json').write_text(json.dumps({'checks':[], 'complete':False}))
+            (raw/'IntegrationTests.trx').write_text('''<TestRun xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+              <TestDefinitions><UnitTest id="one"><TestMethod class="RateFreak.IntegrationTests.AccountTests" name="Account_flow" /></UnitTest></TestDefinitions>
+              <Results><UnitTestResult testId="one" testName="private-fixture-value" outcome="Failed"><Output><ErrorInfo><Message>System.InvalidOperationException: private secret /home/private
+              Npgsql.NpgsqlException: Host=private-host;Password=private-password
+              privateSecretException</Message><StackTrace>/home/private/source.cs</StackTrace></ErrorInfo></Output></UnitTestResult></Results>
+              <ResultSummary><Counters total="1" executed="1" passed="0" failed="1" notExecuted="0" /></ResultSummary>
+            </TestRun>''')
+            summary=export_summary(raw,public)
+            self.assertEqual(summary['failureDiagnostics'],[{'suite':'IntegrationTests','samples':[
+                {'method':'RateFreak.IntegrationTests.AccountTests.Account_flow',
+                 'exceptionTypes':['InvalidOperationException','NpgsqlException']}]}])
+            text=(public/'verification.json').read_text()
+            self.assertNotIn('private',text)
+            self.assertNotIn('Password',text)
