@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-15",
+  "completedUtc": "2026-12-16T01:32:19.837398+00:00",
+  "scope": "Focused source-level authentication validation, not a full audit or packaged-image/live-provider qualification",
+  "sourceRef": "45c430d4ce4da00747efa4e0011c3b344e13d7f5",
+  "runtimeSourceSameAsCandidate": "33a1bf6b60384497b5ecc43415b35695382168c7",
+  "worktreeOverlay": [
+    "tests/RateFreak.IntegrationTests/SessionExpiryTests.cs"
+  ],
+  "backend": {
+    "failed": 0,
+    "passed": 99,
+    "skipped": 0,
+    "total": 99,
+    "testCommandExitCode": 0,
+    "fixtureWrapperExitCode": 127,
+    "filter": "FullyQualifiedName~AccountRecoveryTests|FullyQualifiedName~AccountTests|FullyQualifiedName~ExternalAccountTests|FullyQualifiedName~SessionExpiryTests",
+    "outputSha256": "b9cca3603bbb6d3d1ed18a6629ebb7e167dea7d56f3f4394f034cbc13244fe9b",
+    "duration": "1 m 7 s - RateFreak.IntegrationTests.dll (net10.0)",
+    "databaseFixtureOverlay": "database-fixture.cs",
+    "resultEvidence": "Captured dotnet console summary; optional in-container TRX summarizer unavailable after successful tests"
+  },
+  "frontend": {
+    "files": 15,
+    "passed": 174,
+    "failed": 0,
+    "exitCode": 0,
+    "durationSeconds": 11.31,
+    "outputSha256": "eab1961a964e956bf68129e5eefde7110f27472f0784c15f28a2ced1afd0e1ab",
+    "sandbox": {
+      "externalNetwork": false,
+      "readOnlyInputs": true,
+      "emptyAllowlistedEnvironment": true,
+      "cpuAffinityCores": 2,
+      "cpuSecondsPerProcess": 180,
+      "wallSeconds": 240,
+      "addressSpaceBytesPerProcess": 17179869184,
+      "nodeHeapMiB": 1024,
+      "processLimit": 256,
+      "fileBytes": 16777216,
+      "scratchBytes": 536870912,
+      "temporaryBytes": 67108864
+    },
+    "environment": {
+      "HOME": "/scratch/home",
+      "TMPDIR": "/scratch/tmp",
+      "PATH": "/node/bin:/usr/bin:/bin",
+      "NODE_ENV": "test",
+      "NEXT_TELEMETRY_DISABLED": "1",
+      "NODE_OPTIONS": "--max-old-space-size=1024 --disable-wasm-trap-handler",
+      "UV_THREADPOOL_SIZE": "2",
+      "LANG": "C.UTF-8"
+    }
+  },
+  "remaining": [
+    "Live Google/GitHub consent and registered callback acceptance",
+    "Physical iOS/Android browser and standalone acceptance",
+    "Exact final published-artifact qualification",
+    "Router/privileged firewall and hosted configuration review",
+    "Official patched Caddy qualification for direct TLS"
+  ]
+}

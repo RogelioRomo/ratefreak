@@ -1,0 +1,37 @@
+{
+  "candidateImages": {
+    "api": "sha256:aa48a13039aa05e7ce54edae33dc04420dc9923d42fa50f693a712ad99ab05d0",
+    "tools": "sha256:24aee50fad853d89959d3ee440395f74d142e1930f3560dacd6c3d5d35b9a3d2",
+    "web": "sha256:2973179c21d0f0fb9572de0b83028cfcb68462013a4d5b7d0765751dc57928ba"
+  },
+  "baselineImages": {
+    "api": "sha256:79a251ccc0fc5917bdf9429f920886da8a251b71c7ed3ee0df5a63e015b87551",
+    "tools": "sha256:73fffadfb0600a456a4f2d4c6b10efccac95b7bf240f8d93a500330d4be31d17",
+    "web": "sha256:bd7f8f5670e250d58e2c824166b745865bbf52d088d8ca9453dd677377a936ad"
+  },
+  "https": true,
+  "freshInstall": false,
+  "upgrade": true,
+  "referenceImages": {
+    "caddy": "sha256:ee5385c4416ba0ecbb23465ec335e8d492b57cf56adf716567f1a78a97d41628",
+    "postgres": "sha256:bee3ea0b43827701b72bf42e416ce5374ab3d71c91dd4ba5d68f967d71c55ead"
+  },
+  "baselineReferenceImages": {
+    "caddy": "sha256:a9ae56fca114e5710972c6f7f7034842ce20cd9dee4f41e801dc0f9c5528cab1",
+    "postgres": "sha256:7241d8896dfc3f9eba038e62352bacdd2eeac7cae6b64469339c51da619c9116"
+  },
+  "baselineVersion": "0.1.5",
+  "baselineRevision": "ef2dc2b32aa8532786dc9c069a003f6829f3c0c2",
+  "upgradePreservation": {
+    "original_table_count": 36,
+    "original_column_rows_preserved": true,
+    "added_tables": [],
+    "songs_seed_verified": true,
+    "original_migration_history_preserved": true,
+    "originalArtworkAndKeysPreserved": true
+  },
+  "disabledUpdateChecks": true,
+  "ordinaryDenied": true,
+  "logoutDenied": true,
+  "dataPreserved": true
+}

@@ -1,9 +1,112 @@
-# Security validation follow-up — 2026-12-15
+# Security validation report — 2026-12-15
 
-> Later runtime/operator qualification: see [the December 15 runtime update](runtime-security-update-2026-12-15.md). Node 24.24.0, the real EF migration bundle, and the real operator CLI backup/restore/replay drill supersede the corresponding pending items below. Native advisories and immutable release-candidate publication gates remain open.
+**Status: local 0.1.6-rc.2 qualification passed; security closure, official release
+qualification and deployment acceptance remain open.**
 
-Status: partial; deployment acceptance remains open. Work is on
-`security/remaining-validation`, based on `0cf67bb`.
+This revision reconciles the retained December 15 evidence at repository commit
+`45c430d`. It reviews existing qualification receipts and the subsequent
+[authorized read-only homelab inspection](security-homelab-exposure-2026-12-15.md).
+The subsequent [authentication checks](release-evidence/2026-12-15-authentication-validation/README.md)
+add focused local validation. This is not a full application audit, new scanner
+run or upstream-release check. The qualified runtime source
+is `33a1bf6b60384497b5ecc43415b35695382168c7`; later documentation and acceptance-harness
+commits do not change that frozen image identity.
+
+## Latest candidate qualification
+
+The [0.1.6-rc.2 rebuild](security-candidate-0.1.6-rc.2-2026-12-15.md) at
+`eed836936adadff146862f4fac3de884bd482bea` includes the Google fix and passed
+standard builds/checks, 538 integration tests, exact-image fresh/0.1.5 upgrade,
+real CLI/browser recovery qualification and full reconstruction of 12 updated
+source packs. No new component-advisory pairs were found; Caddy remains open.
+This supersedes the local rebuild requirement below. Physical mobile acceptance,
+infrastructure evidence and official final release/publication gates remain.
+
+## Current evidence and disposition
+
+| Area | Current result | Evidence / remaining limit |
+| --- | --- | --- |
+| Runtime and application checks | Passed locally | Official Node 24.24.0 inputs; API, frontend and real EF bundle checks in the [candidate report](security-candidate-0.1.6-2026-12-15.md). |
+| Exact-image install and upgrade | Passed locally | Fresh HTTPS and published 0.1.5-to-local-0.1.6 upgrade; original rows across 36 tables, artwork and keys preserved. |
+| Browser and recovery drill | Passed in synthetic fixture | Chromium, HTTPS headers, private artwork, PWA fallback, real CLI backup/restore, blocked startup and erasure replay. [Local recovery/session-expiry and stubbed OAuth checks](release-evidence/2026-12-15-authentication-validation/README.md) also passed (99 backend / 174 frontend); live-provider and physical mobile acceptance remain incomplete. |
+| Native advisory review | One open record | 1,348 repeated scanner matches / 227 component-advisory pairs: 222 accepted low practical risks, three affected components absent, one compiled branch excluded, one unresolved Caddy path. See the [exact candidate inventory](release-evidence/2026-12-15-security-candidate-0.1.6/native-inventory.json). Accepted does not mean patched. |
+| Source/license delivery | Reconstructed and verified locally | 12 source packs, 892 indexed materials; [validation receipt](release-evidence/2026-12-15-security-candidate-0.1.6/source-pack-validation.json). Public availability and final tagged-artifact binding remain pending. |
+| Actual homelab and hosted controls | Read-only route review completed; infrastructure gaps remain | [Current inspection](security-homelab-exposure-2026-12-15.md) found an HTTP tunnel origin, HTTP-only Caddy and loopback publishing. Router/privileged firewall and hosted controls remain unverified; deployed 0.1.5 predates local header hardening. |
+
+The open record is **GO-2026-7051 in Caddy's bundled x/net 0.60.0**.
+Verified source and a bounded local TLS sample establish a reachable pre-HTTP
+SNI/IDNA conversion path with increasing rejection cost. They do not establish
+a production outage or shared-service denial of service, so no confirmed
+availability severity is assigned here. HTTP host/header rules run too late to
+exclude this path. See the [individual native review](security-native-triage-2026-12-15.md).
+
+## Google callback follow-up
+
+Live sign-in exposed a [Google v3 user-info parser mismatch](release-evidence/2026-12-15-google-userinfo-fix/README.md)
+after the registered callback was corrected. The parser and synthetic profile
+now use `sub` and `email_verified`; 100 focused integration checks passed after
+an observed failing regression. That initial check updated only the disposable fixture API. The subsequent
+[0.1.6-rc.2 qualification](security-candidate-0.1.6-rc.2-2026-12-15.md) rebuilt
+and qualified the correction in the complete local candidate. The owner subsequently confirmed Google registration/sign-in, both provider
+links to one account, and successful Google and GitHub sign-in after logout.
+These are owner-observed browser results; tokens/profile data were not retained.
+
+## What to do next, in priority order
+
+1. **Complete the infrastructure evidence for Caddy exposure.** The
+   [authorized homelab inspection](security-homelab-exposure-2026-12-15.md)
+   establishes HTTP-only Caddy for the observed Cloudflare and Tailscale routes;
+   this excludes the TLS SNI path for those routes. Router/privileged firewall
+   rules and the current Cloudflare dashboard still need owner-observed evidence.
+   For the reference release, record whether the intended deployment
+   exposes bundled Caddy TLS directly or terminates TLS upstream with an HTTP
+   origin, including any alternate reachable TLS listener. Assess supported
+   configuration mitigations against the pre-HTTP path. Keep the record open
+   where evidence is missing; the older homelab topology is insufficient to close
+   the reference direct-TLS finding. Use owner-observed configuration evidence,
+   not availability probes against a live service.
+2. **Track and qualify the official Caddy fix.** The retained advisory review
+   identifies x/net >=0.64.0 and patched Go (then listed as 1.27.5) as update
+   requirements. Verify current upstream advisories and the actual vendor binary
+   before selecting it. Follow the [owner policy](security-risk-policy.md): no
+   custom Caddy build or dependency override. Waiting alone is neither acceptance
+   nor release approval. For an adopted update, rescan all changed images,
+   reassess dispositions, rerun bounded TLS/HTTPS acceptance and regenerate
+   image-bound source/notices.
+3. **Finish live-provider and physical mobile acceptance while waiting.**
+   [Focused local authentication checks](release-evidence/2026-12-15-authentication-validation/README.md)
+   passed: 99 backend tests and 174 frontend tests, including two new deterministic
+   expiry/renewal cases. Next verify real Google/GitHub consent and registered
+   callbacks on the intended HTTPS origin. The [live authorization preflight](release-evidence/2026-12-15-live-oauth-preflight/README.md)
+   initially found Google `redirect_uri_mismatch`. The owner added the recorded
+   localhost callback and the recheck passed. Both providers now reach sign-in;
+   the owner subsequently confirmed both linked to one account and both
+   signed back in after logout. Live acceptance passed on the patched fixture;
+   final artifact qualification remains required. Then verify physical iOS/Android installation,
+   OAuth return and update behavior. Provider configuration and live infrastructure
+   remain separate from the offline synthetic fixture.
+   Development certificate renewal during uninterrupted operation also remains
+   an operational task; startup renewal is already tested.
+4. **Qualify the final release identity after the security decision.** Review and
+   integrate through `develop` and `main`, freeze/tag the intended revision, run
+   official staging and source/registry/online-installer preparation, and verify
+   final installer acquisition, fresh startup and predecessor upgrade against
+   those exact artifacts. Bind source delivery and security receipts to the final
+   image digests. Local candidate success cannot qualify changed final images.
+5. **Complete deployment acceptance after release qualification.** Plan the
+   controlled homelab upgrade with backup/recovery readiness, then verify effective
+   HTTPS headers, proxy trust, key/storage permissions, firewall and hosted
+   controls. Decide whether the older demo stack is still needed and remove the
+   review SSH key when access is no longer required. Publication, deployment and
+   access changes are separate actions; this report does not perform them.
+
+## Historical validation record
+
+The sections below preserve the earlier sequence of checks and inspection.
+Their missing-tooling and pending-check statements describe that earlier point
+in time. The current table above and the [later candidate report](security-candidate-0.1.6-2026-12-15.md)
+supersede them for local browser, scans, packaged restore and candidate/source
+qualification. Historical homelab observations remain deployment-specific.
 
 ## Latest WSL follow-up
 
@@ -43,7 +146,7 @@ resolution. Writable scratch was a 4 GiB tmpfs. Limits: two-core affinity,
 1 GiB Node heap, 512 processes, 256 MiB per file, 1,024 file descriptors. Target outputs
 were discarded when the namespace exited. No dependencies were installed for checks.
 
-## Still required
+## Requirements at the earlier validation stage (superseded where noted above)
 
 1. **Browser/HTTPS and authenticated acceptance:** cached Chromium could not start
    because libnspr4, libnss3, libnssutil3, libsmime3 and libgbm were unavailable.
@@ -140,3 +243,10 @@ PTY allocation; it does not itself enforce read-only shell commands. Review acti
 has been limited to metadata/configuration reads and anonymous HTTP GET requests.
 Remove its `ratefreak-security-review` authorized_keys entry when access is no longer
 needed. Do not deploy or run restore drills against the personal database as a test.
+
+## Physical iPhone follow-up
+
+The owner reported successful local HTTPS browser use and installed-PWA checks
+on the iPhone. [The dated record](release-evidence/2026-12-15-iphone-acceptance/README.md)
+marks those development-server smoke checks passed. Android, detailed mobile
+edge cases, phone-origin OAuth and final packaged-device acceptance remain open.

@@ -1,0 +1,100 @@
+{
+  "recordedUtc": "2026-12-16T02:37:56.128709+00:00",
+  "version": "0.1.6-rc.2",
+  "revision": "eed836936adadff146862f4fac3de884bd482bea",
+  "scope": "Local clean-clone normal-pipeline qualification; not release approval, promotion, publication or deployment",
+  "normalPreparerPassed": true,
+  "backendTests": {
+    "IntegrationTests": 538,
+    "ProviderContractTests": 235,
+    "UnitTests": 67
+  },
+  "scopedOperatorDockerRequests": 86,
+  "nativeReview": {
+    "rawMatches": 1348,
+    "componentAdvisories": 227,
+    "newComponentAdvisories": 0,
+    "acceptedLowPracticalRisk": 222,
+    "affectedComponentAbsent": 3,
+    "compiledBranchExcluded": 1,
+    "open": "GO-2026-7051 in Caddy TLS/IDNA; official vendor update required"
+  },
+  "sourcePacks": {
+    "count": 12,
+    "bytes": 5441803381,
+    "materials": 910,
+    "status": "PASS"
+  },
+  "corrections": [
+    "Source assembler adapted to the exact prior 0.1.6 baseline and used distinct names for prior source-delta bindings; old evidence preserved.",
+    "Changed web/tools shadow binaries verified against already-retained signed exact-version Debian packages. Original nested license texts matched despite changed archive bytes.",
+    "Default /tmp reconstruction exhausted its 4 GiB limit; identical completed packs validated on candidate-local disk scratch."
+  ],
+  "cleanup": {
+    "operatorContainersAndVolumesRemoved": true,
+    "syntheticAcceptanceDirectoriesRemoved": 2,
+    "personalDevelopmentDatabaseUnchanged": true
+  },
+  "files": {
+    "scan-summary.json": {
+      "bytes": 1644,
+      "sha256": "245b8b8fd40c77726956e7cc4de1f28bbdd59dbf8db58381af75c67f947c45b5"
+    },
+    "verification.json": {
+      "bytes": 1597,
+      "sha256": "09ea90bbb179a944183b65a00dd95153b36d8b608713ba457d925dcff57e92e0"
+    },
+    "candidate-manifest.json": {
+      "bytes": 3591,
+      "sha256": "f48e679e0fcfe4847e903f26cca90e0b1fc99c557b52c6d7a40a030bb971ac64"
+    },
+    "sources-manifest.json": {
+      "bytes": 269064,
+      "sha256": "8f8af0de8797fa987b200a5e5b6787760ec306d8548f77045980fa5a2227b3a2"
+    },
+    "source-pack-validation.json": {
+      "bytes": 2247,
+      "sha256": "2fb6f143faa500d8c0ea670d71d4349efb939106543bf5a90926248360c73ce5"
+    },
+    "upgrade-acceptance.json": {
+      "bytes": 1519,
+      "sha256": "2314d8b4ebd0c69c8534cc627382772ca2c732a1e00a909ce349514d2858f6b5"
+    },
+    "source-delta-binding.json": {
+      "bytes": 11205,
+      "sha256": "8a7e5495d11b079559e9d149b558e6454c65346a77acee2c75ca113064d732f2"
+    },
+    "scan-comparison.json": {
+      "bytes": 174,
+      "sha256": "544e1bafb3ae72721fa76e4f2171105e5e5081e47397e11fa9cb7a947cad9be6"
+    },
+    "native-inventory.json": {
+      "bytes": 863582,
+      "sha256": "a54d7cc083b088d9562720f221bd9e15c4ee8905fe4195280eb90f5aba711064"
+    },
+    "source-comparison.json": {
+      "bytes": 18419,
+      "sha256": "bee705cdaed8d61b5569c59c752979e625821f0adfa1a0a3b2fa8623a1664a91"
+    },
+    "operator-qualification.json": {
+      "bytes": 437,
+      "sha256": "cb7845c8d212c83ce5a43218cf8945d96996e638097be4706485acd8182f026b"
+    },
+    "snapshot.json": {
+      "bytes": 201,
+      "sha256": "8a715aac14b050365a1325e119a1be64e7c032891aa8690052cce3adb4a5266b"
+    },
+    "acceptance-cleanup.json": {
+      "bytes": 147,
+      "sha256": "7e84808563a38899eb01a84746754f1b4082819c48f2fb84f10a6be4812d6973"
+    },
+    "source-review.json": {
+      "bytes": 553,
+      "sha256": "5f669f4865d4e4ff641b5df06261de7ac474905a59729b68672f699d548d5c30"
+    },
+    "fresh-acceptance.json": {
+      "bytes": 690,
+      "sha256": "8c1f46b520332af3de4d2ba9c1cffbb2159d1723a4aad327e335722c4f30cfb1"
+    }
+  }
+}

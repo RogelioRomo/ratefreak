@@ -133,6 +133,14 @@ completed pack bytes passed validation on candidate-local disk scratch, without
 rebuilding or repacking. These corrections are retained in the
 [evidence record](release-evidence/2026-12-15-security-candidate-0.1.6/evidence.json).
 
+## Subsequent authentication validation
+
+The [focused source-level follow-up](release-evidence/2026-12-15-authentication-validation/README.md)
+passed 99 backend and 174 frontend checks for recovery, session expiry/renewal,
+OAuth handler/proxy behavior and safe return paths. Two new expiry tests use a
+test-only clock. Runtime source is unchanged; this does not requalify the frozen
+images or establish real provider consent/callback or physical mobile acceptance.
+
 ## Remaining release gates
 
 1. Review and integrate into `develop`, promote to `main` through the documented
@@ -143,7 +151,7 @@ rebuilding or repacking. These corrections are retained in the
    and predecessor-upgrade qualification. Existing 0.1.5 receipts cannot qualify
    changed images; local source packs have not been uploaded.
 3. Resolve or explicitly assess the open Caddy exposure before release approval;
-   await its official update. OAuth/provider and recovery/session-expiry variations,
+   await its official update. Live OAuth/provider acceptance,
    physical mobile acceptance and actual homelab/GitHub/Cloudflare controls remain
    separate recorded coverage limits.
 4. Publication and any homelab upgrade remain separate actions. No release or

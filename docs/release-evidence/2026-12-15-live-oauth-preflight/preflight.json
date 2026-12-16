@@ -1,0 +1,34 @@
+{
+  "origin": "https://localhost:5081",
+  "checkedAt": 1797385581.670544,
+  "providers": {
+    "google": {
+      "localStartPassed": true,
+      "callbackUri": "https://localhost:5081/api/v1/auth/external/google/callback",
+      "pkceS256": true,
+      "clientIdMatchesProtectedConfiguration": true,
+      "secretAbsentFromAuthorizationUrl": true,
+      "authorizationPageHttpStatus": 200,
+      "finalHost": "accounts.google.com",
+      "finalPath": "/v3/signin/identifier",
+      "confirmedGoogleRedirectMismatch": false,
+      "explicitMismatchHeading": false,
+      "knownErrorCodes": [],
+      "loginPromptDetected": true,
+      "interactiveAcceptanceComplete": false
+    },
+    "github": {
+      "localStartPassed": true,
+      "callbackUri": "https://localhost:5081/api/v1/auth/external/github/callback",
+      "pkceS256": true,
+      "clientIdMatchesProtectedConfiguration": true,
+      "secretAbsentFromAuthorizationUrl": true,
+      "authorizationPageHttpStatus": 200,
+      "finalHost": "github.com",
+      "knownErrorCodes": [],
+      "loginPromptDetected": true,
+      "interactiveAcceptanceComplete": false
+    }
+  },
+  "scope": "Anonymous authorization-page preflight only; no account consent or token exchange"
+}

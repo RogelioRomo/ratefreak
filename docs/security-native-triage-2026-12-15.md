@@ -38,6 +38,16 @@ This small local sample establishes increasing pre-routing rejection cost. It is
 
 **Next action:** wait for an official Caddy release containing x/net >=0.64.0 and a patched Go toolchain (the current stdlib advisories list Go 1.27.5), then qualify that artifact and its behavior. The latest inspected upstream Caddy release is still 2.11.9. Per the owner's December 15 clarification in the [risk policy](security-risk-policy.md), do not create a custom Caddy build or override its dependencies. While waiting, keep this row open and assess actual deployment exposure and supported configuration mitigations. A normal HTTP middleware/header rule executes too late to guard pre-IDNA TLS processing. The prior homelab inspection described Cloudflare TLS with an HTTP origin; that historical topology does not qualify the bundled direct-TLS installation or prove the current server's exposure. Waiting for the official update does not itself establish release approval.
 
+## Subsequent homelab exposure assessment
+
+The [authorized read-only inspection](security-homelab-exposure-2026-12-15.md)
+found a Cloudflare HTTP origin, HTTP-only Caddy configurations and loopback-only
+published origin ports. Tailscale also terminates HTTPS before forwarding HTTP
+to the demo. This supports excluding Caddy TLS SNI processing from those observed
+routes. Router/privileged firewall policy and current hosted configuration remain
+coverage limits. The reference direct-TLS candidate and its open advisory
+inventory disposition are unchanged; no vendor fix or release approval is implied.
+
 ## Critical/High and native evidence
 
 The corrected summary uses the **highest** scanner severity across images, while preserving each package/image's original severity. The earlier first-match aggregation understated six pairs. Current totals are **2 Critical, 40 High, 113 Medium, 16 Low, 46 Negligible, 10 Unknown**. The IDNA row was scanner Unknown; practical review is independent of that label.
