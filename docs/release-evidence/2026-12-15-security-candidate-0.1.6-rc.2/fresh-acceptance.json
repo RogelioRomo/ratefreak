@@ -1,0 +1,19 @@
+{
+  "candidateImages": {
+    "api": "sha256:aa48a13039aa05e7ce54edae33dc04420dc9923d42fa50f693a712ad99ab05d0",
+    "tools": "sha256:24aee50fad853d89959d3ee440395f74d142e1930f3560dacd6c3d5d35b9a3d2",
+    "web": "sha256:2973179c21d0f0fb9572de0b83028cfcb68462013a4d5b7d0765751dc57928ba"
+  },
+  "baselineImages": null,
+  "https": true,
+  "freshInstall": true,
+  "upgrade": false,
+  "referenceImages": {
+    "caddy": "sha256:ee5385c4416ba0ecbb23465ec335e8d492b57cf56adf716567f1a78a97d41628",
+    "postgres": "sha256:bee3ea0b43827701b72bf42e416ce5374ab3d71c91dd4ba5d68f967d71c55ead"
+  },
+  "disabledUpdateChecks": true,
+  "ordinaryDenied": true,
+  "logoutDenied": true,
+  "dataPreserved": true
+}

@@ -22,3 +22,20 @@
   .sidebar { gap: 1rem; }
   .logout { padding-top: 1rem; }
 }
+
+@media (max-width: 40rem) {
+  .account { padding-block: 1.5rem 2rem; }
+  .heading h1 { font-size: var(--mobile-page-title); }
+  .heading { padding-bottom: 1rem; }
+  .layout { gap: 1.5rem; }
+  .menu button { padding: 0.75rem; font-size: 0.875rem; }
+  .sectionHeading { font-size: 1.5rem; }
+}
+
+@media (max-width: 40rem) {
+  .menu { display: flex; overflow-x: auto; gap: 0.5rem; padding: 0.25rem; }
+  .menu button { flex: 0 0 auto; white-space: nowrap; }
+  .menu button:focus-visible { outline-offset: -3px; }
+  .logout { padding-top: 0; border-top: 0; }
+  .layout { gap: 1.25rem; }
+}

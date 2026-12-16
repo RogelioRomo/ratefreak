@@ -1,0 +1,68 @@
+{
+  "api": {
+    "imageId": "sha256:8cfefce936cadfe02c306ad2cc84a3202c485cb73401e90ae4d7deb45114fffd",
+    "matches": 161,
+    "bySeverity": {
+      "Medium": 152,
+      "Low": 7,
+      "Negligible": 2
+    },
+    "scanner": "0.122.1",
+    "databaseBuilt": "2026-12-15T06:25:18Z"
+  },
+  "web": {
+    "imageId": "sha256:15c2520bbabd0ecb317e8d489fa84338bff1953d9ba0871a2f11d402234d378f",
+    "matches": 305,
+    "bySeverity": {
+      "High": 83,
+      "Critical": 4,
+      "Medium": 114,
+      "Negligible": 74,
+      "Low": 28,
+      "Unknown": 2
+    },
+    "scanner": "0.122.1",
+    "databaseBuilt": "2026-12-15T06:25:18Z"
+  },
+  "tools": {
+    "imageId": "sha256:b18ebf6883bbabdd695cc9e783c983a0ae297a67afb8f74973a371dc4ac05627",
+    "matches": 351,
+    "bySeverity": {
+      "High": 96,
+      "Critical": 4,
+      "Medium": 121,
+      "Negligible": 95,
+      "Low": 27,
+      "Unknown": 8
+    },
+    "scanner": "0.122.1",
+    "databaseBuilt": "2026-12-15T06:25:18Z"
+  },
+  "caddy": {
+    "imageId": "sha256:9211be6bd13a4af2d11da9bbb0553a0eab4ef7380852ffe2c6c3b87bad8372f2",
+    "matches": 194,
+    "bySeverity": {
+      "High": 60,
+      "Medium": 60,
+      "Negligible": 53,
+      "Unknown": 10,
+      "Low": 11
+    },
+    "scanner": "0.122.1",
+    "databaseBuilt": "2026-12-15T06:25:18Z"
+  },
+  "postgres": {
+    "imageId": "sha256:2c9dc1b8761f104699cb6b0dadc4d49de425503235dc17fde4bbf07f9ca2a418",
+    "matches": 337,
+    "bySeverity": {
+      "Negligible": 116,
+      "High": 90,
+      "Medium": 89,
+      "Critical": 1,
+      "Low": 33,
+      "Unknown": 8
+    },
+    "scanner": "0.122.1",
+    "databaseBuilt": "2026-12-15T06:25:18Z"
+  }
+}

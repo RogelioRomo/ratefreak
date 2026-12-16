@@ -22,7 +22,9 @@ qualified release. Completed task plans and obsolete handoffs live in Git histor
 - [Release checklist](self-hosted-release-plan.md), [release tooling](releasing.md),
   [release notes](releases/), [online delivery setup](releasing.md#hosted-delivery-without-paid-storage)
   and [current qualification](release-evidence/2026-12-10-mobile-security-release/README.md).
-- [Security policy](../SECURITY.md), [risk assessment policy](security-risk-policy.md)
+- [Latest local candidate qualification](security-candidate-0.1.6-rc.2-2026-12-15.md).
+- [Current security report and prioritized next steps](security-validation-2026-12-15.md),
+  [Security policy](../SECURITY.md), [risk assessment policy](security-risk-policy.md)
   and [qualified candidate security decisions](release-evidence/2026-11-27-successor-security/README.md).
 - [Provider agreements and owner decisions](provider-agreement-evidence.md),
   [provider terms review](provider-terms-review.md) and

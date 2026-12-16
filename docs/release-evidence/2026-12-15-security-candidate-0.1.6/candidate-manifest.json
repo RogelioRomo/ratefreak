@@ -1,0 +1,109 @@
+{
+  "dirty": false,
+  "files": {
+    "RELEASE-NOTES.md": {
+      "bytes": 1809,
+      "sha256": "d49f9bc8bf701d477f95bc0065e3f02b54f4b5697f57467614d3ab876f53ee88"
+    },
+    "api-notices.tar.gz": {
+      "bytes": 919479,
+      "sha256": "9bb3e35f2fde6df7af0bdd297f1a7df74abcc105d0f0fb1ed12fa6630014aa41"
+    },
+    "api.tar.gz": {
+      "bytes": 289143951,
+      "sha256": "f7fc1423f7b402a4e8d3b4fd8e6976a2c44daafa398a13a7461416c4984d7e21"
+    },
+    "built-images.json": {
+      "bytes": 257,
+      "sha256": "b5570658e09469a4fd4ba339833816f424c7031bd6e59f6783dba7b85d1903fb"
+    },
+    "built-reference-images.json": {
+      "bytes": 178,
+      "sha256": "0e85a88162b57a74251058a51ab15c564975f9df6cc770edbe561076310be2df"
+    },
+    "caddy-notices.tar.gz": {
+      "bytes": 286814,
+      "sha256": "77cd2b3e921142643efc459bfdbc5a0d0e94692073e680af135844f2e2edd9ff"
+    },
+    "caddy.tar.gz": {
+      "bytes": 58898304,
+      "sha256": "2a67414523cc7e9912f96ea09b53c78eb8e88bb6c513fe79df6498c29b5d65aa"
+    },
+    "installation.tar.gz": {
+      "bytes": 11130997,
+      "sha256": "54dd7e17a02da2f829a4530173ae59ffa4121165cef9f48631db04d3fe5543f3"
+    },
+    "postgres-notices.tar.gz": {
+      "bytes": 541915,
+      "sha256": "1f7f7cd66d6cab4d0377619ae4ebabad2b3da7da6349335997788c594a67f69c"
+    },
+    "postgres.tar.gz": {
+      "bytes": 185194858,
+      "sha256": "0df5c3b9837987d717de15ec805956630450e528baf8244bfbf499cece83fdab"
+    },
+    "reference-inventory.json": {
+      "bytes": 552464,
+      "sha256": "2ce0d545dc997b5d096b719d4fd615c34ecf8fad8e51e6c2b2c932923983876b"
+    },
+    "reports.tar.gz": {
+      "bytes": 520,
+      "sha256": "86793b97568b2c0f1a911f505669562ed52a55c61ede02208dcb52da5585c96a"
+    },
+    "source-inventory.json": {
+      "bytes": 213762,
+      "sha256": "bbf92f4a1b56c6a1772625b3d3e1a4c0ad1e50aa4265bdad50c496bd10f2538b"
+    },
+    "tools-notices.tar.gz": {
+      "bytes": 1019838,
+      "sha256": "fb811b528985cf1bd667d7846ef3b94827bdc749bb337a3110cf06c30eab63cb"
+    },
+    "tools.tar.gz": {
+      "bytes": 315584720,
+      "sha256": "b8e15bc0574a7020b1bc5f3599edf6c6be9bf0055e726e453d2e6eb9013f21c2"
+    },
+    "web-notices.tar.gz": {
+      "bytes": 847581,
+      "sha256": "af5d2fada0ed75453fe71bf728acb4135aee1ea9eef6b3ad2d56c03e34635ca0"
+    },
+    "web.tar.gz": {
+      "bytes": 112942262,
+      "sha256": "416ccc50d9cf0a9623cf299e62dc92192ead997ba530be704d4c6512b11f1143"
+    }
+  },
+  "format": 2,
+  "images": {
+    "api": {
+      "file": "api.tar.gz",
+      "id": "sha256:8cfefce936cadfe02c306ad2cc84a3202c485cb73401e90ae4d7deb45114fffd",
+      "tag": "ratefreak-api:0.1.6"
+    },
+    "tools": {
+      "file": "tools.tar.gz",
+      "id": "sha256:b18ebf6883bbabdd695cc9e783c983a0ae297a67afb8f74973a371dc4ac05627",
+      "tag": "ratefreak-tools:0.1.6"
+    },
+    "web": {
+      "file": "web.tar.gz",
+      "id": "sha256:15c2520bbabd0ecb317e8d489fa84338bff1953d9ba0871a2f11d402234d378f",
+      "tag": "ratefreak-web:0.1.6"
+    }
+  },
+  "migration": "20261127222703_AddSongs",
+  "official": true,
+  "platform": "linux/amd64",
+  "reference_images": {
+    "caddy": {
+      "file": "caddy.tar.gz",
+      "id": "sha256:9211be6bd13a4af2d11da9bbb0553a0eab4ef7380852ffe2c6c3b87bad8372f2",
+      "tag": "ratefreak-caddy:0.1.6"
+    },
+    "postgres": {
+      "file": "postgres.tar.gz",
+      "id": "sha256:2c9dc1b8761f104699cb6b0dadc4d49de425503235dc17fde4bbf07f9ca2a418",
+      "tag": "ratefreak-postgres:0.1.6"
+    }
+  },
+  "revision": "33a1bf6b60384497b5ecc43415b35695382168c7",
+  "stage": "review",
+  "version": "0.1.6"
+}

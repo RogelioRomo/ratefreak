@@ -1,0 +1,17 @@
+{
+  "recordedUtc": "2026-12-16T02:45:31.519950+00:00",
+  "evidenceType": "Owner-reported physical iPhone observations in conversation",
+  "origin": "https://192.168.0.101:3000",
+  "environment": "Local development API/Next development server via existing phone CA and LAN forwarding; not the packaged release candidate",
+  "iphoneBrowserSmokePassed": true,
+  "installedPwaGeneralCheckPassed": true,
+  "deviceModel": null,
+  "iosVersion": null,
+  "remainingCoverage": [
+    "Android acceptance",
+    "Explicit device matrix for keyboards, back gestures, safe areas, interrupted connections and updates with unsaved work",
+    "OAuth callbacks on the phone-accessible origin",
+    "Physical-device acceptance against final packaged release"
+  ],
+  "serverState": "Left running at owner request/context; this dated record does not establish future availability"
+}

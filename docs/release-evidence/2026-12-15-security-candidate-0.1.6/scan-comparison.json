@@ -1,0 +1,128 @@
+{
+  "api": {
+    "addedComponentAdvisories": [],
+    "removedComponentAdvisories": [],
+    "addedVersionMatches": [
+      [
+        "dpkg",
+        "1.22.6ubuntu6.7",
+        "CVE-2026-91094"
+      ]
+    ],
+    "removedVersionMatches": [
+      [
+        "dpkg",
+        "1.22.6ubuntu6.6",
+        "CVE-2026-91094"
+      ]
+    ]
+  },
+  "web": {
+    "addedComponentAdvisories": [],
+    "removedComponentAdvisories": [],
+    "addedVersionMatches": [],
+    "removedVersionMatches": []
+  },
+  "tools": {
+    "addedComponentAdvisories": [],
+    "removedComponentAdvisories": [],
+    "addedVersionMatches": [],
+    "removedVersionMatches": []
+  },
+  "caddy": {
+    "addedComponentAdvisories": [],
+    "removedComponentAdvisories": [],
+    "addedVersionMatches": [
+      [
+        "login.defs",
+        "1:4.17.5-0+deb13u1",
+        "CVE-2007-5686"
+      ],
+      [
+        "login.defs",
+        "1:4.17.5-0+deb13u1",
+        "CVE-2024-56433"
+      ],
+      [
+        "passwd",
+        "1:4.17.5-0+deb13u1",
+        "CVE-2007-5686"
+      ],
+      [
+        "passwd",
+        "1:4.17.5-0+deb13u1",
+        "CVE-2024-56433"
+      ]
+    ],
+    "removedVersionMatches": [
+      [
+        "login.defs",
+        "1:4.17.4-2+deb13u1",
+        "CVE-2007-5686"
+      ],
+      [
+        "login.defs",
+        "1:4.17.4-2+deb13u1",
+        "CVE-2024-56433"
+      ],
+      [
+        "passwd",
+        "1:4.17.4-2+deb13u1",
+        "CVE-2007-5686"
+      ],
+      [
+        "passwd",
+        "1:4.17.4-2+deb13u1",
+        "CVE-2024-56433"
+      ]
+    ]
+  },
+  "postgres": {
+    "addedComponentAdvisories": [],
+    "removedComponentAdvisories": [],
+    "addedVersionMatches": [
+      [
+        "login.defs",
+        "1:4.17.5-0+deb13u1",
+        "CVE-2007-5686"
+      ],
+      [
+        "login.defs",
+        "1:4.17.5-0+deb13u1",
+        "CVE-2024-56433"
+      ],
+      [
+        "passwd",
+        "1:4.17.5-0+deb13u1",
+        "CVE-2007-5686"
+      ],
+      [
+        "passwd",
+        "1:4.17.5-0+deb13u1",
+        "CVE-2024-56433"
+      ]
+    ],
+    "removedVersionMatches": [
+      [
+        "login.defs",
+        "1:4.17.4-2+deb13u1",
+        "CVE-2007-5686"
+      ],
+      [
+        "login.defs",
+        "1:4.17.4-2+deb13u1",
+        "CVE-2024-56433"
+      ],
+      [
+        "passwd",
+        "1:4.17.4-2+deb13u1",
+        "CVE-2007-5686"
+      ],
+      [
+        "passwd",
+        "1:4.17.4-2+deb13u1",
+        "CVE-2024-56433"
+      ]
+    ]
+  }
+}

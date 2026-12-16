@@ -6,9 +6,9 @@ import unittest
 class BaselineTests(unittest.TestCase):
     def test_exact_published_baseline_asset_is_selected(self):
         from online_upgrade import baseline_asset
-        row={'id':17,'name':'ratefreak-0.1.3-linux-amd64-online.tar.gz',
-             'size':3793936,'digest':'sha256:e6fe9d35d6663ea870dbdceeccaf3f359971b8a8ed2681ced80fbbc27cd326d4'}
-        release={'tag_name':'v0.1.3','draft':False,'prerelease':False,'assets':[row]}
+        row={'id':17,'name':'ratefreak-0.1.5-linux-amd64-online.tar.gz',
+             'size':3865750,'digest':'sha256:692eaceab47f94292ed62192d21ee5ac1206f627ec875a847ad5ab713fb5bf3a'}
+        release={'tag_name':'v0.1.5','draft':False,'prerelease':False,'assets':[row]}
         self.assertEqual(baseline_asset(release),row)
         for mutate in [lambda r:r.update(draft=True),lambda r:r.update(tag_name='v0.1.4'),
                        lambda r:r['assets'][0].update(digest='sha256:'+'f'*64),

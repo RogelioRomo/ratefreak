@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-15",
+  "recordedUtc": "2026-12-16T01:45:43.409595+00:00",
+  "sourceRef": "45c430d4ce4da00747efa4e0011c3b344e13d7f5",
+  "origin": "https://localhost:5081",
+  "images": {
+    "api": "sha256:8cfefce936cadfe02c306ad2cc84a3202c485cb73401e90ae4d7deb45114fffd",
+    "tools": "sha256:b18ebf6883bbabdd695cc9e783c983a0ae297a67afb8f74973a371dc4ac05627",
+    "web": "sha256:15c2520bbabd0ecb317e8d489fa84338bff1953d9ba0871a2f11d402234d378f",
+    "caddy": "sha256:9211be6bd13a4af2d11da9bbb0553a0eab4ef7380852ffe2c6c3b87bad8372f2",
+    "postgres": "sha256:2c9dc1b8761f104699cb6b0dadc4d49de425503235dc17fde4bbf07f9ca2a418"
+  },
+  "scope": "Exact local candidate stack with selected existing OAuth credentials; local starts and anonymous provider authorization pages only",
+  "localConfigurationFileModified": false,
+  "otherInstancesModified": false,
+  "providerConsentCompleted": true,
+  "tokensExchanged": "Successful provider callback inferred from owner-confirmed authenticated sign-in; tokens not inspected or retained",
+  "secretHandling": "Only four selected client credentials copied through stdin to a protected API-only tmpfs file. No .env mount, command-argument credentials, authorization URLs, OAuth state, secrets, profiles or tokens retained in reports.",
+  "networking": "Application stack on internal Docker network; localhost-only TLS byte relay. Restricted CONNECT proxy permits only named Google/GitHub HTTPS hosts. Broker public TLS verified; unapproved hostname rejected locally.",
+  "fixtureExpirySeconds": 1800,
+  "caSha256Fingerprint": "FC:62:EF:2E:36:56:2E:0D:71:BF:94:9C:E4:3F:93:BE:45:C1:CC:CF:5E:78:75:F3:99:E0:CE:DC:B6:06:4D:13",
+  "harnessSha256": {
+    "control.py": "03b3267e30295b4a3ea76c36663360064ac81f382fb4ddd8c6ebfd6455ed6cfb",
+    "preflight.py": "99383b4a6cf2434e2ffc7ae14ede74b3620ba0b831fc1749f7d459c069b33404",
+    "loopback_bridge.py": "01211310d56db49f7a942818ac108b3894efe426d985388739b7d70a02c66515",
+    "watchdog.py": "b07982f7f53fd3bf759d3dd8ad7c971670b4f0161bd01b96913f66d70b030c1e",
+    "inputs/api-wrapper.py": "1d289709e286f0289cc744b834be7cf54490658f16167c0b1ee67d0221931b01",
+    "inputs/proxy.py": "c7710bb7f72082da8216ad078be601db3bbb94dc290257a12dd3268b4cf322f1"
+  },
+  "googleCallbackRecheckedUtc": "2026-12-16T01:46:53.238389+00:00",
+  "googleRegisteredCallbackMismatchResolved": true,
+  "googleAnonymousAuthorizationOutcome": "HTTP 200 at accounts.google.com/v3/signin/identifier; no recognized OAuth registration error",
+  "ownerAction": "Owner added the exact localhost callback to the matching Google OAuth client",
+  "interactiveAcceptance": {
+    "reportedUtc": "2026-12-16T02:00:08.555262+00:00",
+    "evidenceType": "owner-observed browser results reported in conversation",
+    "googleRegistrationAndSignInPassed": true,
+    "bothProvidersLinkedToSameAccount": true,
+    "googleSignInAfterLogoutPassed": true,
+    "githubSignInAfterLogoutPassed": true
+  },
+  "fixtureCleanup": "Verified no matching containers or volumes remain; loopback relay terminated by cleanup",
+  "finalAggregateCounts": {
+    "users": 2,
+    "providerLinks": 2,
+    "unconsumedFlowCount": 2,
+    "googleLinks": 1,
+    "githubLinks": 1
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "oauth2.googleapis.com": {
+    "tlsVerified": true,
+    "httpStatus": 404
+  },
+  "www.googleapis.com": {
+    "tlsVerified": true,
+    "httpStatus": 404
+  },
+  "github.com": {
+    "tlsVerified": true,
+    "httpStatus": 200
+  },
+  "api.github.com": {
+    "tlsVerified": true,
+    "httpStatus": 200
+  },
+  "unapprovedHostRejected": true
+}

@@ -20,9 +20,9 @@ internal static class ExternalIdentityReader
     public static Task Google(OAuthCreatingTicketContext context)
     {
         var user = context.User;
-        var subject = String(user, "id", 200);
+        var subject = String(user, "sub", 200);
         var email = String(user, "email", 254);
-        var verified = user.TryGetProperty("verified_email", out var flag) && flag.ValueKind == JsonValueKind.True;
+        var verified = user.TryGetProperty("email_verified", out var flag) && flag.ValueKind == JsonValueKind.True;
         Set(context, "google", subject, email, verified);
         return Task.CompletedTask;
     }

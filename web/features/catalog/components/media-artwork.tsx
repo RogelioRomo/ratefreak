@@ -15,7 +15,7 @@ export function supportedArtwork(reference: string | null): string | null {
   if (isProviderArtwork(reference)) return reference;
   return null;
 }
-export function MediaArtwork({ reference, title, type, loading = "lazy", onLoad, onUnavailable, sizes = "(max-width: 448px) calc(100vw - 3rem), (max-width: 768px) calc((100vw - 4rem) / 2), (max-width: 1024px) 30vw, 280px" }: MediaArtworkProps) {
+export function MediaArtwork({ reference, title, type, loading = "lazy", onLoad, onUnavailable, sizes = "(max-width: 640px) calc((100vw - 2.75rem) / 2), (max-width: 768px) calc((100vw - 4rem) / 2), (max-width: 1024px) 30vw, 280px" }: MediaArtworkProps) {
   const [failedReference, setFailedReference] = useState<string | null>(null);
   const src = supportedArtwork(reference);
   const tmdbFilename = src && tmdbPosterFilename(src);

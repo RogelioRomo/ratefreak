@@ -1,0 +1,375 @@
+{
+  "comparisonSha256": "bee705cdaed8d61b5569c59c752979e625821f0adfa1a0a3b2fa8623a1664a91",
+  "format": 1,
+  "images": {
+    "api": {
+      "imageId": "sha256:aa48a13039aa05e7ce54edae33dc04420dc9923d42fa50f693a712ad99ab05d0",
+      "nativeBindings": [],
+      "noticeChanges": [],
+      "signedPackages": [],
+      "unchangedFontsAndWasm": true
+    },
+    "caddy": {
+      "imageId": "sha256:ee5385c4416ba0ecbb23465ec335e8d492b57cf56adf716567f1a78a97d41628",
+      "nativeBindings": [],
+      "noticeChanges": [],
+      "signedPackages": [],
+      "unchangedFontsAndWasm": true
+    },
+    "postgres": {
+      "imageId": "sha256:bee3ea0b43827701b72bf42e416ce5374ab3d71c91dd4ba5d68f967d71c55ead",
+      "nativeBindings": [],
+      "noticeChanges": [],
+      "signedPackages": [],
+      "unchangedFontsAndWasm": true
+    },
+    "tools": {
+      "imageId": "sha256:24aee50fad853d89959d3ee440395f74d142e1930f3560dacd6c3d5d35b9a3d2",
+      "nativeBindings": [
+        {
+          "path": "usr/bin/chage",
+          "sha256": "4903b3a8f9a3e86c898a21244548e5469b7d5aa83fcd874e35be4b2641e6aa6b",
+          "signedPackageOwners": [
+            "passwd"
+          ]
+        },
+        {
+          "path": "usr/bin/chfn",
+          "sha256": "0925f868ac3ecd7fc8e3cfc4d2d08c2bbc4201d123ce8e8c229186f01a330099",
+          "signedPackageOwners": [
+            "passwd"
+          ]
+        },
+        {
+          "path": "usr/bin/chsh",
+          "sha256": "57761f58dfffdda0a9a73139974c017b7c3866016da823bfce7a6e6edc156f0c",
+          "signedPackageOwners": [
+            "passwd"
+          ]
+        },
+        {
+          "path": "usr/bin/expiry",
+          "sha256": "8dd931735d6f7635d56095cf9c36146e908a30437bc36d0a26b86abfd92b5a71",
+          "signedPackageOwners": [
+            "passwd"
+          ]
+        },
+        {
+          "path": "usr/bin/gpasswd",
+          "sha256": "509a41f4c334b7501ac8e81980b60af86292f5e92b286c51c8ba7bda907d1ea1",
+          "signedPackageOwners": [
+            "passwd"
+          ]
+        },
+        {
+          "path": "usr/bin/passwd",
+          "sha256": "1abae66f6e8f7cf75ed0544e241bcc1cfa135f1b2aa6484f206715e146496e8a",
+          "signedPackageOwners": [
+            "passwd"
+          ]
+        },
+        {
+          "path": "usr/sbin/chgpasswd",
+          "sha256": "c0e32b19bbfc40c95131701bb9842ad1f59ff056ba057db675a3237c1c837c0f",
+          "signedPackageOwners": [
+            "passwd"
+          ]
+        },
+        {
+          "path": "usr/sbin/chpasswd",
+          "sha256": "09d09a53b0a53761e4388f9820ce694c1aebda2c9f7ab939731ad16bf89e3a29",
+          "signedPackageOwners": [
+            "passwd"
+          ]
+        },
+        {
+          "path": "usr/sbin/groupadd",
+          "sha256": "f9d7b55dc6d33f766b409bc20ef7fe6220831e0d461c4aa8b4c29bd093db9e03",
+          "signedPackageOwners": [
+            "passwd"
+          ]
+        },
+        {
+          "path": "usr/sbin/groupdel",
+          "sha256": "0b8c1dcc8834814de6720bba32427801c0cd72ea0fc54b21ecfa89217e1e528f",
+          "signedPackageOwners": [
+            "passwd"
+          ]
+        },
+        {
+          "path": "usr/sbin/groupmod",
+          "sha256": "5dbf82771a4a7338827bee393a66803a327e07e01d5826a97b51a75c7a3ba00e",
+          "signedPackageOwners": [
+            "passwd"
+          ]
+        },
+        {
+          "path": "usr/sbin/grpck",
+          "sha256": "21b27cf788ffdb58d7a6b7255ba3ade13bac406470dfae6a91857f198ce9275c",
+          "signedPackageOwners": [
+            "passwd"
+          ]
+        },
+        {
+          "path": "usr/sbin/grpconv",
+          "sha256": "b65663ae60f1a08ff3128142021d18c602f46818b77a3af5a61e7ded89d9221d",
+          "signedPackageOwners": [
+            "passwd"
+          ]
+        },
+        {
+          "path": "usr/sbin/grpunconv",
+          "sha256": "ffdf75d6da06df970a65a891139e9416c1064404e739dd48290158c989a3a5ee",
+          "signedPackageOwners": [
+            "passwd"
+          ]
+        },
+        {
+          "path": "usr/sbin/newusers",
+          "sha256": "16602ea1aabf80dd507ecee35054aca6ce07147a14a7f0733db982bd775284dd",
+          "signedPackageOwners": [
+            "passwd"
+          ]
+        },
+        {
+          "path": "usr/sbin/pwck",
+          "sha256": "bb01e4a7b22ec5c2e845731bced04e11003fbe44f52f961b88cc37dc0de03921",
+          "signedPackageOwners": [
+            "passwd"
+          ]
+        },
+        {
+          "path": "usr/sbin/pwconv",
+          "sha256": "6709daa4052a2dd7ea79d2b68f2b116a4f6d0789842d86932686b80cd6676370",
+          "signedPackageOwners": [
+            "passwd"
+          ]
+        },
+        {
+          "path": "usr/sbin/pwunconv",
+          "sha256": "e2bd455db59abfde8245646d7240be51b9d4414a20d9ac8c43f3ed3b00de00a6",
+          "signedPackageOwners": [
+            "passwd"
+          ]
+        },
+        {
+          "path": "usr/sbin/useradd",
+          "sha256": "c7a59c0e7cdffec6b6c0577bb565327c4b5df08cff1a0ed7f5dbe37884ccbbf9",
+          "signedPackageOwners": [
+            "passwd"
+          ]
+        },
+        {
+          "path": "usr/sbin/userdel",
+          "sha256": "30c05909f851c8ec3c559316c5aa1a5132bf2c41756fbef2865b6af99e330f91",
+          "signedPackageOwners": [
+            "passwd"
+          ]
+        },
+        {
+          "path": "usr/sbin/usermod",
+          "sha256": "340a2335ec08300f98b2bc7330afe3f7bf11df999778ae297e9ad2afc564437c",
+          "signedPackageOwners": [
+            "passwd"
+          ]
+        },
+        {
+          "path": "usr/sbin/vipw",
+          "sha256": "ba188415fc19588265a04fc10e1b3cb53b82762a10b6a5685523e97e61db8ee9",
+          "signedPackageOwners": [
+            "passwd"
+          ]
+        }
+      ],
+      "noticeChanges": [],
+      "signedPackages": [
+        [
+          "debian",
+          "login.defs",
+          "1:4.17.5-0+deb13u1"
+        ],
+        [
+          "debian",
+          "passwd",
+          "1:4.17.5-0+deb13u1"
+        ]
+      ],
+      "unchangedFontsAndWasm": true
+    },
+    "web": {
+      "imageId": "sha256:2973179c21d0f0fb9572de0b83028cfcb68462013a4d5b7d0765751dc57928ba",
+      "nativeBindings": [
+        {
+          "path": "usr/bin/chage",
+          "sha256": "4903b3a8f9a3e86c898a21244548e5469b7d5aa83fcd874e35be4b2641e6aa6b",
+          "signedPackageOwners": [
+            "passwd"
+          ]
+        },
+        {
+          "path": "usr/bin/chfn",
+          "sha256": "0925f868ac3ecd7fc8e3cfc4d2d08c2bbc4201d123ce8e8c229186f01a330099",
+          "signedPackageOwners": [
+            "passwd"
+          ]
+        },
+        {
+          "path": "usr/bin/chsh",
+          "sha256": "57761f58dfffdda0a9a73139974c017b7c3866016da823bfce7a6e6edc156f0c",
+          "signedPackageOwners": [
+            "passwd"
+          ]
+        },
+        {
+          "path": "usr/bin/expiry",
+          "sha256": "8dd931735d6f7635d56095cf9c36146e908a30437bc36d0a26b86abfd92b5a71",
+          "signedPackageOwners": [
+            "passwd"
+          ]
+        },
+        {
+          "path": "usr/bin/gpasswd",
+          "sha256": "509a41f4c334b7501ac8e81980b60af86292f5e92b286c51c8ba7bda907d1ea1",
+          "signedPackageOwners": [
+            "passwd"
+          ]
+        },
+        {
+          "path": "usr/bin/passwd",
+          "sha256": "1abae66f6e8f7cf75ed0544e241bcc1cfa135f1b2aa6484f206715e146496e8a",
+          "signedPackageOwners": [
+            "passwd"
+          ]
+        },
+        {
+          "path": "usr/sbin/chgpasswd",
+          "sha256": "c0e32b19bbfc40c95131701bb9842ad1f59ff056ba057db675a3237c1c837c0f",
+          "signedPackageOwners": [
+            "passwd"
+          ]
+        },
+        {
+          "path": "usr/sbin/chpasswd",
+          "sha256": "09d09a53b0a53761e4388f9820ce694c1aebda2c9f7ab939731ad16bf89e3a29",
+          "signedPackageOwners": [
+            "passwd"
+          ]
+        },
+        {
+          "path": "usr/sbin/groupadd",
+          "sha256": "f9d7b55dc6d33f766b409bc20ef7fe6220831e0d461c4aa8b4c29bd093db9e03",
+          "signedPackageOwners": [
+            "passwd"
+          ]
+        },
+        {
+          "path": "usr/sbin/groupdel",
+          "sha256": "0b8c1dcc8834814de6720bba32427801c0cd72ea0fc54b21ecfa89217e1e528f",
+          "signedPackageOwners": [
+            "passwd"
+          ]
+        },
+        {
+          "path": "usr/sbin/groupmod",
+          "sha256": "5dbf82771a4a7338827bee393a66803a327e07e01d5826a97b51a75c7a3ba00e",
+          "signedPackageOwners": [
+            "passwd"
+          ]
+        },
+        {
+          "path": "usr/sbin/grpck",
+          "sha256": "21b27cf788ffdb58d7a6b7255ba3ade13bac406470dfae6a91857f198ce9275c",
+          "signedPackageOwners": [
+            "passwd"
+          ]
+        },
+        {
+          "path": "usr/sbin/grpconv",
+          "sha256": "b65663ae60f1a08ff3128142021d18c602f46818b77a3af5a61e7ded89d9221d",
+          "signedPackageOwners": [
+            "passwd"
+          ]
+        },
+        {
+          "path": "usr/sbin/grpunconv",
+          "sha256": "ffdf75d6da06df970a65a891139e9416c1064404e739dd48290158c989a3a5ee",
+          "signedPackageOwners": [
+            "passwd"
+          ]
+        },
+        {
+          "path": "usr/sbin/newusers",
+          "sha256": "16602ea1aabf80dd507ecee35054aca6ce07147a14a7f0733db982bd775284dd",
+          "signedPackageOwners": [
+            "passwd"
+          ]
+        },
+        {
+          "path": "usr/sbin/pwck",
+          "sha256": "bb01e4a7b22ec5c2e845731bced04e11003fbe44f52f961b88cc37dc0de03921",
+          "signedPackageOwners": [
+            "passwd"
+          ]
+        },
+        {
+          "path": "usr/sbin/pwconv",
+          "sha256": "6709daa4052a2dd7ea79d2b68f2b116a4f6d0789842d86932686b80cd6676370",
+          "signedPackageOwners": [
+            "passwd"
+          ]
+        },
+        {
+          "path": "usr/sbin/pwunconv",
+          "sha256": "e2bd455db59abfde8245646d7240be51b9d4414a20d9ac8c43f3ed3b00de00a6",
+          "signedPackageOwners": [
+            "passwd"
+          ]
+        },
+        {
+          "path": "usr/sbin/useradd",
+          "sha256": "c7a59c0e7cdffec6b6c0577bb565327c4b5df08cff1a0ed7f5dbe37884ccbbf9",
+          "signedPackageOwners": [
+            "passwd"
+          ]
+        },
+        {
+          "path": "usr/sbin/userdel",
+          "sha256": "30c05909f851c8ec3c559316c5aa1a5132bf2c41756fbef2865b6af99e330f91",
+          "signedPackageOwners": [
+            "passwd"
+          ]
+        },
+        {
+          "path": "usr/sbin/usermod",
+          "sha256": "340a2335ec08300f98b2bc7330afe3f7bf11df999778ae297e9ad2afc564437c",
+          "signedPackageOwners": [
+            "passwd"
+          ]
+        },
+        {
+          "path": "usr/sbin/vipw",
+          "sha256": "ba188415fc19588265a04fc10e1b3cb53b82762a10b6a5685523e97e61db8ee9",
+          "signedPackageOwners": [
+            "passwd"
+          ]
+        }
+      ],
+      "noticeChanges": [],
+      "signedPackages": [
+        [
+          "debian",
+          "login.defs",
+          "1:4.17.5-0+deb13u1"
+        ],
+        [
+          "debian",
+          "passwd",
+          "1:4.17.5-0+deb13u1"
+        ]
+      ],
+      "unchangedFontsAndWasm": true
+    }
+  },
+  "revision": "eed836936adadff146862f4fac3de884bd482bea",
+  "version": "0.1.6-rc.2"
+}

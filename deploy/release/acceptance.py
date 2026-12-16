@@ -316,6 +316,12 @@ def run(identities,reports,baseline=None,keep=False,reference_images=None,baseli
             verify_backup_storage(root/'backup',command,env)
             result['upgradePreservation']['originalArtworkAndKeysPreserved']=True
             operator.execute(command+['up','-d','--wait','api','web','caddy'],env)
+            # Compose considers Caddy started without waiting for its TLS listener.
+            # Recheck HTTPS after replacing the edge before authenticated requests.
+            for attempt in range(40):
+                try:Client(origin,ca).call('setup/status');break
+                except OSError:time.sleep(.5)
+            else:raise ValueError('Upgraded HTTPS endpoint was not ready.')
             result['upgrade']=True
         admin=Client(origin,ca);admin.login('selfhost_admin',password)
         response,headers=admin.call('admin/updates');status=json.loads(response)

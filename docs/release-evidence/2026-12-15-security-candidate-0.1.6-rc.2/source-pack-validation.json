@@ -1,0 +1,59 @@
+{
+  "status": "PASS",
+  "version": "0.1.6-rc.2",
+  "revision": "eed836936adadff146862f4fac3de884bd482bea",
+  "packs": {
+    "dependency-sources-001.tar.gz": {
+      "bytes": 63169951,
+      "sha256": "898ad1b42f3807e149b7afc4a823bd22ed70f741b97ad0fd20b760b7db7684a9"
+    },
+    "dependency-sources-002.tar.gz": {
+      "bytes": 483231601,
+      "sha256": "a80faaa525e1396e9f1049ad62381e59b8b18f36107a2db0dc3c05da66becfba"
+    },
+    "dependency-sources-003.tar.gz": {
+      "bytes": 491236090,
+      "sha256": "1ef10ece1afc51bb654fab8367a4f3c062be432863d08a7769c049fea64a69fd"
+    },
+    "dependency-sources-004.tar.gz": {
+      "bytes": 427218233,
+      "sha256": "16190a7e89b791056f46157b3f998baf950f3144c9c3b57f501d6566ef78aaf8"
+    },
+    "dependency-sources-005.tar.gz": {
+      "bytes": 448730808,
+      "sha256": "fb5e04cd1a23bbc19a3171072e234457b1c31c7ea4d1d56f550065a1424a457d"
+    },
+    "dependency-sources-006.tar.gz": {
+      "bytes": 1040211711,
+      "sha256": "fda8cd543a8f6363ff8691047ea2b5a95da378d16288bb995bf365a358ddce3c"
+    },
+    "dependency-sources-007.tar.gz": {
+      "bytes": 2479219,
+      "sha256": "ea8e6f2cb1de64a123a7e75e4ce3f930f8d58b5b8639bb4943cf2556d81e5eb3"
+    },
+    "dependency-sources-008.tar.gz": {
+      "bytes": 679185236,
+      "sha256": "fcf476a7c5b5513d343fec297b1ab572d745a9c0adb1e9dc7c64aa316d40965d"
+    },
+    "dependency-sources-009.tar.gz": {
+      "bytes": 514874432,
+      "sha256": "e5566640bdd3b419d6eb718aa2af27b65086ca8ac63a203713c1df245cf1b155"
+    },
+    "dependency-sources-010.tar.gz": {
+      "bytes": 485682405,
+      "sha256": "25cc382879df574b3573176e5f2dcb1560012aae9fca543296e6156138ce8cae"
+    },
+    "dependency-sources-011.tar.gz": {
+      "bytes": 402472666,
+      "sha256": "0ad083258a63d12a130475864cf1ab96b191c1aeb68a11b2e7981e0cd552e87c"
+    },
+    "dependency-sources-012.tar.gz": {
+      "bytes": 403311029,
+      "sha256": "0b06f16506fd5f1b1c69926ef683a391578bb78a796b059287522c2d0450d953"
+    }
+  },
+  "materialCount": 910,
+  "operatorSourceVerified": true,
+  "scope": "Local candidate dependency-source packs and exact Git operator export; not uploaded or published.",
+  "reconstructionScratch": "candidate-local disk scratch; default /tmp tmpfs was too small."
+}
