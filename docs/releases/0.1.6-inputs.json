@@ -1,0 +1,24 @@
+{
+  "candidate_digest": "sha256:a625d9d3bbc76b7dd68b6b26bbb4d93a07310b8f1ee14cfb8c8207f94a76fe92",
+  "format": 1,
+  "revision": "0d1d3c0329f712cd078699431cb4eda9c0077815",
+  "source_assets": [
+    {
+      "id": "891935399",
+      "sha256": "703c3b505319c4208ae9bf9a726a53ace917b9cc5b53a298cbc08eb1cac70707"
+    },
+    {
+      "id": "891935402",
+      "sha256": "24c2b67a4c49bea58ed08191c8d0bf61aa1b2e6594a4db8591c9cf07d632edbc"
+    },
+    {
+      "id": "891935406",
+      "sha256": "d526fc32e6a771f934328a68d5265d0efcdcc18642f4bc7d8f990585da92cd4b"
+    },
+    {
+      "id": "891935401",
+      "sha256": "19ad3a7d76d94beeec84116a29ffe4b03aa0d4918b75f296d911bf2ecb39ee91"
+    }
+  ],
+  "version": "0.1.6"
+}
