@@ -16,3 +16,10 @@
 .list li { padding-block: 1.5rem; border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
 .list a { color: var(--accent); overflow-wrap: anywhere; }
 .preview { max-width: 15rem; }
+
+@media (max-width: 40rem) {
+  .screen { padding-block: 1.5rem 2rem; }
+  .heading { margin-bottom: 1rem; }
+  .heading h1 { font-size: var(--mobile-page-title); overflow-wrap: anywhere; }
+  .heading p { margin-top: 0.75rem; font-size: 0.9375rem; }
+}

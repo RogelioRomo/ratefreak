@@ -32,6 +32,7 @@ html {
   --error-border: #a86b70;
   --error-surface: #382325;
   --font-editorial: "Fraunces", Georgia, serif;
+  --mobile-page-title: clamp(1.875rem, 7.5vw, 2.25rem);
   --radius-small: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 1rem;
@@ -62,6 +63,8 @@ html[data-theme="light"] {
   --error-surface: #f3dfe0;
   color-scheme: light;
 }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 
 body { min-height: 100svh; }
 a { color: inherit; text-underline-offset: 0.2rem; }

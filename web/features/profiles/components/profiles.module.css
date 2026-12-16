@@ -5,3 +5,9 @@
 .editor h2 { padding-top: 2rem; font-family: var(--font-editorial); font-size: 1.75rem; font-weight: 500; }
 .bioInput { width: 100%; min-height: 9rem; resize: vertical; font: inherit; font-size: 1rem; padding: 0.75rem; color: var(--foreground); background: var(--input-surface); border: 1px solid var(--input-border); border-radius: var(--radius-small); }
 .bioInput:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+@media (max-width: 40rem) {
+  .profile { padding-block: 1.5rem 2rem; }
+  .profile h1 { font-size: var(--mobile-page-title); }
+  .bio { margin-top: 1.25rem; }
+}

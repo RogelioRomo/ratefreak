@@ -97,3 +97,20 @@
 .form input[type="date"] { display: block; appearance: none; max-width: 100%; overflow: hidden; }
 .form input[type="date"]::-webkit-date-and-time-value { min-width: 0; text-align: left; }
 .form input[type="date"]::-webkit-datetime-edit { min-width: 0; padding: 0; }
+
+@media (max-width: 40rem) {
+  .screen { padding-block: 1.5rem 2rem; }
+  .heading { margin-bottom: 1rem; }
+  .heading h1 { font-size: var(--mobile-page-title); overflow-wrap: anywhere; }
+  .heading p { margin-top: 0.75rem; font-size: 0.9375rem; }
+}
+
+@media (max-width: 40rem) {
+  .activity { margin-top: 1.5rem; }
+  .section { padding-block: 1.5rem; }
+  .section h2 { font-size: 1.5rem; margin-bottom: 1rem; }
+  .libraryList li { grid-template-columns: 4rem minmax(0, 1fr); gap: 0.75rem; padding-block: 1rem; }
+  .libraryDetails > a { font-size: 1.125rem; }
+  .libraryInfo { gap: 0.75rem; }
+  .summary { margin-block: 1rem; }
+}
