@@ -1,39 +1,38 @@
 # Current project status
 
-Updated: 2026-12-15. See the [documentation index](README.md) for current guides.
+Updated: 2026-12-16. See the [documentation index](README.md) for current guides.
 
 The first-release product scope and online-only release implementation are
 integrated into `main`. Implementation and qualification of the
 [online-only release plan](superpowers/plans/2026-12-02-online-only-release.md)
 are complete.
 
-## Current release: 0.1.5
+## Current release: 0.1.6
 
-[v0.1.5](https://github.com/RogelioRomo/ratefreak/releases/tag/v0.1.5) is public and
-latest. The Linux amd64 online installer is **3,865,750 bytes**. Fresh HTTPS
-installation and a v0.1.3-to-v0.1.5 online upgrade passed. All **23** published assets
-passed anonymous download and SHA-256 verification (20 canonical assets plus 3 retained
-source-intake parts).
+[v0.1.6](https://github.com/RogelioRomo/ratefreak/releases/tag/v0.1.6) is public and
+latest. The Linux amd64 online installer is **3,869,498 bytes**. Fresh HTTPS
+installation and a **0.1.5 → 0.1.6** online upgrade passed. All **27** published
+assets passed anonymous download and SHA-256 verification (23 canonical assets
+plus four retained source-intake parts).
 
-Includes rating/collection/mobile refinements, 12-hour sliding sessions and the ASP.NET
-Core/Identity runtime security update. See the [release
-evidence](release-evidence/2026-12-10-mobile-security-release/README.md).
+Includes Node runtime and dependency security updates, Google OAuth v3 profile
+parsing/session validation, mobile layouts and shared-control fixes. See the [release
+evidence](release-evidence/2026-12-16-release-0.1.6/README.md).
 
 The five v0.1.0 runtime image archives and the v0.1.1 combined offline installer
 were removed from GitHub Releases. Historical sources, notices, public
 qualification records, tags and GHCR images remain available. The original
 v0.1.1 notices and manifest are now standalone assets. Historical manifests and
-checksums still describe withdrawn runtime files; use v0.1.5 for installation.
+checksums still describe withdrawn runtime files; use v0.1.6 for installation.
 
 ## Current instructions
 
-The [0.1.6-rc.2 candidate](security-candidate-0.1.6-rc.2-2026-12-15.md) includes
-the Google v3 profile correction and passed the standard build pipeline,
-67 unit/235 provider-contract/538 integration tests, exact-image fresh/0.1.5
-upgrade acceptance, confined browser/backup/restore drill and complete source-pack
-reconstruction. It is local only. The owner subsequently passed iPhone browser/PWA smoke checks; remaining mobile coverage is recorded below. Caddy
-TLS/IDNA GO-2026-7051, infrastructure evidence, final promotion and official
-installer/publication gates remain open. See the [security report](security-validation-2026-12-15.md).
+The official 0.1.6 candidate, complete source delivery, anonymous image acquisition,
+exact online-installer fresh/0.1.5 upgrade acceptance and public asset verification
+passed. Caddy TLS/IDNA GO-2026-7051 remains open with the owner's explicit risk
+acceptance for 0.1.6 publication. Infrastructure and broader physical mobile
+coverage retain their recorded limits. See the [release evidence](release-evidence/2026-12-16-release-0.1.6/README.md)
+and [security report](security-validation-2026-12-15.md).
 
 - Follow the [online installation and upgrade guide](self-hosting.md#online-release-downloads).
   Verify the installer and acquire the complete digest-pinned image set before
@@ -90,8 +89,9 @@ each signed back in after logout. See [the acceptance record](release-evidence/2
 Google required a [v3 profile parser correction](release-evidence/2026-12-15-google-userinfo-fix/README.md),
 verified by 100 focused integration checks and a local API overlay. The subsequent [0.1.6-rc.2 rebuild](security-candidate-0.1.6-rc.2-2026-12-15.md)
 includes that correction and passed local qualification.
-Physical mobile acceptance, infrastructure evidence and the official Caddy
-update remain outstanding. The disposable OAuth fixture was removed.
+Broader physical mobile acceptance, infrastructure evidence and the official Caddy
+update retain their recorded outstanding scope; the owner accepted the Caddy risk
+for 0.1.6 publication. The disposable OAuth fixture was removed.
 
 ## Physical iPhone follow-up
 

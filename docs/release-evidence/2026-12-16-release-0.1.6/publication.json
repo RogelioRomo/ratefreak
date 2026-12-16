@@ -1,0 +1,11 @@
+{
+  "canonical_assets": 23,
+  "format": 1,
+  "latest": true,
+  "published_at": "2026-12-16T20:21:40Z",
+  "release_id": 485249942,
+  "retained_intake_assets": 4,
+  "revision": "0d1d3c0329f712cd078699431cb4eda9c0077815",
+  "server_deployed": false,
+  "version": "0.1.6"
+}
