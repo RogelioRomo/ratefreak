@@ -23,3 +23,12 @@
   .description { margin-top: 0; }
   .back { margin-bottom: 1rem; }
 }
+
+@media (max-width: 40rem) {
+  .screen { padding-block: 1rem 2rem; }
+  .intro h1, .missing h1 { font-size: clamp(1.625rem, 6vw, 2rem); }
+  .type { margin-bottom: 0.5rem; }
+  .date { margin-top: 0.75rem; }
+  .description { padding-top: 1rem; }
+  .description h2 { margin-bottom: 0.75rem; }
+}

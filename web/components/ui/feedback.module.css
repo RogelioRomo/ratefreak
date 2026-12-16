@@ -22,3 +22,9 @@
 .recovery a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--accent); }
 .pageError { padding-block: 3rem; display: grid; gap: 1.5rem; justify-items: start; }
 .pageError > a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--accent); }
+
+@media (max-width: 40rem) {
+  .missing { padding-block: 2rem; }
+  .missing :is(h1, h2) { font-size: var(--mobile-page-title); }
+  .state { padding: 1rem; }
+}

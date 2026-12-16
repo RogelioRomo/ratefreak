@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { beforeEach, expect, it, vi } from "vitest";
 import { createQueryClient } from "@/shared/query/create-query-client";
@@ -42,6 +42,29 @@ it("supports vertical arrow navigation, Home, End and one tab stop", async () =>
   fireEvent.keyDown(recovery, { key: "ArrowDown" }); expect(overview).toHaveFocus();
   fireEvent.keyDown(overview, { key: "ArrowUp" }); expect(recovery).toHaveFocus();
   fireEvent.keyDown(recovery, { key: "Home" }); expect(overview).toHaveFocus();
+});
+it("uses horizontal keys on phones and preserves selection when resized", async () => {
+  let mobile = true;
+  const listeners = new Set<() => void>();
+  vi.stubGlobal("matchMedia", vi.fn(() => ({
+    get matches() { return mobile; },
+    addEventListener: (_: string, listener: () => void) => listeners.add(listener),
+    removeEventListener: (_: string, listener: () => void) => listeners.delete(listener),
+  })));
+  mount();
+  const overview = await screen.findByRole("tab", { name: "Overview" });
+  expect(screen.getByRole("tablist")).toHaveAttribute("aria-orientation", "horizontal");
+  overview.focus();
+  fireEvent.keyDown(overview, { key: "ArrowRight" });
+  const profile = screen.getByRole("tab", { name: "Profile" });
+  expect(profile).toHaveFocus();
+  fireEvent.change(screen.getByLabelText("Bio"), { target: { value: "Mobile draft" } });
+  act(() => { mobile = false; listeners.forEach(listener => listener()); });
+  expect(screen.getByRole("tablist")).toHaveAttribute("aria-orientation", "vertical");
+  expect(profile).toHaveAttribute("aria-selected", "true");
+  expect(screen.getByLabelText("Bio")).toHaveValue("Mobile draft");
+  fireEvent.keyDown(profile, { key: "ArrowUp" });
+  expect(overview).toHaveFocus();
 });
 it("preserves an unsaved profile while switching sections", async () => {
   mount(); fireEvent.click(await screen.findByRole("tab", { name: "Profile" }));
