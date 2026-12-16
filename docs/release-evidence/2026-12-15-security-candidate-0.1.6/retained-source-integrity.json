@@ -1,0 +1,8 @@
+{
+  "baselineVersion": "0.1.5",
+  "verifiedFiles": 869,
+  "verifiedBytes": 4811349496,
+  "elapsedSeconds": 5.86,
+  "status": "PASS",
+  "scope": "Retained baseline material integrity only; changed candidate images require new coverage."
+}

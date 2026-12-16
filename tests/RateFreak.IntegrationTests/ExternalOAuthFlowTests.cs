@@ -38,7 +38,7 @@ public sealed partial class ExternalAccountTests
             else if (request.RequestUri.AbsolutePath.EndsWith("/emails"))
                 body = JsonSerializer.Serialize(Email is null ? Array.Empty<object>() :
                     new object[] { new { email = Email, verified = Verified, primary = true } });
-            else body = JsonSerializer.Serialize(new { id = Subject, name = "A Reader", login = "reader", email = Email, verified_email = Verified });
+            else body = JsonSerializer.Serialize(new { sub = Subject, name = "A Reader", email = Email, email_verified = Verified });
             // GitHub IDs are numeric, Google IDs are opaque strings.
             if (request.RequestUri.Host == "api.github.com" && request.RequestUri.AbsolutePath == "/user")
                 body = JsonSerializer.Serialize(new { id = long.Parse(Subject), name = "A Reader", login = "reader", email = Email });

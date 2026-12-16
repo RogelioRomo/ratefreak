@@ -1,0 +1,22 @@
+{
+  "red": {
+    "summary": [
+      "[xUnit.net 00:00:03.98]     RateFreak.IntegrationTests.ExternalAccountTests.New_external_account_onboards_then_reuses_existing_identity_without_email(provider: \"google\") [FAIL]",
+      "Expected: Found",
+      "Actual:   BadRequest",
+      "Failed!  - Failed:     1, Passed:     1, Skipped:     0, Total:     2, Duration: 2 s - RateFreak.IntegrationTests.dll (net10.0)"
+    ],
+    "logSha256": "c9f501048bfcd8c4a72f73b62325e6824591b7218bb85d78686b6f5eb006cace"
+  },
+  "green": {
+    "summary": [
+      "Passed!  - Failed:     0, Passed:   100, Skipped:     0, Total:   100, Duration: 1 m 7 s - RateFreak.IntegrationTests.dll (net10.0)"
+    ],
+    "logSha256": "0d8f0c446dd1ca29eef27ec0df4dd1cc077e4d8fa06e3c2363a1f1105da9ffdb"
+  },
+  "sourceHashes": {
+    "src/RateFreak.Api/Security/ExternalIdentityReader.cs": "e11103e21a4cd08c67b2a33d9ff077de975cff763e33792ffce25612e6e441ba",
+    "tests/RateFreak.IntegrationTests/ExternalOAuthFlowTests.cs": "433ee5ee98e29e0a25007f3134b2a2c8f1606eb2b352f1aa37bddaef8bc26631",
+    "tests/RateFreak.IntegrationTests/ExternalProviderFailureTests.cs": "cdedcf83f496edc37c426c122da592187e7920977ab8a86ef67cb570a417d65a"
+  }
+}

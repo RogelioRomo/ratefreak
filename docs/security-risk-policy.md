@@ -22,6 +22,15 @@ upstream patch is a candidate for evaluation, not a qualified vendor update.
 If a listed fix cannot safely be adopted, record the compatibility or regression
 reason and the resulting risk decision.
 
+Owner clarification, 2026-12-15: use official releases for third-party
+components. Wait for the shipping project's official release rather than
+maintaining a custom build, dependency override, fork or backported patch.
+A dependency fix available upstream does not count as an available update to
+the product that bundles it. While waiting, keep findings visible, assess actual
+exposure and consider supported configuration mitigations. Waiting does not
+by itself close a finding or establish release approval. Qualify the official
+updated artifact when it becomes available.
+
 When practical risk is assessed as low, the owner authorizes documented risk
 acceptance without requiring a custom runtime fork, platform migration or a new
 permission request for each finding. Record the ID, affected artifacts, rationale,

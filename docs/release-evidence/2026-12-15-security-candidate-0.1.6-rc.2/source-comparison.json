@@ -1,0 +1,628 @@
+{
+  "all_layer_audit_sha256": "3e98a2e64c6df8dbefbfa27acfcb79246f1db78d033a56600f279edd4eb5e339",
+  "baseline_revision": "33a1bf6b60384497b5ecc43415b35695382168c7",
+  "candidate_inventory_sha256": "7679f048f08925202e5770cc97a299e4be12a839752584ca54381fc5582339ae",
+  "candidate_manifest_sha256": "f48e679e0fcfe4847e903f26cca90e0b1fc99c557b52c6d7a40a030bb971ac64",
+  "candidate_reference_inventory_sha256": "f905498158c14f20d2c076a3facdf9b426005f39814bd1dbfa7cc16452ab6e00",
+  "format": 1,
+  "images": {
+    "api": {
+      "all_layer_packages": {
+        "added": [],
+        "removed": []
+      },
+      "components_added": [],
+      "components_removed": [],
+      "fonts": {
+        "added": [],
+        "removed": [],
+        "unchanged": true
+      },
+      "image_id": "sha256:aa48a13039aa05e7ce54edae33dc04420dc9923d42fa50f693a712ad99ab05d0",
+      "notices": {
+        "added": [],
+        "changed": [
+          "api-notices/runtime/evidence.json",
+          "api-notices/runtime/runtime-license-texts.tar.gz"
+        ],
+        "removed": []
+      },
+      "og_wasm": {
+        "added": [],
+        "removed": [],
+        "unchanged": true
+      },
+      "third_party_native": {
+        "added": [],
+        "removed": [],
+        "unchanged": true
+      }
+    },
+    "caddy": {
+      "all_layer_packages": {
+        "added": [],
+        "removed": []
+      },
+      "components_added": [],
+      "components_removed": [],
+      "fonts": {
+        "added": [],
+        "removed": [],
+        "unchanged": true
+      },
+      "image_id": "sha256:ee5385c4416ba0ecbb23465ec335e8d492b57cf56adf716567f1a78a97d41628",
+      "notices": {
+        "added": [],
+        "changed": [
+          "caddy-notices/inventory.json"
+        ],
+        "removed": []
+      },
+      "og_wasm": {
+        "added": [],
+        "removed": [],
+        "unchanged": true
+      },
+      "third_party_native": {
+        "added": [],
+        "removed": [],
+        "unchanged": true
+      }
+    },
+    "postgres": {
+      "all_layer_packages": {
+        "added": [],
+        "removed": []
+      },
+      "components_added": [],
+      "components_removed": [],
+      "fonts": {
+        "added": [],
+        "removed": [],
+        "unchanged": true
+      },
+      "image_id": "sha256:bee3ea0b43827701b72bf42e416ce5374ab3d71c91dd4ba5d68f967d71c55ead",
+      "notices": {
+        "added": [],
+        "changed": [
+          "postgres-notices/inventory.json"
+        ],
+        "removed": []
+      },
+      "og_wasm": {
+        "added": [],
+        "removed": [],
+        "unchanged": true
+      },
+      "third_party_native": {
+        "added": [],
+        "removed": [],
+        "unchanged": true
+      }
+    },
+    "tools": {
+      "all_layer_packages": {
+        "added": [
+          [
+            "login.defs",
+            "1:4.17.5-0+deb13u1",
+            "shadow"
+          ],
+          [
+            "passwd",
+            "1:4.17.5-0+deb13u1",
+            "shadow"
+          ]
+        ],
+        "removed": [
+          [
+            "login.defs",
+            "1:4.17.4-2+deb13u1",
+            "shadow"
+          ],
+          [
+            "passwd",
+            "1:4.17.4-2+deb13u1",
+            "shadow"
+          ]
+        ]
+      },
+      "components_added": [
+        [
+          "os",
+          "login.defs",
+          "1:4.17.5-0+deb13u1"
+        ],
+        [
+          "os",
+          "passwd",
+          "1:4.17.5-0+deb13u1"
+        ]
+      ],
+      "components_removed": [
+        [
+          "os",
+          "login.defs",
+          "1:4.17.4-2+deb13u1"
+        ],
+        [
+          "os",
+          "passwd",
+          "1:4.17.4-2+deb13u1"
+        ]
+      ],
+      "fonts": {
+        "added": [],
+        "removed": [],
+        "unchanged": true
+      },
+      "image_id": "sha256:24aee50fad853d89959d3ee440395f74d142e1930f3560dacd6c3d5d35b9a3d2",
+      "migration_bundles": [
+        {
+          "added": [],
+          "all_third_party_embedded_bytes_unchanged": true,
+          "baseline_embedded_files": 104,
+          "dependency_package_records_unchanged": true,
+          "embedded_files": 104,
+          "removed": []
+        }
+      ],
+      "notices": {
+        "added": [],
+        "changed": [
+          "tools-notices/runtime/evidence.json",
+          "tools-notices/runtime/os-packages.tsv",
+          "tools-notices/runtime/runtime-license-texts.tar.gz"
+        ],
+        "removed": []
+      },
+      "og_wasm": {
+        "added": [],
+        "removed": [],
+        "unchanged": true
+      },
+      "third_party_native": {
+        "added": [
+          [
+            "usr/bin/chage",
+            "4903b3a8f9a3e86c898a21244548e5469b7d5aa83fcd874e35be4b2641e6aa6b"
+          ],
+          [
+            "usr/bin/chfn",
+            "0925f868ac3ecd7fc8e3cfc4d2d08c2bbc4201d123ce8e8c229186f01a330099"
+          ],
+          [
+            "usr/bin/chsh",
+            "57761f58dfffdda0a9a73139974c017b7c3866016da823bfce7a6e6edc156f0c"
+          ],
+          [
+            "usr/bin/expiry",
+            "8dd931735d6f7635d56095cf9c36146e908a30437bc36d0a26b86abfd92b5a71"
+          ],
+          [
+            "usr/bin/gpasswd",
+            "509a41f4c334b7501ac8e81980b60af86292f5e92b286c51c8ba7bda907d1ea1"
+          ],
+          [
+            "usr/bin/passwd",
+            "1abae66f6e8f7cf75ed0544e241bcc1cfa135f1b2aa6484f206715e146496e8a"
+          ],
+          [
+            "usr/sbin/chgpasswd",
+            "c0e32b19bbfc40c95131701bb9842ad1f59ff056ba057db675a3237c1c837c0f"
+          ],
+          [
+            "usr/sbin/chpasswd",
+            "09d09a53b0a53761e4388f9820ce694c1aebda2c9f7ab939731ad16bf89e3a29"
+          ],
+          [
+            "usr/sbin/groupadd",
+            "f9d7b55dc6d33f766b409bc20ef7fe6220831e0d461c4aa8b4c29bd093db9e03"
+          ],
+          [
+            "usr/sbin/groupdel",
+            "0b8c1dcc8834814de6720bba32427801c0cd72ea0fc54b21ecfa89217e1e528f"
+          ],
+          [
+            "usr/sbin/groupmod",
+            "5dbf82771a4a7338827bee393a66803a327e07e01d5826a97b51a75c7a3ba00e"
+          ],
+          [
+            "usr/sbin/grpck",
+            "21b27cf788ffdb58d7a6b7255ba3ade13bac406470dfae6a91857f198ce9275c"
+          ],
+          [
+            "usr/sbin/grpconv",
+            "b65663ae60f1a08ff3128142021d18c602f46818b77a3af5a61e7ded89d9221d"
+          ],
+          [
+            "usr/sbin/grpunconv",
+            "ffdf75d6da06df970a65a891139e9416c1064404e739dd48290158c989a3a5ee"
+          ],
+          [
+            "usr/sbin/newusers",
+            "16602ea1aabf80dd507ecee35054aca6ce07147a14a7f0733db982bd775284dd"
+          ],
+          [
+            "usr/sbin/pwck",
+            "bb01e4a7b22ec5c2e845731bced04e11003fbe44f52f961b88cc37dc0de03921"
+          ],
+          [
+            "usr/sbin/pwconv",
+            "6709daa4052a2dd7ea79d2b68f2b116a4f6d0789842d86932686b80cd6676370"
+          ],
+          [
+            "usr/sbin/pwunconv",
+            "e2bd455db59abfde8245646d7240be51b9d4414a20d9ac8c43f3ed3b00de00a6"
+          ],
+          [
+            "usr/sbin/useradd",
+            "c7a59c0e7cdffec6b6c0577bb565327c4b5df08cff1a0ed7f5dbe37884ccbbf9"
+          ],
+          [
+            "usr/sbin/userdel",
+            "30c05909f851c8ec3c559316c5aa1a5132bf2c41756fbef2865b6af99e330f91"
+          ],
+          [
+            "usr/sbin/usermod",
+            "340a2335ec08300f98b2bc7330afe3f7bf11df999778ae297e9ad2afc564437c"
+          ],
+          [
+            "usr/sbin/vipw",
+            "ba188415fc19588265a04fc10e1b3cb53b82762a10b6a5685523e97e61db8ee9"
+          ]
+        ],
+        "removed": [
+          [
+            "usr/bin/chage",
+            "cca1df257180ed6e33d7e91721ed0458f77aee9522925ce8778a2bc4e021ea51"
+          ],
+          [
+            "usr/bin/chfn",
+            "13169cf31a250e72e240891569f048878c4efc674679aa64a951b06ef3296ce6"
+          ],
+          [
+            "usr/bin/chsh",
+            "e4b941a5d6950176b879b48ab3f426ad63899a8a16268e9466443fe687097302"
+          ],
+          [
+            "usr/bin/expiry",
+            "79b3297c9366276b05645eea8c8a21a2864cafeb189bb08a163198115b998d5a"
+          ],
+          [
+            "usr/bin/gpasswd",
+            "c849d53c988e24bd564c346e7944291beb9f0d6b74ddb3cc616fd446b81da2e5"
+          ],
+          [
+            "usr/bin/passwd",
+            "287c18124b47d3b1cdc382682e1339de9eca11d475084b595fe30907e6466053"
+          ],
+          [
+            "usr/sbin/chgpasswd",
+            "375c246f9687213ffb5c8ada964f0fd07a262b9f6a46a81de21d71d31a9c5ca7"
+          ],
+          [
+            "usr/sbin/chpasswd",
+            "5e432b8788437bcc6ce600599d0f199e6abd9290c9b08457715603c6dfe5cec5"
+          ],
+          [
+            "usr/sbin/groupadd",
+            "584dc3fef78a0c5d632a6e7a3acb19e1742507a3677a6df7956f7c045899e002"
+          ],
+          [
+            "usr/sbin/groupdel",
+            "b9d563d8faefb9dec29bb53b5cbce42dfc1dd6c432867d5d540cc468f041a027"
+          ],
+          [
+            "usr/sbin/groupmod",
+            "34acbdc526b290f344de4fec9bcfb1115784f3aad3c688d090245feb8c36f5d3"
+          ],
+          [
+            "usr/sbin/grpck",
+            "2e360b3b6cf3c0016469df7ad88f659c697816aee01ff6c1596292e1cfe760f5"
+          ],
+          [
+            "usr/sbin/grpconv",
+            "832f3c27cadbd0b9ae67c277296312ddbfb23973c32bc0366cf07b3f3674f935"
+          ],
+          [
+            "usr/sbin/grpunconv",
+            "31c391d77634877e5ca8dbb4eff0604c06b151c0cec8fb96bc3149470927e2fe"
+          ],
+          [
+            "usr/sbin/newusers",
+            "9c27f163262ee08474d509a420b54920160137ecdc82f588c6245291faec5c01"
+          ],
+          [
+            "usr/sbin/pwck",
+            "9eb56732ca5badb24589346cc79daef3da20a07b82f2e1bb7cabf293e4a62692"
+          ],
+          [
+            "usr/sbin/pwconv",
+            "6217ef1fcf1bfcc2d2dd760fecaa28be9ac08bbc354177967bb38a693c7e6888"
+          ],
+          [
+            "usr/sbin/pwunconv",
+            "a4aee3f15d6512ab1185c3b0f0497815e6e7203e339654a306f1735c4006222f"
+          ],
+          [
+            "usr/sbin/useradd",
+            "a86054045a607a425af1759435b318715a9b2ade680e130e8417720826af8b2f"
+          ],
+          [
+            "usr/sbin/userdel",
+            "89b1b8eb17e37f18aa173f59a4e82c3e4b28292539adfab40229c72195b3fb5f"
+          ],
+          [
+            "usr/sbin/usermod",
+            "a495f672e1c5194066f90d2eea70e2974312d8f273adbfe0ef0abf8c21b81d15"
+          ],
+          [
+            "usr/sbin/vipw",
+            "f22a901c43cec5fee4d620ac1f84be39a58c110c572ebb83ce4292ab30b4e4e2"
+          ]
+        ],
+        "unchanged": false
+      }
+    },
+    "web": {
+      "all_layer_packages": {
+        "added": [
+          [
+            "login.defs",
+            "1:4.17.5-0+deb13u1",
+            "shadow"
+          ],
+          [
+            "passwd",
+            "1:4.17.5-0+deb13u1",
+            "shadow"
+          ]
+        ],
+        "removed": [
+          [
+            "login.defs",
+            "1:4.17.4-2+deb13u1",
+            "shadow"
+          ],
+          [
+            "passwd",
+            "1:4.17.4-2+deb13u1",
+            "shadow"
+          ]
+        ]
+      },
+      "components_added": [
+        [
+          "os",
+          "login.defs",
+          "1:4.17.5-0+deb13u1"
+        ],
+        [
+          "os",
+          "passwd",
+          "1:4.17.5-0+deb13u1"
+        ]
+      ],
+      "components_removed": [
+        [
+          "os",
+          "login.defs",
+          "1:4.17.4-2+deb13u1"
+        ],
+        [
+          "os",
+          "passwd",
+          "1:4.17.4-2+deb13u1"
+        ]
+      ],
+      "fonts": {
+        "added": [],
+        "removed": [],
+        "unchanged": true
+      },
+      "image_id": "sha256:2973179c21d0f0fb9572de0b83028cfcb68462013a4d5b7d0765751dc57928ba",
+      "notices": {
+        "added": [],
+        "changed": [
+          "web-notices/runtime/evidence.json",
+          "web-notices/runtime/os-packages.tsv",
+          "web-notices/runtime/runtime-license-texts.tar.gz"
+        ],
+        "removed": []
+      },
+      "og_wasm": {
+        "added": [],
+        "removed": [],
+        "unchanged": true
+      },
+      "third_party_native": {
+        "added": [
+          [
+            "usr/bin/chage",
+            "4903b3a8f9a3e86c898a21244548e5469b7d5aa83fcd874e35be4b2641e6aa6b"
+          ],
+          [
+            "usr/bin/chfn",
+            "0925f868ac3ecd7fc8e3cfc4d2d08c2bbc4201d123ce8e8c229186f01a330099"
+          ],
+          [
+            "usr/bin/chsh",
+            "57761f58dfffdda0a9a73139974c017b7c3866016da823bfce7a6e6edc156f0c"
+          ],
+          [
+            "usr/bin/expiry",
+            "8dd931735d6f7635d56095cf9c36146e908a30437bc36d0a26b86abfd92b5a71"
+          ],
+          [
+            "usr/bin/gpasswd",
+            "509a41f4c334b7501ac8e81980b60af86292f5e92b286c51c8ba7bda907d1ea1"
+          ],
+          [
+            "usr/bin/passwd",
+            "1abae66f6e8f7cf75ed0544e241bcc1cfa135f1b2aa6484f206715e146496e8a"
+          ],
+          [
+            "usr/sbin/chgpasswd",
+            "c0e32b19bbfc40c95131701bb9842ad1f59ff056ba057db675a3237c1c837c0f"
+          ],
+          [
+            "usr/sbin/chpasswd",
+            "09d09a53b0a53761e4388f9820ce694c1aebda2c9f7ab939731ad16bf89e3a29"
+          ],
+          [
+            "usr/sbin/groupadd",
+            "f9d7b55dc6d33f766b409bc20ef7fe6220831e0d461c4aa8b4c29bd093db9e03"
+          ],
+          [
+            "usr/sbin/groupdel",
+            "0b8c1dcc8834814de6720bba32427801c0cd72ea0fc54b21ecfa89217e1e528f"
+          ],
+          [
+            "usr/sbin/groupmod",
+            "5dbf82771a4a7338827bee393a66803a327e07e01d5826a97b51a75c7a3ba00e"
+          ],
+          [
+            "usr/sbin/grpck",
+            "21b27cf788ffdb58d7a6b7255ba3ade13bac406470dfae6a91857f198ce9275c"
+          ],
+          [
+            "usr/sbin/grpconv",
+            "b65663ae60f1a08ff3128142021d18c602f46818b77a3af5a61e7ded89d9221d"
+          ],
+          [
+            "usr/sbin/grpunconv",
+            "ffdf75d6da06df970a65a891139e9416c1064404e739dd48290158c989a3a5ee"
+          ],
+          [
+            "usr/sbin/newusers",
+            "16602ea1aabf80dd507ecee35054aca6ce07147a14a7f0733db982bd775284dd"
+          ],
+          [
+            "usr/sbin/pwck",
+            "bb01e4a7b22ec5c2e845731bced04e11003fbe44f52f961b88cc37dc0de03921"
+          ],
+          [
+            "usr/sbin/pwconv",
+            "6709daa4052a2dd7ea79d2b68f2b116a4f6d0789842d86932686b80cd6676370"
+          ],
+          [
+            "usr/sbin/pwunconv",
+            "e2bd455db59abfde8245646d7240be51b9d4414a20d9ac8c43f3ed3b00de00a6"
+          ],
+          [
+            "usr/sbin/useradd",
+            "c7a59c0e7cdffec6b6c0577bb565327c4b5df08cff1a0ed7f5dbe37884ccbbf9"
+          ],
+          [
+            "usr/sbin/userdel",
+            "30c05909f851c8ec3c559316c5aa1a5132bf2c41756fbef2865b6af99e330f91"
+          ],
+          [
+            "usr/sbin/usermod",
+            "340a2335ec08300f98b2bc7330afe3f7bf11df999778ae297e9ad2afc564437c"
+          ],
+          [
+            "usr/sbin/vipw",
+            "ba188415fc19588265a04fc10e1b3cb53b82762a10b6a5685523e97e61db8ee9"
+          ]
+        ],
+        "removed": [
+          [
+            "usr/bin/chage",
+            "cca1df257180ed6e33d7e91721ed0458f77aee9522925ce8778a2bc4e021ea51"
+          ],
+          [
+            "usr/bin/chfn",
+            "13169cf31a250e72e240891569f048878c4efc674679aa64a951b06ef3296ce6"
+          ],
+          [
+            "usr/bin/chsh",
+            "e4b941a5d6950176b879b48ab3f426ad63899a8a16268e9466443fe687097302"
+          ],
+          [
+            "usr/bin/expiry",
+            "79b3297c9366276b05645eea8c8a21a2864cafeb189bb08a163198115b998d5a"
+          ],
+          [
+            "usr/bin/gpasswd",
+            "c849d53c988e24bd564c346e7944291beb9f0d6b74ddb3cc616fd446b81da2e5"
+          ],
+          [
+            "usr/bin/passwd",
+            "287c18124b47d3b1cdc382682e1339de9eca11d475084b595fe30907e6466053"
+          ],
+          [
+            "usr/sbin/chgpasswd",
+            "375c246f9687213ffb5c8ada964f0fd07a262b9f6a46a81de21d71d31a9c5ca7"
+          ],
+          [
+            "usr/sbin/chpasswd",
+            "5e432b8788437bcc6ce600599d0f199e6abd9290c9b08457715603c6dfe5cec5"
+          ],
+          [
+            "usr/sbin/groupadd",
+            "584dc3fef78a0c5d632a6e7a3acb19e1742507a3677a6df7956f7c045899e002"
+          ],
+          [
+            "usr/sbin/groupdel",
+            "b9d563d8faefb9dec29bb53b5cbce42dfc1dd6c432867d5d540cc468f041a027"
+          ],
+          [
+            "usr/sbin/groupmod",
+            "34acbdc526b290f344de4fec9bcfb1115784f3aad3c688d090245feb8c36f5d3"
+          ],
+          [
+            "usr/sbin/grpck",
+            "2e360b3b6cf3c0016469df7ad88f659c697816aee01ff6c1596292e1cfe760f5"
+          ],
+          [
+            "usr/sbin/grpconv",
+            "832f3c27cadbd0b9ae67c277296312ddbfb23973c32bc0366cf07b3f3674f935"
+          ],
+          [
+            "usr/sbin/grpunconv",
+            "31c391d77634877e5ca8dbb4eff0604c06b151c0cec8fb96bc3149470927e2fe"
+          ],
+          [
+            "usr/sbin/newusers",
+            "9c27f163262ee08474d509a420b54920160137ecdc82f588c6245291faec5c01"
+          ],
+          [
+            "usr/sbin/pwck",
+            "9eb56732ca5badb24589346cc79daef3da20a07b82f2e1bb7cabf293e4a62692"
+          ],
+          [
+            "usr/sbin/pwconv",
+            "6217ef1fcf1bfcc2d2dd760fecaa28be9ac08bbc354177967bb38a693c7e6888"
+          ],
+          [
+            "usr/sbin/pwunconv",
+            "a4aee3f15d6512ab1185c3b0f0497815e6e7203e339654a306f1735c4006222f"
+          ],
+          [
+            "usr/sbin/useradd",
+            "a86054045a607a425af1759435b318715a9b2ade680e130e8417720826af8b2f"
+          ],
+          [
+            "usr/sbin/userdel",
+            "89b1b8eb17e37f18aa173f59a4e82c3e4b28292539adfab40229c72195b3fb5f"
+          ],
+          [
+            "usr/sbin/usermod",
+            "a495f672e1c5194066f90d2eea70e2974312d8f273adbfe0ef0abf8c21b81d15"
+          ],
+          [
+            "usr/sbin/vipw",
+            "f22a901c43cec5fee4d620ac1f84be39a58c110c572ebb83ce4292ab30b4e4e2"
+          ]
+        ],
+        "unchanged": false
+      }
+    }
+  },
+  "metadata_only": false,
+  "revision": "eed836936adadff146862f4fac3de884bd482bea",
+  "scope": "Source comparison only; deltas require review before rebinding, not automatic source or security clearance.",
+  "version": "0.1.6-rc.2"
+}

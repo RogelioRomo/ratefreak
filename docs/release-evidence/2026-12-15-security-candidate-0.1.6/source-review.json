@@ -1,0 +1,11 @@
+{
+  "complete": true,
+  "coverage_sha256": "9e70c788fcdedfbe0997b50e1cc04df37c4b15530270d3a75676de2ecda2789a",
+  "format": 1,
+  "materialFiles": 888,
+  "reference_coverage_sha256": "141cc8fbca5243f4fd0e343cdd8c1c1797b93feb8b9cc59c19490e96e9c8ae4b",
+  "revision": "33a1bf6b60384497b5ecc43415b35695382168c7",
+  "scope": "Exact local candidate source coverage; current hosted operator and public source delivery remain pending.",
+  "sourceDeltaBindingSha256": "28077bbd0593c7142f8ee628cbcdc4f393e1a63a18a8f86b6862b38c8cf2cdff",
+  "version": "0.1.6"
+}

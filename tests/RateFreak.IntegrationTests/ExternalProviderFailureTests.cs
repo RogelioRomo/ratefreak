@@ -55,8 +55,9 @@ public sealed partial class ExternalAccountTests
         Assert.Equal(HttpStatusCode.OK, login.StatusCode);
     }
     [Theory]
-    [InlineData("google", "{\"id\":\"\",\"email\":\"a@example.test\",\"verified_email\":true}")]
-    [InlineData("google", "{\"id\":\"abc\",\"email\":\"invalid\",\"verified_email\":true}")]
+    [InlineData("google", "{\"sub\":\"\",\"email\":\"a@example.test\",\"email_verified\":true}")]
+    [InlineData("google", "{\"sub\":\"abc\",\"email\":\"invalid\",\"email_verified\":true}")]
+    [InlineData("google", "{\"sub\":\"abc\",\"email\":\"a@example.test\",\"email_verified\":\"true\"}")]
     [InlineData("github", "{\"id\":0}")]
     [InlineData("github", "{\"id\":1,\"id\":2}")]
     [InlineData("github", "not-json")]
