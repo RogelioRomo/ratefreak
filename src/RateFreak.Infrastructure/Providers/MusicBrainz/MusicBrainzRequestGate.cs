@@ -5,11 +5,35 @@ namespace RateFreak.Infrastructure.Providers.MusicBrainz;
 public sealed class MusicBrainzRequestGate(TimeProvider clock) : IDisposable
 {
     private readonly SemaphoreSlim slot = new(1,1);
+    private readonly SemaphoreSlim admitted = new(4,4);
     private long? lastStart;
     private long? cooldownStart;
     private TimeSpan cooldown;
-    public bool TryEnter() => slot.Wait(0);
-    public void Exit() => slot.Release();
+    public bool TryEnter()
+    {
+        if (!admitted.Wait(0)) return false;
+        if (slot.Wait(0)) return true;
+        admitted.Release(); return false;
+    }
+    public async Task EnterAsync(CancellationToken caller)
+    {
+        caller.ThrowIfCancellationRequested();
+        // One active operation and at most three waiters. Keep local waiting
+        // separate from the upstream deadline; the defaults fit the web proxy budget.
+        if (!admitted.Wait(0)) throw new MediaProviderException(ProviderFailure.Busy, 1);
+        var entered = false;
+        using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(2), clock);
+        using var deadline = CancellationTokenSource.CreateLinkedTokenSource(caller, timeout.Token);
+        try
+        {
+            await slot.WaitAsync(deadline.Token);
+            entered = true;
+        }
+        catch (OperationCanceledException) when (!caller.IsCancellationRequested)
+        { throw new MediaProviderException(ProviderFailure.Busy, 1); }
+        finally { if (!entered) admitted.Release(); }
+    }
+    public void Exit() { slot.Release(); admitted.Release(); }
     public void Cooldown(TimeSpan duration) { cooldownStart = clock.GetTimestamp(); cooldown = duration; }
     public int? RemainingCooldown()
     {
@@ -27,5 +51,5 @@ public sealed class MusicBrainzRequestGate(TimeProvider clock) : IDisposable
         ct.ThrowIfCancellationRequested(); lastStart = clock.GetTimestamp();
     }
     private static TimeSpan Max(TimeSpan a,TimeSpan b) => a > b ? a : b;
-    public void Dispose() => slot.Dispose();
+    public void Dispose() { slot.Dispose(); admitted.Dispose(); }
 }

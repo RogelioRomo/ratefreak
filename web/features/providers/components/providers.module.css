@@ -6,6 +6,10 @@
 .heading p { color: var(--muted); line-height: 1.6; }
 .form { display: grid; grid-template-columns: minmax(0, 1fr) minmax(8rem, 11rem) minmax(8rem, 11rem) auto; align-items: end; gap: 1rem; border-bottom: 1px solid var(--border); padding-block: 1.5rem 2rem; }
 .form > div { display: grid; gap: 0.5rem; min-width: 0; }
+.form > .musicSearch { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.musicField { display: grid; gap: 0.5rem; min-width: 0; }
+.searchHelp { grid-column: 1 / -1; color: var(--muted); font-size: 0.875rem; line-height: 1.6; }
+@media (max-width: 40rem) { .form > .musicSearch { grid-template-columns: minmax(0, 1fr); } }
 .form label { font-size: 0.875rem; font-weight: 600; }
 .form input, .form select { width: 100%; min-width: 0; min-height: 3rem; padding: 0.75rem; font: inherit; font-size: 1rem; color: var(--foreground); background: var(--input-surface); border: 1px solid var(--input-border); border-radius: var(--radius-small); }
 .form input::placeholder { color: var(--muted); }

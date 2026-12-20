@@ -11,12 +11,14 @@ public sealed class MetadataCacheTests
     {
         public bool Enabled = true;
         public int Searches, Details;
+        public string? LastArtist;
         public Func<CancellationToken, Task>? Before;
         public bool Missing;
         public ProviderCapability Capability => new(name, Enabled, [type], "Test", "https://example.test");
-        public async Task<ExternalSearchPage> SearchAsync(string query, string mediaType, int page, CancellationToken ct)
+        public async Task<ExternalSearchPage> SearchAsync(string query, string mediaType, int page, CancellationToken ct, string? artist = null)
         {
             Interlocked.Increment(ref Searches);
+            LastArtist = artist;
             if (Before is not null) await Before(ct);
             return new(name, page, [Item(query, mediaType)]);
         }
@@ -27,6 +29,22 @@ public sealed class MetadataCacheTests
             return Missing ? null : Item(id, mediaType);
         }
         private ExternalMediaResult Item(string title, string mediaType) => new(name, title, mediaType, title, null, null, null, JsonSerializer.SerializeToElement(new { }));
+    }
+
+    [Fact]
+    public async Task Music_search_cache_separates_artists_and_normalizes_each_field()
+    {
+        using var cache = new ProviderMetadataCache(TimeProvider.System);
+        var source = new Provider("musicbrainz", "song"); var provider = new CachedMediaProvider(source, cache);
+        await provider.SearchAsync(" Time ", "song", 1, Ct, " Pink Floyd ");
+        await provider.SearchAsync("Time", "song", 1, Ct, "Pink Floyd");
+        Assert.Equal(1, source.Searches); Assert.Equal("Pink Floyd", source.LastArtist);
+        await provider.SearchAsync("Time", "song", 1, Ct, "David Bowie");
+        Assert.Equal(2, source.Searches); Assert.Equal("David Bowie", source.LastArtist);
+        await provider.SearchAsync("", "song", 1, Ct, "Pink Floyd");
+        Assert.Equal(3, source.Searches);
+        await Assert.ThrowsAsync<ArgumentException>(() => provider.SearchAsync("", "song", 1, Ct));
+        await Assert.ThrowsAsync<ArgumentException>(() => provider.SearchAsync("Time", "song", 1, Ct, "Pink\nFloyd"));
     }
 
     [Theory]

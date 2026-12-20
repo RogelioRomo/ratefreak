@@ -154,7 +154,7 @@ public sealed class MusicBrainzImportTests(AccountDatabase database) : IClassFix
     {
         private int calls;private readonly TaskCompletionSource pair=new(TaskCreationOptions.RunContinuationsAsynchronously);
         public ProviderCapability Capability=>new("musicbrainz",true,["album"],"Test","");
-        public Task<ExternalSearchPage> SearchAsync(string q,string t,int p,CancellationToken ct)=>throw new NotSupportedException();
+        public Task<ExternalSearchPage> SearchAsync(string q,string t,int p,CancellationToken ct, string? artist = null)=>throw new NotSupportedException();
         public async Task<ExternalMediaResult?> GetDetailsAsync(string id,string type,CancellationToken ct)
         { if(Interlocked.Increment(ref calls)==2) pair.TrySetResult();await pair.Task.WaitAsync(ct);return new("musicbrainz",id,"album","Concurrent album",null,null,null,JsonSerializer.SerializeToElement(new {})); }
     }
