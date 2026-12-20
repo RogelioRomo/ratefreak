@@ -17,8 +17,9 @@ public sealed class IgdbMediaProvider(HttpClient games, HttpClient auth, IOption
     private const string Fields = "fields id,name,summary,game_type,version_parent,first_release_date,cover.image_id,platforms.name,genres.name; ";
     public ProviderCapability Capability => new("igdb", settings.Enabled, ["video_game"], "Game metadata provided by IGDB.", "https://www.igdb.com");
 
-    public async Task<ExternalSearchPage> SearchAsync(string query, string type, int page, CancellationToken cancellationToken)
+    public async Task<ExternalSearchPage> SearchAsync(string query, string type, int page, CancellationToken cancellationToken, string? artist = null)
     {
+        if (artist is not null) throw new ArgumentException("Artist search is only supported by MusicBrainz.");
         if (type != "video_game" || !CollectionRules.ValidText(query.Trim(), 200) || page is < 1 or > 500) throw new ArgumentException("Invalid provider search input.");
         var literal = query.Trim().Replace("\\", "\\\\", StringComparison.Ordinal).Replace("\"", "\\\"", StringComparison.Ordinal);
         using var json = await RequestAsync(Fields + $"search \"{literal}\"; where game_type = (0,8,9) & version_parent = null; limit 20; offset {((page - 1) * 20).ToString(CultureInfo.InvariantCulture)};", cancellationToken);

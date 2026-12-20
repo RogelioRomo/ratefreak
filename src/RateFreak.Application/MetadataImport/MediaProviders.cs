@@ -17,11 +17,11 @@ public sealed record ProviderCapability(string Name, bool Enabled, IReadOnlyList
 public interface IMediaProvider
 {
     ProviderCapability Capability { get; }
-    Task<ExternalSearchPage> SearchAsync(string query, string type, int page, CancellationToken cancellationToken);
+    Task<ExternalSearchPage> SearchAsync(string query, string type, int page, CancellationToken cancellationToken, string? artist = null);
     Task<ExternalMediaResult?> GetDetailsAsync(string externalId, string type, CancellationToken cancellationToken);
 }
 
-public enum ProviderFailure { Disabled, Unavailable, RateLimited, Timeout, InvalidResponse }
+public enum ProviderFailure { Disabled, Unavailable, RateLimited, Timeout, InvalidResponse, Busy }
 public sealed class MediaProviderException(ProviderFailure failure, int? retryAfterSeconds = null) : Exception("Metadata provider request failed.")
 {
     public ProviderFailure Failure { get; } = failure;
@@ -38,6 +38,17 @@ public interface IMediaImportService
 
 public static class MediaProviderInput
 {
+    public static bool ValidSearch(string provider, string query, string? artist)
+    {
+        var music = provider == "musicbrainz";
+        return RateFreak.Domain.Collections.CollectionRules.ValidText(query.Trim(), 200, allowBlank: music)
+            && !query.Any(char.IsControl)
+            && (artist is null || music
+                && RateFreak.Domain.Collections.CollectionRules.ValidText(artist.Trim(), 200, allowBlank: true)
+                && !artist.Any(char.IsControl))
+            && (!string.IsNullOrWhiteSpace(query) || music && !string.IsNullOrWhiteSpace(artist));
+    }
+
     public static bool TryId(string? input, out string canonical)
     {
         canonical = "";

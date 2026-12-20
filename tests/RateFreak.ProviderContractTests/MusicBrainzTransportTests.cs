@@ -51,8 +51,10 @@ public sealed partial class MusicBrainzTests
         using var handler=new Handler(async (_,ct)=> { calls++; await Task.Delay(Timeout.InfiniteTimeSpan,ct); return Json(Album()); });
         using var client=new HttpClient(handler); using var gate=new MusicBrainzRequestGate(clock); var provider=Provider(client,gate,clock);
         var pending=provider.GetDetailsAsync(Id,"album",Ct);
-        var busy=await Assert.ThrowsAsync<MediaProviderException>(()=>provider.GetDetailsAsync(Id,"album",Ct)); Assert.Equal(ProviderFailure.Unavailable,busy.Failure); Assert.Equal(1,calls);
-        clock.Advance(TimeSpan.FromSeconds(6)); Assert.Equal(ProviderFailure.Timeout,(await Assert.ThrowsAsync<MediaProviderException>(()=>pending)).Failure);
+        var waiting=provider.GetDetailsAsync(Id,"album",Ct);
+        clock.Advance(TimeSpan.FromSeconds(2));
+        var busy=await Assert.ThrowsAsync<MediaProviderException>(()=>waiting); Assert.Equal(ProviderFailure.Busy,busy.Failure); Assert.Equal(1,calls);
+        clock.Advance(TimeSpan.FromSeconds(4)); Assert.Equal(ProviderFailure.Timeout,(await Assert.ThrowsAsync<MediaProviderException>(()=>pending)).Failure);
         Assert.True(gate.TryEnter()); gate.Exit();
         using var caller=new CancellationTokenSource(); var cancelled=provider.GetDetailsAsync(Id,"album",caller.Token); await caller.CancelAsync();
         await Assert.ThrowsAnyAsync<OperationCanceledException>(()=>cancelled); Assert.True(gate.TryEnter()); gate.Exit();

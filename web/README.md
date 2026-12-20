@@ -183,12 +183,24 @@ other login destinations retain the existing `/account` behavior.
 
 The restricted proxy additionally permits GET `media/providers`, GET
 `media/external/search`, GET `media/external/{provider}/{type}/{externalId}` and
-POST `media/import`. Only external search accepts `q`, `provider`, `type`, `page`;
+POST `media/import`. External search accepts `q`, `provider`, `type`, `page`,
+and MusicBrainz-only `artist`;
 unknown/duplicate parameters, invalid provider/type pairs and identities are
 rejected locally. Import uses the existing session, exact Origin, attribution
 secret, JSON/body limit and fresh CSRF protections. All responses remain no-store.
 
 ### Enable local providers
+
+MusicBrainz discovery has separate Artist and Title fields for albums and songs.
+Use either field alone or both; when both are supplied, results must match both.
+The API accepts `artist` alongside the existing `q` (title), `provider`, `type`,
+and `page` parameters. Artist filtering is exclusive to MusicBrainz. Pagination,
+login return links, and search caches preserve the artist filter.
+
+Overlapping MusicBrainz operations wait briefly instead of immediately reporting
+an outage. Local congestion and upstream throttling have distinct messages;
+see [MusicBrainz search reliability](../docs/musicbrainz-search-reliability.md)
+for limits and diagnostic log messages.
 
 .NET does **not** load the root `.env` automatically. Normal Development startup
 loads .NET user-secrets; environment variables passed to the process override them.

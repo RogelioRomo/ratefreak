@@ -16,8 +16,9 @@ public sealed class OpenLibraryMediaProvider(HttpClient client, IOptions<OpenLib
     private readonly OpenLibraryOptions settings = options.Value;
     public ProviderCapability Capability => new("openlibrary", settings.Enabled, ["book"], "Book metadata provided by Open Library, an Internet Archive initiative.", "https://openlibrary.org");
 
-    public async Task<ExternalSearchPage> SearchAsync(string query, string type, int page, CancellationToken cancellationToken)
+    public async Task<ExternalSearchPage> SearchAsync(string query, string type, int page, CancellationToken cancellationToken, string? artist = null)
     {
+        if (artist is not null) throw new ArgumentException("Artist search is only supported by MusicBrainz.");
         if (type != "book" || !CollectionRules.ValidText(query.Trim(), 200) || page is < 1 or > 500) throw new ArgumentException("Invalid provider search input.");
         var literal = "\"" + query.Trim().Replace("\\", "\\\\", StringComparison.Ordinal).Replace("\"", "\\\"", StringComparison.Ordinal) + "\"";
         using var json = await GetJsonAsync($"search.json?q={Uri.EscapeDataString(literal)}&fields=key,title,author_key,author_name,first_publish_year,cover_i&limit=20&page={page.ToString(CultureInfo.InvariantCulture)}", cancellationToken);

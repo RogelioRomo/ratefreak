@@ -15,10 +15,10 @@ internal sealed class PolicyCheckedIgdbProvider(IMediaProvider inner, IgdbConten
             catch (IOException) { return capability with { Enabled = false }; }
         }
     }
-    public async Task<ExternalSearchPage> SearchAsync(string query, string type, int page, CancellationToken ct)
+    public async Task<ExternalSearchPage> SearchAsync(string query, string type, int page, CancellationToken ct, string? artist = null)
     {
         policy.ForOperation();
-        var result = await inner.SearchAsync(query, type, page, ct);
+        var result = await inner.SearchAsync(query, type, page, ct, artist);
         var current = policy.ForOperation();
         return result with { Items = result.Items.Select(current.Filter).OfType<ExternalMediaResult>().ToArray() };
     }

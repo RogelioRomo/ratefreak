@@ -12,18 +12,18 @@ internal static class MediaProviderEndpoints
         media.MapGet("/providers", (IMediaProviderRegistry providers) => Results.Ok(providers.Capabilities))
             .RequireRateLimiting("catalog").Produces<ProviderCapability[]>().WithSummary("List configured provider capabilities");
         media.MapGet("/external/search", async (IMediaProviderRegistry providers, HttpContext context, CancellationToken cancellationToken,
-            string? q = null, string? type = null, int page = 1, string provider = "tmdb") =>
+            string? q = null, string? type = null, int page = 1, string provider = "tmdb", string? artist = null) =>
         {
-            q = q?.Trim();
             var errors = new Dictionary<string, string[]>();
-            if (!RateFreak.Domain.Collections.CollectionRules.ValidText(q, 200))
-                errors["q"] = ["Search must contain 1–200 characters without control characters."];
+            if (!MediaProviderInput.ValidSearch(provider, q ?? "", artist))
+                errors["q"] = [provider == "musicbrainz" ? "Enter an artist or title, with at most 200 characters per field and no control characters."
+                    : "Search must contain 1–200 characters without control characters. Artist filtering is only supported by MusicBrainz."];
             var adapter = providers.Find(provider);
             if (adapter is null) errors["provider"] = ["Unknown metadata provider."];
             else if (type is null || !adapter.Capability.SupportedTypes.Contains(type)) errors["type"] = ["Type is not supported by this provider."];
             if (page is < 1 or > 500) errors["page"] = ["Page must be between 1 and 500."];
             if (errors.Count > 0) return Results.ValidationProblem(errors);
-            return await ProviderResult(async () => Results.Ok(await adapter!.SearchAsync(q!, type!, page, cancellationToken)), context);
+            return await ProviderResult(async () => Results.Ok(await adapter!.SearchAsync(q?.Trim() ?? "", type!, page, cancellationToken, artist?.Trim())), context);
         }).RequireAuthorization().RequireRateLimiting("external-search").Produces<ExternalSearchPage>().ProducesValidationProblem()
             .ProducesProblem(401).ProducesProblem(502).ProducesProblem(503).ProducesProblem(504).WithSummary("Search the selected metadata provider (default TMDB)");
         media.MapGet("/external/{provider}/{type}/{externalId}", async (string provider, string type, string externalId,
@@ -78,9 +78,15 @@ internal static class MediaProviderEndpoints
                 ProviderFailure.InvalidResponse => (502, "Metadata provider returned an invalid response."),
                 ProviderFailure.Timeout => (504, "Metadata provider request timed out."),
                 ProviderFailure.Disabled => (503, "Metadata provider is not enabled."),
+                ProviderFailure.Busy => (503, "Metadata provider request queue is busy."),
                 _ => (503, "Metadata provider is temporarily unavailable.")
             };
-            return Results.Problem(statusCode: status, title: title);
+            return Results.Problem(statusCode: status, title: title, type: error.Failure switch
+            {
+                ProviderFailure.Busy => "urn:ratefreak:provider-busy",
+                ProviderFailure.RateLimited => "urn:ratefreak:provider-rate-limited",
+                _ => null
+            });
         }
     }
 }

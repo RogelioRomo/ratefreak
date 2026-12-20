@@ -26,9 +26,41 @@ it('submits normalized filters, resets page and adapts draft types',async()=>{
  route.query='q=old&provider=tmdb&type=movie&page=2';setup();await screen.findByText('A Film');
  selectValue(screen.getByLabelText('Provider'), 'musicbrainz');
  expect(screen.getByLabelText('Media type')).toHaveTextContent('Albums');
- fireEvent.change(screen.getByRole('searchbox'),{target:{value:'  A & B  '}});
+ fireEvent.change(screen.getByLabelText('Title'),{target:{value:'  A & B  '}});
  fireEvent.click(screen.getByRole('button',{name:'Search providers'}));
  expect(route.push).toHaveBeenCalledWith('/catalog/discover?q=A+%26+B&provider=musicbrainz&type=album&page=1');
+});
+it('submits separate MusicBrainz artist and title fields and resets the page',async()=>{
+ route.query='q=Time&artist=Pink+Floyd&provider=musicbrainz&type=album&page=2';setup();
+ const artist=await screen.findByLabelText('Artist');
+ expect(artist).toHaveValue('Pink Floyd');expect(screen.getByLabelText('Title')).toHaveValue('Time');
+ fireEvent.change(artist,{target:{value:'  David Bowie  '}});
+ fireEvent.click(screen.getByRole('button',{name:'Search providers'}));
+ expect(route.push).toHaveBeenCalledWith('/catalog/discover?q=Time&provider=musicbrainz&type=album&page=1&artist=David+Bowie');
+});
+it('allows MusicBrainz artist-only searches and keeps other provider searches title-only',async()=>{
+ route.query='provider=musicbrainz&type=album';setup();
+ const artist=await screen.findByLabelText('Artist');
+ expect(screen.getByLabelText('Title')).toBeRequired();
+ fireEvent.change(artist,{target:{value:'Pink Floyd'}});
+ expect(screen.getByLabelText('Title')).not.toBeRequired();
+ fireEvent.click(screen.getByRole('button',{name:'Search providers'}));
+ expect(route.push).toHaveBeenCalledWith('/catalog/discover?q=&provider=musicbrainz&type=album&page=1&artist=Pink+Floyd');
+ selectValue(screen.getByLabelText('Provider'),'tmdb');
+ expect(screen.queryByLabelText('Artist')).not.toBeInTheDocument();expect(screen.getByLabelText('Title')).toBeRequired();
+ fireEvent.change(screen.getByLabelText('Title'),{target:{value:'Time'}});
+ fireEvent.click(screen.getByRole('button',{name:'Search providers'}));
+ expect(route.push).toHaveBeenLastCalledWith('/catalog/discover?q=Time&provider=tmdb&type=movie&page=1');
+});
+it.each([
+ ['urn:ratefreak:provider-busy','Search is busy.','Another music request is finishing.'],
+ ['urn:ratefreak:provider-rate-limited','Provider is busy.','The provider asked us to wait'],
+])('distinguishes the %s failure from an upstream outage',async(type,title,description)=>{
+ route.query='q=Time&provider=musicbrainz&type=album';
+ fetchMock.mockImplementation(async url=>String(url).endsWith('/providers')?Response.json(caps):Response.json({type},{status:503,headers:{'Retry-After':'1'}}));
+ setup();const alert=await screen.findByRole('alert');
+ expect(alert).toHaveTextContent(title);expect(alert).toHaveTextContent(description);
+ expect(alert).not.toHaveTextContent('Provider unavailable.');
 });
 it('restores URL filters and isolates late responses',async()=>{
  let resolve!:(r:Response)=>void;

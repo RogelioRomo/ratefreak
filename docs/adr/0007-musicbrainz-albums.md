@@ -3,6 +3,11 @@
 Status: Accepted, 2026-10-30. User approved album-first Phase 6 scope and the written
 MusicBrainz design, then delegated implementation planning/execution.
 
+Follow-up, 2026-12-20: the owner requested separate artist/title inputs and repair
+of frequent unavailable responses. The [search reliability update](../musicbrainz-search-reliability.md)
+supersedes the no-queue transport decision below with a bounded local wait,
+preserving one-second pacing and shared upstream cooldown.
+
 Add the canonical album type and MusicBrainz release-group identities, deferring
 edition/track entities. Primary-type Album only; secondary-type nonmusical entries,
 EPs and singles excluded. Exact partial first-release precision remains metadata;

@@ -3,6 +3,11 @@ import { getProviders, getExternalSearch, getExternalMedia, importMedia } from "
 import { resetCsrfState } from "@/shared/api/csrf";
 const fetchMock=vi.fn<typeof fetch>();
 beforeEach(()=>{vi.stubGlobal('fetch',fetchMock);fetchMock.mockReset();resetCsrfState();});
+it('encodes separate MusicBrainz artist and title fields',async()=>{
+ fetchMock.mockResolvedValue(Response.json({}));
+ await getExternalSearch({q:'Time',artist:'Pink Floyd',provider:'musicbrainz',type:'song',page:1});
+ expect(fetchMock.mock.calls[0][0]).toBe('/api/v1/media/external/search?q=Time&provider=musicbrainz&type=song&page=1&artist=Pink+Floyd');
+});
 it('uses real client and propagates search/preview cancellation',async()=>{
  fetchMock.mockImplementation(async()=>Response.json({}));const signal=new AbortController().signal;
  await getProviders(signal);await getExternalSearch({q:'A & B',provider:'tmdb',type:'movie',page:2},signal);await getExternalMedia({provider:'igdb',type:'video_game',externalId:'1942'},signal);

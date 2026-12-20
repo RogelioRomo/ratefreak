@@ -43,6 +43,7 @@ public sealed class ProviderEndpointTests
     [InlineData("/api/v1/media/external/search?q=Alien&type=movie")]
     [InlineData("/api/v1/media/external/tmdb/movie/11")]
     [InlineData("/api/v1/media/external/search?provider=musicbrainz&q=Album&type=album")]
+    [InlineData("/api/v1/media/external/search?provider=musicbrainz&artist=Pink+Floyd&type=song")]
     [InlineData("/api/v1/media/external/musicbrainz/album/3bd76d40-7f0e-36b7-9348-91a33afee20e")]
     public async Task Disabled_provider_returns_unavailable_instead_of_empty_results(string route)
     {
@@ -85,6 +86,7 @@ public sealed class ProviderEndpointTests
     [InlineData("q=Movie&type=movie&page=501")]
     [InlineData("q=Movie&type=movie&page=0")]
     [InlineData("q=%00&type=movie")]
+    [InlineData("q=Time&type=movie&artist=Pink+Floyd")]
     public async Task Invalid_search_input_is_rejected_before_provider_access(string query)
     {
         await using var factory = new ApiFactory(configureServices: ProviderTestAuthentication.Configure);
