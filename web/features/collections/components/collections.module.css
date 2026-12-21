@@ -84,3 +84,8 @@
   .itemRow .artwork span { display: none; }
   .itemRow .position { font-size: 1.5rem; }
 }
+
+.preview { display: flex; align-items: flex-start; padding-block: 0.25rem 1rem; padding-right: 0.25rem; }
+.previewCover { width: 4rem; flex: 0 0 4rem; border: 2px solid var(--background); border-radius: var(--radius-small); overflow: hidden; box-shadow: -0.25rem 0 0.5rem #0003; }
+.previewCover + .previewCover { margin-left: -1.75rem; }
+@media (max-width: 40rem) { .heading:has(h1) { align-items: flex-start; } }

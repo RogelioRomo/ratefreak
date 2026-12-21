@@ -108,7 +108,7 @@ public sealed class IgdbImportTests(AccountDatabase database) : IClassFixture<Ac
     {
         private int calls; private readonly TaskCompletionSource pair=new(TaskCreationOptions.RunContinuationsAsynchronously);
         public ProviderCapability Capability=>new("igdb",true,["video_game"],"Test","");
-        public Task<ExternalSearchPage> SearchAsync(string q,string t,int p,CancellationToken ct)=>throw new NotSupportedException();
+        public Task<ExternalSearchPage> SearchAsync(string q,string t,int p,CancellationToken ct, string? artist = null)=>throw new NotSupportedException();
         public async Task<ExternalMediaResult?> GetDetailsAsync(string id,string type,CancellationToken ct)
         { if(Interlocked.Increment(ref calls)==2)pair.TrySetResult();await pair.Task.WaitAsync(ct);return new("igdb",id,"video_game","Concurrent game",null,null,null,JsonSerializer.SerializeToElement(new {})); }
     }

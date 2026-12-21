@@ -29,6 +29,8 @@ qualified release. Completed task plans and obsolete handoffs live in Git histor
 - [Provider agreements and owner decisions](provider-agreement-evidence.md),
   [provider terms review](provider-terms-review.md) and
   [implemented provider behavior](provider-implementation-verification.md).
+- [MusicBrainz search reliability](musicbrainz-search-reliability.md): separate
+  artist/title search, bounded request waiting, and upstream/local diagnostics.
 - [Dependency inventory](dependency-inventory.md),
   [redistribution review](dependency-redistribution-review.md) and
   [notice/source tooling](../deploy/compliance/README.md).

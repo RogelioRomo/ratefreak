@@ -71,7 +71,7 @@ public sealed partial class MusicBrainzTests
         {
             Assert.Equal("/ws/2/recording", request.RequestUri!.AbsolutePath);
             var query = Uri.UnescapeDataString(request.RequestUri.Query);
-            Assert.Contains("recording:", query); Assert.Contains("artist:", query);
+            Assert.Contains("recording:", query); Assert.DoesNotContain("artist:", query);
             Assert.Contains("offset=20", query); Assert.DoesNotContain("primarytype", query);
             return Task.FromResult(Json("{\"recordings\":[" + Recording() + "]}"));
         });

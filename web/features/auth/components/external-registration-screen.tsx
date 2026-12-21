@@ -30,7 +30,7 @@ export function ExternalRegistrationScreen() {
   }
   const ended = expired || (!pending.isPending && !pending.error && !pending.data);
   return <AuthPanel title="Make yourself at home." description="Choose how you’ll appear on RateFreak."><AuthEntry>
-    {ended ? <div className={styles.success}><p>Your sign-in has expired. Start again to create your account.</p><Link href="/login"><IconArrowLeft size={18} aria-hidden="true" />Back to login</Link></div>
+    {ended ? <div className={styles.success}><p>Your sign-in has expired. Start again to create your account.</p><Link data-back-link="true" aria-label="Back to login" href="/login"><IconArrowLeft size={18} aria-hidden="true" /><span data-back-label="true">Back to login</span></Link></div>
       : pending.isPending ? <LoadingState label="Checking your provider sign-in…" />
       : pending.error ? <ErrorState title="We couldn’t check your sign-in" description="Please try again." onRetry={() => { void pending.refetch(); }} />
       : <form aria-label="Finish creating account" className={styles.form} onSubmit={submit}>
@@ -42,7 +42,7 @@ export function ExternalRegistrationScreen() {
           <TextField name="handle" label="Handle" autoComplete="username" required minLength={3} maxLength={30} pattern="[A-Za-z0-9_]{3,30}" hint="3–30 letters, numbers or underscores." errors={fieldErrors(mutation.error, "handle")} />
           <Button type="submit">{mutation.isPending ? "Creating account…" : "Create account"}</Button>
         </fieldset>
-        <p className={styles.footer}>You’ll sign in and recover access through your provider. <Link href="/login"><IconArrowLeft size={18} aria-hidden="true" />Back to login</Link>.</p>
+        <p className={styles.footer}>You’ll sign in and recover access through your provider. <Link data-back-link="true" aria-label="Back to login" href="/login"><IconArrowLeft size={18} aria-hidden="true" /><span data-back-label="true">Back to login</span></Link>.</p>
       </form>}
   </AuthEntry></AuthPanel>;
 }

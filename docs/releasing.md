@@ -195,8 +195,9 @@ Run `publish-online` using the completed source envelope and reviewed receipt
 hash, then the exact-installer acceptance workflow. v0.1.6 passed fresh synthetic
 application acceptance and a nonempty online-to-online upgrade from the exact
 published v0.1.5 installer, preserving original database rows, artwork and keys. The
-upgrade baseline is explicitly pinned in `online_upgrade.py`: published v0.1.5
-for the completed v0.1.6 qualification. It must be reviewed for subsequent releases.
+upgrade baseline is explicitly pinned in `online_upgrade.py`: published v0.1.6
+for the upcoming v0.1.7 qualification. The completed v0.1.6 qualification used
+v0.1.5. Review the baseline for each subsequent release.
 Publish the GitHub release only after
 the actual installer and upgrade receipts pass, then verify public asset hashes.
 
@@ -211,8 +212,8 @@ It checks HTTPS setup readiness through an ephemeral operator-managed Caddy
 endpoint using the documented external-ingress path. No local app containers,
 image rebuilds or browser/provider matrix is part of this packaging gate. For
 v0.1.3 and later, the application job also runs fresh application acceptance and
-a nonempty online-to-online upgrade from the pinned published baseline (v0.1.5
-for v0.1.6; the historical v0.1.5 qualification used v0.1.3),
+a nonempty online-to-online upgrade from the pinned published baseline (v0.1.6
+for v0.1.7; historical v0.1.6 used v0.1.5 and v0.1.5 used v0.1.3),
 checking database rows, artwork and keys. Review the pinned baseline before
 using this gate for another version.
 

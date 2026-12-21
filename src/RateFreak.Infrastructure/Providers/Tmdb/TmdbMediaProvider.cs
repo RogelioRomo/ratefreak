@@ -17,8 +17,9 @@ public sealed class TmdbMediaProvider(HttpClient client, IOptions<TmdbOptions> o
     public ProviderCapability Capability => new("tmdb", settings.Enabled, ["movie", "tv_show"],
         "This product uses the TMDB API but is not endorsed or certified by TMDB.", "https://www.themoviedb.org");
 
-    public async Task<ExternalSearchPage> SearchAsync(string query, string type, int page, CancellationToken cancellationToken)
+    public async Task<ExternalSearchPage> SearchAsync(string query, string type, int page, CancellationToken cancellationToken, string? artist = null)
     {
+        if (artist is not null) throw new ArgumentException("Artist search is only supported by MusicBrainz.");
         if (!MediaProviderInput.ValidType(type) || query.Trim().Length is < 1 or > 200 || query.Any(char.IsControl) || page is < 1 or > 500)
             throw new ArgumentException("Invalid provider search input.");
         using var json = await GetJsonAsync($"search/{Namespace(type)}?query={Uri.EscapeDataString(query.Trim())}&page={page.ToString(CultureInfo.InvariantCulture)}&include_adult=false&language={settings.Language}", cancellationToken);

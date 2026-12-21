@@ -1,7 +1,9 @@
 "use client";
+import { PageActions } from "@/components/ui/page-actions";
 import { BrowseReturnLink } from "@/shared/navigation/browse-navigation";
 import { CatalogReportControls } from "@/features/custom-catalog/components/catalog-report-controls";
 import { useCatalogViewer } from "@/features/custom-catalog/hooks/use-catalog-viewer";
+import { CommunityRatingSummary } from "@/features/personal/components/community-rating-summary";
 import { TitleActivity } from "@/features/personal/components/title-activity";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -40,11 +42,11 @@ export function MediaDetailScreen({ id }: MediaDetailScreenProps) {
           <div className={styles.intro}>
           <p className={styles.type}>{media.data.category?.name ?? mediaLabels[media.data.type]}</p>
           <h1>{media.data.title}</h1>
-          <a className={styles.activityShortcut} href="#title-activity">Track, rate or review</a>
-          {(media.data.canManage || media.data.creatorUserId === viewer) && <Link className={styles.manageLink} href={`/catalog/${id}/edit`}>Manage item</Link>}
+          {(media.data.canManage || media.data.creatorUserId === viewer) && <PageActions label="Title actions"><Link className={styles.manageLink} href={`/catalog/${id}/edit`}>Manage item</Link></PageActions>}
           {media.data.type === "book" ? <BookMetadata metadata={media.data.metadata} externalId={media.data.externalIds?.find(identity => identity.provider === "openlibrary" && identity.namespace === "work")?.externalId} />
             : media.data.type === "song" || media.data.type === "album" ? <MusicMetadata metadata={media.data.metadata} />
             : media.data.type !== "custom" && <p className={styles.date}>{media.data.releaseDate ? <time dateTime={media.data.releaseDate}>{new Date(`${media.data.releaseDate}T00:00:00Z`).toLocaleDateString("en", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" })}</time> : "Release date unavailable"}</p>}
+          <CommunityRatingSummary mediaId={id.toLowerCase()} />
           </div>
           <section className={styles.description} aria-labelledby="about-title"><h2>About this title</h2><p>{media.data.description?.trim() || "No description available yet."}</p></section>
           <div className={styles.credits}><CatalogCredits type={media.data.type} providers={media.data.externalIds?.map(identity => identity.provider) ?? []} /></div>

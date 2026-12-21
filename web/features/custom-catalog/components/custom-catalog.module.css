@@ -23,3 +23,5 @@
   .heading h1 { font-size: var(--mobile-page-title); overflow-wrap: anywhere; }
   .heading p { margin-top: 0.75rem; font-size: 0.9375rem; }
 }
+
+.back { gap: 0.5rem; margin-bottom: 1rem; }

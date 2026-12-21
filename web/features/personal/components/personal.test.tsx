@@ -140,3 +140,14 @@ it('saves an empty star selection as zero after removing a rating',async()=>{
  const body=JSON.parse(String(mock.mock.calls.filter(([url,o])=>String(url).endsWith('/rating')&&o?.method==='PUT').at(-1)?.[1]?.body));
  expect(body.score).toBe(0);
 });
+
+it('shares new public ratings by default and lets users opt out',async()=>{
+ const original=mock.getMockImplementation()!;
+ mock.mockImplementation((url,options)=>String(url).endsWith('/rating')&&options?.method==='GET'?Promise.resolve(new Response(null,{status:404})):original(url,options));
+ setup(<PersonalControls mediaId={id} canShareRating/>);
+ const sharing=await screen.findByRole('checkbox',{name:'Share this rating'});expect(sharing).toBeChecked();
+ fireEvent.click(screen.getByRole('radio',{name:'4.5 stars'}));fireEvent.click(screen.getByRole('button',{name:'Save rating'}));await screen.findByText('Rating saved.');
+ expect(JSON.parse(String(mock.mock.calls.filter(([,o])=>o?.method==='PUT').at(-1)?.[1]?.body))).toMatchObject({score:4.5,isShared:true});
+ fireEvent.click(sharing);fireEvent.click(screen.getByRole('button',{name:'Save rating'}));
+ await waitFor(()=>expect(JSON.parse(String(mock.mock.calls.filter(([,o])=>o?.method==='PUT').at(-1)?.[1]?.body))).toMatchObject({isShared:false}));
+});

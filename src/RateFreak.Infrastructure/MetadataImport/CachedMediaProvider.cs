@@ -1,6 +1,5 @@
 using System.Text.Json;
 using RateFreak.Application.MetadataImport;
-using RateFreak.Domain.Collections;
 
 namespace RateFreak.Infrastructure.MetadataImport;
 
@@ -8,14 +7,15 @@ public sealed class CachedMediaProvider(IMediaProvider inner, ProviderMetadataCa
 {
     public ProviderCapability Capability => inner.Capability;
 
-    public async Task<ExternalSearchPage> SearchAsync(string query, string type, int page, CancellationToken cancellationToken)
+    public async Task<ExternalSearchPage> SearchAsync(string query, string type, int page, CancellationToken cancellationToken, string? artist = null)
     {
-        query = query.Trim();
-        if (!CollectionRules.ValidText(query, 200) || !Capability.SupportedTypes.Contains(type) || page is < 1 or > 500)
+        if (!MediaProviderInput.ValidSearch(Capability.Name, query, artist) || !Capability.SupportedTypes.Contains(type) || page is < 1 or > 500)
             throw new ArgumentException("Invalid provider search input.");
+        query = query.Trim();
+        artist = string.IsNullOrWhiteSpace(artist) ? null : artist.Trim();
         EnsureEnabled(cancellationToken);
-        var key = JsonSerializer.Serialize(new[] { Capability.Name, "search", type, query, page.ToString(System.Globalization.CultureInfo.InvariantCulture) });
-        return (await cache.GetAsync(key, TimeSpan.FromMinutes(5), async ct => await inner.SearchAsync(query, type, page, ct), cancellationToken))!;
+        var key = JsonSerializer.Serialize(new[] { Capability.Name, "search", type, query, page.ToString(System.Globalization.CultureInfo.InvariantCulture), artist });
+        return (await cache.GetAsync(key, TimeSpan.FromMinutes(5), async ct => await inner.SearchAsync(query, type, page, ct, artist), cancellationToken))!;
     }
 
     public Task<ExternalMediaResult?> GetDetailsAsync(string externalId, string type, CancellationToken cancellationToken)
