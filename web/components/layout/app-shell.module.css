@@ -1,4 +1,5 @@
 .shell {
+  position: relative;
   width: min(100% - 3rem, 72rem);
   margin-inline: auto;
   min-height: 100svh;
@@ -41,7 +42,8 @@
 .footer span { color: var(--foreground); font-weight: 700; }
 
 @media (max-width: 36rem) {
-  .shell { width: calc(100% - 2rem); padding-bottom: calc(5rem + env(safe-area-inset-bottom)); }
+  .shell { width: calc(100% - 2rem); padding-top: calc(4.25rem + env(safe-area-inset-top)); padding-bottom: calc(5rem + env(safe-area-inset-bottom)); }
+  .skipLink { z-index: 40; }
   .footer {
     display: none;
   }

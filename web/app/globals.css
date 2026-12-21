@@ -74,3 +74,16 @@ a { color: inherit; text-underline-offset: 0.2rem; }
 @media (max-width: 36rem) {
   html { scroll-padding-bottom: calc(5rem + env(safe-area-inset-bottom)); }
 }
+
+@media (max-width: 40rem) {
+  main { position: relative; }
+  a[data-back-link="true"] { position: absolute; top: 1rem; left: 0; z-index: 4; display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; min-height: 2.75rem; padding: 0; margin: 0; border: 1px solid var(--border); border-radius: 50%; background: var(--surface); color: var(--foreground); text-decoration: none; }
+  [data-back-label="true"] { display: none; }
+  main:has(a[data-back-link="true"]) { padding-top: 4rem; }
+}
+
+@media (max-width: 36rem) {
+  html { scroll-padding-top: calc(4.75rem + env(safe-area-inset-top)); }
+  main:has(a[data-back-link="true"]) { position: static; padding-top: 0; }
+  a[data-back-link="true"] { position: fixed; z-index: 31; top: calc(0.75rem + env(safe-area-inset-top)); left: max(1rem, env(safe-area-inset-left)); }
+}

@@ -1,0 +1,6 @@
+.summary { margin-top: 1rem; font-size: 0.8125rem; }
+.summary h2 { margin: 0 0 0.375rem; font: inherit; font-size: 0.75rem; font-weight: 400; color: var(--muted); }
+.summary p { color: var(--muted); }
+.score { display: flex; flex-wrap: wrap; align-items: center; gap: 0.375rem 0.75rem; }
+.count { color: var(--muted); font-size: 0.75rem; }
+.retry { min-height: 2.75rem; border: 0; padding: 0; background: transparent; color: var(--foreground); font: inherit; text-decoration: underline; cursor: pointer; }

@@ -30,7 +30,7 @@ function DiscoveryContent() {
   const results = useExternalSearch(parsed?.submitted ? filters : null);
   const capability = capabilities.data?.find(x => x.name === filters?.provider);
   return <div className={styles.screen}>
-    <Link className={styles.back} href="/catalog"><IconArrowLeft size={18} aria-hidden="true" />Back to catalog</Link>
+    <Link data-back-link="true" aria-label="Back to catalog" className={styles.back} href="/catalog"><IconArrowLeft size={18} aria-hidden="true" /><span data-back-label="true">Back to catalog</span></Link>
     <header className={styles.heading}><h1>Find your next title.</h1><p>Search a provider, explore the details,<br />and bring a title into the catalog.</p></header>
     {capabilities.isPending ? <LoadingState label="Loading providers…" /> : capabilities.isError ? <ProviderError error={capabilities.error} onRetry={() => void capabilities.refetch()} /> : parsed?.error ? <><ErrorState title={parsed.error} description="Return to discovery or browse the local catalog." /><Link className={styles.link} href="/catalog/discover">Reset discovery</Link></> : filters && <>
       <RefreshStatus active={!!results.data && results.isFetching} label="Refreshing results…" /><DiscoveryForm key={search.toString()} capabilities={capabilities.data} filters={filters} />

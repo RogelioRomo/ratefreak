@@ -156,7 +156,7 @@ it("keeps title content and the review editor mounted during a refresh and a rec
   expect(await screen.findByText("Refreshing title…")).toBeInTheDocument();
   expect(screen.getByLabelText("Review draft")).toBe(editor);
   await act(async () => { resolve(Response.json({}, { status: 503 })); await refreshing; });
-  expect(await screen.findByRole("alert")).toHaveTextContent("Title unavailable.");
+  expect((await screen.findByText("Title unavailable.")).closest('[role="alert"]')).toBeInTheDocument();
   expect(screen.getByLabelText("Review draft")).toBe(editor);
   expect(editor).toHaveValue("Unsaved opinion");
 });

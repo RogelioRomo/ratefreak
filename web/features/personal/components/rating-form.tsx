@@ -11,7 +11,7 @@ import { usePersonalWrite } from "../hooks/use-personal-write";
 import { PersonalError } from "./personal-error";
 import styles from "./personal.module.css";
 export function RatingForm({ accountId, mediaId, saved, canShareRating = false }: RatingFormProps) {
-  const savedShared = saved?.isShared ?? false;
+  const savedShared = saved ? (saved.isShared ?? false) : canShareRating;
   const savedId = saved?.id ?? null;
   const [sharing, setSharing] = useState({ value: savedShared, saved: savedShared, id: savedId, dirty: false });
   if (sharing.saved !== savedShared || sharing.id !== savedId) {
@@ -24,7 +24,7 @@ export function RatingForm({ accountId, mediaId, saved, canShareRating = false }
   const write = usePersonalWrite(); const keys = [personalKeys.rating(accountId, mediaId), personalKeys.aggregate(mediaId), personalKeys.library(accountId), recentRatingsKey(accountId)];
   return <form aria-label="Rating" className={styles.form} onSubmit={event => {
     event.preventDefault(); setMessage("");
-    void write.run(signal => saveRating(mediaId, +score, signal, sharing.dirty ? shared : undefined), keys).then(outcome => { if (outcome) { setPresent(true); setSharing({ value: outcome.value.isShared ?? shared, saved: outcome.value.isShared ?? shared, id: outcome.value.id ?? savedId, dirty: false }); setMessage("Rating saved."); } });
+    void write.run(signal => saveRating(mediaId, +score, signal, sharing.dirty || !saved ? shared : undefined), keys).then(outcome => { if (outcome) { setPresent(true); setSharing({ value: outcome.value.isShared ?? shared, saved: outcome.value.isShared ?? shared, id: outcome.value.id ?? savedId, dirty: false }); setMessage("Rating saved."); } });
   }}><PersonalError error={write.error} /><fieldset disabled={write.pending}>
     <StarRating value={score === "" ? null : +score} onChange={value => setScore(String(value))} disabled={write.pending} />
     <label className={styles.sharing}><input type="checkbox" checked={shared} disabled={!canShareRating && !shared} onChange={event => setSharing({ ...sharing, value: event.target.checked, dirty: true })} />Share this rating</label>

@@ -62,7 +62,6 @@ export function HistoryContent({ accountId }: HistoryContentProps) {
   const period = data.month ? `${monthNames[data.month - 1]} ${data.year}` : `All months, ${data.year}`;
   const href = (nextPage: number) => historyHref({ ...filters, year: data.year, page: nextPage });
   return <><RefreshStatus active={!!history.data && history.isFetching} label="Refreshing history…" /><div aria-busy={history.isFetching}>
-    <p className={styles.explanation}>Your currently completed titles, grouped by their completion dates. Editing dates, changing status or removing a title updates this recap.</p>
     <form key={`${params.toString()}:${data.year}`} className={`${personal.filters} ${styles.filters}`} aria-label="History filters" onSubmit={event => {
       event.preventDefault(); const values = new FormData(event.currentTarget);
       const target = historyHref({ year: Number(values.get("year")), ...(values.get("month") ? { month: Number(values.get("month")) } : {}), page: 1, pageSize: 20 });

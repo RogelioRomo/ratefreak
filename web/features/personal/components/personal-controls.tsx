@@ -41,11 +41,11 @@ function PrivateForms({ accountId, mediaId, active, canShareRating, loginReturnT
   }, [unauthorized, refresh]);
   if (unauthorized || expired) return <section className={styles.section}><h2>Your activity</h2><p role="alert">Your session expired.</p><Link className={styles.link} href={`/login?${new URLSearchParams({ returnTo: loginReturnTo })}`}>Log in to continue</Link></section>;
   return <div className={styles.personal}>
+    <section className={`${styles.section} ${styles.ratingSection}`} aria-labelledby="rating-heading"><h2 id="rating-heading">Your rating</h2>
+      {rating.isPending ? <LoadingState label="Loading your rating…" /> : rating.data === undefined ? <PersonalReadError error={rating.error!} retry={() => void rating.refetch()} /> : <><RatingForm accountId={accountId} mediaId={mediaId} saved={rating.data} canShareRating={canShareRating} />{rating.error && <PersonalReadError error={rating.error} retry={() => void rating.refetch()} />}</>}
+    </section>
     <section className={styles.section} aria-labelledby="tracking-heading"><h2 id="tracking-heading">Your library</h2>
       {tracking.isPending ? <LoadingState label="Loading tracking…" /> : tracking.data === undefined ? <PersonalReadError error={tracking.error!} retry={() => void tracking.refetch()} /> : <><TrackingForm accountId={accountId} mediaId={mediaId} saved={tracking.data} />{tracking.error && <PersonalReadError error={tracking.error} retry={() => void tracking.refetch()} />}</>}
-    </section>
-    <section className={styles.section} aria-labelledby="rating-heading"><h2 id="rating-heading">Your rating</h2>
-      {rating.isPending ? <LoadingState label="Loading your rating…" /> : rating.data === undefined ? <PersonalReadError error={rating.error!} retry={() => void rating.refetch()} /> : <><RatingForm accountId={accountId} mediaId={mediaId} saved={rating.data} canShareRating={canShareRating} />{rating.error && <PersonalReadError error={rating.error} retry={() => void rating.refetch()} />}</>}
     </section>
     <section className={styles.section} aria-labelledby="review-heading"><h2 id="review-heading">Your review</h2>
       {review.isPending ? <LoadingState label="Loading your review…" /> : review.data === undefined ? <PersonalReadError error={review.error!} retry={() => void review.refetch()} /> : <><ReviewForm accountId={accountId} mediaId={mediaId} saved={review.data} />{review.error && <PersonalReadError error={review.error} retry={() => void review.refetch()} />}</>}
