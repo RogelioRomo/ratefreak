@@ -1,0 +1,433 @@
+{
+  "acquisitionOriginalRevision": "fecf62439b57185c7bef3015fb6fd2dfa9cf5270",
+  "acquisitionSha256": "0b53fd03e7505238a342ac341fc3c50997f48e03a4461f12c206ceb37254871d",
+  "comparisonSha256": "01844cf25ffef1d80b544f43a63118d36ef6b934f5d6e5e96916848aa0fc5914",
+  "format": 1,
+  "images": {
+    "api": {
+      "imageId": "sha256:caca91c6ec5cae6a88ce24abe85baf0157d39d24f0d3194927d33a1e4b60b82f",
+      "nativeBindings": [
+        {
+          "path": "usr/bin/chage",
+          "sha256": "15cca78795375f06bfcfe00bd1b06d462bea8b235950945a6ade79261c0700b1",
+          "signedPackageOwners": [
+            "passwd"
+          ]
+        },
+        {
+          "path": "usr/bin/chfn",
+          "sha256": "7ffcdeea995604c6ac24b721361f6f7221f4eaa77543acb1bcda0002e3743513",
+          "signedPackageOwners": [
+            "passwd"
+          ]
+        },
+        {
+          "path": "usr/bin/chsh",
+          "sha256": "77be5d7f56826d128559cfdb8f4398f9f7dc3e3a683c92dab626b7d204b7a6e3",
+          "signedPackageOwners": [
+            "passwd"
+          ]
+        },
+        {
+          "path": "usr/bin/curl",
+          "sha256": "52d94698e64cbcfc0e2432e7c54d324e5bac268ba0e559856fa7322e5a4e8fc1",
+          "signedPackageOwners": [
+            "curl"
+          ]
+        },
+        {
+          "path": "usr/bin/expiry",
+          "sha256": "aa691fee0f3b6354a5a50718294e2dcbc0c5b2d52db393bf719501c33aa08c95",
+          "signedPackageOwners": [
+            "passwd"
+          ]
+        },
+        {
+          "path": "usr/bin/faillog",
+          "sha256": "645395d0efe80f18f0da0c17e0fc432bcfe5d2ba40d42fae01a184dbcfe7ab8f",
+          "signedPackageOwners": [
+            "login"
+          ]
+        },
+        {
+          "path": "usr/bin/gpasswd",
+          "sha256": "c352b6283f326040c4d9c36f847484f048cc61dae54519724051809ba951b9c3",
+          "signedPackageOwners": [
+            "passwd"
+          ]
+        },
+        {
+          "path": "usr/bin/lastlog",
+          "sha256": "094fca80b931964e092a1cda99f6b5ff170bf113d2af2d214961bc8fd2399cb2",
+          "signedPackageOwners": [
+            "login"
+          ]
+        },
+        {
+          "path": "usr/bin/login",
+          "sha256": "41acbe0d973301716f852b33e437d29f75eaee91ce492748370bfaf797c06c02",
+          "signedPackageOwners": [
+            "login"
+          ]
+        },
+        {
+          "path": "usr/bin/newgrp",
+          "sha256": "3dd814ad04f64c4b42aaeddbf8a5fca355ece634fb52e1d11fc28a41accc05e3",
+          "signedPackageOwners": [
+            "login"
+          ]
+        },
+        {
+          "path": "usr/bin/passwd",
+          "sha256": "08c6bb8b66b292a482209a1e8e9e58f2b88526fd8d318d1626ca3fb93e4da741",
+          "signedPackageOwners": [
+            "passwd"
+          ]
+        },
+        {
+          "path": "usr/bin/perl",
+          "sha256": "66a075b684cc20c6b8ce3daf539390bd1b8e15000dcf2ad575c4df762e344bc3",
+          "signedPackageOwners": [
+            "perl-base"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/krb5/plugins/preauth/spake.so",
+          "sha256": "acd79f559cebeda61fcb309c40383fc0c0e075c4399973cb65d3f8902172bf03",
+          "signedPackageOwners": [
+            "libkrb5-3"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/libcurl.so.4.8.0",
+          "sha256": "203ac5f08db2a13e19fb0dad891f36e553590c98684d68eadf0985bdbfd2a939",
+          "signedPackageOwners": [
+            "libcurl4t64"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/libgssapi_krb5.so.2.2",
+          "sha256": "be9269432f67c4771b6a4dfa7c6bf4d5c315b0d217cbe162052978d552d6269b",
+          "signedPackageOwners": [
+            "libgssapi-krb5-2"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/libk5crypto.so.3.1",
+          "sha256": "a30b555eda880516b298e115bf4ada99071a9e783d3cd09a2c76ba846416ca01",
+          "signedPackageOwners": [
+            "libk5crypto3"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/libkrb5.so.3.3",
+          "sha256": "3ffdda0bb713255d294d24242a51d0d47c3d42c04cdf0883375cccde89b56889",
+          "signedPackageOwners": [
+            "libkrb5-3"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/libkrb5support.so.0.1",
+          "sha256": "f908b38ef7d7d280ffde46333a13dc0edb19741942b92be74f2eb3a5f3696157",
+          "signedPackageOwners": [
+            "libkrb5support0"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/perl-base/auto/Cwd/Cwd.so",
+          "sha256": "f650633b0d4ad90fb6ea8e97707ec37570fd6ec0f3699ea5f4121b0d6d8e296f",
+          "signedPackageOwners": [
+            "perl-base"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/perl-base/auto/Fcntl/Fcntl.so",
+          "sha256": "72351af1c4cc7788e47b87a10dd4d08e00b5f0b075f2552203e88840f02dcea1",
+          "signedPackageOwners": [
+            "perl-base"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/perl-base/auto/File/Glob/Glob.so",
+          "sha256": "b891cb3e64bdf999378de847f65f9e54ff01e9a10288b4f87a4c4c18948a0170",
+          "signedPackageOwners": [
+            "perl-base"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/perl-base/auto/Hash/Util/Util.so",
+          "sha256": "fbcb1add7bc1e31c67ce7fa6b059fa3bb04460dbd46743175f88e6b7128ec056",
+          "signedPackageOwners": [
+            "perl-base"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/perl-base/auto/IO/IO.so",
+          "sha256": "ed9486b4c457f96d3402bbf24853b7e64745f59e986c993ccf66e30224b803db",
+          "signedPackageOwners": [
+            "perl-base"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/perl-base/auto/List/Util/Util.so",
+          "sha256": "d46c1a3d4064b8d04b9c1cd9e7f27b1479792cf47020959dbc7151e34478bf8a",
+          "signedPackageOwners": [
+            "perl-base"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/perl-base/auto/POSIX/POSIX.so",
+          "sha256": "9c2d84d51938f1c03155cfdc11acc12c4ecbeb9a79e92c50d3670399b2ae2cbd",
+          "signedPackageOwners": [
+            "perl-base"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/perl-base/auto/Socket/Socket.so",
+          "sha256": "cc23a273b0e38d3d012c082e163413d6d5f0502a43537d50b66f50438f83ff08",
+          "signedPackageOwners": [
+            "perl-base"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/perl-base/auto/attributes/attributes.so",
+          "sha256": "b4ecb2849d58a574edc6e4bba9f271b558b346ab0f874c689fa6d03d6fcc3a63",
+          "signedPackageOwners": [
+            "perl-base"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/perl-base/auto/re/re.so",
+          "sha256": "d493fe6c4bd0c4557a80989fc2c6310bc9dd21ba72818a84be1b11012f144475",
+          "signedPackageOwners": [
+            "perl-base"
+          ]
+        },
+        {
+          "path": "usr/sbin/chgpasswd",
+          "sha256": "e8b5ca1aa2cf3c7a703bcbc755431df74e1e6b486b9635bc84e5de10e3729e6a",
+          "signedPackageOwners": [
+            "passwd"
+          ]
+        },
+        {
+          "path": "usr/sbin/chpasswd",
+          "sha256": "d5b8d828296525e734ede6e08b51f19b93e1ad18b07ea9ae7000addda6563bd0",
+          "signedPackageOwners": [
+            "passwd"
+          ]
+        },
+        {
+          "path": "usr/sbin/cppw",
+          "sha256": "850712c6ed4de5f55e52329ac321d66bf4c3f007e5d16b6db338f34047db76bb",
+          "signedPackageOwners": [
+            "passwd"
+          ]
+        },
+        {
+          "path": "usr/sbin/groupadd",
+          "sha256": "5e37c6252e3033f798a9da8a57918be20f722650ea06ad477989742b396a2a48",
+          "signedPackageOwners": [
+            "passwd"
+          ]
+        },
+        {
+          "path": "usr/sbin/groupdel",
+          "sha256": "a84a1696ad90b99f5c072eacf1fbbd3a503ca47dcf8d37da9bbf95be33a8eca1",
+          "signedPackageOwners": [
+            "passwd"
+          ]
+        },
+        {
+          "path": "usr/sbin/groupmems",
+          "sha256": "5445f084fe4e5d8cf8814f723065c73503f68bf0cced96dc7639340c8cf90d54",
+          "signedPackageOwners": [
+            "passwd"
+          ]
+        },
+        {
+          "path": "usr/sbin/groupmod",
+          "sha256": "e0b604d51413d9d5eccaf174b496cfd1432701e955daad29aadaba9fc60e24c9",
+          "signedPackageOwners": [
+            "passwd"
+          ]
+        },
+        {
+          "path": "usr/sbin/grpck",
+          "sha256": "9c9d62e93627007e3df2fde4c959f3f0bd92643c705a10ea3fc7faa968c6fa60",
+          "signedPackageOwners": [
+            "passwd"
+          ]
+        },
+        {
+          "path": "usr/sbin/grpconv",
+          "sha256": "7af536bcb9d35a357cd197b013c972f851938f4b7ed4df9eb5ad97ec3d54b89b",
+          "signedPackageOwners": [
+            "passwd"
+          ]
+        },
+        {
+          "path": "usr/sbin/grpunconv",
+          "sha256": "ad0fe0fa3fd9f1fdb01abe8b234695b316509409c33584604c1025ba986a6d83",
+          "signedPackageOwners": [
+            "passwd"
+          ]
+        },
+        {
+          "path": "usr/sbin/newusers",
+          "sha256": "3485d11ddbb8e1ef2284388ebc1845206e4dd6ee83f9682e2425198ef280bfac",
+          "signedPackageOwners": [
+            "passwd"
+          ]
+        },
+        {
+          "path": "usr/sbin/nologin",
+          "sha256": "e4d26be25fb3c831086119fdb53c4cf0383593d29e29bc41ea20c75fd4eebe8b",
+          "signedPackageOwners": [
+            "login"
+          ]
+        },
+        {
+          "path": "usr/sbin/pwck",
+          "sha256": "c5c8434f7b24c26b215fed2a5c4bd25cdb4fe884992b12694ce910998ee0e6dd",
+          "signedPackageOwners": [
+            "passwd"
+          ]
+        },
+        {
+          "path": "usr/sbin/pwconv",
+          "sha256": "53f4d0d99d98e0affdcc2f91433e6a2de62e6af1a1841506dc0f5ea44fb3956f",
+          "signedPackageOwners": [
+            "passwd"
+          ]
+        },
+        {
+          "path": "usr/sbin/pwunconv",
+          "sha256": "b095d1b4307afc23a31e0fd4c0dad88146afbfd0197783a1354c32671c669465",
+          "signedPackageOwners": [
+            "passwd"
+          ]
+        },
+        {
+          "path": "usr/sbin/useradd",
+          "sha256": "e5079ac3ff7e00e61c7311ef7a75ae5fc554f7acad94700d68099062aa50eec6",
+          "signedPackageOwners": [
+            "passwd"
+          ]
+        },
+        {
+          "path": "usr/sbin/userdel",
+          "sha256": "0b8426f06fcc57f0ee8dbd1dc675f04a91d7ad4480da9c06ff116ecaf5f2006f",
+          "signedPackageOwners": [
+            "passwd"
+          ]
+        },
+        {
+          "path": "usr/sbin/usermod",
+          "sha256": "d3d37ff692a21e7728da0501440e8dbf15d7e3381f557968fb86fa1d580b0e81",
+          "signedPackageOwners": [
+            "passwd"
+          ]
+        },
+        {
+          "path": "usr/sbin/vipw",
+          "sha256": "7a423b34a7dbcea9a8b4de8be000b2c0982875aa0935d5320f4c21c275306075",
+          "signedPackageOwners": [
+            "passwd"
+          ]
+        }
+      ],
+      "noticeChanges": [],
+      "signedPackages": [
+        [
+          "ubuntu",
+          "curl",
+          "8.5.0-2ubuntu10.17"
+        ],
+        [
+          "ubuntu",
+          "libcurl4t64",
+          "8.5.0-2ubuntu10.17"
+        ],
+        [
+          "ubuntu",
+          "libgssapi-krb5-2",
+          "1.20.1-6ubuntu2.13"
+        ],
+        [
+          "ubuntu",
+          "libk5crypto3",
+          "1.20.1-6ubuntu2.13"
+        ],
+        [
+          "ubuntu",
+          "libkrb5-3",
+          "1.20.1-6ubuntu2.13"
+        ],
+        [
+          "ubuntu",
+          "libkrb5support0",
+          "1.20.1-6ubuntu2.13"
+        ],
+        [
+          "ubuntu",
+          "login",
+          "1:4.13+dfsg1-4ubuntu3.4"
+        ],
+        [
+          "ubuntu",
+          "passwd",
+          "1:4.13+dfsg1-4ubuntu3.4"
+        ],
+        [
+          "ubuntu",
+          "perl-base",
+          "5.38.2-3.2ubuntu0.9"
+        ]
+      ],
+      "unchangedFontsAndWasm": true
+    },
+    "caddy": {
+      "imageId": "sha256:b77f4887a88c657e858b75b728df83612895e7a8613956cc42bdee0873b41970",
+      "nativeBindings": [],
+      "noticeChanges": [],
+      "signedPackages": [],
+      "unchangedFontsAndWasm": true
+    },
+    "postgres": {
+      "imageId": "sha256:dc4cb3e443ba32de6342d66aa9ffd1df250325ee7cf5798fef19b8fdddae2b1d",
+      "nativeBindings": [],
+      "noticeChanges": [],
+      "signedPackages": [],
+      "unchangedFontsAndWasm": true
+    },
+    "tools": {
+      "imageId": "sha256:6482d132867dba08d90e655bb442e7466ab24446a5e2c1fd58c45bde432bf5d1",
+      "nativeBindings": [],
+      "noticeChanges": [],
+      "signedPackages": [],
+      "unchangedFontsAndWasm": true
+    },
+    "web": {
+      "imageId": "sha256:ba60234ed63ae69a896f2d9ee0291fef3691fa9c7e9177d30c1aafe57c524386",
+      "nativeBindings": [],
+      "noticeChanges": [],
+      "signedPackages": [],
+      "unchangedFontsAndWasm": true
+    }
+  },
+  "npmUpdate": {
+    "archiveMembers": 54,
+    "bytes": 33566,
+    "gitHead": "b37b033b585ad5e575afeccadb426ea41bc6cea4",
+    "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
+    "license": "ISC",
+    "licenseSha256": "4ec3d4c66cd87f5c8d8ad911b10f99bf27cb00cdfcff82621956e379186b016b",
+    "package": "semver",
+    "sha256": "c6584c324e8b1e5d0403c6c16ee2b25dd61567c13f0449a58820350c21cd71bf",
+    "source": "https://registry.npmjs.org/semver/7.8.6",
+    "version": "7.8.6"
+  },
+  "revision": "b57383e8c416ad248a52c5f2ac4b5c80bf81f76b",
+  "version": "0.1.7"
+}

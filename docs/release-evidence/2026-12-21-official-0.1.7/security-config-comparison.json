@@ -1,0 +1,26 @@
+{
+  "deploy/self-host/compose.yaml": {
+    "sha256": "eba3444a1aa42424fec1c68292c57e6c096dca1289ab29e9a8b5009864f50d4f",
+    "unchanged_from_0_1_6": true
+  },
+  "deploy/self-host/entrypoint.py": {
+    "sha256": "38a7e245e517004d97cc0e5715e3d26edd9b2c22b2d45b635d7f28093801cfb4",
+    "unchanged_from_0_1_6": true
+  },
+  "deploy/self-host/maintenance.py": {
+    "sha256": "658d54dd1b25fe5c63233462798aa197ae03959ea369e1807092df9993415c72",
+    "unchanged_from_0_1_6": true
+  },
+  "deploy/self-host/Caddyfile": {
+    "sha256": "1c8f92283187e1b696f4d5d66495306f71f2fc39d2cf536f82dd7bd258ea9c3e",
+    "unchanged_from_0_1_6": true
+  },
+  "deploy/self-host/ratefreak.py": {
+    "sha256": "08636c0e3e83944b033e2568f257db2510fdd3686dbf8a5bb4cfa691f05e1419",
+    "unchanged_from_0_1_6": true
+  },
+  "deploy/self-host/database.sql": {
+    "sha256": "e5a6838312fc141f7b9c4436a328b087357b02e01a5fe71f0a38e6e023c2653b",
+    "unchanged_from_0_1_6": true
+  }
+}

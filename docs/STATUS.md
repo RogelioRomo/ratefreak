@@ -13,6 +13,12 @@ Root `VERSION` and the web package now identify 0.1.7. See the
 [draft release notes](releases/0.1.7.md). Qualification and publication are pending;
 0.1.6 remains the published installation baseline.
 
+The [corrected candidate review](release-evidence/2026-12-21-official-0.1.7/README.md)
+records 15 passing release checks, 861 backend tests, complete local source
+coverage and current dependency/native assessments. The owner accepted the
+documented open Caddy risk specifically for 0.1.7 publication on 2026-12-21.
+Hosted source delivery and exact-installer acceptance remain pending.
+
 ## Current release: 0.1.6
 
 [v0.1.6](https://github.com/RogelioRomo/ratefreak/releases/tag/v0.1.6) is public and
