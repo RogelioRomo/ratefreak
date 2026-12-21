@@ -1,11 +1,17 @@
 # Current project status
 
-Updated: 2026-12-16. See the [documentation index](README.md) for current guides.
+Updated: 2026-12-21. See the [documentation index](README.md) for current guides.
 
 The first-release product scope and online-only release implementation are
 integrated into `main`. Implementation and qualification of the
 [online-only release plan](superpowers/plans/2026-12-02-online-only-release.md)
 are complete.
+
+## Next release: 0.1.7 (in preparation)
+
+Root `VERSION` and the web package now identify 0.1.7. See the
+[draft release notes](releases/0.1.7.md). Qualification and publication are pending;
+0.1.6 remains the published installation baseline.
 
 ## Current release: 0.1.6
 
