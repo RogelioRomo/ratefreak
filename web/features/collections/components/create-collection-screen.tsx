@@ -37,7 +37,7 @@ function CreateForm({viewer,active}: CollectionSessionState) {
     <MetadataFields value={value} onChange={setValue} errors={{...fieldErrors(write.error),...errors}} disabled={write.pending || !active}/>
     {write.error && <p role="alert">{writeMessage(write.error)}</p>}
     {write.outcomeUnknown && <p role="alert">The outcome is unknown. Check your collections before creating again. <Link href="/collections?scope=mine">Check My collections</Link></p>}
-    <div className={styles.actions}><Button type="submit" disabled={write.pending || !active}>{write.pending ? "Creating…" : "Create collection"}</Button><Link className={styles.link} href="/collections"><IconArrowLeft size={18} aria-hidden="true" />Back to collections</Link></div>
+    <div className={styles.actions}><Button type="submit" disabled={write.pending || !active}>{write.pending ? "Creating…" : "Create collection"}</Button><Link data-back-link="true" aria-label="Back to collections" className={styles.link} href="/collections"><IconArrowLeft size={18} aria-hidden="true" /><span data-back-label="true">Back to collections</span></Link></div>
     <p className={styles.hint}>Add existing catalog items after creating your list.</p>
   </form>;
 }

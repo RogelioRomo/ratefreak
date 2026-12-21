@@ -4,11 +4,17 @@ import { fireEvent, render, screen, within } from "@testing-library/react";
 import { beforeEach, expect, it, vi } from "vitest";
 import { MobileNavigation } from "./mobile-navigation";
 
+const notifications = vi.hoisted(() => ({ data: undefined as { unreadCount: number } | undefined, isError: false }));
+const session = vi.hoisted(() => ({ account: { id: "reader" } as { id: string } | null, isTransitioning: false, isLoading: false, error: null as Error | null }));
+vi.mock("@/features/auth/hooks/use-session", () => ({ useSession: () => session }));
+vi.mock("@/features/notifications/hooks/use-notifications", () => ({ useNotificationCount: () => notifications }));
 const route = vi.hoisted(() => ({ pathname: "/" }));
 vi.mock("next/navigation", () => ({ usePathname: () => route.pathname }));
 
 beforeEach(() => {
   route.pathname = "/";
+  notifications.data = undefined; notifications.isError = false;
+  session.account = { id: "reader" }; session.isTransitioning = false; session.isLoading = false; session.error = null;
   HTMLDialogElement.prototype.showModal = function () { this.setAttribute("open", ""); };
   HTMLDialogElement.prototype.close = function () { this.removeAttribute("open"); this.dispatchEvent(new Event("close")); };
   vi.stubGlobal("matchMedia", () => ({ matches: false, addEventListener: vi.fn(), removeEventListener: vi.fn() }));
@@ -50,4 +56,30 @@ it("keeps all five mobile destinations available and marks nested routes active"
   }
   expect(within(navigation).getByRole("link", { name: "Library" })).toHaveAttribute("aria-current", "page");
   expect(within(navigation).getByRole("button", { name: "More navigation options" })).toHaveTextContent("More");
+});
+
+it.each([[1, "1", "notification"], [7, "7", "notifications"], [120, "99+", "notifications"]])("shows %s unread notifications before opening the menu", (count, badge, noun) => {
+  notifications.data = { unreadCount: Number(count) };
+  render(<MobileNavigation><a href="/notifications">Notifications</a></MobileNavigation>);
+  const trigger = screen.getByRole("button", { name: `More navigation options, ${count} unread ${noun}` });
+  expect(within(trigger).getByText(String(badge))).toBeVisible();
+  expect(screen.queryByRole("dialog")).toBeNull();
+});
+it("updates the badge when the shared notification count changes and hides it at zero", () => {
+  notifications.data = { unreadCount: 4 };
+  const view = render(<MobileNavigation>Notifications</MobileNavigation>);
+  expect(screen.getByRole("button", { name: /4 unread notifications/ })).toBeVisible();
+  notifications.data = { unreadCount: 0 };
+  view.rerender(<MobileNavigation>Notifications</MobileNavigation>);
+  expect(screen.getByRole("button", { name: "More navigation options" })).not.toHaveTextContent("4");
+});
+it.each(["signed out", "transitioning", "loading", "session error", "count error"])("conceals cached counts when %s", state => {
+  notifications.data = { unreadCount: 8 };
+  if (state === "signed out") session.account = null;
+  if (state === "transitioning") session.isTransitioning = true;
+  if (state === "loading") session.isLoading = true;
+  if (state === "session error") session.error = new Error("Session unavailable");
+  if (state === "count error") notifications.isError = true;
+  render(<MobileNavigation>Notifications</MobileNavigation>);
+  expect(screen.getByRole("button", { name: "More navigation options" })).not.toHaveTextContent("8");
 });

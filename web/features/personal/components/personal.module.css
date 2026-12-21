@@ -5,6 +5,7 @@
 .activity { margin-top: 3rem; scroll-margin-top: 1rem; }
 .section { border-top: 1px solid var(--border); padding-block: 2rem; }
 .section h2 { font: 500 clamp(1.75rem, 3vw, 2.25rem)/1.2 var(--font-editorial); margin-bottom: 1.5rem; }
+.section.ratingSection h2 { margin-bottom: 2.5rem; }
 .form { display: grid; gap: 1rem; max-width: 48rem; }
 .form fieldset { border: 0; min-width: 0; display: grid; gap: 1rem; }
 .fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }

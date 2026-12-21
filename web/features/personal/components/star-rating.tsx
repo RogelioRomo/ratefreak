@@ -13,8 +13,9 @@ export function StarRating({ value, onChange, disabled = false }: StarRatingProp
   setPreview(null);
   onChange(Math.max(0, Math.min(5, (value ?? 0) + change)));
  }
- return <fieldset className={styles.control} disabled={disabled} onPointerLeave={() => setPreview(null)}>
-  <legend>Your score</legend>
+ return <fieldset className={styles.control} aria-label="Your score" disabled={disabled} onPointerLeave={() => setPreview(null)}>
+  <div className={styles.row}>
+   <Button variant="secondary" className={styles.step} aria-label="Decrease rating by 0.5 stars" disabled={disabled || value === null || value <= 0} onClick={() => step(-0.5)}><IconMinus size={16} aria-hidden="true" /></Button>
   <div className={styles.stars} onPointerLeave={() => setPreview(null)}>
    {Array.from({ length: 5 }, (_, index) => {
     const fill = Math.max(0, Math.min(1, (displayed ?? 0) - index));
@@ -27,11 +28,9 @@ export function StarRating({ value, onChange, disabled = false }: StarRatingProp
     </span>;
    })}
   </div>
-  <div className={styles.adjustments}>
-   <Button variant="secondary" className={styles.step} aria-label="Decrease rating by 0.5 stars" disabled={disabled || value === null || value <= 0} onClick={() => step(-0.5)}><IconMinus size={18} aria-hidden="true" /><span>0.5</span></Button>
-   <p className={styles.value} aria-live="polite" aria-atomic="true">{displayed === null ? "Not rated" : `${displayed.toFixed(1)} / 5`}</p>
-   <Button variant="secondary" className={styles.step} aria-label="Increase rating by 0.5 stars" disabled={disabled || (value !== null && value >= 5)} onClick={() => step(0.5)}><IconPlus size={18} aria-hidden="true" /><span>0.5</span></Button>
+   <Button variant="secondary" className={styles.step} aria-label="Increase rating by 0.5 stars" disabled={disabled || (value !== null && value >= 5)} onClick={() => step(0.5)}><IconPlus size={16} aria-hidden="true" /></Button>
   </div>
+   <p className={styles.value} aria-live="polite" aria-atomic="true">{displayed === null ? "Not rated" : `${displayed.toFixed(1)} / 5`}</p>
 
  </fieldset>;
 }

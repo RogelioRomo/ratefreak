@@ -41,5 +41,5 @@ export function BrowseReturnLink({ fallback, className, children }: { fallback: 
   const source = search.getAll("returnTo").length === 1 ? safeBrowseReturnTo(search.get("returnTo")) : null;
   const href = source ?? fallback;
   const label = href.startsWith("/library") ? "Back to library" : href.startsWith("/catalog/discover") ? "Back to discovery" : "Back to catalog";
-  return <Link className={className} href={href} scroll={positions.has(href) ? false : undefined}>{children ?? <IconArrowLeft size={18} aria-hidden="true" />}{label}</Link>;
+  return <Link data-back-link="true" aria-label={label} className={className} href={href} scroll={positions.has(href) ? false : undefined}>{children ?? <IconArrowLeft size={18} aria-hidden="true" />}<span data-back-label="true">{label}</span></Link>;
 }

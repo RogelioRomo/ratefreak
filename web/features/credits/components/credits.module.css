@@ -14,3 +14,7 @@
 .rights { margin-top: 1.5rem; color: var(--muted); font-size: 0.875rem; line-height: 1.75; }
 .catalog { margin-top: 1.5rem; color: var(--muted); font-size: 0.875rem; line-height: 1.75; }
 .catalog > a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+
+.catalog { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.5rem; color: var(--foreground); }
+.catalog a { color: inherit; }
+.catalog > a { min-height: auto; }

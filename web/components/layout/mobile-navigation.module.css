@@ -73,3 +73,5 @@
 .quick a[aria-current="page"], .more[aria-expanded="true"] { color: var(--accent); font-weight: 700; }
 .quick a:hover, .more:hover { color: var(--foreground); background: var(--surface); }
 .quick :focus-visible { outline-offset: -2px; }
+.moreIcon { position: relative; display: inline-flex; }
+.badge { position: absolute; top: -0.5rem; right: -0.75rem; display: inline-flex; align-items: center; justify-content: center; min-width: 1.25rem; height: 1.25rem; padding-inline: 0.25rem; border: 2px solid var(--background); border-radius: 999px; background: var(--accent); color: var(--on-accent); font-size: 0.625rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }

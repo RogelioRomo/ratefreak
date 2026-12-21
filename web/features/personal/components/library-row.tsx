@@ -1,4 +1,5 @@
 "use client";
+import { RatingStars } from "@/components/ui/rating-stars";
 import { BrowseLink } from "@/shared/navigation/browse-navigation";
 import { useEffect, useRef, useState } from "react";
 import { Select } from "@/components/ui/select";
@@ -61,7 +62,7 @@ export function LibraryRow({ item, accountId, onSaved, onSaving, source = "/libr
       <div className={styles.libraryDetails}>
         <BrowseLink href={`/catalog/${item.media.id}`} source={source}>{item.media.title}</BrowseLink>
         <p>{mediaLabels[item.media.type]} · {trackingStatuses[item.status]}</p>
-        <p className={styles.ownRating}>{item.ownRating == null ? "Not rated" : `Your rating: ${item.ownRating.toFixed(1)} / 5`}</p>
+        <p className={styles.ownRating}>{item.ownRating == null ? "Not rated" : <RatingStars value={item.ownRating} label="Your rating" showMaximum={false} />}</p>
         {item.startedAt && <p>Started <time dateTime={item.startedAt}>{item.startedAt}</time></p>}
         {item.completedAt && <p>Completed <time dateTime={item.completedAt}>{item.completedAt}</time></p>}
       </div>
@@ -87,7 +88,6 @@ export function LibraryRow({ item, accountId, onSaved, onSaving, source = "/libr
           </fieldset>
           {conflict ? <div><p role="alert">This entry or account changed. Refresh the library before trying again.</p><Button variant="secondary" disabled={refreshing} onClick={() => void refresh()}>{refreshing ? "Refreshing…" : "Refresh library"}</Button>{recoveryError && <p role="alert">{recoveryError}</p>}</div> : <PersonalError error={write.error} />}
         </form>
-        <p className={styles.hint}>Status changes keep your dates. Open the title to edit dates or your rating.</p>
       </div>
     </div>
   </li>;

@@ -7,10 +7,15 @@ import { IconHome, IconSearch, IconBooks, IconFolders, IconDots, IconX } from "@
 import type { MobileNavigationProps } from "./interfaces/mobile-navigation-props";
 import { InstallControl } from "@/features/pwa/components/install-control";
 import { ThemeControl } from "./theme-control";
+import { useSession } from "@/features/auth/hooks/use-session";
+import { useNotificationCount } from "@/features/notifications/hooks/use-notifications";
 import styles from "./mobile-navigation.module.css";
 
 export function MobileNavigation({ children }: MobileNavigationProps) {
   const pathname = usePathname();
+  const session = useSession();
+  const count = useNotificationCount();
+  const unread = session.account && !session.isTransitioning && !session.isLoading && !session.error && !count.isError ? count.data?.unreadCount ?? 0 : 0;
   const destinations = [
     { href: "/", label: "Home", icon: IconHome },
     { href: "/catalog", label: "Catalog", icon: IconSearch },
@@ -50,12 +55,12 @@ export function MobileNavigation({ children }: MobileNavigationProps) {
   return <div className={styles.mobile}>
     <nav className={styles.quick} aria-label="Quick navigation">
       {destinations.map(({ href, label, icon: Icon }) => <Link key={href} href={href} aria-current={active(href) ? "page" : undefined}><Icon size={22} stroke={1.75} aria-hidden="true" /><span>{label}</span></Link>)}
-    <button ref={trigger} className={styles.more} type="button" aria-label="More navigation options" aria-expanded={open} aria-controls={id} aria-haspopup="dialog" onClick={() => {
+    <button ref={trigger} className={styles.more} type="button" aria-label={unread > 0 ? `More navigation options, ${unread} unread ${unread === 1 ? "notification" : "notifications"}` : "More navigation options"} aria-expanded={open} aria-controls={id} aria-haspopup="dialog" onClick={() => {
       dialog.current?.showModal();
       previousOverflow.current = document.body.style.overflow;
       document.body.style.overflow = "hidden";
       setOpen(true);
-    }}><IconDots size={22} stroke={1.75} aria-hidden="true" /><span>More</span></button>
+    }}><span className={styles.moreIcon}><IconDots size={22} stroke={1.75} aria-hidden="true" />{unread > 0 && <span className={styles.badge} aria-hidden="true">{unread > 99 ? "99+" : unread}</span>}</span><span>More</span></button>
     </nav>
     <dialog ref={dialog} id={id} className={styles.panel} aria-label="Navigation menu" onClose={restore} onCancel={(event) => { event.preventDefault(); close(); }}>
       <div className={styles.heading}>

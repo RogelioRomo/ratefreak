@@ -21,7 +21,7 @@ export function HistoryScreen() {
   useLayoutEffect(() => () => { setChecked(false); }, []);
   useEffect(() => { let active = true; void refresh().catch(() => {}).finally(() => { if (active) setChecked(true); }); return () => { active = false; }; }, [refresh]);
   return <div className={styles.screen}>
-    <header className={styles.heading}><h1>Your history.</h1><p>Look back at what you’ve finished,<br />one month at a time.</p></header>
+    <header className={styles.heading}><h1>Your history.</h1></header>
     <LibraryNavigation current="history" />
     {session.error ? <ErrorState title="Session unavailable." onRetry={() => void refresh()} /> : !checked || session.isLoading || session.account === undefined || session.isTransitioning ? <LoadingState label="Checking your session…" /> : !session.account ? <section className={styles.empty}><p>Your completion history is private.</p><Link className={styles.link} href={`/login?returnTo=${encodeURIComponent(returnTo)}`}>Log in to view history</Link></section> : <HistoryContent key={session.account.id} accountId={session.account.id} />}
   </div>;
