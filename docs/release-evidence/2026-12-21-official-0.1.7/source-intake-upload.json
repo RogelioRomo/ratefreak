@@ -1,0 +1,39 @@
+{
+  "format": 1,
+  "version": "0.1.7",
+  "revision": "b57383e8c416ad248a52c5f2ac4b5c80bf81f76b",
+  "draft_release_id": 491838115,
+  "draft": true,
+  "candidate_digest": "sha256:3db4a83d79e7a0cbbb9eb3e5e8ef7c5d13034c9c846808da6918ea8e1995a756",
+  "assets": [
+    {
+      "id": 918202657,
+      "name": "reviewed-source-materials-0.1.7.tar.gz.part001",
+      "size": 1700000000,
+      "digest": "sha256:e351f5e4e56dea9f030778a783c5a6150624ff42ea610f8ba05cf4930a3a97ba",
+      "state": "uploaded"
+    },
+    {
+      "id": 918202692,
+      "name": "reviewed-source-materials-0.1.7.tar.gz.part002",
+      "size": 1700000000,
+      "digest": "sha256:9d6a9cd21da26958cef7d8510a13563ebf148e4273fc905eeab37c67426ec562",
+      "state": "uploaded"
+    },
+    {
+      "id": 918202679,
+      "name": "reviewed-source-materials-0.1.7.tar.gz.part003",
+      "size": 1700000000,
+      "digest": "sha256:cd4f70bb653c04cc8c0b25467f8489cb19d2042238e4d3005243f9c7efa7afb9",
+      "state": "uploaded"
+    },
+    {
+      "id": 918202658,
+      "name": "reviewed-source-materials-0.1.7.tar.gz.part004",
+      "size": 846094172,
+      "digest": "sha256:3661ca0a97fdb6fff1e7252bf335df414b79bd23b267e22d62f47ddbe2e18c57",
+      "state": "uploaded"
+    }
+  ],
+  "all_local_part_and_github_asset_hashes_match": true
+}

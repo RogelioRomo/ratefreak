@@ -1,0 +1,27 @@
+{
+  "caddyFindingOpenWithExplicitOwnerPublicationRiskAcceptance": true,
+  "date": "2026-12-21",
+  "dispositions": {
+    "accepted_low_practical_risk": 229,
+    "affected_component_absent": 3,
+    "conditional_compiled_branch_exclusion": 1,
+    "needs_validation": 1
+  },
+  "format": 1,
+  "nativeInventorySha256": "0b2543e826efc9c6fe2f5da402e146acbaacb5d549d23c0b8f1679df01a46cba",
+  "newIndividualAssessments": 28,
+  "pnpmAuditZero": {
+    "critical": 0,
+    "high": 0,
+    "info": 0,
+    "low": 0,
+    "moderate": 0
+  },
+  "priorIndividualReassessments": 206,
+  "rawPackageMatches": 1465,
+  "revision": "b57383e8c416ad248a52c5f2ac4b5c80bf81f76b",
+  "scope": "Exact candidate native/dependency review. Historical dynamic tests retain their scope; broader physical mobile, live provider and deployment controls are not newly qualified.",
+  "semverFindingAbsentFromExactWebScan": true,
+  "uniqueComponentAdvisories": 234,
+  "version": "0.1.7"
+}
