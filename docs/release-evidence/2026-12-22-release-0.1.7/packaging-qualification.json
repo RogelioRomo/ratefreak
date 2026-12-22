@@ -1,0 +1,161 @@
+{
+  "dependency_index_sha256": "04b1000cecc4567337cffbefee92e6de7341ec0c8052b65478d850e72373fe19",
+  "format": 1,
+  "hosted_acceptance": "pending separate exact-installer qualification",
+  "images": {
+    "api": {
+      "config_digest": "sha256:caca91c6ec5cae6a88ce24abe85baf0157d39d24f0d3194927d33a1e4b60b82f",
+      "diff_ids": [
+        "sha256:b12e2d4e7ee18919e8d34285a3f0d0862f2771bca3d9eb9a5a7cb5aa44544964",
+        "sha256:4277bfae6f8d42ca8ca3653edaaa0ff388d12dc94cd8cad0e9f123e3b93dba17",
+        "sha256:f957f2c84cc0bd7a4d43e3be0b621117ace03b55099d70c1c27c4dd4df3cd011",
+        "sha256:6b1576eedde805f377e805d487fe4b5ca6c176f6f7895430bddc0211ba3ed5b0",
+        "sha256:5e8240958b60ec106447bd92ee95f4b98757ee17b9a0b024c02f63672885e1d7",
+        "sha256:69fea691f06bd0644fd56ed20b90d0280f2fe8e16beaf3d78041735efc67d2b5",
+        "sha256:f4a746807e6d611da9b46a15c4392aaf2fa824a923a24ea5bca874bc4cf037a8",
+        "sha256:43033e08a393a7fa4945afada79e1a53e16373bf681965b5e485c06887c19cd3",
+        "sha256:056ee56f5e7d72e1cacb9d0d564c8021551868e1e2ad388d2afc80790a98bcea",
+        "sha256:97e73f70fc271cef2cc607fb5c7191a7a11f42acb24e7709716238f1af7f8882",
+        "sha256:810ae1e46366ec7fdda14902ab2f16d0b77c7332f2c56d66fe56ea59a1ea1de7",
+        "sha256:cd60ecef26206c4d0857a8a63081348f0c03abc5699639f9218e0371478eae7b",
+        "sha256:88700b45c80319809277f17456d6f91ead61092a5873b42da989adcb87be52e7",
+        "sha256:2bae7750814cc5ed795422f10adf80179d3144b352f7737dee32d4fdb9c96bdb",
+        "sha256:297d9df4bf8b99724d78b72fd93bdc02515b3e75c35ee204ed098e7d7729fde5"
+      ],
+      "local_id": "sha256:caca91c6ec5cae6a88ce24abe85baf0157d39d24f0d3194927d33a1e4b60b82f",
+      "manifest_digest": "sha256:ec320ea9cd7796fcef54703d89774351524db187c8aa18f0f87aef75bef04704",
+      "qualified_archive_id": "sha256:caca91c6ec5cae6a88ce24abe85baf0157d39d24f0d3194927d33a1e4b60b82f",
+      "repository": "ghcr.io/rogelioromo/ratefreak-api",
+      "tag": "ratefreak-api:0.1.7"
+    },
+    "tools": {
+      "config_digest": "sha256:6482d132867dba08d90e655bb442e7466ab24446a5e2c1fd58c45bde432bf5d1",
+      "diff_ids": [
+        "sha256:dd57f90311a2567b55ff22eeacff1602fd04ad7566e315957731359eab173b90",
+        "sha256:51b67f8fb1240ecdeb5787a8e5e20076182301129bdab3d954666603b7a9ceda",
+        "sha256:7d7474b9471ded11b6ec0a937de5cc787a0f8b5c22e7d142280164a1192ddca3",
+        "sha256:40b4f72ec8683507d4f48fc62b95a09fc6ca841bb98c85224d811c19db2b62ea",
+        "sha256:5599e761246db0ccca70b130c7bec9f22e6b8b9d86351035c701f5f5383ebefe",
+        "sha256:386d4d6c415e218901e6a8778583dfe290206fb1486b9942b1b31cb9e51859f4",
+        "sha256:4c28682359147e7d780a3bcf160c5b34e6fd51f7fc4220b8226ef47dbbdc49ff",
+        "sha256:f719c524fce03ddbdc13baaf55cfd038871842a3d69850d90aa509eeb74efbbf",
+        "sha256:990deba0a104f210abb57d6f958e042751347f1f266fd7b1f3f1577cfae854a6",
+        "sha256:a6fd9fd80513d83d7fe6eff0eee8427b2e6053ac489c09804ef05dac07751f17",
+        "sha256:b74dc3a5a15bd1ef1459e802fca855ebf997b9796b03cfb3d73e232abe9922de",
+        "sha256:bc9a975659169c31ce262775890b588dc4a794dd243a8b3e24021974414c9969",
+        "sha256:13f383dacd360abdd6f7fe7a3a32d8f36f3760a7f2dfbc94eacdde3d77ecff45",
+        "sha256:54194b0fdee838b1185c7fe750df5e24b7837ef17127eb396e8442f6527c94ed",
+        "sha256:f7c8df8af407614aea5fcf614ce1975dc7c5c7b86e09ff5b5bc6b770e429c518"
+      ],
+      "local_id": "sha256:6482d132867dba08d90e655bb442e7466ab24446a5e2c1fd58c45bde432bf5d1",
+      "manifest_digest": "sha256:49c2326d3730e0aa50cf743d7f40d9314672d1105e882f8bee6bf8a7e1f6a1bc",
+      "qualified_archive_id": "sha256:6482d132867dba08d90e655bb442e7466ab24446a5e2c1fd58c45bde432bf5d1",
+      "repository": "ghcr.io/rogelioromo/ratefreak-tools",
+      "tag": "ratefreak-tools:0.1.7"
+    },
+    "web": {
+      "config_digest": "sha256:ba60234ed63ae69a896f2d9ee0291fef3691fa9c7e9177d30c1aafe57c524386",
+      "diff_ids": [
+        "sha256:dd57f90311a2567b55ff22eeacff1602fd04ad7566e315957731359eab173b90",
+        "sha256:cfc1f246dc7bbc9208fab6e52c1f7e75292722d16a7f679136617a58cbcdbdec",
+        "sha256:2371d54172597d6da63f53db5ef7380309eb839f78a068c694556e6f4c3e82c9",
+        "sha256:16e63790e36a9f7e02e04e0f2f592b65c4b0fedfea71a3d99789ad6ebc5ef036",
+        "sha256:4656fe404346e637aefd10ab11c4cc5478c1a6d2a99ead2ff21840c5f2a2c1af",
+        "sha256:9a004719a62c3fcf98543a1d7888b55ece8814ef3f7442c7fc95dc9785fe42f0",
+        "sha256:7872804a4c4a34a822f42cbdedb88e9e48737e75e45dc481f5e4142490b490f4",
+        "sha256:86415acbfd9e8b9f4dbb3f8e7fd3adddc2998eb776cc5abf42f02f433b8e8f21",
+        "sha256:fcbdfeba85de4483015a9c2bd917f1f2c8fea40ddd831ba696961d4cf79cabdf",
+        "sha256:9ad7a9828f6e8c9821bc7bb17125d594745f71f49e6ba64a2c086a71c68fb337",
+        "sha256:15c134bde714fabab961507c67566376b8714a27a1a4fc9d06ffde8599d3ed67",
+        "sha256:713ed84af13987fb3e8edd62f0b597412d0531a2391d24e2042c476acf0f5e23",
+        "sha256:c94a3b87bcd988f5ab90a2a5a1f47908995367656a9566f1d9b9cfae52ebfea7"
+      ],
+      "local_id": "sha256:ba60234ed63ae69a896f2d9ee0291fef3691fa9c7e9177d30c1aafe57c524386",
+      "manifest_digest": "sha256:9f55b196d7b900612ecdb428cd28e35f970efea8b6b5273af69d02e5cd91c98e",
+      "qualified_archive_id": "sha256:ba60234ed63ae69a896f2d9ee0291fef3691fa9c7e9177d30c1aafe57c524386",
+      "repository": "ghcr.io/rogelioromo/ratefreak-web",
+      "tag": "ratefreak-web:0.1.7"
+    }
+  },
+  "kind": "online-packaging-qualification",
+  "online_release_sha256": "16c3baa2e5ba84a9d7be490a1dd8567f5c5ede1497b2c94ecfad0a9a3c8bf6b0",
+  "operator_sha256": "62321862991a1d2b71a99119a34348b858f6ebf32067ae848e0652aff3d7d8b8",
+  "original_qualification": {
+    "digest": "sha256:3db4a83d79e7a0cbbb9eb3e5e8ef7c5d13034c9c846808da6918ea8e1995a756",
+    "format": 1,
+    "provenance": {
+      "actor_id": "65308067",
+      "kind": "candidate",
+      "repository": "RogelioRomo/ratefreak",
+      "repository_id": "1440191825",
+      "revision": "b57383e8c416ad248a52c5f2ac4b5c80bf81f76b",
+      "run_attempt": "1",
+      "run_id": "50906813281",
+      "version": "0.1.7",
+      "workflow_revision": "b57383e8c416ad248a52c5f2ac4b5c80bf81f76b"
+    }
+  },
+  "platform": "linux/amd64",
+  "reference_images": {
+    "caddy": {
+      "config_digest": "sha256:b77f4887a88c657e858b75b728df83612895e7a8613956cc42bdee0873b41970",
+      "diff_ids": [
+        "sha256:dd57f90311a2567b55ff22eeacff1602fd04ad7566e315957731359eab173b90",
+        "sha256:a67dd6bdd7cc96d03cb7a7f5004917ac3a14b6daccd82c5b8ca43c7028acbf32",
+        "sha256:4d64d8b5fddccac91033dad47a758958bd60ed6db2923693a7a40e29c7b01cca",
+        "sha256:1789c7d761254939936e8c71062470e8705138c2c4a2bf39a62c0b0c3ac14b70",
+        "sha256:7aa5586cb70de4dbf22a295ed92785c7d50be0bec124e8905d568ef222d2f055",
+        "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef"
+      ],
+      "local_id": "sha256:b77f4887a88c657e858b75b728df83612895e7a8613956cc42bdee0873b41970",
+      "manifest_digest": "sha256:e97673b909181fcd4346e08a1e36915a8a3305d0d39017702ca2d640e3c20e69",
+      "qualified_archive_id": "sha256:b77f4887a88c657e858b75b728df83612895e7a8613956cc42bdee0873b41970",
+      "repository": "ghcr.io/rogelioromo/ratefreak-caddy",
+      "tag": "ratefreak-caddy:0.1.7"
+    },
+    "postgres": {
+      "config_digest": "sha256:dc4cb3e443ba32de6342d66aa9ffd1df250325ee7cf5798fef19b8fdddae2b1d",
+      "diff_ids": [
+        "sha256:54ae9782e24f4abba5eebc5cc388f983b590abb011b69f20e0e592240bb7a698",
+        "sha256:c075fe327b538f131e3589ae86b9796c425af0bdaada321a86932983fce207ce",
+        "sha256:c1f3288e3b5adddc4784a8550645c006ba01c7739e29ca7d8b0a903fa0104314",
+        "sha256:715351b8f7f9a34d3f5ee4e321788d2a024248a01d5a551042fa67f0c1db76a2",
+        "sha256:6c853912bc9664cc70495f81e50bcac5d6d4d8927cb030acf610149710ffc33e",
+        "sha256:57b9a3494236c1968a87a951db475d79451d3b6ac78b3ef4ec2b67dae77e63e8",
+        "sha256:ed3f7aabd7f6b09df89f70a9226750a4075dba929e5f71ecbd5f5c1e7f145cd1",
+        "sha256:5597d3979cfe7c5c4aa1825a5cf9e13172a4d9cc3afac6570a1b711865b636ee",
+        "sha256:81ed41669c63283023adfefde3e3c9617cf59c8add183459cf0dab7c064fb94f",
+        "sha256:b226160f1f6389d411975105e9c2eb57e5a4079cb77a606485d55d20164f82c5",
+        "sha256:c9301c6b738f833c8fe79db75e7a44c7f757a6ee130a4132f9cec991df53e6c7",
+        "sha256:4f42e2a35c1a1c16429538bc94c109131c0583dc913e8000e55e2031b77ea63e",
+        "sha256:bbe88b181357d7e9fc2bc18a7a2694c877f978369d74cdbfb94b1a4415eb4d5c",
+        "sha256:d8441d77c0ea1aa711db74cc3fd1ebd43734fd51f33445284a3dcf507f70ec76"
+      ],
+      "local_id": "sha256:dc4cb3e443ba32de6342d66aa9ffd1df250325ee7cf5798fef19b8fdddae2b1d",
+      "manifest_digest": "sha256:80a41991f487b2abe91de005d3f151f71104e4ed032c6821927d837c7a41d99b",
+      "qualified_archive_id": "sha256:dc4cb3e443ba32de6342d66aa9ffd1df250325ee7cf5798fef19b8fdddae2b1d",
+      "repository": "ghcr.io/rogelioromo/ratefreak-postgres",
+      "tag": "ratefreak-postgres:0.1.7"
+    }
+  },
+  "revision": "b57383e8c416ad248a52c5f2ac4b5c80bf81f76b",
+  "source_proof": {
+    "digest": "sha256:17c0aa855704942a1d713dc11715f5b28c4461ade72af5356cc7aaed267e195a",
+    "format": 1,
+    "provenance": {
+      "actor_id": "65308067",
+      "kind": "sources",
+      "repository": "RogelioRomo/ratefreak",
+      "repository_id": "1440191825",
+      "revision": "b57383e8c416ad248a52c5f2ac4b5c80bf81f76b",
+      "run_attempt": "1",
+      "run_id": "51132480267",
+      "version": "0.1.7",
+      "workflow_revision": "5c88b67f39767a1b9ad2ef45fdcb81ce27676400"
+    }
+  },
+  "source_receipt_sha256": "397db13f177eb6e69ac957ff48cbc3ac9399419437db2b108e6dc310fe7ac74f",
+  "source_reference_sha256": "d6688c151cfc668a868d856fc945bbd4dadaccd0cf662ea0c79215fc27e73166",
+  "verified_scope": "online metadata, exact tooling and completed source receipt",
+  "version": "0.1.7"
+}
