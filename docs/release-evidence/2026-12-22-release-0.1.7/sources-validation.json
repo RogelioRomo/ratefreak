@@ -1,0 +1,9 @@
+{
+  "complete": true,
+  "revision": "b57383e8c416ad248a52c5f2ac4b5c80bf81f76b",
+  "source_payload_assets": 16,
+  "source_receipt_sha256": "397db13f177eb6e69ac957ff48cbc3ac9399419437db2b108e6dc310fe7ac74f",
+  "source_run": "51132480267",
+  "sources_digest": "sha256:17c0aa855704942a1d713dc11715f5b28c4461ade72af5356cc7aaed267e195a",
+  "version": "0.1.7"
+}

@@ -1,0 +1,202 @@
+{
+  "format": 1,
+  "version": "0.1.7",
+  "release_id": 491838115,
+  "contract_assets": [
+    "DEPENDENCY-SOURCES.md",
+    "SHA256SUMS",
+    "SOURCE-SHA256SUMS",
+    "delivery-tools-source.tar.gz",
+    "delivery-tools.json",
+    "dependency-sources-001.tar.gz",
+    "dependency-sources-002.tar.gz",
+    "dependency-sources-003.tar.gz",
+    "dependency-sources-004.tar.gz",
+    "dependency-sources-005.tar.gz",
+    "dependency-sources-006.tar.gz",
+    "dependency-sources-007.tar.gz",
+    "dependency-sources-008.tar.gz",
+    "dependency-sources-009.tar.gz",
+    "dependency-sources-010.tar.gz",
+    "dependency-sources-011.tar.gz",
+    "dependency-sources-012.tar.gz",
+    "dependency-sources-013.tar.gz",
+    "packaging-qualification.json",
+    "ratefreak-0.1.7-linux-amd64-online.tar.gz",
+    "reviewed-source-materials-0.1.7.tar.gz.part001",
+    "reviewed-source-materials-0.1.7.tar.gz.part002",
+    "reviewed-source-materials-0.1.7.tar.gz.part003",
+    "reviewed-source-materials-0.1.7.tar.gz.part004",
+    "source-delivery-receipt.json",
+    "source-reference.json",
+    "sources-manifest.json"
+  ],
+  "canonical_assets": [
+    "DEPENDENCY-SOURCES.md",
+    "SHA256SUMS",
+    "SOURCE-SHA256SUMS",
+    "delivery-tools-source.tar.gz",
+    "delivery-tools.json",
+    "dependency-sources-001.tar.gz",
+    "dependency-sources-002.tar.gz",
+    "dependency-sources-003.tar.gz",
+    "dependency-sources-004.tar.gz",
+    "dependency-sources-005.tar.gz",
+    "dependency-sources-006.tar.gz",
+    "dependency-sources-007.tar.gz",
+    "dependency-sources-008.tar.gz",
+    "dependency-sources-009.tar.gz",
+    "dependency-sources-010.tar.gz",
+    "dependency-sources-011.tar.gz",
+    "dependency-sources-012.tar.gz",
+    "dependency-sources-013.tar.gz",
+    "packaging-qualification.json",
+    "ratefreak-0.1.7-linux-amd64-online.tar.gz",
+    "source-delivery-receipt.json",
+    "source-reference.json",
+    "sources-manifest.json"
+  ],
+  "retained_intake_assets": [
+    "reviewed-source-materials-0.1.7.tar.gz.part001",
+    "reviewed-source-materials-0.1.7.tar.gz.part002",
+    "reviewed-source-materials-0.1.7.tar.gz.part003",
+    "reviewed-source-materials-0.1.7.tar.gz.part004"
+  ],
+  "assets": {
+    "delivery-tools-source.tar.gz": {
+      "id": 923218546,
+      "bytes": 43916,
+      "sha256": "6fca08c40ab0222d4fc3fde9dd430c7abc6c3d36b513c22a95ce4160c7a9ceda"
+    },
+    "delivery-tools.json": {
+      "id": 923218701,
+      "bytes": 6900,
+      "sha256": "62321862991a1d2b71a99119a34348b858f6ebf32067ae848e0652aff3d7d8b8"
+    },
+    "dependency-sources-001.tar.gz": {
+      "id": 923218875,
+      "bytes": 70325847,
+      "sha256": "63a1aca3a2fef6a752ecf9824b1cf56d11df99da17c1bf9502f4db93bd2d38db"
+    },
+    "dependency-sources-002.tar.gz": {
+      "id": 923219295,
+      "bytes": 483231724,
+      "sha256": "c2bfe6cf3a20dc4242c95d27d79d2926e66cb3c782b56470f6cdae5d6f586de7"
+    },
+    "dependency-sources-003.tar.gz": {
+      "id": 923220901,
+      "bytes": 491236090,
+      "sha256": "1ef10ece1afc51bb654fab8367a4f3c062be432863d08a7769c049fea64a69fd"
+    },
+    "dependency-sources-004.tar.gz": {
+      "id": 923222098,
+      "bytes": 474745891,
+      "sha256": "e9e8474e22406ae3dc180c191da6856cf7a305326b1febda0ef8041831ad7fd7"
+    },
+    "dependency-sources-005.tar.gz": {
+      "id": 923223806,
+      "bytes": 486779082,
+      "sha256": "2c2293c66bbca2e717afb7f48ab94f75e5a274689bbfbeaad94bf1a509a0bff7"
+    },
+    "dependency-sources-006.tar.gz": {
+      "id": 923225150,
+      "bytes": 1040211711,
+      "sha256": "fda8cd543a8f6363ff8691047ea2b5a95da378d16288bb995bf365a358ddce3c"
+    },
+    "dependency-sources-007.tar.gz": {
+      "id": 923228061,
+      "bytes": 2686667,
+      "sha256": "96b3bd9b927b3b441129e6267f7feb5e80b6db6fe58aa136b23a76c95df8cec8"
+    },
+    "dependency-sources-008.tar.gz": {
+      "id": 923228317,
+      "bytes": 679185236,
+      "sha256": "fcf476a7c5b5513d343fec297b1ab572d745a9c0adb1e9dc7c64aa316d40965d"
+    },
+    "dependency-sources-009.tar.gz": {
+      "id": 923250745,
+      "bytes": 514874973,
+      "sha256": "dfd0f0a3a39267deb42dcc1adce539fc1accf8aa3266807d0d4215dfef14f166"
+    },
+    "dependency-sources-010.tar.gz": {
+      "id": 923252294,
+      "bytes": 490527324,
+      "sha256": "d81b8bcd59d00a8736498e4971b0f5353fac2c1fd7aa153bd771391dd0fe863c"
+    },
+    "dependency-sources-011.tar.gz": {
+      "id": 923271866,
+      "bytes": 402472656,
+      "sha256": "af83f9ae76bb8bd260c438fb2ec61f22231e6e010445e045c81045e075604d33"
+    },
+    "dependency-sources-012.tar.gz": {
+      "id": 923273300,
+      "bytes": 402472690,
+      "sha256": "623bf576db3411b6385c633bc6d3b54561717e2775f76dc782250de836cc46f9"
+    },
+    "dependency-sources-013.tar.gz": {
+      "id": 923274563,
+      "bytes": 403310955,
+      "sha256": "0b486e36632152484cf654865e6ddc2497c4a23ab7cbcb21793ef40bbea52ef2"
+    },
+    "sources-manifest.json": {
+      "id": 923285450,
+      "bytes": 279815,
+      "sha256": "04b1000cecc4567337cffbefee92e6de7341ec0c8052b65478d850e72373fe19"
+    },
+    "source-reference.json": {
+      "id": 923285290,
+      "bytes": 5624,
+      "sha256": "d6688c151cfc668a868d856fc945bbd4dadaccd0cf662ea0c79215fc27e73166"
+    },
+    "source-delivery-receipt.json": {
+      "id": 923285190,
+      "bytes": 6007,
+      "sha256": "397db13f177eb6e69ac957ff48cbc3ac9399419437db2b108e6dc310fe7ac74f"
+    },
+    "DEPENDENCY-SOURCES.md": {
+      "id": 923218176,
+      "bytes": 3599,
+      "sha256": "f08554a1f64facd9fd0e2ae403489724665cb784c103c2efe4748c1ec6aad9a8"
+    },
+    "ratefreak-0.1.7-linux-amd64-online.tar.gz": {
+      "id": 923610762,
+      "bytes": 3870513,
+      "sha256": "b847dde6f803b24113c51a46c70bc35614dc14ef5186d594cdd4406d5d07364d"
+    },
+    "packaging-qualification.json": {
+      "id": 923610760,
+      "bytes": 9812,
+      "sha256": "947e938b1f6e08c965c3c6c420f3d4fb30b735a4ff5a25554f1af1d252c22f73"
+    },
+    "SHA256SUMS": {
+      "id": 923610761,
+      "bytes": 648,
+      "sha256": "ab572a762ec357582b4d08d4f9371288239228ebe1fec3ff63b32cdce8e4275c"
+    },
+    "SOURCE-SHA256SUMS": {
+      "id": 923218350,
+      "bytes": 1788,
+      "sha256": "284d69585e6616f0055d01d4f6041730e6426e7ebf781e10510ce0e9d8727cb1"
+    },
+    "reviewed-source-materials-0.1.7.tar.gz.part001": {
+      "id": 918202657,
+      "bytes": 1700000000,
+      "sha256": "e351f5e4e56dea9f030778a783c5a6150624ff42ea610f8ba05cf4930a3a97ba"
+    },
+    "reviewed-source-materials-0.1.7.tar.gz.part002": {
+      "id": 918202692,
+      "bytes": 1700000000,
+      "sha256": "9d6a9cd21da26958cef7d8510a13563ebf148e4273fc905eeab37c67426ec562"
+    },
+    "reviewed-source-materials-0.1.7.tar.gz.part003": {
+      "id": 918202679,
+      "bytes": 1700000000,
+      "sha256": "cd4f70bb653c04cc8c0b25467f8489cb19d2042238e4d3005243f9c7efa7afb9"
+    },
+    "reviewed-source-materials-0.1.7.tar.gz.part004": {
+      "id": 918202658,
+      "bytes": 846094172,
+      "sha256": "3661ca0a97fdb6fff1e7252bf335df414b79bd23b267e22d62f47ddbe2e18c57"
+    }
+  }
+}

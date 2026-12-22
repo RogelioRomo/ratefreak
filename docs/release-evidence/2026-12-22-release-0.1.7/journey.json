@@ -1,0 +1,18 @@
+{
+  "capacity": {
+    "available_bytes": 91005857792,
+    "required_bytes": 25769803776
+  },
+  "complete": true,
+  "installer_sha256": "b847dde6f803b24113c51a46c70bc35614dc14ef5186d594cdd4406d5d07364d",
+  "online_release_sha256": "16c3baa2e5ba84a9d7be490a1dd8567f5c5ede1497b2c94ecfad0a9a3c8bf6b0",
+  "operator_sha256": "62321862991a1d2b71a99119a34348b858f6ebf32067ae848e0652aff3d7d8b8",
+  "publication_digest": "sha256:aaef08223f113cfeb0b8db93f4a256384be7ff798951c5dcc80134569f945db2",
+  "retained_app_evidence": "historical receipts retain their original image/operator scope",
+  "revision": "b57383e8c416ad248a52c5f2ac4b5c80bf81f76b",
+  "scope": "exact downloaded CLI startup/HTTPS; fresh and online upgrade journeys when recorded",
+  "seconds": 169.551,
+  "source_receipt_sha256": "397db13f177eb6e69ac957ff48cbc3ac9399419437db2b108e6dc310fe7ac74f",
+  "source_reference_sha256": "d6688c151cfc668a868d856fc945bbd4dadaccd0cf662ea0c79215fc27e73166",
+  "version": "0.1.7"
+}
