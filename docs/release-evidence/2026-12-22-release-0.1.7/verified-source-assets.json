@@ -1,0 +1,114 @@
+[
+  {
+    "digest": "sha256:6fca08c40ab0222d4fc3fde9dd430c7abc6c3d36b513c22a95ce4160c7a9ceda",
+    "id": 923218546,
+    "name": "delivery-tools-source.tar.gz",
+    "size": 43916,
+    "state": "uploaded"
+  },
+  {
+    "digest": "sha256:62321862991a1d2b71a99119a34348b858f6ebf32067ae848e0652aff3d7d8b8",
+    "id": 923218701,
+    "name": "delivery-tools.json",
+    "size": 6900,
+    "state": "uploaded"
+  },
+  {
+    "digest": "sha256:63a1aca3a2fef6a752ecf9824b1cf56d11df99da17c1bf9502f4db93bd2d38db",
+    "id": 923218875,
+    "name": "dependency-sources-001.tar.gz",
+    "size": 70325847,
+    "state": "uploaded"
+  },
+  {
+    "digest": "sha256:c2bfe6cf3a20dc4242c95d27d79d2926e66cb3c782b56470f6cdae5d6f586de7",
+    "id": 923219295,
+    "name": "dependency-sources-002.tar.gz",
+    "size": 483231724,
+    "state": "uploaded"
+  },
+  {
+    "digest": "sha256:1ef10ece1afc51bb654fab8367a4f3c062be432863d08a7769c049fea64a69fd",
+    "id": 923220901,
+    "name": "dependency-sources-003.tar.gz",
+    "size": 491236090,
+    "state": "uploaded"
+  },
+  {
+    "digest": "sha256:e9e8474e22406ae3dc180c191da6856cf7a305326b1febda0ef8041831ad7fd7",
+    "id": 923222098,
+    "name": "dependency-sources-004.tar.gz",
+    "size": 474745891,
+    "state": "uploaded"
+  },
+  {
+    "digest": "sha256:2c2293c66bbca2e717afb7f48ab94f75e5a274689bbfbeaad94bf1a509a0bff7",
+    "id": 923223806,
+    "name": "dependency-sources-005.tar.gz",
+    "size": 486779082,
+    "state": "uploaded"
+  },
+  {
+    "digest": "sha256:fda8cd543a8f6363ff8691047ea2b5a95da378d16288bb995bf365a358ddce3c",
+    "id": 923225150,
+    "name": "dependency-sources-006.tar.gz",
+    "size": 1040211711,
+    "state": "uploaded"
+  },
+  {
+    "digest": "sha256:96b3bd9b927b3b441129e6267f7feb5e80b6db6fe58aa136b23a76c95df8cec8",
+    "id": 923228061,
+    "name": "dependency-sources-007.tar.gz",
+    "size": 2686667,
+    "state": "uploaded"
+  },
+  {
+    "digest": "sha256:fcf476a7c5b5513d343fec297b1ab572d745a9c0adb1e9dc7c64aa316d40965d",
+    "id": 923228317,
+    "name": "dependency-sources-008.tar.gz",
+    "size": 679185236,
+    "state": "uploaded"
+  },
+  {
+    "digest": "sha256:dfd0f0a3a39267deb42dcc1adce539fc1accf8aa3266807d0d4215dfef14f166",
+    "id": 923250745,
+    "name": "dependency-sources-009.tar.gz",
+    "size": 514874973,
+    "state": "uploaded"
+  },
+  {
+    "digest": "sha256:d81b8bcd59d00a8736498e4971b0f5353fac2c1fd7aa153bd771391dd0fe863c",
+    "id": 923252294,
+    "name": "dependency-sources-010.tar.gz",
+    "size": 490527324,
+    "state": "uploaded"
+  },
+  {
+    "digest": "sha256:af83f9ae76bb8bd260c438fb2ec61f22231e6e010445e045c81045e075604d33",
+    "id": 923271866,
+    "name": "dependency-sources-011.tar.gz",
+    "size": 402472656,
+    "state": "uploaded"
+  },
+  {
+    "digest": "sha256:623bf576db3411b6385c633bc6d3b54561717e2775f76dc782250de836cc46f9",
+    "id": 923273300,
+    "name": "dependency-sources-012.tar.gz",
+    "size": 402472690,
+    "state": "uploaded"
+  },
+  {
+    "digest": "sha256:0b486e36632152484cf654865e6ddc2497c4a23ab7cbcb21793ef40bbea52ef2",
+    "id": 923274563,
+    "name": "dependency-sources-013.tar.gz",
+    "size": 403310955,
+    "state": "uploaded"
+  },
+  {
+    "digest": "sha256:04b1000cecc4567337cffbefee92e6de7341ec0c8052b65478d850e72373fe19",
+    "id": 923285450,
+    "name": "sources-manifest.json",
+    "size": 279815,
+    "state": "uploaded"
+  }
+]

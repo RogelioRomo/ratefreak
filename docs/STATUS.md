@@ -1,49 +1,38 @@
 # Current project status
 
-Updated: 2026-12-21. See the [documentation index](README.md) for current guides.
+Updated: 2026-12-22. See the [documentation index](README.md) for current guides.
 
 The first-release product scope and online-only release implementation are
 integrated into `main`. Implementation and qualification of the
 [online-only release plan](superpowers/plans/2026-12-02-online-only-release.md)
 are complete.
 
-## Next release: 0.1.7 (in preparation)
+## Current release: 0.1.7
 
-Root `VERSION` and the web package now identify 0.1.7. See the
-[draft release notes](releases/0.1.7.md). Qualification and publication are pending;
-0.1.6 remains the published installation baseline.
-
-The [corrected candidate review](release-evidence/2026-12-21-official-0.1.7/README.md)
-records 15 passing release checks, 861 backend tests, complete local source
-coverage and current dependency/native assessments. The owner accepted the
-documented open Caddy risk specifically for 0.1.7 publication on 2026-12-21.
-Hosted source delivery and exact-installer acceptance remain pending.
-
-## Current release: 0.1.6
-
-[v0.1.6](https://github.com/RogelioRomo/ratefreak/releases/tag/v0.1.6) is public and
-latest. The Linux amd64 online installer is **3,869,498 bytes**. Fresh HTTPS
-installation and a **0.1.5 → 0.1.6** online upgrade passed. All **27** published
+[v0.1.7](https://github.com/RogelioRomo/ratefreak/releases/tag/v0.1.7) is public and
+latest. The Linux amd64 online installer is **3,870,513 bytes**. Fresh HTTPS
+installation and a **0.1.6 → 0.1.7** online upgrade passed. All **27** published
 assets passed anonymous download and SHA-256 verification (23 canonical assets
 plus four retained source-intake parts).
 
-Includes Node runtime and dependency security updates, Google OAuth v3 profile
-parsing/session validation, mobile layouts and shared-control fixes. See the [release
-evidence](release-evidence/2026-12-16-release-0.1.6/README.md).
+Includes MusicBrainz search/contention fixes, ratings and collection improvements,
+mobile navigation and unread notifications, and official semver security updates.
+See the [release notes](releases/0.1.7.md) and
+[release evidence](release-evidence/2026-12-22-release-0.1.7/README.md).
 
 The five v0.1.0 runtime image archives and the v0.1.1 combined offline installer
 were removed from GitHub Releases. Historical sources, notices, public
 qualification records, tags and GHCR images remain available. The original
 v0.1.1 notices and manifest are now standalone assets. Historical manifests and
-checksums still describe withdrawn runtime files; use v0.1.6 for installation.
+checksums still describe withdrawn runtime files; use v0.1.7 for installation.
 
 ## Current instructions
 
-The official 0.1.6 candidate, complete source delivery, anonymous image acquisition,
-exact online-installer fresh/0.1.5 upgrade acceptance and public asset verification
+The official 0.1.7 candidate, complete source delivery, anonymous image acquisition,
+exact online-installer fresh/0.1.6 upgrade acceptance and public asset verification
 passed. Caddy TLS/IDNA GO-2026-7051 remains open with the owner's explicit risk
-acceptance for 0.1.6 publication. Infrastructure and broader physical mobile
-coverage retain their recorded limits. See the [release evidence](release-evidence/2026-12-16-release-0.1.6/README.md)
+acceptance for 0.1.7 publication. Infrastructure and broader physical mobile
+coverage retain their recorded limits. See the [release evidence](release-evidence/2026-12-22-release-0.1.7/README.md)
 and [security report](security-validation-2026-12-15.md).
 
 - Follow the [online installation and upgrade guide](self-hosting.md#online-release-downloads).
