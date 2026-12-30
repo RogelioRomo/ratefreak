@@ -34,10 +34,10 @@ internal static class DiscogsMapping
             if (year == 0) year = null;
             if (year is < 1 or > 9999) throw Invalid();
         }
-        // Allowlist CC0 fields only. Never retain raw responses, images, marketplace or user data.
-        var source = new DiscogsSource(id, fetchedAt.AddHours(4));
+        // Keep allowlisted metadata and a direct cover URL. Never fetch image bytes or retain raw responses.
+        var source = new DiscogsSource(id, fetchedAt.AddHours(4)) { ArtworkChecked = true };
         var metadata = JsonSerializer.SerializeToElement(new { artistCredit = artist, firstReleaseDate = year?.ToString("D4", CultureInfo.InvariantCulture), discogsSource = source });
-        return new("discogs", id, "album", title, null, null, null, metadata);
+        return new("discogs", id, "album", title, null, null, DiscogsArtwork.Select(row, search), metadata);
     }
     private static string? Text(JsonElement row, string name, int max)
     {

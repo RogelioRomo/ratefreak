@@ -4,7 +4,7 @@ Implemented for the owner's personal, noncommercial instance. Discogs is a separ
 provider in discovery; MusicBrainz remains available for albums and songs. This is
 an implementation of the published API obligations, not a negotiated license or a
 guarantee that Discogs will approve every use. Recheck terms before opening the
-instance to others, monetizing it, or adding artwork.
+instance to others, monetizing it, or expanding artwork use beyond personal viewing.
 
 ## Setup
 
@@ -46,9 +46,11 @@ unavailable option, and its public capability reports `enabled: false`.
   or automatically merged. Searching both providers can produce separate entries
   for the same album. MusicBrainz fallback is an explicit provider choice.
 - We retain only title, artist credit, first-release year and the source identity.
-  A year stays a year; no January 1 date is invented. Raw JSON, images, tracklists,
-  user data, marketplace fields and provider ratings are not retained. Artwork
-  uses RateFreak's ordinary missing-cover fallback.
+  A year stays a year; no January 1 date is invented. Cover URLs from search results
+  and primary master images load directly from `https://i.discogs.com` in the browser.
+  The server never fetches, proxies, optimizes or caches image bytes. Raw JSON,
+  tracklists, user data, marketplace fields and provider ratings are not retained.
+  Missing or invalid URLs use the ordinary missing-cover fallback.
 - Requests use HTTPS, a unique RateFreak User-Agent with the configured contact,
   and an Authorization header. Redirects are disabled. Authorization and
   User-Agent headers are redacted in HTTP logs. Responses have a 1 MiB / depth-32
@@ -63,14 +65,14 @@ unavailable option, and its public capability reports `enabled: false`.
 The [API terms](https://support.discogs.com/hc/en-us/articles/360009334593-API-Terms-of-Use),
 checked 2026-12-30 (page last updated 2025-05-27), identify core metadata as CC0 but
 also impose API storage, freshness, attribution and commercial-use conditions.
-Images, user data and marketplace data have separate restrictions and are excluded.
+Images have separate restricted-data terms, are not CC0, and remain subject to their owners’ rights. This implementation supports personal, noncommercial viewing through direct image URLs. User and marketplace data remain excluded.
 
 Search and detail responses are cached in bounded process memory for five minutes.
 Expired entries are swept every minute. Imported provider fields are renewable
 snapshots, with their actual upstream fetch time preserved across cache hits:
 refresh starts after three hours, and fields expire at four hours. This leaves a
 margin before the terms' six-hour display limit. A one-minute worker refreshes
-bounded batches and clears expired fields, authoritative removals and disabled
+bounded batches, backfills cover URLs for older imports, and clears expired fields, authoritative removals and disabled
 provider content. Startup and stored-catalog HTTP reads also enforce cleanup;
 failed startup reconciliation blocks stored-catalog traffic.
 
@@ -88,7 +90,7 @@ non-affiliation/trademark disclaimer. RateFreak's MIT source license does not
 license Discogs content. Backups are private operational copies, not redistributable
 catalog dumps; restored instances must reconcile before serving catalog traffic.
 No bulk download, scrape, dataset export, marketplace bypass or paid API access is
-implemented. No Discogs artwork is fetched.
+implemented. Only the browser requests Discogs artwork directly; no server-side image downloader or cache is used.
 
 ## Validation
 
@@ -104,3 +106,9 @@ integration/readiness tests, 67 unit tests and 84 deployment tests passed. API a
 production web builds, web lint/type checking and whitespace checks passed. The
 first full integration run exposed a new fixture error (fixed) and a timing-sensitive
 MusicBrainz congestion failure; all affected tests passed in the focused rerun.
+
+Direct-cover follow-up: 1,310 web tests, 288 provider contracts and 51 focused
+integration tests passed, including older-import cover backfill. Lint, type checks
+and the production build passed. Live Discogs JSON checks confirmed direct CDN
+URLs for search results, previews and the existing imported album; image bytes
+were not fetched by the verification script or application server.

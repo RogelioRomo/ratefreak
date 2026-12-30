@@ -82,3 +82,14 @@ it.each([
   "https://coverartarchive.org/release/df86f3ac-6da2-3e5c-b4ba-5f8abb29ce51/front-500?target=http://localhost",
   "https://coverartarchive.org/release/df86f3ac-6da2-3e5c-b4ba-5f8abb29ce51/front-500\n"
 ])("rejects malformed release cover %s", reference => expect(supportedArtwork(reference)).toBeNull());
+
+it("renders Discogs covers directly without a proxy, optimizer or source rewriting", () => {
+  const reference = "https://i.discogs.com/signature/rs:fit/g:sm/q:90/h:600/w:600/cover.jpeg";
+  render(artwork(reference));
+  const image = screen.getByRole("img");
+  expect(image).toHaveAttribute("src", reference);
+  expect(image).not.toHaveAttribute("srcset");
+  expect(image).toHaveAttribute("referrerpolicy", "no-referrer");
+  fireEvent.error(image);
+  expect(screen.getByText("Artwork unavailable")).toBeVisible();
+});

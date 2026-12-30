@@ -38,7 +38,8 @@ public sealed class DiscogsLifecycle(RateFreakDbContext db, IEnumerable<IMediaPr
         if (provider?.Capability.Enabled != true) return;
         var cutoff = clock.GetUtcNow().AddHours(-3);
         var ids = await db.MediaExternalIds.AsNoTracking().Where(x => x.Provider == "discogs" &&
-            (x.LastSyncedAt == null || x.LastSyncedAt <= cutoff || x.LastSyncedAt > clock.GetUtcNow()))
+            (x.LastSyncedAt == null || x.LastSyncedAt <= cutoff || x.LastSyncedAt > clock.GetUtcNow() ||
+             db.MediaItems.Any(m => m.Id == x.MediaItemId && m.Title != "Unavailable Discogs album" && !EF.Functions.JsonContains(m.Metadata, """{"discogsSource":{"artworkChecked":true}}"""))))
             .OrderBy(x => x.Id.CompareTo(refreshState.Cursor) <= 0).ThenBy(x => x.Id).Select(x => x.Id).Take(20).ToArrayAsync(ct);
         foreach (var id in ids)
         {
@@ -59,7 +60,7 @@ public sealed class DiscogsLifecycle(RateFreakDbContext db, IEnumerable<IMediaPr
             if (details is null)
             {
                 item.RefreshProviderFields("Unavailable Discogs album", null, null, null, "{}", clock.GetUtcNow());
-                // Missing sources retry on the normal three-hour schedule.
+                // The last checked timestamp also backs off authoritative misses.
                 current.MarkSynchronized(clock.GetUtcNow());
             }
             else
@@ -71,7 +72,7 @@ public sealed class DiscogsLifecycle(RateFreakDbContext db, IEnumerable<IMediaPr
                 if (source.ExpiresAt <= clock.GetUtcNow() || fetchedAt > clock.GetUtcNow()) continue;
                 if (current.LastSyncedAt is null || current.LastSyncedAt <= fetchedAt)
                 {
-                    item.RefreshProviderFields(details.Title, null, null, null, details.Metadata.GetRawText(), clock.GetUtcNow());
+                    item.RefreshProviderFields(details.Title, null, null, details.ImageReference, details.Metadata.GetRawText(), clock.GetUtcNow());
                     current.MarkSynchronized(fetchedAt);
                 }
             }

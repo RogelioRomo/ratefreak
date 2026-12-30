@@ -19,7 +19,8 @@ export function CreditsScreen() {
     </section>
     <section className={styles.section} aria-labelledby="discogs-credit">
       <h2 id="discogs-credit">Discogs</h2>
-      <p>Selected album metadata is provided by <a href="https://www.discogs.com">Discogs</a> under CC0, subject to the <a href="https://support.discogs.com/hc/en-us/articles/360009334593-API-Terms-of-Use">Discogs API Terms of Use</a>. Discogs images, marketplace data and user data are not imported.</p>
+      <p>Selected album metadata is provided by <a href="https://www.discogs.com">Discogs</a> under CC0, subject to the <a href="https://support.discogs.com/hc/en-us/articles/360009334593-API-Terms-of-Use">Discogs API Terms of Use</a>. Cover artwork loads directly from Discogs without server downloads or image caching. Marketplace and user data are not imported.</p>
+      <p>Discogs artwork is separate from CC0 metadata and remains subject to its owners’ rights and Discogs’ restricted-data terms.</p>
       <p>This application uses Discogs’ API but is not affiliated with, sponsored or endorsed by Discogs. ‘Discogs’ is a trademark of Zink Media, LLC.</p>
     </section>
     <section className={styles.section} aria-labelledby="igdb-credit">

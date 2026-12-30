@@ -35,3 +35,11 @@ it("allows development debugging and hot reload only in development", () => {
   expect(csp).toContain("'unsafe-eval'");
   expect(csp).toContain("connect-src 'self' ws: wss:");
 });
+
+it("allows direct Discogs artwork only from its image CDN", () => {
+  const csp = headers().get("Content-Security-Policy")!;
+  const images = csp.split("; ").find(part => part.startsWith("img-src "))!;
+  expect(images).toContain("https://i.discogs.com");
+  expect(images).not.toContain("https://*.discogs.com");
+  expect(csp).toContain("connect-src 'self';");
+});

@@ -11,7 +11,8 @@ namespace RateFreak.ProviderContractTests;
 public sealed class DiscogsTests
 {
     private static CancellationToken Ct => TestContext.Current.CancellationToken;
-    private const string Master = """{"id":13814,"title":"Nevermind","year":1991,"artists":[{"name":"Nirvana"}],"images":[{"uri":"https://example.test/cover.jpg"}],"lowest_price":25,"community":{"rating":{"average":4.5}},"tracklist":[{"title":"Example track"}]}""";
+    private const string Cover = "https://i.discogs.com/signature/rs:fit/g:sm/q:90/h:600/w:600/cover.jpeg";
+    private const string Master = """{"id":13814,"title":"Nevermind","year":1991,"artists":[{"name":"Nirvana"}],"images":[{"type":"primary","uri":"https://i.discogs.com/signature/rs:fit/g:sm/q:90/h:600/w:600/cover.jpeg"}],"lowest_price":25,"community":{"rating":{"average":4.5}},"tracklist":[{"title":"Example track"}]}""";
     private sealed class Handler(Func<HttpRequestMessage, CancellationToken, Task<HttpResponseMessage>> send) : HttpMessageHandler
     {
         protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken ct) => send(request, ct);
@@ -34,7 +35,7 @@ public sealed class DiscogsTests
         using var client = new HttpClient(handler); var clock = new ManualClock(); using var gate = new DiscogsRequestGate(clock);
         var result = await Provider(client, gate, clock).GetDetailsAsync("013814", "album", Ct);
         Assert.NotNull(result); Assert.Equal("13814", result.ExternalId); Assert.Equal("Nevermind", result.Title);
-        Assert.Null(result.ImageReference); Assert.Null(result.ReleaseDate); Assert.Null(result.Description);
+        Assert.Equal(Cover, result.ImageReference); Assert.True(result.DiscogsSource!.ArtworkChecked); Assert.Null(result.ReleaseDate); Assert.Null(result.Description);
         Assert.Equal("Nirvana", result.Metadata.GetProperty("artistCredit").GetString());
         Assert.Equal("1991", result.Metadata.GetProperty("firstReleaseDate").GetString());
         Assert.Equal(clock.GetUtcNow().AddHours(4), result.DiscogsSource!.ExpiresAt);
@@ -51,11 +52,11 @@ public sealed class DiscogsTests
             Assert.Equal("/database/search", uri.AbsolutePath);
             Assert.Contains("type=master", uri.Query); Assert.Contains("per_page=20&page=2", uri.Query);
             Assert.Contains("q=AC%2FDC%20%26%20Live", uri.Query);
-            return Task.FromResult(Json("""{"pagination":{"pages":900},"results":[{"id":13814,"type":"master","title":"Nirvana - Nevermind","year":"1991","cover_image":"https://example.test/image"}]}"""));
+            return Task.FromResult(Json("""{"pagination":{"pages":900},"results":[{"id":13814,"type":"master","title":"Nirvana - Nevermind","year":"1991","cover_image":"https://i.discogs.com/signature/rs:fit/g:sm/q:90/h:600/w:600/cover.jpeg"}]}"""));
         });
         using var client = new HttpClient(handler); using var gate = new DiscogsRequestGate(TimeProvider.System);
         var result = await Provider(client, gate).SearchAsync("AC/DC & Live", "album", 2, Ct);
-        Assert.Equal(1, calls); Assert.Equal(500, result.TotalPages); Assert.Null(Assert.Single(result.Items).ImageReference);
+        Assert.Equal(1, calls); Assert.Equal(500, result.TotalPages); Assert.Equal(Cover, Assert.Single(result.Items).ImageReference);
     }
     [Theory]
     [InlineData("{}")]
@@ -145,6 +146,44 @@ public sealed class DiscogsTests
         clock.Advance(TimeSpan.FromSeconds(2));
         var second = await Assert.ThrowsAsync<MediaProviderException>(() => provider.GetDetailsAsync("13814", "album", Ct));
         Assert.Equal(58, second.RetryAfterSeconds); Assert.Equal(1, calls);
+    }
+
+    [Theory]
+    [InlineData("https://evil.test/image.jpg")]
+    [InlineData("http://i.discogs.com/signature/cover.jpg")]
+    [InlineData("https://i.discogs.com.evil.test/signature/cover.jpg")]
+    [InlineData("https://i.discogs.com@evil.test/cover.jpg")]
+    [InlineData("https://i.discogs.com:443/signature/cover.jpg")]
+    [InlineData("https://i.discogs.com/signature/cover.svg")]
+    [InlineData("https://i.discogs.com/signature/cover.jpg?target=http://localhost")]
+    [InlineData("https://i.discogs.com/signature/cover.jpg#fragment")]
+    [InlineData("https://i.discogs.com/signature/cover.jpg\n")]
+    [InlineData("https://i.discogs.com/../cover.jpg")]
+    public async Task Unsafe_optional_artwork_is_ignored_without_losing_album_metadata(string url)
+    {
+        var body = System.Text.Json.JsonSerializer.Serialize(new { id = 13814, title = "Album", images = new[] { new { type = "primary", uri = url } } });
+        using var handler = new Handler((_, _) => Task.FromResult(Json(body))); using var client = new HttpClient(handler); using var gate = new DiscogsRequestGate(TimeProvider.System);
+        var result = await Provider(client, gate).GetDetailsAsync("13814", "album", Ct);
+        Assert.NotNull(result); Assert.Equal("Album", result.Title); Assert.Null(result.ImageReference);
+    }
+    [Fact]
+    public async Task Primary_cover_is_preferred_without_fetching_image_bytes()
+    {
+        var calls = 0;
+        using var handler = new Handler((_, _) => { calls++; return Task.FromResult(Json("""{"id":13814,"title":"Album","images":[{"type":"secondary","uri":"https://i.discogs.com/signature/back.jpg"},{"type":"primary","uri":"https://i.discogs.com/signature/front.jpg"}]}""")); });
+        using var client = new HttpClient(handler); using var gate = new DiscogsRequestGate(TimeProvider.System);
+        var result = await Provider(client, gate).GetDetailsAsync("13814", "album", Ct);
+        Assert.Equal("https://i.discogs.com/signature/front.jpg", result!.ImageReference); Assert.Equal(1, calls);
+    }
+    [Theory]
+    [InlineData("null")]
+    [InlineData("{}")]
+    [InlineData("[null,42,{}]")]
+    public async Task Missing_or_malformed_optional_images_keep_album_importable(string images)
+    {
+        using var handler = new Handler((_, _) => Task.FromResult(Json("{\"id\":13814,\"title\":\"Album\",\"images\":" + images + "}")));
+        using var client = new HttpClient(handler); using var gate = new DiscogsRequestGate(TimeProvider.System);
+        Assert.Null((await Provider(client, gate).GetDetailsAsync("13814", "album", Ct))!.ImageReference);
     }
 
 }

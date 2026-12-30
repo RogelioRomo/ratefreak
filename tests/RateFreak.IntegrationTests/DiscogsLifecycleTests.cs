@@ -25,21 +25,24 @@ public sealed class DiscogsLifecycleTests(AccountDatabase database) : IClassFixt
     }
     private sealed class Provider(Clock clock) : IMediaProvider
     {
+        public Dictionary<string, int> CallsById { get; } = [];
         public bool Fail { get; set; }
+        public string? Image { get; set; }
         public bool Missing { get; set; }
         public HashSet<string> InvalidIds { get; } = [];
         public ProviderCapability Capability => new("discogs", true, ["album"], "Discogs", "https://www.discogs.com");
         public Task<ExternalSearchPage> SearchAsync(string query, string type, int page, CancellationToken ct, string? artist = null) => throw new NotSupportedException();
         public Task<ExternalMediaResult?> GetDetailsAsync(string id, string type, CancellationToken ct)
         {
+            CallsById[id] = CallsById.GetValueOrDefault(id) + 1;
             if (InvalidIds.Contains(id)) throw new MediaProviderException(ProviderFailure.InvalidResponse);
             if (Fail) throw new MediaProviderException(ProviderFailure.Unavailable);
-            return Task.FromResult<ExternalMediaResult?>(Missing ? null : new("discogs", id, "album", "Refreshed title", null, null, null,
-                JsonSerializer.SerializeToElement(new { artistCredit = "Artist", discogsSource = new DiscogsSource(id, clock.Now.AddHours(4)) })));
+            return Task.FromResult<ExternalMediaResult?>(Missing ? null : new("discogs", id, "album", "Refreshed title", null, null, Image,
+                JsonSerializer.SerializeToElement(new { artistCredit = "Artist", discogsSource = new DiscogsSource(id, clock.Now.AddHours(4)) { ArtworkChecked = true } })));
         }
     }
     private RateFreakDbContext Db() => new(new DbContextOptionsBuilder<RateFreakDbContext>().UseNpgsql(database.ConnectionString).Options);
-    private static MediaItem Album(string id, Clock clock) => new("album", "Original title", metadata: JsonSerializer.Serialize(new { discogsSource = new DiscogsSource(id, clock.Now.AddHours(4)) }));
+    private static MediaItem Album(string id, Clock clock) => new("album", "Original title", metadata: JsonSerializer.Serialize(new { discogsSource = new DiscogsSource(id, clock.Now.AddHours(4)) { ArtworkChecked = true } }));
 
     [Fact]
     public async Task Expiry_removes_only_provider_fields_and_preserves_opinions_and_memberships()
@@ -132,6 +135,23 @@ public sealed class DiscogsLifecycleTests(AccountDatabase database) : IClassFixt
         await lifecycle.RefreshAsync(Ct); await lifecycle.RefreshAsync(Ct); db.ChangeTracker.Clear();
         foreach (var mapping in ordered.Skip(20))
             Assert.Equal("Refreshed title", (await db.MediaItems.SingleAsync(x => x.Id == mapping.MediaItemId, Ct)).Title);
+    }
+
+    [Theory]
+    [InlineData("https://i.discogs.com/signature/front.jpg")]
+    [InlineData(null)]
+    public async Task Legacy_imports_are_checked_once_for_direct_cover_urls(string? image)
+    {
+        await using var db = Db(); var clock = new Clock(DateTimeOffset.FromUnixTimeMilliseconds(DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()));
+        var provider = new Provider(clock) { Image = image }; var id = image is null ? "30001" : "30000";
+        var album = new MediaItem("album", "Legacy album", metadata: JsonSerializer.Serialize(new { discogsSource = new DiscogsSource(id, clock.Now.AddHours(4)) }));
+        db.AddRange(album, new MediaExternalId(album.Id, "discogs", "master", id, lastSyncedAt: clock.Now)); await db.SaveChangesAsync(Ct);
+        var lifecycle = new DiscogsLifecycle(db, [provider], Options.Create(new DiscogsOptions { Enabled = true }), clock, new DiscogsRefreshState());
+        for (var round = 0; round < 4; round++) await lifecycle.RefreshAsync(Ct);
+        db.ChangeTracker.Clear();
+        var result = await db.MediaItems.SingleAsync(m => m.Id == album.Id, Ct);
+        Assert.Equal(image, result.ImageReference); Assert.True(DiscogsSource.FromMetadata(result.Metadata)!.ArtworkChecked);
+        var calls = provider.CallsById[id]; await lifecycle.RefreshAsync(Ct); Assert.Equal(calls, provider.CallsById[id]);
     }
 
 }
