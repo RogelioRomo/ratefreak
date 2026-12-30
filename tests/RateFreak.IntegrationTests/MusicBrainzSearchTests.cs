@@ -10,6 +10,13 @@ namespace RateFreak.IntegrationTests;
 public sealed class MusicBrainzSearchTests
 {
     private static CancellationToken Ct => TestContext.Current.CancellationToken;
+    // This test owns queue occupancy and cancellation; wall time must not release its waiters.
+    private sealed class PausedQueueClock : TimeProvider
+    {
+        public override long GetTimestamp() => 0;
+        public override ITimer CreateTimer(TimerCallback callback, object? state, TimeSpan dueTime, TimeSpan period) =>
+            new Timer(callback, state, Timeout.InfiniteTimeSpan, Timeout.InfiniteTimeSpan);
+    }
     private sealed class Transport : HttpMessageHandler
     {
         public Uri? LastUri;
@@ -26,9 +33,10 @@ public sealed class MusicBrainzSearchTests
             return Task.FromResult(response);
         }
     }
-    private static ApiFactory Factory(Transport transport) => new(configureServices: services =>
+    private static ApiFactory Factory(Transport transport, MusicBrainzRequestGate? gate = null) => new(configureServices: services =>
     {
         ProviderTestAuthentication.Configure(services);
+        if (gate is not null) services.AddSingleton(gate);
         services.PostConfigure<MusicBrainzOptions>(o => { o.Enabled = true; o.Contact = "https://example.test/contact"; });
         services.AddHttpClient("musicbrainz").ConfigurePrimaryHttpMessageHandler(() => transport);
     });
@@ -77,7 +85,8 @@ public sealed class MusicBrainzSearchTests
     [Fact]
     public async Task Local_congestion_is_distinguished_without_contacting_musicbrainz()
     {
-        using var transport = new Transport(); await using var factory = Factory(transport); using var client = factory.CreateClient();
+        using var controlledGate = new MusicBrainzRequestGate(new PausedQueueClock());
+        using var transport = new Transport(); await using var factory = Factory(transport, controlledGate); using var client = factory.CreateClient();
         using var occupied = new CancellationTokenSource();
         var gate = factory.Services.GetRequiredService<MusicBrainzRequestGate>();
         await gate.EnterAsync(Ct);
