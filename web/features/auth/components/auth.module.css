@@ -47,3 +47,7 @@
   .form, .form fieldset { gap: 1rem; }
   .footer { padding-top: 1rem; }
 }
+
+.keepSignedIn { display: flex; align-items: center; gap: 0.75rem; font-size: 0.9375rem; }
+.keepSignedIn input { width: 1.125rem; height: 1.125rem; accent-color: var(--accent); }
+.sessionHint { color: var(--muted); font-size: 0.8125rem; line-height: 1.6; }

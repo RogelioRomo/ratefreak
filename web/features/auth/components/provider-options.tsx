@@ -11,7 +11,7 @@ import type { ExternalProvider } from "../interfaces/external-provider";
 import type { ProviderOptionsProps } from "../interfaces/provider-options-props";
 import styles from "./external.module.css";
 const label = { google: "Google", github: "GitHub" };
-export function ProviderOptions({ linked }: ProviderOptionsProps) {
+export function ProviderOptions({ linked, keepSignedIn = false }: ProviderOptionsProps) {
   const session = useSession();
   const query = useQuery({ queryKey: ["external", "providers"], queryFn: ({ signal }) => getProviders(signal), staleTime: 60_000, retry: false });
   const busy = useRef(false);
@@ -30,7 +30,7 @@ export function ProviderOptions({ linked }: ProviderOptionsProps) {
     busy.current = true; setStarting(provider); setError(null);
     try {
       const navigate = async () => {
-        const url = await startExternal(provider, linked !== undefined);
+        const url = await startExternal(provider, linked !== undefined, keepSignedIn);
         navigateToProvider(url);
       };
       if (linked !== undefined) await navigate();

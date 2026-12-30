@@ -61,6 +61,12 @@ internal static class ApiSecurity
             options.Cookie.SecurePolicy = development ? CookieSecurePolicy.SameAsRequest : CookieSecurePolicy.Always;
             options.ExpireTimeSpan = TimeSpan.FromHours(12);
             options.SlidingExpiration = true;
+            options.Events.OnSigningIn = context =>
+            {
+                if (context.Properties.IsPersistent)
+                    context.Properties.ExpiresUtc = (options.TimeProvider ?? TimeProvider.System).GetUtcNow().AddDays(30);
+                return Task.CompletedTask;
+            };
             options.Events.OnRedirectToLogin = context => Status(context, StatusCodes.Status401Unauthorized);
             options.Events.OnRedirectToAccessDenied = context => Status(context, StatusCodes.Status403Forbidden);
         });
