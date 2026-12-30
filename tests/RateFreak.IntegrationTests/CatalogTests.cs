@@ -26,6 +26,7 @@ public sealed class CatalogTests(AccountDatabase database) : IClassFixture<Accou
     }
 
     [Theory]
+    [InlineData("sort=invalid")]
     [InlineData("page=0")]
     [InlineData("page=10001")]
     [InlineData("page=2147483648")]
@@ -178,6 +179,43 @@ public sealed class CatalogTests(AccountDatabase database) : IClassFixture<Accou
         var response = await client.GetAsync("/api/v1/media?q=" + Uri.EscapeDataString(" " + new string('x', 200) + " "),
             TestContext.Current.CancellationToken);
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+    }
+
+    [Theory]
+    [InlineData("newest", "Beta", "Alpha", "Gamma")]
+    [InlineData("oldest", "Gamma", "Alpha", "Beta")]
+    [InlineData("title_asc", "Alpha", "Beta", "Gamma")]
+    [InlineData("title_desc", "Gamma", "Beta", "Alpha")]
+    [InlineData("release_newest", "Alpha", "Beta", "Gamma")]
+    [InlineData("release_oldest", "Beta", "Alpha", "Gamma")]
+    public async Task Sort_orders_all_results_before_pagination(string sort, params string[] expected)
+    {
+        var ct = TestContext.Current.CancellationToken;
+        var prefix = "Sort " + Guid.NewGuid().ToString("N") + " ";
+        await using var context = CreateContext();
+        var alpha = new MediaItem("movie", prefix + "Alpha", releaseDate: new DateOnly(2024, 1, 1));
+        var beta = new MediaItem("movie", prefix + "Beta", releaseDate: new DateOnly(2000, 1, 1));
+        var gamma = new MediaItem("movie", prefix + "Gamma");
+        context.AddRange(alpha, beta, gamma);
+        context.Entry(alpha).Property(x => x.CreatedAt).CurrentValue = DateTimeOffset.Parse("2020-01-02T00:00:00Z");
+        context.Entry(beta).Property(x => x.CreatedAt).CurrentValue = DateTimeOffset.Parse("2020-01-03T00:00:00Z");
+        context.Entry(gamma).Property(x => x.CreatedAt).CurrentValue = DateTimeOffset.Parse("2020-01-01T00:00:00Z");
+        await context.SaveChangesAsync(ct);
+        try
+        {
+            await using var factory = new ApiFactory(connectionString: database.ConnectionString);
+            using var client = factory.CreateClient();
+            for (var page = 1; page <= 3; page++)
+            {
+                var result = await client.GetFromJsonAsync<JsonElement>($"/api/v1/media?q={Uri.EscapeDataString(prefix)}&sort={sort}&pageSize=1&page={page}", ct);
+                Assert.Equal(prefix + expected[page - 1], result.GetProperty("items")[0].GetProperty("title").GetString());
+            }
+        }
+        finally
+        {
+            context.RemoveRange(alpha, beta, gamma);
+            await context.SaveChangesAsync(ct);
+        }
     }
 
     private RateFreakDbContext CreateContext() => new(new DbContextOptionsBuilder<RateFreakDbContext>()
