@@ -28,6 +28,13 @@ internal sealed class MediaImportService(RateFreakDbContext context, IMediaProvi
         if (details.Provider != providerName || details.ExternalId != identity.ExternalId || details.Type != type)
             throw new MediaProviderException(ProviderFailure.InvalidResponse);
         await using var transaction = await context.Database.BeginTransactionAsync(cancellationToken);
+        if (identity.Provider == "discogs")
+        {
+            await RateFreak.Infrastructure.Providers.Discogs.DiscogsLifecycle.AcquireWriterAsync(context, cancellationToken);
+            var source = DiscogsSource.FromMetadata(details.Metadata);
+            if (source?.Id != identity.ExternalId || source.ExpiresAt <= clock.GetUtcNow() || source.ExpiresAt > clock.GetUtcNow().AddHours(4))
+                throw new MediaProviderException(ProviderFailure.InvalidResponse);
+        }
         var sourceImage = details.ImageReference;
         if (tmdb)
         {
@@ -45,7 +52,7 @@ internal sealed class MediaImportService(RateFreakDbContext context, IMediaProvi
         try { item = new MediaItem(type, details.Title, details.Description, details.ReleaseDate, details.ImageReference, details.Metadata.GetRawText()); }
         catch (Exception ex) when (ex is ArgumentException or JsonException or InvalidOperationException)
         { throw new MediaProviderException(ProviderFailure.InvalidResponse); }
-        var mapping = new MediaExternalId(item.Id, identity.Provider, identity.Namespace, identity.ExternalId, identity.ExternalUrl, clock.GetUtcNow());
+        var mapping = new MediaExternalId(item.Id, identity.Provider, identity.Namespace, identity.ExternalId, identity.ExternalUrl, identity.Provider == "discogs" ? DiscogsSource.FromMetadata(details.Metadata)!.ExpiresAt.AddHours(-4) : clock.GetUtcNow());
         try
         {
             context.Add(item);

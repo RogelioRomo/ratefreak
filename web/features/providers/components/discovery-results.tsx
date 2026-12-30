@@ -1,4 +1,5 @@
 'use client';
+import { DiscogsAttribution } from "@/features/providers/components/discogs-attribution";
 import { Pagination } from "@/components/ui/pagination";
 import Link from 'next/link';
 import { BrowseLink, useBrowseRestoration } from '@/shared/navigation/browse-navigation';
@@ -46,5 +47,5 @@ function DiscoveryResult({ item, identity, id, checking, hidden, onResolved, sou
   return <li hidden={hidden}><BrowseLink source={source} className={styles.entry} href={previewHref(identity)} aria-labelledby={`external-${item.externalId}`}>
     <MediaArtwork reference={item.imageReference} title={item.title} type={item.type} loading={checking ? 'eager' : 'lazy'} onLoad={() => onResolved(id, true)} onUnavailable={() => onResolved(id, false)} />
     <h2 id={`external-${item.externalId}`}>{item.title}</h2>
-  </BrowseLink>{(item.type === 'song' || item.type === 'album') && <MusicMetadata metadata={item.metadata} compact />}<p className={styles.meta}>{mediaLabels[item.type]}{item.releaseDate ? ` · ${item.releaseDate.slice(0, 4)}` : ''}</p></li>;
+  </BrowseLink><DiscogsAttribution id={item.provider === "discogs" ? item.externalId : null} />{(item.type === 'song' || item.type === 'album') && <MusicMetadata metadata={item.metadata} compact />}<p className={styles.meta}>{mediaLabels[item.type]}{item.releaseDate ? ` · ${item.releaseDate.slice(0, 4)}` : ''}</p></li>;
 }

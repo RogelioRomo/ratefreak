@@ -1,4 +1,5 @@
 "use client";
+import { DiscogsAttribution } from "@/features/providers/components/discogs-attribution";
 import { Pagination } from "@/components/ui/pagination";
 import { BrowseLink, useBrowseRestoration } from "@/shared/navigation/browse-navigation";
 import Link from "next/link";
@@ -28,7 +29,7 @@ export function CatalogResults({ data, filters }: CatalogResultsProps) {
         <MediaArtwork reference={item.imageReference} title={item.title} type={item.type} />
         <h2 id={`title-${item.id}`}>{item.title}</h2>
       </BrowseLink>
-      <p className={styles.meta}>{mediaLabels[item.type]}{item.releaseDate ? ` · ${item.releaseDate.slice(0, 4)}` : ""}</p>
+      <DiscogsAttribution id={item.discogsSource?.id} /><p className={styles.meta}>{mediaLabels[item.type]}{item.releaseDate ? ` · ${item.releaseDate.slice(0, 4)}` : ""}</p>
     </li>)}</ul>
     <Pagination page={filters.page} totalPages={data.totalPages} label="Catalog pages" href={page => catalogHref({ ...filters, page })} />
   </section>;

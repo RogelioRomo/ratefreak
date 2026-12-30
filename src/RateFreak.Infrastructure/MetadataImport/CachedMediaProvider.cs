@@ -24,7 +24,7 @@ public sealed class CachedMediaProvider(IMediaProvider inner, ProviderMetadataCa
             throw new ArgumentException("Invalid provider identity.");
         EnsureEnabled(cancellationToken);
         var key = JsonSerializer.Serialize(new[] { identity.Provider, "details", type, identity.ExternalId });
-        return cache.GetAsync(key, TimeSpan.FromHours(1), ct => inner.GetDetailsAsync(identity.ExternalId, type, ct), cancellationToken);
+        return cache.GetAsync(key, Capability.Name == "discogs" ? TimeSpan.FromMinutes(5) : TimeSpan.FromHours(1), ct => inner.GetDetailsAsync(identity.ExternalId, type, ct), cancellationToken);
     }
 
     private void EnsureEnabled(CancellationToken ct)

@@ -1059,5 +1059,31 @@ class ProviderPackagingTests(unittest.TestCase):
             self.assertEqual(keep.read_bytes(), b'managed TMDB image')
             self.assertTrue((root / 'independent/igdb/igdb-policy.json').is_file())
 
+class DiscogsRuntimeTests(unittest.TestCase):
+    def test_token_is_loaded_from_a_private_file_only_for_enabled_api(self):
+        import entrypoint
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for name in ['proxy', 'runtime']:
+                path = root/name
+                path.write_text('a'*64+'\n')
+                path.chmod(0o600)
+            disabled = {'RATEFREAK_SETUP_SECRET_DISABLED': 'true'}
+            with patch.object(entrypoint, 'read_owned_file') as read:
+                _, env = entrypoint.runtime_command('api', root, [], disabled)
+                read.assert_not_called()
+                self.assertNotIn('Providers__Discogs__PersonalAccessToken', env)
+            enabled = {**disabled, 'Providers__Discogs__Enabled': 'true'}
+            with patch.object(entrypoint, 'read_owned_file', return_value=b'test-token\n') as read:
+                command, env = entrypoint.runtime_command('api', root, [], enabled)
+                read.assert_called_once_with(root/'discogs-token', 257, entrypoint.UID, entrypoint.GID)
+                self.assertEqual(env['Providers__Discogs__PersonalAccessToken'], 'test-token')
+                self.assertNotIn('test-token', ' '.join(command))
+            for token in [b'injected\r\nHeader:value', b'\xff', b'']:
+                with self.subTest(token=token), patch.object(entrypoint, 'read_owned_file', return_value=token):
+                    with self.assertRaises(entrypoint.StorageError):
+                        entrypoint.runtime_command('api', root, [], enabled)
 
-if __name__ == "__main__":unittest.main()
+if __name__ == '__main__':
+    unittest.main()

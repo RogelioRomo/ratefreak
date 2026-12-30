@@ -103,3 +103,7 @@ its secrets outside the installer and back them up as described in the guide.
 Built with .NET, Next.js and PostgreSQL. Licensed under the [MIT License](LICENSE).
 Third-party dependencies, metadata and artwork retain their own licenses and terms;
 matching dependency sources and notices are included with the release assets.
+
+Discogs is available as a separate, optional album provider for personal use;
+MusicBrainz remains available for albums and songs. See the
+[Discogs setup and API obligations](docs/discogs-provider.md) before enabling it.

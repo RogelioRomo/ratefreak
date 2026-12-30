@@ -347,6 +347,15 @@ def runtime_command(mode,directory,extra,environment):
         env['ConnectionStrings__Default']=connection(user,password,env)
         env['BrowserProxy__SharedSecret']=read_secret(directory/'proxy')
         if mode=='api':
+            if env.get('Providers__Discogs__Enabled', '').lower() == 'true':
+                # Optional provider credential: never interpolate it into Compose or a URL.
+                try:
+                    token = read_owned_file(directory/'discogs-token', 257, UID, GID).decode('ascii').strip()
+                except (OSError, UnicodeError) as error:
+                    raise StorageError('Discogs personal access token file is unavailable or invalid.') from error
+                if not re.fullmatch(r'[A-Za-z0-9_-]{1,256}', token):
+                    raise StorageError('Invalid Discogs personal access token file.')
+                env['Providers__Discogs__PersonalAccessToken'] = token
             if env.get('RATEFREAK_SETUP_SECRET_DISABLED')=='true':env.pop('Installation__SetupSecret',None)
             else:env['Installation__SetupSecret']=read_secret(directory/'setup')
         command=['/app/efbundle'] if migrating else ['dotnet','/app/RateFreak.Api.dll']

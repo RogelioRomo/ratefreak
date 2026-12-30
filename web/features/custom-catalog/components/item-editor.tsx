@@ -1,4 +1,6 @@
 "use client";
+import { useCurrentDiscogs } from "@/features/providers/hooks/use-current-discogs";
+import { DiscogsAttribution } from "@/features/providers/components/discogs-attribution";
 import Link from "next/link";
 import { resetFeeds } from "@/features/feeds/query/keys";
 import { useState } from "react";
@@ -20,12 +22,17 @@ export function ItemEditor({ initial, viewer, active }: ItemEditorProps) {
     const result = await write.run(async signal => { const item = await operation(signal); signal.throwIfAborted(); setSaved(item); await resetFeeds(client); signal.throwIfAborted(); void client.invalidateQueries({ predicate: q => ["catalog", "categories", "personal", "community", "collections", "review-discussion", "comments", "custom-items"].includes(String(q.queryKey[0])) }); return item; });
     return result;
   };
+  const currentSaved = useCurrentDiscogs(saved);
+  const [original] = useState(initial);
+  const currentOriginal = useCurrentDiscogs(original);
+  const displayedTitle = original?.discogsSource && title === original.title && !currentOriginal?.discogsSource ? "Unavailable Discogs album" : title;
   const provider = saved?.provenance === "system";
-  const input = { title: title.trim(), description: description.trim() || null, categoryId, visibility };
+  const input = { title: displayedTitle.trim(), description: description.trim() || null, categoryId, visibility };
   return <div className={styles.form}>
     <form className={styles.form} aria-label={saved ? "Edit item" : "Create item"} onSubmit={async event => { event.preventDefault(); if (disabled || needsReload) return; setValidation(""); if (!input.title || !categoryId) { setValidation("Enter a title and choose a category."); return; } await run(signal => saved ? updateItem(saved.id, saved.revision, input, signal) : createItem(input, signal)); }}>
       {saved && <p className={styles.hint}>Correct this item’s details. For a different subject, <Link href="/catalog/new">create another item</Link> so existing ratings keep their meaning.</p>}
-      <div className={styles.field}><label htmlFor="custom-title">Title</label><input id="custom-title" value={title} onChange={e => setTitle(e.target.value)} maxLength={300} required disabled={disabled} /></div>
+      <DiscogsAttribution id={currentSaved?.discogsSource?.id} />
+      <div className={styles.field}><label htmlFor="custom-title">Title</label><input id="custom-title" value={displayedTitle} onChange={e => setTitle(e.target.value)} maxLength={300} required disabled={disabled} /></div>
       <div className={styles.field}><label htmlFor="custom-description">Description</label><textarea id="custom-description" value={description} onChange={e => setDescription(e.target.value)} maxLength={20000} rows={5} disabled={disabled} /></div>
       {!provider && <CategoryPicker viewer={viewer} value={categoryId} onChange={setCategoryId} selected={saved?.category} disabled={disabled} />}
       {!saved && <div className={styles.field}><label htmlFor="item-visibility">Item visibility</label><Select id="item-visibility" value={visibility} onChange={e => setVisibility(e.target.value as "private" | "public")} disabled={disabled}><option value="private">Private — only you</option><option value="public">Public — publish to the catalog</option></Select></div>}

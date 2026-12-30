@@ -7,7 +7,7 @@ export interface ContentsActions {
 }
 export interface ContentsErrorProps { error: Error | null; summary?: string[]; omitValidation?: boolean; }
 export interface CollectionWorkspaceProps { id: string; viewer: string; accountId: string | null; active: boolean; }
-export interface CatalogSelection { id: string; title: string; }
+export interface CatalogSelection { id: string; title: string; discogsSource?: import("@/features/catalog/interfaces/media-summary").MediaSummary["discogsSource"]; }
 export interface CatalogPickerProps { value: CatalogSelection | null; onChange: (value: CatalogSelection | null) => void; disabled?: boolean; }
 export interface EntryDetailProps { collectionId: string; itemId: string; }
 export interface EntryPageProps { params: Promise<{ id: string; itemId: string }>; }

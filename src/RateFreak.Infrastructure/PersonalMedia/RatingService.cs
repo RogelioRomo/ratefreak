@@ -17,7 +17,7 @@ internal sealed class RatingService(RateFreakDbContext context) : IRatingService
                            join media in context.MediaItems.AsNoTracking().Where(CatalogAccess.Readable(userId)) on rating.MediaItemId equals media.Id
                            orderby rating.UpdatedAt descending, rating.MediaItemId
                            select new RecentRating(new MediaSummary(media.Id, media.MediaType, media.Title, media.ReleaseDate, MusicBrainzArtwork.Album(media.ImageReference,
-                context.MediaExternalIds.Where(e => media.MediaType == "album" && e.MediaItemId == media.Id && e.Provider == "musicbrainz" && e.Namespace == "release-group").OrderBy(e => e.ExternalId).Select(e => e.ExternalId).FirstOrDefault())), rating.Score, rating.UpdatedAt))
+                context.MediaExternalIds.Where(e => media.MediaType == "album" && e.MediaItemId == media.Id && e.Provider == "musicbrainz" && e.Namespace == "release-group").OrderBy(e => e.ExternalId).Select(e => e.ExternalId).FirstOrDefault())) { DiscogsSource = DiscogsSource.FromMetadata(media.Metadata) }, rating.Score, rating.UpdatedAt))
             .Take(12).ToListAsync(ct);
         return new(items);
     }

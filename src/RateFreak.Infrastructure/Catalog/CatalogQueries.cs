@@ -29,7 +29,7 @@ internal sealed class CatalogQueries(RateFreakDbContext context) : ICatalogQueri
         var page = await items.OrderBy(x => x.Title).ThenBy(x => x.Id)
             .Skip((query.Page - 1) * query.PageSize).Take(query.PageSize)
             .Select(x => new MediaSummary(x.Id, x.MediaType, x.Title, x.ReleaseDate, MusicBrainzArtwork.Album(x.ImageReference,
-                context.MediaExternalIds.Where(e => x.MediaType == "album" && e.MediaItemId == x.Id && e.Provider == "musicbrainz" && e.Namespace == "release-group").OrderBy(e => e.ExternalId).Select(e => e.ExternalId).FirstOrDefault())))
+                context.MediaExternalIds.Where(e => x.MediaType == "album" && e.MediaItemId == x.Id && e.Provider == "musicbrainz" && e.Namespace == "release-group").OrderBy(e => e.ExternalId).Select(e => e.ExternalId).FirstOrDefault())) { DiscogsSource = DiscogsSource.FromMetadata(x.Metadata) })
             .ToListAsync(cancellationToken);
         await tx.CommitAsync(cancellationToken);
         return new CatalogPage(page, query.Page, query.PageSize, total);

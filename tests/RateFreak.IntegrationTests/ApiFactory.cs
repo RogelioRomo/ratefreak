@@ -25,7 +25,7 @@ public sealed class ApiFactory(string environment = "Production", string? connec
             Directory.Delete(keyDirectory, recursive: true);
     }
 
-    private sealed class ReadyCatalog : RateFreak.Infrastructure.Providers.Tmdb.ITmdbCatalogReadiness, RateFreak.Infrastructure.Providers.Igdb.IIgdbCatalogReadiness { public bool Ready => true; }
+    private sealed class ReadyCatalog : RateFreak.Infrastructure.Providers.Tmdb.ITmdbCatalogReadiness, RateFreak.Infrastructure.Providers.Igdb.IIgdbCatalogReadiness, RateFreak.Infrastructure.Providers.Discogs.IDiscogsCatalogReadiness { public bool Ready => true; public Task EnsureCurrentAsync(CancellationToken ct) => Task.CompletedTask; }
 
     private sealed class CompletedInstallation : IInstallationService
     {
@@ -45,6 +45,7 @@ public sealed class ApiFactory(string environment = "Production", string? connec
         if (connectionString is null) builder.ConfigureTestServices(services =>
         {
             services.AddScoped<IInstallationService, CompletedInstallation>();
+            services.AddSingleton<RateFreak.Infrastructure.Providers.Discogs.IDiscogsCatalogReadiness, ReadyCatalog>();
             services.AddSingleton<RateFreak.Infrastructure.Providers.Tmdb.ITmdbCatalogReadiness, ReadyCatalog>();
             services.AddSingleton<RateFreak.Infrastructure.Providers.Igdb.IIgdbCatalogReadiness, ReadyCatalog>();
         });

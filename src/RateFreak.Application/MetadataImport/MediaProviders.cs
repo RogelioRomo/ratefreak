@@ -6,7 +6,10 @@ using RateFreak.Domain.Catalog;
 namespace RateFreak.Application.MetadataImport;
 
 public sealed record ExternalMediaResult(string Provider, string ExternalId, string Type, string Title,
-    string? Description, DateOnly? ReleaseDate, string? ImageReference, JsonElement Metadata);
+    string? Description, DateOnly? ReleaseDate, string? ImageReference, JsonElement Metadata)
+{
+    public DiscogsSource? DiscogsSource => DiscogsSource.FromMetadata(Metadata);
+}
 public sealed record ExternalSearchPage(string Provider, int Page, IReadOnlyList<ExternalMediaResult> Items)
 {
     public int TotalPages { get; init; } = 1;
@@ -73,6 +76,10 @@ public static class MediaProviderInput
         {
             var ns = type == MediaTypes.Movie ? "movie" : "tv";
             identity = new(provider, ns, tmdbId, $"https://www.themoviedb.org/{ns}/{tmdbId}"); return true;
+        }
+        if (provider == "discogs" && type == MediaTypes.Album && TryId(externalId, out var discogsId))
+        {
+            identity = new(provider, "master", discogsId, $"https://www.discogs.com/master/{discogsId}"); return true;
         }
         if (provider == "igdb" && type == MediaTypes.VideoGame && TryId(externalId, out var igdbId))
         {

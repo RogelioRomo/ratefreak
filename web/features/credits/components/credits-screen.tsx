@@ -17,6 +17,11 @@ export function CreditsScreen() {
       <p>RateFreak imports selected core metadata under <a href="https://musicbrainz.org/doc/About/Data_License">CC0</a>. MusicBrainz data licensing does not cover album artwork.</p>
       <p>Album covers are delivered by the <a href="https://coverartarchive.org">Cover Art Archive</a>, a MusicBrainz and Internet Archive project. Artwork remains subject to its owners’ rights; see the <a href="https://musicbrainz.org/doc/Cover_Art_Archive">Cover Art Archive policy</a>.</p>
     </section>
+    <section className={styles.section} aria-labelledby="discogs-credit">
+      <h2 id="discogs-credit">Discogs</h2>
+      <p>Selected album metadata is provided by <a href="https://www.discogs.com">Discogs</a> under CC0, subject to the <a href="https://support.discogs.com/hc/en-us/articles/360009334593-API-Terms-of-Use">Discogs API Terms of Use</a>. Discogs images, marketplace data and user data are not imported.</p>
+      <p>This application uses Discogs’ API but is not affiliated with, sponsored or endorsed by Discogs. ‘Discogs’ is a trademark of Zink Media, LLC.</p>
+    </section>
     <section className={styles.section} aria-labelledby="igdb-credit">
       <h2 id="igdb-credit">IGDB</h2>
       <p>Video game metadata and artwork are provided by <a href="https://www.igdb.com">IGDB</a>.</p>
