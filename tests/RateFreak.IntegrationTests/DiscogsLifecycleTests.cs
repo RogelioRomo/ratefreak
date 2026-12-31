@@ -26,6 +26,7 @@ public sealed class DiscogsLifecycleTests(AccountDatabase database) : IClassFixt
     private sealed class Provider(Clock clock) : IMediaProvider
     {
         public Dictionary<string, int> CallsById { get; } = [];
+        public string Title { get; set; } = "Refreshed title";
         public bool Fail { get; set; }
         public string? Image { get; set; }
         public bool Missing { get; set; }
@@ -37,7 +38,7 @@ public sealed class DiscogsLifecycleTests(AccountDatabase database) : IClassFixt
             CallsById[id] = CallsById.GetValueOrDefault(id) + 1;
             if (InvalidIds.Contains(id)) throw new MediaProviderException(ProviderFailure.InvalidResponse);
             if (Fail) throw new MediaProviderException(ProviderFailure.Unavailable);
-            return Task.FromResult<ExternalMediaResult?>(Missing ? null : new("discogs", id, "album", "Refreshed title", null, null, Image,
+            return Task.FromResult<ExternalMediaResult?>(Missing ? null : new("discogs", id, "album", Title, null, null, Image,
                 JsonSerializer.SerializeToElement(new { artistCredit = "Artist", discogsSource = new DiscogsSource(id, clock.Now.AddHours(4)) { ArtworkChecked = true } })));
         }
     }
@@ -91,7 +92,13 @@ public sealed class DiscogsLifecycleTests(AccountDatabase database) : IClassFixt
     [Fact]
     public async Task Discogs_is_listed_imported_idempotently_and_credited_in_catalog_and_library()
     {
-        var clock = new Clock(DateTimeOffset.FromUnixTimeMilliseconds(DateTimeOffset.UtcNow.ToUnixTimeMilliseconds())); var provider = new Provider(clock);
+        var clock = new Clock(DateTimeOffset.FromUnixTimeMilliseconds(DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()));
+        var provider = new Provider(clock) { Title = "Imported Discogs " + Guid.NewGuid().ToString("N") };
+        // Keep this assertion independent of fixture execution order and the catalog's first page.
+        await using var db = Db();
+        var preceding = Enumerable.Range(0, 21).Select(n => new MediaItem("album", $"A preceding album {n}")).ToArray();
+        db.AddRange(preceding);
+        await db.SaveChangesAsync(Ct);
         await using var factory = new ApiFactory(connectionString: database.ConnectionString, configureServices: services =>
         {
             services.Configure<DiscogsOptions>(o => { o.Enabled = true; o.PersonalAccessToken = "test-token"; o.Contact = "a@example.test"; });
@@ -108,7 +115,7 @@ public sealed class DiscogsLifecycleTests(AccountDatabase database) : IClassFixt
         var details = await Json(await client.GetAsync($"/api/v1/media/{id}", Ct), Ct);
         Assert.Equal("1001", details.GetProperty("discogsSource").GetProperty("id").GetString());
         Assert.Equal("master", details.GetProperty("externalIds")[0].GetProperty("namespace").GetString());
-        var catalog = await Json(await client.GetAsync("/api/v1/media?type=album", Ct), Ct);
+        var catalog = await Json(await client.GetAsync("/api/v1/media?type=album&q=" + Uri.EscapeDataString(provider.Title), Ct), Ct);
         Assert.Equal("1001", catalog.GetProperty("items").EnumerateArray().Single(x => x.GetProperty("id").GetGuid() == id).GetProperty("discogsSource").GetProperty("id").GetString());
         var library = await Json(await client.PutAsJsonAsync($"/api/v1/users/me/library/{id}", new { status = "completed" }, Ct), Ct);
         Assert.Equal("1001", library.GetProperty("media").GetProperty("discogsSource").GetProperty("id").GetString());
