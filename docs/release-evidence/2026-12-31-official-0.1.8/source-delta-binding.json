@@ -1,0 +1,2092 @@
+{
+  "acquisitionSha256": "6baca54d3700fc7b9f8c1649bee3513f5042e7a54cbedb8c72ef86900547c9e0",
+  "comparisonSha256": "6bbb21c4b7ab7167d5bdf66085d340b28e8a0983535ea97fb42cc467ba0b3fdb",
+  "format": 1,
+  "images": {
+    "api": {
+      "imageId": "sha256:bea274d47373e29426b4b00b56ab4764aa75152bc614d2c785217b9135dd4b82",
+      "nativeBindings": [
+        {
+          "path": "usr/bin/curl",
+          "sha256": "171765f34dd563eb8d27c5139bcb49a3c938c5a13399fb7dcaa9cdd078ca53e3",
+          "signedPackageOwners": [
+            "curl"
+          ]
+        },
+        {
+          "path": "usr/bin/getconf",
+          "sha256": "8f9e63a4ab13c1675b3291b234f3e441e5ca82d85a61954407216c72c43405b5",
+          "signedPackageOwners": [
+            "libc-bin"
+          ]
+        },
+        {
+          "path": "usr/bin/getent",
+          "sha256": "849ffc78bbbad1897e88b0298089111acbcf915cb385b907717b3d509b48a6ef",
+          "signedPackageOwners": [
+            "libc-bin"
+          ]
+        },
+        {
+          "path": "usr/bin/iconv",
+          "sha256": "30c4b2668d83605f6d64749da56ad9c72c1e069da58f822611bbc5c29c503de8",
+          "signedPackageOwners": [
+            "libc-bin"
+          ]
+        },
+        {
+          "path": "usr/bin/locale",
+          "sha256": "08e4d68d1c363b7ce52ff7ac479fe4d52ee4e928b42b2c9068dcc752ded3be79",
+          "signedPackageOwners": [
+            "libc-bin"
+          ]
+        },
+        {
+          "path": "usr/bin/localedef",
+          "sha256": "7f6df4d25c90532aa2dfe8886ab9be080d653d7ccd5febab78867f7e4b97b489",
+          "signedPackageOwners": [
+            "libc-bin"
+          ]
+        },
+        {
+          "path": "usr/bin/pldd",
+          "sha256": "36118e725971b853de079d7e5d56243a4bea9d36214a206e2f3e99defa7f53c6",
+          "signedPackageOwners": [
+            "libc-bin"
+          ]
+        },
+        {
+          "path": "usr/bin/zdump",
+          "sha256": "23d91bcc7ef8eb73a0a18892600ddbb53ee331617b771bcb9f9023a16569adee",
+          "signedPackageOwners": [
+            "libc-bin"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/ANSI_X3.110.so",
+          "sha256": "81f0b763dae8bac8e5295a1613d0edbecd78c18b6492374360625609203e83bf",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/ARMSCII-8.so",
+          "sha256": "f3a409da180a5d9bb1b5fc33b1ce104e05163142a5bbac1190877f28b66fc5fc",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/ASMO_449.so",
+          "sha256": "8cfd5ca6ecb903e5a16d602e3cc66f9b4d1a4ad78769c44d98a9b5452fb9e4f7",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/BIG5.so",
+          "sha256": "0e226ef33bb5cca11f8b7bed091c29409ab7baeadc5f7797a2a73ce080c145e5",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/BIG5HKSCS.so",
+          "sha256": "ed5526cd03b0a8680df35273c1a5da711be2b2ed423422a9283ad64e2ea41b2e",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/BRF.so",
+          "sha256": "2b05822297c382975321087b893f1956ac1d7f339f34dab890dcbe8a21e9c9b5",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/CP10007.so",
+          "sha256": "00db1ca1dde57d302c5c4149632cce8bfc2396a3219df0d33c9a83d7c1e5af55",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/CP1125.so",
+          "sha256": "85f68e141c07cbaeebfa1d93c01d895b39b3ce52b6a3ac1c55e9e6715b5da9f0",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/CP1250.so",
+          "sha256": "0b9d4dd308acd3bdcdec4584e8d64c8e5ee51d605390349c08229f7e1319ffed",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/CP1251.so",
+          "sha256": "ae7e5d14663cbc01ca57aac3801139c57aba64657a25e2baebbcb7b91f40f899",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/CP1252.so",
+          "sha256": "9150f81fba2f5b544e38e7fb9f2723657b37f7baa5012b63098c577eedd9e2d9",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/CP1253.so",
+          "sha256": "0fea88399a7e3dce2404343eee57d2b92cf9cf19748b2cd26d52e58da43bec80",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/CP1254.so",
+          "sha256": "9a3b48c3201a3cb4f4897fc4f148a5b70fa115b488b0e847e51e5c5a9bcc3c3c",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/CP1255.so",
+          "sha256": "7d9365b98aff455aa8bebd69e568b349a150b0e1f9085a3d4cfdc2c889148bd1",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/CP1256.so",
+          "sha256": "2f5642fc9885c046614389d579b71051b33b969f11799984a21b2f87659e8688",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/CP1257.so",
+          "sha256": "7b565ddca86555ec9eda6a7bed83c7e3708ca564fbefed653f8951a1785481de",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/CP1258.so",
+          "sha256": "12dfbb1c8819b73696ca90049e835a67fa8e344eccd37bfe20c4f83849b21e5a",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/CP737.so",
+          "sha256": "08b53daff67133d039e0f1cb7de2e5255275b1b629f9157943f52087e1550dac",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/CP770.so",
+          "sha256": "ad0a126fa97c919ef93de47223519b6d597b4a27ef042918947953366ad6eac9",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/CP771.so",
+          "sha256": "6e348ff25fdbe2826fa5f79621f220cc362cfd73e583a92a6459f53adc3fa8a0",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/CP772.so",
+          "sha256": "98b32842d52a0cb0333f408903f8c411240135e1fbc7cb47a5de0b5c277ef824",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/CP773.so",
+          "sha256": "993fe399d5423468993df03d34660481e05db136cc747d47b46711cbc3175276",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/CP774.so",
+          "sha256": "25582c3e5df53cb49e3f072fd65aff7b9976fc5a603950253b5d5ae4eb11ebf4",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/CP775.so",
+          "sha256": "299fa133419e8acd3a096f0251be7f7a62f5f2c568dcc4a9925700563ba7d925",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/CP932.so",
+          "sha256": "1e147e154241d153d6e60e5ca849b27c9cd3767d9a636c8a0a37c3b5a5d32125",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/CSN_369103.so",
+          "sha256": "396bfaef6722c6cb6b31cea0ca323d62986ff817d0445a0b54ac59cb8b16286a",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/CWI.so",
+          "sha256": "bfe4b6425a5ed28444e1992e7a37b780717fc0f1a480b530e5427ac0df2666a5",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/DEC-MCS.so",
+          "sha256": "f2b877d916d2f7a0380de9b09f383676ebdededd1cadb416a2e38e9926e2dda9",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/EBCDIC-AT-DE-A.so",
+          "sha256": "1e1f16cfa8f50e52ca9a36a77856935eab896f96c5687fba237d252d82bcad11",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/EBCDIC-AT-DE.so",
+          "sha256": "60a4dd89bf890aa0f523c42f74e20598fb0bd1bc9cba150841c8f1dcd408a27d",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/EBCDIC-CA-FR.so",
+          "sha256": "187f4b280034f0bc8ae4016ae20ed45027c7e1e4861e7b57bd4453b6e11f8e4e",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/EBCDIC-DK-NO-A.so",
+          "sha256": "b478ed9ea63bf65a88ffa98ecea3475a2f90ff3d22892ce84aad52565807c939",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/EBCDIC-DK-NO.so",
+          "sha256": "1406fddafb8d136ec5fbdb877439e73dfc6aea51dd09af4051071d1a276acc28",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/EBCDIC-ES-A.so",
+          "sha256": "0db15c9a2e5f9106953f6ad2d0cda9e264198c5950d6881c10d2d12bb484aca9",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/EBCDIC-ES-S.so",
+          "sha256": "23d1e722c3c6189a408b5002635c58d1893cf6313d4164fb93dc3ae96106cf30",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/EBCDIC-ES.so",
+          "sha256": "fd7ab74f4e7c790fdd480ff60d435b51c313873a0d92a8d2533b3d921bf8d039",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/EBCDIC-FI-SE-A.so",
+          "sha256": "bbfde31d0990bebc0d31de87f2994f3dde90e42797d6acfb8fca3e3608608818",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/EBCDIC-FI-SE.so",
+          "sha256": "055ecbf5f29d29588465e264427b4dd622cb03f83bf48fb2f575f9ed182b29b0",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/EBCDIC-FR.so",
+          "sha256": "f62f17ecf47bf5f30b8ef27ea346d6bba5c922553211e1d074d53c52600c64c3",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/EBCDIC-IS-FRISS.so",
+          "sha256": "64f1ae22e1541944e5d1ee3b1c33fd3a2bb2a57aa3fa12d6ae00ecd506b7a68b",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/EBCDIC-IT.so",
+          "sha256": "d0d71029373901a6c59e37bb7dc9643036cc62cd3d6ac03a29963f91e838efc6",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/EBCDIC-PT.so",
+          "sha256": "a947c8109ed9e1d78039d4c07805be57a41a6c1d9209625b05e2d5b8bb9bbaa6",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/EBCDIC-UK.so",
+          "sha256": "f5697937c7ce0ebc7a98864539ba5fc5365cb41d10bc3c7216011cf52ba44705",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/EBCDIC-US.so",
+          "sha256": "69e0688d9a7aa7da706fc05fd13dd55d10097d83ff0846c413179b3912ae4d2f",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/ECMA-CYRILLIC.so",
+          "sha256": "651c16408e179b28ed3724ff1ec872653d05f5b52464e2599b71f0f4b651e105",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/EUC-CN.so",
+          "sha256": "71201b7c1ea715a17a3710ca8e31b663ca78a5d194716584f106dc1621f5e216",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/EUC-JISX0213.so",
+          "sha256": "d7d59a1e2d0f8d06d2d9839e99552bafb07b15d8c0db60a3fd041cfb27007593",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/EUC-JP-MS.so",
+          "sha256": "9f1344972befebf3ee2479c376527b9c1a699b5229f848c72e76fe19b443d90d",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/EUC-JP.so",
+          "sha256": "55a39897ea1a5dc3e8075cf5a6ce898e66eb86901d43ca9ef9f716025ecfce9b",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/EUC-KR.so",
+          "sha256": "fa93cf9186befec11d3d92740de40e117eb8c20bdf92056e6ac50fe5393df83a",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/EUC-TW.so",
+          "sha256": "364e84393bd9bf634eff15bcc68a31cecf6c0ef170dcbe4c9396238a272f71c4",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/GB18030.so",
+          "sha256": "5dfee6218751096da576dd7648dbe865ac39a0675833d365b1d83555b5dfb057",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/GBBIG5.so",
+          "sha256": "7057401ef736da806c50dfadc1d8edfe33a3b2d0f9193c223d06bf012ff89f56",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/GBGBK.so",
+          "sha256": "4366e5a6e95b597ce173fc87541a9c41e4d9902fcf21c0116797de34b426dadc",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/GBK.so",
+          "sha256": "596047d9f3e8747bbeac12842fc239b7f563b948fd8d073ea4542a51cbb0aa05",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/GEORGIAN-ACADEMY.so",
+          "sha256": "ef62dfa81730c1fc0d3590d6dc27338d25fd2d9cdaaccfe394da5109bd9117e3",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/GEORGIAN-PS.so",
+          "sha256": "1c4513d329cb43b16653b61a4635f46bdc8b6a8c8e5307b168dcd510ae9dc8d4",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/GOST_19768-74.so",
+          "sha256": "9077ee2fb5c30f4854c5817d44291e1eb985c3c0c5de25ce63aaffab7cbe7886",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/GREEK-CCITT.so",
+          "sha256": "cdcce909668c9451439d1a99e7251b2bffb3c37d0c814062b655c9fb4ee945e6",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/GREEK7-OLD.so",
+          "sha256": "999faf072c86f6e368a7f4afbb068bf3f5e4bb1a8e7ec107fc6cfae02e8790ab",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/GREEK7.so",
+          "sha256": "b7fde35166d1648adb28c8a802903163fe609bb7aa7e9ce913efc3d6a9e17343",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/HP-GREEK8.so",
+          "sha256": "e3dba561cc9db7ed5ce2e3418b4d748e4759e8a1de87b40f4af1f43ba1bffb17",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/HP-ROMAN8.so",
+          "sha256": "5edc99eb8e02f20c45ae62bbe38005027785180844d249e04a96372d616566bc",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/HP-ROMAN9.so",
+          "sha256": "7b49f3c2a8e72766048200f965b13b06ce8eef59cea1f58761afca9eb1a1002c",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/HP-THAI8.so",
+          "sha256": "d9c3e77db5542124f684ebf1c0ece14ba5077fb5de1413c5a4f93db623f9c9e2",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/HP-TURKISH8.so",
+          "sha256": "cb5b6b78a77dc60479275d83b035c57ce292c5de5d8db60bfc2e0eb8a150d7d7",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM037.so",
+          "sha256": "1e9abc9c48a17632c70729510ac246070e38808b2847490d082f3f2bcf8ff436",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM038.so",
+          "sha256": "a4905573561c4ce68cc8ae5165edd7de1689fd19b8ae700a453e3e62ea60c0d1",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM1004.so",
+          "sha256": "61a7585cbcf71b4505f87c8b7bc0199e1fa18775c8d05e480533064099592984",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM1008.so",
+          "sha256": "fd65785ba7f5b9cbc380184c0a77544dea61ce4b1e1edde3d9355ffabe158c75",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM1008_420.so",
+          "sha256": "e51f7b69739951f9720055e617554d096b115bc91451b911e4700196603ff9e4",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM1025.so",
+          "sha256": "69c3f98d3a50cba36ba7ab25d13f1492e7d9e05372c01c26277f621e3897df76",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM1026.so",
+          "sha256": "abdbb19cf71278c5f407218e9933bf3df155b064c6a1495e1c5c3c20fa414b7c",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM1046.so",
+          "sha256": "6bef3fbb1b74d765de061eb2ab6bbe736a5c3b6f249c006adb858de4538baa88",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM1047.so",
+          "sha256": "494eb863e6e6fd0c348a5b04d00a3f91da6cf431a66d598bbd8c6648d1230cdb",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM1097.so",
+          "sha256": "76f73bccd80ab396a97ec38fec703c7dddc65bb9a7cf46fa7825f77d42e46d2c",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM1112.so",
+          "sha256": "c692ad77e907f6f2d55e18de40f81fbf0c962810eb8b06e65d005875fdbaf1ab",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM1122.so",
+          "sha256": "34c99d526a51fcbccc8ee8942dbcb91ff4e451d461fbcdccbeda2b74ea43d985",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM1123.so",
+          "sha256": "5dc7ba3f08513aee9dc646e1b443d649e7671e6bacf43b28d535744335376b20",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM1124.so",
+          "sha256": "dfa275eb865c453401218bd6b985f0aa8b18edcd4f7c4215bfb69637e37cceaf",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM1129.so",
+          "sha256": "d58d46e316e96c121002adf3e04a0dcfccb96c3a507e5ec6b5333866329d19a1",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM1130.so",
+          "sha256": "70a02a22c81254feb12049783e9e744ad81f4dfb525e006ee501cf7628c4a68f",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM1132.so",
+          "sha256": "f89599ccf4a0cce2d0a0a1efee6c108505be1f0a8f9595643321a524ecbdc4da",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM1133.so",
+          "sha256": "a3e393719bf457bfc56815e714a6a2f5cda82d7e46b6011f681a209c4bf55b6e",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM1137.so",
+          "sha256": "342284918c40b666bcba8c94a16321a3ce4aca6aac8c9eb0b3ca36f9f72651fc",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM1140.so",
+          "sha256": "f9318c824ee0c3386f4bdb133a102bc70beebe14cd78d848130ffd1516b70620",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM1141.so",
+          "sha256": "799e0dd45dc9a5c38791ad1b4ad33a6904e9486445a0cff2b434fced17649773",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM1142.so",
+          "sha256": "950f6ec4c4e9281f4c40d28c85acfbf2a15904119e2ff9f62314088ceacc16af",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM1143.so",
+          "sha256": "40e036d9ce05bbf1fb19a6e7236b51f7fa763a202fe36c5ba784324b17cef3af",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM1144.so",
+          "sha256": "93302e4fd3b7888730a6fd5444bb8626e3b8939da836932e4add6bdd84f6c849",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM1145.so",
+          "sha256": "80159a95f1df01bef1a051514837760d6418932477b195a74d3f5b3221bc36e0",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM1146.so",
+          "sha256": "3f9fc6b34ef003fb9322970073af44882ad918a2e5411795941f02891b3a3629",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM1147.so",
+          "sha256": "0c79573962c8e981a1040227af210095916a58549e0eb07811a7874cfd20b0e8",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM1148.so",
+          "sha256": "a6d1504049328cefbba2612a84a2e056db5038342b472125b686a123320f13fc",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM1149.so",
+          "sha256": "bf38f20f679f5dd8859f030f37c84a917d191aad606a2de47f87a650569d6c1b",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM1153.so",
+          "sha256": "874cce18b7e807ebc066eefdfd966ed25015161a342ddfd9e13d04abbfcbabff",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM1154.so",
+          "sha256": "8486d875150b42286237216be2ff2cc6dfb2cf98ca1e981998c8c05c5170dbf7",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM1155.so",
+          "sha256": "276de8918d485e68f2d969d9bf5a450f67aee56ca0294eabda7eb3e418b09f2b",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM1156.so",
+          "sha256": "b151aa0f9b76c9db5223751cd92c23b9dadeb2d5b76782241563f95a9b19b8d3",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM1157.so",
+          "sha256": "0118e0d535de4793bfb51ff242b485668f24a6e978ef44c9b652bf1096ffd255",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM1158.so",
+          "sha256": "67f247a39365452001c7e074ad3e207f0928f8ac5a1c57b102ccc2ca890cfad9",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM1160.so",
+          "sha256": "8f5704f842c164ef15114c8635d2f59fc8a20b4fd3141263c023b338c305d70a",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM1161.so",
+          "sha256": "a28fa68b60a9f2b447d602392045f4649eef622530ec7c2a10c69a51ac61f085",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM1162.so",
+          "sha256": "2fee718adad73f4f32e141710362537a885ad83ba7c70006ed114f5500152eba",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM1163.so",
+          "sha256": "7bab982bdb1397740c775c4479db1365e3da8f4cc7888ffa5ea7a34f18fc55fe",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM1164.so",
+          "sha256": "3b2841e6cc8ddb18310fc4340eb63990fe709bfc756d49f9f061d66f0ae81fd0",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM1166.so",
+          "sha256": "0e950643db9fa947174956b2a9969a22d6e207269440e8e49e025edfe24c2256",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM1167.so",
+          "sha256": "080e1d78be7c52c79b167ebd2c79142ee0675db8c8f2fb4f849dab82db19e006",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM12712.so",
+          "sha256": "8ab557b0355f25c8db8de12a918697982458bd08d5332784d02fc5a69c5275dd",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM1364.so",
+          "sha256": "a8866600935aaaf57ccf49cb39339ec6ebd2f82b7cc3c1baeea6f0776d83debf",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM1371.so",
+          "sha256": "629c9e3f6b4c914d84a6357984d03033c2f7275228fc6dd641d8d329137d2dac",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM1388.so",
+          "sha256": "b336a12aaa9295db3381980024b14d4f0d6e1785a94cb5fd8d68d48acc44c7e5",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM1390.so",
+          "sha256": "55e77d2602b2715b8884a343700ab213bdd31269ee77e7ed8b124ab302232248",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM1399.so",
+          "sha256": "c14191871a883efcf170170699f793ee887f369fac0928976586b85a2702b456",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM16804.so",
+          "sha256": "52addb879aa8ad3e36716a3b5f623101114bf26ea95341f2aeea260652a9a4f4",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM256.so",
+          "sha256": "f6ab6b093162522c41f5f1181d79e854dfcabbbe301a9bc50850ff81e7fa64a6",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM273.so",
+          "sha256": "3837eff4e81ab18dbf5ee302290f05bed22850eb65cb55f323d345a8ba295523",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM274.so",
+          "sha256": "8676eaf6d2cb542bcc09b49f889f8236da1dc616cf43ec2b73d8b700132622b0",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM275.so",
+          "sha256": "05b2707caca12463abbf0f672dc271c122a9e5467e47d6ae4a731d5b67c0cb9c",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM277.so",
+          "sha256": "96bf1b5d41f8f7e994f782a58aa018d34521159fd1c6318e54d52512ac6d6d38",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM278.so",
+          "sha256": "9774da32286bcc89f1ca0212857a6adcae0b84fa89b5ee99277e72d1c07e21fe",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM280.so",
+          "sha256": "92c73df9f6744f85469d6478ae74d7663d3c41854dd9cfcad11e4e477579a88b",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM281.so",
+          "sha256": "4fd31b76b320b502339c3289e53b3be5481847bb38dba25160afea77ed0e09f9",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM284.so",
+          "sha256": "f395871f9b985ae33d060f9f8e6f849363311563c85e01ffd615544a384b063e",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM285.so",
+          "sha256": "ab41f60adeef89bf32d9782aa950fd4eaf16e10e70e376df89df0b51d3aa637c",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM290.so",
+          "sha256": "493351e5bc6619ebbb9987a5c90d2cb44607de051d55dfe79cf0c3e2643222e7",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM297.so",
+          "sha256": "22c93006cc749ee567d148eb394defa471add53468db6472882a5c29b5d9da23",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM420.so",
+          "sha256": "44e037cea4127a7b55663c835ed60895265abc89124fe6f3fef75b361a5f269b",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM423.so",
+          "sha256": "d3e4b2d4fef880190107b7d93ed49a34a1f9fa32ba2eaa960f7d372914f285ca",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM424.so",
+          "sha256": "37ff352925e16006a24f7aa77c373db50e18ed8e87f7bb80c76614969b7e5198",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM437.so",
+          "sha256": "13a917f8c95bd5f1b189dbaa1bcb69f2446dc755e61796e606054f1508da668a",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM4517.so",
+          "sha256": "a86ccf092daf8030c4e68a18ec9d49382cd7368066f1fbf0b5992c243c329de8",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM4899.so",
+          "sha256": "02a6fc1b72bdb1988a5a1b06ac7ab89dadb5b79e3ba5f1750b5808370d793a5d",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM4909.so",
+          "sha256": "602a5ade00b9a9523d3cee932f252ef86bd0cadfcc164bd995b95756c85d0d51",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM4971.so",
+          "sha256": "d823cb4871d1e21cd4b2b350c8483d2db84fabced034b26ed5d7a0902d7381a9",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM500.so",
+          "sha256": "d6b1d6f45f7a3b12313cb6f64a1953580693ca84393e2caca34e61a766450e5e",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM5347.so",
+          "sha256": "634f22eaeb01666b235af529ec316ae8265443c4afbc5178774bb8dd7cb024c9",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM803.so",
+          "sha256": "8e2b14383543c69b687a01e7945f83dc859ecafeeac27c8b1ded3186d046d408",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM850.so",
+          "sha256": "e1685a8ed218e98d5f6d7e8214fd51bdcbf7dbd06c88f7e148de29054b11dd1f",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM851.so",
+          "sha256": "45acc5bfd13df5c6709cefed988b5b902f6c2a49923940399fde0ce61d831239",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM852.so",
+          "sha256": "7d166fa01135f2664087da044e851dd41afa7098dc23ca4821b2c111aae09daa",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM855.so",
+          "sha256": "66060e90fc269e2037bcca88383bc71f56114d8131b8f5d680035951dee67299",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM856.so",
+          "sha256": "f7950e37473e168303e3683ae10fa9d3731bbcc085d3a6d55b4775fdddf944a9",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM857.so",
+          "sha256": "ed70af8b3c40f0289009acd5b4628ef1ad0383b368ac08b7ee6f2615540ceacc",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM858.so",
+          "sha256": "20f793693ae9eef4bea8247de1dd0404bbf753ac6efb85cf2296011529bd58e5",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM860.so",
+          "sha256": "9cde064022ab5d687e0ac061f5ba06f9b9b40d6c8a2cbc34c435d26872bb96d6",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM861.so",
+          "sha256": "61e0b1aa2f70b32d048f01d984f135ae2401683189388f37eabd2a2782f766fe",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM862.so",
+          "sha256": "6c8169fef08aa906fcc686273235868d380fbd32596b4ca0fb2bbdefd44ee977",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM863.so",
+          "sha256": "920a393b0120b32a5a63af5a62373e90485665074b18bf2537e50803335b0a6a",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM864.so",
+          "sha256": "7cf130a2fda7bef3c0e56385a542bd0e4ccadf440663096ba851faa5feed50ca",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM865.so",
+          "sha256": "1886a8106120ca0ad11fa9574496f61fc6c74035c2ffd9224adeda6070ff3131",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM866.so",
+          "sha256": "e09378ac2d62f73df529ed9b0403c720ce46cbcd1758a8aad102fbb44c5ef1dd",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM866NAV.so",
+          "sha256": "540ff974b7108a70bcee9db351829c701bd6bca067341cf331accfe4eb5b49bb",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM868.so",
+          "sha256": "a7d78958fc7eaed2f1ea5d1e9f61cf088f904fd4e0156aa548f78fa2e45feb74",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM869.so",
+          "sha256": "d4e40e7951bbcf8a9be4a5d3a1c122aa3c3c455238988ea2766e0ec0a61e18e4",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM870.so",
+          "sha256": "63a2a39395a54356d5904eac52b7b79d5c76585e8a69e5828d0c52a7c883dac8",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM871.so",
+          "sha256": "54c3915e0c7a09d07ba69a33f25219cd59b684144b2f01ee55aaa939ac628f28",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM874.so",
+          "sha256": "30a5d65e2ade2f63c2b10f4d180494b65a17d1bbae2aa15d1f2237e9b0e12851",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM875.so",
+          "sha256": "dd5db38d0c4f4baf324fefa3f188a2c876886b3da8477930c480cd7fbbc55899",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM880.so",
+          "sha256": "35dca5464d9512c70d05d19b251a89d2f5f22f1082c9f7619186968dd2ad0132",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM891.so",
+          "sha256": "193d293cca2dbe0dda6f7b838c4b11c7c7297b89d5ba737f3fc6be60c93fbb3b",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM901.so",
+          "sha256": "6a12a5b33a45e61b1e710b7b126b1aeb15e4b1fe2834526eec159a6027d705d9",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM902.so",
+          "sha256": "fbf9a0f29606eafe69d2de93ffaac304bc54be4605ed5d0b4f8a0f9aa658e50b",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM903.so",
+          "sha256": "66e53fdc4c945cc8f45ce2ae151b9e739f1c080a9f4e996544441ad4f26a8968",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM9030.so",
+          "sha256": "552107f7f68005d41ccddfcc22b5ecb3d38225578a9071a65620fb05c69cb881",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM904.so",
+          "sha256": "29a82b2428a4eb3b2d0cf147edd9bdba01e4a91b4ce2ddd8cfade6105c02f251",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM905.so",
+          "sha256": "6cdfe80c219bc922458afa10cde3a201a35ddfa07021063641e7d87205814153",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM9066.so",
+          "sha256": "a590e452f667483dfc89e00114145ad0f468bc785b6a4f55c5b44015c3fa3c69",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM918.so",
+          "sha256": "957d844d44a3ea394429c606ee469e3eadab49315ec9a747654b025a5f47e32a",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM921.so",
+          "sha256": "5ae4bca5aa47af020eaf72996a823dbf23ffbf072340f25ced8dd4472e394530",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM922.so",
+          "sha256": "90385e802c680f29820202b0d7959a6934a44a09eb875ff33fdca634860ef69f",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM930.so",
+          "sha256": "d0e7aee19a4832bb160a026f069cf3bc3acc32c5cee8edcd94c8821cfbfbebf0",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM932.so",
+          "sha256": "14afdca99afb2d1d135a094bdd87fa3592603e054395ddadfc15fb4f437e4782",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM933.so",
+          "sha256": "a3b51226b8f626e35ef4ce552f250bf6c0dde0afc352e70218fda12a06debc41",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM935.so",
+          "sha256": "207f675575d16c883b81625d204ab25c34da6ba1d329f6270f9043271bd8f52b",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM937.so",
+          "sha256": "32f89f7740f5c30f30ecf67ae10ebb06f5f1c71fae88847b154c65a9976a41c6",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM939.so",
+          "sha256": "0adf6da9fe1e4e8029122ac3651e3390ae61be59850ecf8158520f7ee37c6993",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM943.so",
+          "sha256": "5c9f88c5653c296b2a6ddf4f74619cdb779dc559c4da962a390706c9b7b22ae2",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IBM9448.so",
+          "sha256": "a8eb2051ff456d0d917b835f4f30f11a82f0bf39649e1d23167e38083ecbc785",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/IEC_P27-1.so",
+          "sha256": "5b03e87c682da2ea6fd19cf85883bc8ef4966d765400324913ed7161e45b4a2c",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/INIS-8.so",
+          "sha256": "db2d7c044dfdf2a81a611aadc56800cab94183b0ad039e8c8d9d2029fc1ed69b",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/INIS-CYRILLIC.so",
+          "sha256": "5a4a4130b95fc231600a27da80e253c7ddaa01a08709a22f33527c23f4cb4961",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/INIS.so",
+          "sha256": "842cd965ab7b1ffe02e69e52d8d69c62481740472ce9dcb47b70a1366bdffcc7",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/ISIRI-3342.so",
+          "sha256": "f7ee6894468e45116b1371d36ace6ea27aac78cacc89851b322d24a7aec8af00",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/ISO-2022-CN-EXT.so",
+          "sha256": "65b2bc6312e6c911969113c308030706e5bbabda653749e24125495b66d27349",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/ISO-2022-CN.so",
+          "sha256": "2047ef2774d2ba9f3f2f19e1ffe910917226ee74d175d71a3706298eed29f5db",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/ISO-2022-JP-3.so",
+          "sha256": "11cad53cb6e0ab89a8f949d51b5f0d0a9859d9ff1f100cc0afd2d534c6c4cdf9",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/ISO-2022-JP.so",
+          "sha256": "f908cd360bbfa3cb92b5e7b5de4e027863386dad8a23dbb8f6a7f80a8da79299",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/ISO-2022-KR.so",
+          "sha256": "c35a927dce31d072a30010ba6a1e062078c51d4300c86995760206806ff7edf9",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/ISO-IR-197.so",
+          "sha256": "8a312a6b18bfa046ff1f52e0e1a17668c418ac1cda4d570fe76068fa528b4b0d",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/ISO-IR-209.so",
+          "sha256": "5c117dfc943a6be55217e698c3eeb33ceb60e642bc3d5060c98d234e2b85724c",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/ISO646.so",
+          "sha256": "0f1de5d55a61fe179c95eb8d9d54e27074c8cbeda9fdb9fd3b6015a35c111b2c",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/ISO8859-1.so",
+          "sha256": "472b958017a056275c69ecbef0c648baa666419d8630c67db249c5156113431b",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/ISO8859-10.so",
+          "sha256": "a066e241f0fbeb888325afc608610b810c3e75314fea88ad9bd16678cf7be916",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/ISO8859-11.so",
+          "sha256": "e5253e6597d4aa89e16e8675358b621a3d7c9e34e1203f42c856c4c9e8681ae6",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/ISO8859-13.so",
+          "sha256": "d4a9772183c74d5caeed2786211a3793ca24f6d5494ec5c7caac81fc2e9edd8e",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/ISO8859-14.so",
+          "sha256": "ce463212d4fe9c95ab001a40b2d7b47a3c0447abd975ca974758d4c99ecd7df7",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/ISO8859-15.so",
+          "sha256": "35ec473e1ca14c5f8f2fe691239d563fa11ce01f9d7f869f626f5986fcf057ce",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/ISO8859-16.so",
+          "sha256": "fdc056866ddbf24364f1f609ac48900b806bade9f9274dabc89ebd0264a22acc",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/ISO8859-2.so",
+          "sha256": "0882f9c8982d07ad36c899f7f95888297380855aa8f17cb9e519ad13508b7c93",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/ISO8859-3.so",
+          "sha256": "ba8f4788424bceae8ab84c608b6d67f55a70a73234aa4b83a71bf08fb6e98562",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/ISO8859-4.so",
+          "sha256": "c97d901c790720971fbf5304e80a6e24ce44a22fca63e29572e36d52ca7fe2ba",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/ISO8859-5.so",
+          "sha256": "2c3264458d5cc99862f3a7cd78dcd3d5357e162319c9eec5e647c9ee31e9856d",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/ISO8859-6.so",
+          "sha256": "b6c897886c7cf550ee1a5927e8c1de16e4a3b040582f3b89c099de7ef9a205cf",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/ISO8859-7.so",
+          "sha256": "6f3f7d97b858f3f1a9072710aee15b332186fbf1284046bb5f467056e309bc30",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/ISO8859-8.so",
+          "sha256": "aac6311c5b508b0977e0b13402363fbe3c7eff85031fda6cfd9d5470c2392586",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/ISO8859-9.so",
+          "sha256": "676979664bdbefca858176f5cd2e22b5e13fdd1d29cd6e841e5e391d72caba22",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/ISO8859-9E.so",
+          "sha256": "ea332d1b05279b92f63272faf81c50841c1b8ee11edd9131d023db1cb63620c3",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/ISO_10367-BOX.so",
+          "sha256": "249ff6f6c166f8d322d1f575e8b356a8d2c27e3d9299830261f8fbaf3377a5d3",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/ISO_11548-1.so",
+          "sha256": "5bf25b1f3f0260df5adf4cdd323e8480e9152b3c8b7878c5088ed326479ac8e0",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/ISO_2033.so",
+          "sha256": "4b3d651cf9f5c734ef19dfb48eb4caccd0d228879976120293f8ad21fa7bc14b",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/ISO_5427-EXT.so",
+          "sha256": "3b13e224f7848cdccb09e0514bd178e55e3de7abbf99bfc3f0f2f935bdb54b66",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/ISO_5427.so",
+          "sha256": "39e1af1f3796578a94963cab48c40d40c500e61fa63c58cbc4c5704d9616825e",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/ISO_5428.so",
+          "sha256": "94d5b3e2bd5df9887dcff363f9f781deb2fd618b96f21c0f07a8c514524454d6",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/ISO_6937-2.so",
+          "sha256": "533329a88c2702f0a34fe41c929976a39311624adf83e7b3d53e894a5d5cf7fd",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/ISO_6937.so",
+          "sha256": "815034f845d1c5b61864713ece1c74cc148b73f0b852fe17b923cc9ba77b4717",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/JOHAB.so",
+          "sha256": "3cba8ef2045d15ce48d1ecb6c37a92a78f0a9020730b0011fb9e63cd59f00400",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/KOI-8.so",
+          "sha256": "d3eeb72df3e24c87440dfe42e114e26f2fbfb043adc062f408f75aadbd7ebacd",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/KOI8-R.so",
+          "sha256": "19e25140eab6b31ee2367a105a247fd05ee1417da9e3a81875d74cfde6875f8e",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/KOI8-RU.so",
+          "sha256": "68235dc5608a8836f8e721a8bb9dc592e1f173bcf8f3ab7ac441fb9aba513a41",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/KOI8-T.so",
+          "sha256": "9fa8e6a7e4c206e529350bbb25fdd9839df9e3acd358ef69de88f924262f7d00",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/KOI8-U.so",
+          "sha256": "5c49373f9b95ac496fbe53c2629dab1490a7cff7a7461dd52f047daf9705d82b",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/LATIN-GREEK-1.so",
+          "sha256": "87d251f9e8112629b898e9b5ee71d26d988042fb0d521212c8d1cf7d960e31bc",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/LATIN-GREEK.so",
+          "sha256": "f99720e15f14141b9fa69b3db4a6ba64a73d662f12343d6aa78eb31b0e1b66cf",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/MAC-CENTRALEUROPE.so",
+          "sha256": "35dba876195bc8f233139a867d5ad1d464bb943f6e1953c6e36031f8cfe1b4b0",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/MAC-IS.so",
+          "sha256": "4ace716b18579f28741d0a8429bae6842def71b89596821d7f031fc7d0d25d8f",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/MAC-SAMI.so",
+          "sha256": "0ead42d6c27ebc3110b6c9259f1fe7d57e843bb77e9b55bf49161c2007b93ee9",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/MAC-UK.so",
+          "sha256": "503e9753be7ce1ddc2317e4531fd8d0cb99df79767171c566e7b060e46a44003",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/MACINTOSH.so",
+          "sha256": "ba8a8df14c2a46f14a5e31dc2a4013f59ea3377bc16a225df75ae19d13995c3c",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/MIK.so",
+          "sha256": "0f9d0644d338fd0f308b130d752f20563ccce14f8610480ef4dc8b6cd8b21ec7",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/NATS-DANO.so",
+          "sha256": "23706bdfc5c4d5e1a39468207467d9c88c0936379a7d133ed618500015e138a6",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/NATS-SEFI.so",
+          "sha256": "07995c02de5d9d626ab1fe602c9ffe1ef1a2288232567b65f37a0201147a4770",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/PT154.so",
+          "sha256": "793070b63bcef3f36dad3444ee6796181fe755d397da75b04d840101a70eda73",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/RK1048.so",
+          "sha256": "fd6681572a0ea6e1723d281223d32be625610fa86baa7d085cb2698aaa6a3b63",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/SAMI-WS2.so",
+          "sha256": "1ad4e7dcdf0274bb774e613cf316190289689cad508fd1bdcccab94da119ae54",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/SHIFT_JISX0213.so",
+          "sha256": "d43a90c4e5d1dba0637d0a252d38d89703e0c3df8f5bf63a845b4f1d545207d3",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/SJIS.so",
+          "sha256": "0b77d3406a784d127e91241260a9088b61ffa61b70c404f2317008da44545b97",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/T.61.so",
+          "sha256": "58ef1d5129b9a245b514cb84399ca9e24f10355b6c48557e6146a9029b055de3",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/TCVN5712-1.so",
+          "sha256": "bcc358cf901b37f78309cc04f6e412d9acf5d7eff3998fd102a653b5c33ea253",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/TIS-620.so",
+          "sha256": "e2d4b76a625b03e8bfe584513df3428025a42123f1126f63457def48dfd4d4cf",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/TSCII.so",
+          "sha256": "4163e68ae72c3976c14435d3fe27833340865f1dd06a523e57e39293bdc21ce6",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/UHC.so",
+          "sha256": "5a21b7967921e0e0a547e6c56d769816462444ad9ad24d44f320145c9db8d2b8",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/UNICODE.so",
+          "sha256": "77065bfe39310cd36e07dfecbaf0f934acece8322015eb3a1bbf08bf44a82c74",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/UTF-16.so",
+          "sha256": "4915cf5297eb2dfc7e5c04be07fa61cced8280dba35aae6814d25208d1d74879",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/UTF-32.so",
+          "sha256": "7faba5dbecaf0e05949cf119bd1024bdc9bd08806ed1cd8de02a6363cf3fa9b8",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/UTF-7.so",
+          "sha256": "06e0b8c157a54b0ee12d608d0f2e36f0dcb0623a3dae06a36af01b0fb2758d08",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/VISCII.so",
+          "sha256": "139dfe769f643e08c41322ca8c3b405966079986c3f84c1e3dc26d413c751766",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/libCNS.so",
+          "sha256": "11307beda7db3e77e6e897c500bbcfd569ffd1c920bd9627bed1a38cc47deab7",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/libGB.so",
+          "sha256": "e06d09f4a340191bda6bcfe9255efe7c668afa169a90b25c38a0e7af8780077d",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/libISOIR165.so",
+          "sha256": "3f8706441c99fe70777f9b180d81e87f426a75cdad32d2cc82a94435458b4827",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/libJIS.so",
+          "sha256": "3c21af0df51aabcfd62df50895a1d5f7a1a66b746fb594babfbe02788a460017",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/libJISX0213.so",
+          "sha256": "84d1835419c5f00d1ff653b304086a5a708ea42dc5ec89c29b8537e383936e12",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/gconv/libKSC.so",
+          "sha256": "1d1bb52874f48a93e26d8dc3ce84ff6ecbe23af1ead522c3e58af8e8bb49a314",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+          "sha256": "f71b2e91eeb83b69f3ab1b68cb85e1092fcf7c722782f26c4621e6b4d1e0c978",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/libBrokenLocale.so.1",
+          "sha256": "16e74f90819348fde333a8f973831ccc9e66f68b4d014c1529ca5ebebbd36cac",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/libanl.so.1",
+          "sha256": "1c3889fa77f1a7041387b16599401a7f7daedd85bce0a861c7466b5141b290c3",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/libc.so.6",
+          "sha256": "18840a43bdeaf17ca5ff5d8f05c1faf72eba59697d0f272594fd35aa6d3a8e8a",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/libc_malloc_debug.so.0",
+          "sha256": "57348639451b01578566750b71489ace8ada98af1ff0d6af740648e179364622",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/libcurl.so.4.8.0",
+          "sha256": "7b4680ef54565a86fde619078f6071035cc36cfadec7e198ce5904c95cf12526",
+          "signedPackageOwners": [
+            "libcurl4t64"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/libdl.so.2",
+          "sha256": "455c4f8c3dd06592f4df04e95f8463e136952a8fba254b884769290fdbe80534",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/libexpat.so.1.9.1",
+          "sha256": "dd8d939e5f1f5382f906875dd8973c9783ad04908e9ce903c850f56cea370ff6",
+          "signedPackageOwners": [
+            "libexpat1"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/libexpatw.so.1.9.1",
+          "sha256": "46e272e8decdd2eaa5963240a2858ee5d16fdd3cab70793a9a6d55c15ee4785d",
+          "signedPackageOwners": [
+            "libexpat1"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/libm.so.6",
+          "sha256": "9741a2484ff6349e54c4ad74eae707c59f8e3e8b1cc690154b0100bb04dc0bf4",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/libmemusage.so",
+          "sha256": "3fe9a79ca445d58af49730951acb2df8e87c124e85d410d1996f70138a170d3d",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/libmvec.so.1",
+          "sha256": "75f0ebbf210ca9aef79f31b52da776463dc5ba76ef4e19db6f8508e93c09f91f",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/libnsl.so.1",
+          "sha256": "3da05c3fc69864ba867ce7d89f2c00c8d2f991258af7646c1761b99add4bd3bb",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/libnss_compat.so.2",
+          "sha256": "1a5a9d1acee320174d41b9e42e6006b6779062b45cc03558e6902388c17b72d1",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/libnss_dns.so.2",
+          "sha256": "3e50573c76fad9d7e6a68cdad83b760bb3095a801e046f22df463d67a9286f97",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/libnss_files.so.2",
+          "sha256": "92f1fe0cb596f16ccaae7450a3ff4e2dcfed53c343d131a711c80fcfe09a1327",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/libnss_hesiod.so.2",
+          "sha256": "804f1c76b5c3226036f66cdbe1b075b9609cc69d9fd66599d5feeec72a675636",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/libpcprofile.so",
+          "sha256": "5ee790ad9392899433421d8a55d9b87888c8e6fd910dcd0249e6c0acec51ff0a",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/libpthread.so.0",
+          "sha256": "675c84b191b4ea58c04d7b2d46a773bc34f14ee21f26a7e13c1c102e7f57c0db",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/libresolv.so.2",
+          "sha256": "5eb1dc9e2deaf10f2ee7df49cf653d26b7252c3a1beba45f1db9c49a2d321079",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/librt.so.1",
+          "sha256": "fb99cddd3c9c88431eb028a766c55604daab8223a327e4b1970e99f9dd9dc384",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/libsqlite3.so.0.8.6",
+          "sha256": "d6f693bbe436937f429ed0456790d772fdb7e0c39b046761a26f032201fbd0b4",
+          "signedPackageOwners": [
+            "libsqlite3-0"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/libthread_db.so.1",
+          "sha256": "0adc1135944c6e7268ffddd224be6cb5fbe814fac434fbb4db7cedc4f37e13eb",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/libutil.so.1",
+          "sha256": "f959b8698393adb79e2c67db0f23ce4f1e7de980d4acd27ca86041a415180269",
+          "signedPackageOwners": [
+            "libc6"
+          ]
+        },
+        {
+          "path": "usr/sbin/iconvconfig",
+          "sha256": "6d4eb4e49191d3117fd694207d696a724d6e127cedf4ce3bf16a3f6a1dcf8808",
+          "signedPackageOwners": [
+            "libc-bin"
+          ]
+        },
+        {
+          "path": "usr/sbin/ldconfig.real",
+          "sha256": "b4435a38378bf9e4b84bb3a88ef5514a76e9ad73eb641adf92ad707992653428",
+          "signedPackageOwners": [
+            "libc-bin"
+          ]
+        },
+        {
+          "path": "usr/sbin/zic",
+          "sha256": "e1371f15b18e3c11519d5bd955a53fd99ea4a968b24471c8f46fc51cde4f0fb3",
+          "signedPackageOwners": [
+            "libc-bin"
+          ]
+        }
+      ],
+      "originalLicenseTextsUnchanged": true,
+      "signedPackages": [
+        [
+          "ubuntu",
+          "curl",
+          "8.5.0-2ubuntu10.18"
+        ],
+        [
+          "ubuntu",
+          "libc-bin",
+          "2.39-0ubuntu8.14"
+        ],
+        [
+          "ubuntu",
+          "libc6",
+          "2.39-0ubuntu8.14"
+        ],
+        [
+          "ubuntu",
+          "libcurl4t64",
+          "8.5.0-2ubuntu10.18"
+        ],
+        [
+          "ubuntu",
+          "libexpat1",
+          "2.6.1-2ubuntu0.10"
+        ],
+        [
+          "ubuntu",
+          "libsqlite3-0",
+          "3.45.1-1ubuntu2.15"
+        ]
+      ],
+      "unchangedFontsAndWasm": true
+    },
+    "caddy": {
+      "imageId": "sha256:89c5353334fe5141b1d20f02a0e9a2d088b6e1d4309dc84622e64ef67274acfd",
+      "nativeBindings": [],
+      "originalLicenseTextsUnchanged": true,
+      "signedPackages": [],
+      "unchangedFontsAndWasm": true
+    },
+    "postgres": {
+      "imageId": "sha256:33fbb33efc50c11b2248b673375d54c2ad3503c480fe72063c6bd3c0c91af526",
+      "nativeBindings": [],
+      "originalLicenseTextsUnchanged": true,
+      "signedPackages": [],
+      "unchangedFontsAndWasm": true
+    },
+    "tools": {
+      "imageId": "sha256:d01ffef39b5fd6687b10169178a19caee57fce155651f8f0937b42187fb4c72a",
+      "nativeBindings": [],
+      "originalLicenseTextsUnchanged": true,
+      "signedPackages": [],
+      "unchangedFontsAndWasm": true
+    },
+    "web": {
+      "imageId": "sha256:49409a89a3c6ac6db47a55f4a7bbfb92e8e1f217f451cd443ac11c624e0ddf79",
+      "nativeBindings": [],
+      "originalLicenseTextsUnchanged": true,
+      "signedPackages": [],
+      "unchangedFontsAndWasm": true
+    }
+  },
+  "revision": "3f1f3598007bef6ad80d424b77141b24b883ef27",
+  "version": "0.1.8"
+}
