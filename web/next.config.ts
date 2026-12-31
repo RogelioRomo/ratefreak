@@ -18,7 +18,11 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   // Installation intentionally withholds pages until its runtime check completes.
   // Validate instant navigation on explicitly opted-in segments instead.
-  experimental: { instantInsights: { validationLevel: "manual-warning" } },
+  experimental: {
+    instantInsights: { validationLevel: "manual-warning" },
+    // Avoid repeated preview reloads from server module hot replacement.
+    turbopackServerFastRefresh: false,
+  },
 };
 
 export default nextConfig;

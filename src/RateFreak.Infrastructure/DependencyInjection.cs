@@ -136,6 +136,19 @@ public static class DependencyInjection
                 client, provider.GetRequiredService<IHttpClientFactory>().CreateClient("igdb-auth"),
                 provider.GetRequiredService<IOptions<IgdbOptions>>(),
                 provider.GetRequiredService<IgdbSession>(), provider.GetRequiredService<TimeProvider>()));
+        services.AddOptions<RateFreak.Infrastructure.Providers.Discogs.DiscogsOptions>().Bind(configuration.GetSection("Providers:Discogs"))
+            .Validate(o => o.IsValid(), "Discogs requires a header-safe personal access token and maintainer contact when enabled.").ValidateOnStart();
+        services.AddSingleton<RateFreak.Infrastructure.Providers.Discogs.DiscogsRequestGate>();
+        services.AddHttpClient<IMediaProvider, RateFreak.Infrastructure.Providers.Discogs.DiscogsMediaProvider>("discogs", client => client.Timeout = Timeout.InfiniteTimeSpan)
+            .ConfigurePrimaryHttpMessageHandler(() => new SocketsHttpHandler
+            { AllowAutoRedirect = false, PooledConnectionLifetime = TimeSpan.FromMinutes(5), MaxConnectionsPerServer = 1 })
+            .RedactLoggedHeaders(["Authorization", "User-Agent"]);
+        services.AddSingleton<RateFreak.Infrastructure.Providers.Discogs.DiscogsRefreshState>();
+        services.AddScoped<RateFreak.Infrastructure.Providers.Discogs.DiscogsLifecycle>();
+        services.AddSingleton<RateFreak.Infrastructure.Providers.Discogs.DiscogsLifecycleWorker>();
+        services.AddSingleton<RateFreak.Infrastructure.Providers.Discogs.IDiscogsCatalogReadiness>(sp => sp.GetRequiredService<RateFreak.Infrastructure.Providers.Discogs.DiscogsLifecycleWorker>());
+        services.AddHostedService(sp => sp.GetRequiredService<RateFreak.Infrastructure.Providers.Discogs.DiscogsLifecycleWorker>());
+        services.AddHealthChecks().AddCheck<RateFreak.Infrastructure.Providers.Discogs.DiscogsLifecycleWorker>("discogs-lifecycle", tags: ["ready"]);
         services.AddSingleton<ProviderMetadataCache>();
         services.AddOptions<OpenLibraryOptions>().Bind(configuration.GetSection("Providers:OpenLibrary"))
             .Validate(options => options.IsValid(), "Open Library configuration is invalid: check timeout and enabled-provider contact email.").ValidateOnStart();

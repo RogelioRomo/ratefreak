@@ -41,6 +41,9 @@ services:
       Artwork__Enabled: 'true'
       Artwork__RootPath: /data/artwork
       AccountData__ErasureJournalPath: ${RATEFREAK_API_ERASURE_JOURNAL_PATH:-}
+      Providers__Discogs__Enabled: ${RATEFREAK_DISCOGS_ENABLED:-false}
+      Providers__Discogs__Contact: ${RATEFREAK_DISCOGS_CONTACT:-}
+      Providers__Discogs__TimeoutMilliseconds: ${RATEFREAK_DISCOGS_TIMEOUT_MS:-6000}
       Providers__Tmdb__PolicyPath: /independent/tmdb-policy.json
       Providers__Igdb__PolicyPath: /independent-igdb/igdb-policy.json
     volumes: &api-volumes

@@ -42,7 +42,7 @@ internal sealed class LibraryHistoryService(RateFreakDbContext context) : ILibra
                            join media in context.MediaItems.AsNoTracking() on entry.MediaItemId equals media.Id
                            orderby entry.CompletedAt descending, entry.MediaItemId
                            select new LibraryItem(new MediaSummary(media.Id, media.MediaType, media.Title, media.ReleaseDate, MusicBrainzArtwork.Album(media.ImageReference,
-                context.MediaExternalIds.Where(e => media.MediaType == "album" && e.MediaItemId == media.Id && e.Provider == "musicbrainz" && e.Namespace == "release-group").OrderBy(e => e.ExternalId).Select(e => e.ExternalId).FirstOrDefault())),
+                context.MediaExternalIds.Where(e => media.MediaType == "album" && e.MediaItemId == media.Id && e.Provider == "musicbrainz" && e.Namespace == "release-group").OrderBy(e => e.ExternalId).Select(e => e.ExternalId).FirstOrDefault())) { DiscogsSource = DiscogsSource.FromMetadata(media.Metadata) },
                                entry.Status, entry.StartedAt, entry.CompletedAt, entry.CreatedAt, entry.UpdatedAt,
                                context.Ratings.Where(rating => rating.UserId == userId && rating.MediaItemId == media.Id)
                                    .Select(rating => (decimal?)rating.Score).FirstOrDefault()))

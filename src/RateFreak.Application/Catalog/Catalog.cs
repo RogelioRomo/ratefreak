@@ -2,13 +2,17 @@ using System.Text.Json;
 
 namespace RateFreak.Application.Catalog;
 
-public sealed record CatalogQuery(string? Search, string? MediaType, int Page, int PageSize, Guid? CategoryId = null, bool OwnOnly = false);
-public sealed record MediaSummary(Guid Id, string Type, string Title, DateOnly? ReleaseDate, string? ImageReference);
+public sealed record CatalogQuery(string? Search, string? MediaType, int Page, int PageSize, Guid? CategoryId = null, bool OwnOnly = false, string Sort = "title_asc");
+public sealed record MediaSummary(Guid Id, string Type, string Title, DateOnly? ReleaseDate, string? ImageReference)
+{
+    public RateFreak.Application.MetadataImport.DiscogsSource? DiscogsSource { get; init; }
+}
 public sealed record ExternalIdentity(string Provider, string Namespace, string ExternalId, string? ExternalUrl, DateTimeOffset? LastSyncedAt);
 public sealed record MediaDetails(Guid Id, string Type, string Title, string? Description,
     DateOnly? ReleaseDate, string? ImageReference, JsonElement Metadata, DateTimeOffset CreatedAt,
     DateTimeOffset UpdatedAt, IReadOnlyList<ExternalIdentity> ExternalIds)
 {
+    public RateFreak.Application.MetadataImport.DiscogsSource? DiscogsSource => RateFreak.Application.MetadataImport.DiscogsSource.FromMetadata(Metadata);
     public CategorySummary? Category { get; init; }
     public Guid? CreatorUserId { get; init; }
     public string Provenance { get; init; } = "system";

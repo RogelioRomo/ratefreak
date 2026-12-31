@@ -6,7 +6,7 @@ export function securityHeaders(development: boolean) {
     `script-src 'self' 'unsafe-inline'${development ? " 'unsafe-eval'" : ""}`,
     "script-src-attr 'none'",
     "style-src 'self' 'unsafe-inline'",
-    "img-src 'self' data: blob: https://covers.openlibrary.org https://coverartarchive.org https://archive.org https://*.archive.org",
+    "img-src 'self' data: blob: https://covers.openlibrary.org https://coverartarchive.org https://archive.org https://*.archive.org https://i.discogs.com",
     "font-src 'self'",
     `connect-src 'self'${development ? " ws: wss:" : ""}`,
     "worker-src 'self'",

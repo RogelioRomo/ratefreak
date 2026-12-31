@@ -24,12 +24,15 @@ internal static class InstallationGuard
         }
         if (context.GetEndpoint()?.Metadata.GetMetadata<RateFreak.Api.Endpoints.StoredCatalogContent>() != null &&
             (!context.RequestServices.GetRequiredService<RateFreak.Infrastructure.Providers.Tmdb.ITmdbCatalogReadiness>().Ready ||
-             !context.RequestServices.GetRequiredService<RateFreak.Infrastructure.Providers.Igdb.IIgdbCatalogReadiness>().Ready))
+             !context.RequestServices.GetRequiredService<RateFreak.Infrastructure.Providers.Igdb.IIgdbCatalogReadiness>().Ready ||
+             !context.RequestServices.GetRequiredService<RateFreak.Infrastructure.Providers.Discogs.IDiscogsCatalogReadiness>().Ready))
         {
             context.Response.Headers.CacheControl = "no-store";
             await Results.Problem(statusCode: 503, title: "Catalog maintenance is pending.").ExecuteAsync(context);
             return;
         }
+        if (context.GetEndpoint()?.Metadata.GetMetadata<RateFreak.Api.Endpoints.StoredCatalogContent>() != null)
+            await context.RequestServices.GetRequiredService<RateFreak.Infrastructure.Providers.Discogs.IDiscogsCatalogReadiness>().EnsureCurrentAsync(context.RequestAborted);
         await next(context);
     });
 }

@@ -187,3 +187,11 @@ it.each([true, false])("uses API management permission for provider items: %s", 
   if (canManage) expect(screen.getByRole("link", { name: "Manage item" })).toHaveAttribute("href", `/catalog/${id}/edit`);
   else expect(screen.queryByRole("link", { name: "Manage item" })).not.toBeInTheDocument();
 });
+
+it("changes sorting immediately and resets pagination while preserving active filters", async () => {
+  route.query = "q=old&type=movie&page=3";
+  fetchMock.mockResolvedValue(Response.json(page));
+  setup();
+  selectValue(screen.getByRole("combobox", { name: "Sort by" }), "newest");
+  expect(route.push).toHaveBeenCalledWith("/catalog?q=old&type=movie&sort=newest");
+});

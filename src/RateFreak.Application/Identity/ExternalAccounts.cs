@@ -2,7 +2,10 @@ using System.Text.Json.Serialization;
 
 namespace RateFreak.Application.Identity;
 
-public sealed record ExternalIdentity(string Provider, string Subject, string? Email, bool EmailVerified);
+public sealed record ExternalIdentity(string Provider, string Subject, string? Email, bool EmailVerified)
+{
+    public bool KeepSignedIn { get; init; }
+}
 [JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
 public sealed record ExternalRegistrationRequest(string? Handle, string? DisplayName);
 public sealed record AccountLogins(bool HasPassword, IReadOnlyList<string> Providers);

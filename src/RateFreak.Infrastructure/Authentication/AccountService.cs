@@ -22,7 +22,7 @@ internal sealed class AccountService(UserManager<AccountUser> users, SignInManag
         if (errors.Count != 0) return new(AccountStatus.Invalid, Errors: errors);
         var user = await users.FindByEmailAsync(request.Email!.Trim());
         if (user is null) return new(AccountStatus.Unauthenticated);
-        var result = await signIn.PasswordSignInAsync(user, request.Password!, isPersistent: false, lockoutOnFailure: true);
+        var result = await signIn.PasswordSignInAsync(user, request.Password!, isPersistent: request.KeepSignedIn, lockoutOnFailure: true);
         return result.Succeeded ? new(AccountStatus.Success, Profile(user)) : new(AccountStatus.Unauthenticated);
     }
 

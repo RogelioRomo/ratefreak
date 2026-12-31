@@ -31,7 +31,7 @@ internal sealed class FeedService(RateFreakDbContext db) : IFeedService
                    CASE WHEN u.is_profile_hidden THEN u.user_name ELSE u.display_name END AS "DisplayName",
                    CASE WHEN u.is_profile_hidden OR u.avatar_id IS NULL THEN NULL ELSE '/api/v1/users/' || u.id || '/avatar/' || u.avatar_id END AS "AvatarUrl",
                    m.id AS "MediaId", m.media_type AS "Type", m.title AS "Title", m.release_date AS "ReleaseDate",
-                   m.image_reference AS "ImageReference", o.score AS "Score", o.review_id AS "ReviewId",
+                   m.image_reference AS "ImageReference", m.metadata::text AS "Metadata", o.score AS "Score", o.review_id AS "ReviewId",
                    o.excerpt AS "Excerpt", o.is_spoiler AS "IsSpoiler", o.published_at AS "PublishedAt"
             FROM opinions o
             JOIN users u ON u.id = o.author_id
@@ -47,7 +47,7 @@ internal sealed class FeedService(RateFreakDbContext db) : IFeedService
             LIMIT 21
             """).ToListAsync(ct);
         var items = rows.Take(20).Select(x => new FeedEntry(new(x.AuthorId, x.Handle, x.DisplayName, x.AvatarUrl),
-            new(x.MediaId, x.Type, x.Title, x.ReleaseDate, x.ImageReference), x.Score,
+            new(x.MediaId, x.Type, x.Title, x.ReleaseDate, x.ImageReference) { DiscogsSource = RateFreak.Application.MetadataImport.DiscogsSource.FromMetadata(x.Metadata) }, x.Score,
             x.ReviewId is {} id ? new(id, x.Excerpt!, x.IsSpoiler == true) : null, x.PublishedAt)).ToList();
         var next = rows.Count > 20 && items.LastOrDefault() is {} last
             ? new FeedCursor(1, viewerId, query.Tab, query.Type, last.PublishedAt, last.Author.Id, last.Media.Id).Encode() : null;
@@ -64,6 +64,7 @@ internal sealed class FeedRow
     public string? AvatarUrl { get; set; }
     public Guid MediaId { get; set; }
     public string Type { get; set; } = null!;
+    public string Metadata { get; set; } = "{}";
     public string Title { get; set; } = null!;
     public DateOnly? ReleaseDate { get; set; }
     public string? ImageReference { get; set; }

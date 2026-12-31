@@ -16,3 +16,10 @@ describe("catalog query boundary", () => {
     expect(validateCatalogQuery(new URLSearchParams("page=10000&pageSize=100")).get("page")).toBe("10000");
   });
 });
+
+it.each(["newest", "oldest", "title_asc", "title_desc", "release_newest", "release_oldest"])("forwards catalog sorting %s", sort => {
+  expect(validateCatalogQuery(new URLSearchParams({ sort })).get("sort")).toBe(sort);
+});
+it.each(["sort=invalid", "sort=newest&sort=oldest"])("rejects invalid sort %s", query => {
+  expect(() => validateCatalogQuery(new URLSearchParams(query))).toThrow();
+});

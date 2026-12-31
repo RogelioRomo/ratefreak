@@ -19,3 +19,13 @@ it("keeps category filters independent of legacy media type filters", () => {
   expect(filters).toMatchObject({ categoryId, type: "custom" });
   expect(filterParams(filters!, true).get("categoryId")).toBe(categoryId);
 });
+
+it.each(["newest", "oldest", "title_desc", "release_newest", "release_oldest"])("preserves %s sorting through pagination and API requests", sort => {
+  const filters = parseFilters(new URLSearchParams({ q: "Album", sort, page: "3" }));
+  expect(filters).toMatchObject({ sort, page: 3 });
+  expect(filterParams(filters!, true).get("sort")).toBe(sort);
+  expect(catalogHref(filters!)).toContain(`sort=${sort}&page=3`);
+});
+it.each(["sort=invalid", "sort=constructor", "sort=newest&sort=oldest"])("rejects invalid sorting %s", value => {
+  expect(parseFilters(new URLSearchParams(value))).toBeNull();
+});

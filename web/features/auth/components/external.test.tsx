@@ -87,3 +87,15 @@ it("makes provider controls usable after browser Back restores the page", async 
   fireEvent.click(retry); await waitFor(() => expect(starts).toBe(2));
   finishStart!(new Response(null, { status: 503 })); await screen.findByRole("alert");
 });
+
+it("passes the keep-signed-in choice to external authentication", async () => {
+  mount(<LoginScreen />);
+  const button = await screen.findByRole("button", { name: "Continue with Google" });
+  fireEvent.click(screen.getByRole("checkbox", { name: "Keep me signed in" }));
+  fireEvent.click(button);
+  await waitFor(() => expect(starts).toBe(1));
+  const call = vi.mocked(fetch).mock.calls.find(([url]) => String(url).endsWith("auth/external/google/start"));
+  expect(JSON.parse(call![1]!.body as string)).toEqual({ keepSignedIn: true });
+  finishStart!(new Response(null, { status: 503 }));
+  await screen.findByRole("alert");
+});

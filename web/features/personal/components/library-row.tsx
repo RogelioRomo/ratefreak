@@ -1,4 +1,5 @@
 "use client";
+import { DiscogsAttribution } from "@/features/providers/components/discogs-attribution";
 import { RatingStars } from "@/components/ui/rating-stars";
 import { BrowseLink } from "@/shared/navigation/browse-navigation";
 import { useEffect, useRef, useState } from "react";
@@ -61,7 +62,7 @@ export function LibraryRow({ item, accountId, onSaved, onSaving, source = "/libr
     <div className={styles.libraryInfo}>
       <div className={styles.libraryDetails}>
         <BrowseLink href={`/catalog/${item.media.id}`} source={source}>{item.media.title}</BrowseLink>
-        <p>{mediaLabels[item.media.type]} · {trackingStatuses[item.status]}</p>
+        <DiscogsAttribution id={item.media.discogsSource?.id} /><p>{mediaLabels[item.media.type]} · {trackingStatuses[item.status]}</p>
         <p className={styles.ownRating}>{item.ownRating == null ? "Not rated" : <RatingStars value={item.ownRating} label="Your rating" showMaximum={false} />}</p>
         {item.startedAt && <p>Started <time dateTime={item.startedAt}>{item.startedAt}</time></p>}
         {item.completedAt && <p>Completed <time dateTime={item.completedAt}>{item.completedAt}</time></p>}

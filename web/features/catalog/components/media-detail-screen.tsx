@@ -1,4 +1,5 @@
 "use client";
+import { DiscogsAttribution } from "@/features/providers/components/discogs-attribution";
 import { PageActions } from "@/components/ui/page-actions";
 import { BrowseReturnLink } from "@/shared/navigation/browse-navigation";
 import { CatalogReportControls } from "@/features/custom-catalog/components/catalog-report-controls";
@@ -41,7 +42,7 @@ export function MediaDetailScreen({ id }: MediaDetailScreenProps) {
         <div className={styles.content}>
           <div className={styles.intro}>
           <p className={styles.type}>{media.data.category?.name ?? mediaLabels[media.data.type]}</p>
-          <h1>{media.data.title}</h1>
+          <h1>{media.data.title}</h1><DiscogsAttribution id={media.data.discogsSource?.id} />
           {(media.data.canManage || media.data.creatorUserId === viewer) && <PageActions label="Title actions"><Link className={styles.manageLink} href={`/catalog/${id}/edit`}>Manage item</Link></PageActions>}
           {media.data.type === "book" ? <BookMetadata metadata={media.data.metadata} externalId={media.data.externalIds?.find(identity => identity.provider === "openlibrary" && identity.namespace === "work")?.externalId} />
             : media.data.type === "song" || media.data.type === "album" ? <MusicMetadata metadata={media.data.metadata} />

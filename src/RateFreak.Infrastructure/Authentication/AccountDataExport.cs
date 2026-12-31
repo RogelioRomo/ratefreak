@@ -45,7 +45,7 @@ internal sealed partial class AccountDataService
             var account = await db.Users.AsNoTracking().Where(u => u.Id == userId && u.SecurityStamp == stamp)
                 .Select(u => new { u.Id, Handle = u.UserName, u.DisplayName, u.Email, u.Bio, ProfileTextHidden = u.IsProfileHidden, u.CreatedAt, u.UpdatedAt, u.AvatarId, u.AvatarRevision }).SingleOrDefaultAsync(ct);
             if (account == null) throw new AccountDataException(401, "Your session has expired.");
-            var readable = db.MediaItems.Where(CatalogAccess.Readable(userId));
+            var readable = db.MediaItems.Where(CatalogAccess.Readable(userId)).Where(m => !db.MediaExternalIds.Any(e => e.MediaItemId == m.Id && e.Provider == "discogs"));
             using (var zip = new ZipArchive(new ArchiveWriteStream(file, ArchiveLimit), ZipArchiveMode.Create, true))
             {
                 async Task Json(string name, object value) { await using var output = zip.CreateEntry(name, CompressionLevel.NoCompression).Open(); await JsonSerializer.SerializeAsync(output, value, value.GetType(), new JsonSerializerOptions(JsonSerializerDefaults.Web), ct); }

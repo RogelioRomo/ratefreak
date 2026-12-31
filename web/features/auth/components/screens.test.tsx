@@ -152,3 +152,15 @@ it("returns to a canonical provider preview after login", async () => {
   await fillLogin(); fireEvent.submit(screen.getByRole("form", { name: "Log in" }));
   await waitFor(() => expect(navigation.replace).toHaveBeenCalledWith("/catalog/discover/tmdb/movie/11"));
 });
+
+it.each([false, true])("submits the explicit keep-signed-in preference (%s)", async remember => {
+  mount(<LoginScreen />);
+  await fillLogin();
+  const checkbox = screen.getByRole("checkbox", { name: "Keep me signed in" });
+  expect(checkbox).not.toBeChecked();
+  if (remember) fireEvent.click(checkbox);
+  fireEvent.submit(screen.getByRole("form", { name: "Log in" }));
+  await waitFor(() => expect(navigation.replace).toHaveBeenCalledWith("/account"));
+  const call = fetchMock.mock.calls.find(([url]) => String(url).endsWith("auth/login"));
+  expect(JSON.parse(call![1]!.body as string).keepSignedIn).toBe(remember);
+});

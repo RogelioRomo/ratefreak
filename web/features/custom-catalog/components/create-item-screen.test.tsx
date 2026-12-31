@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { beforeEach, expect, it, vi } from "vitest";
 import { SessionContext } from "@/features/auth/session/session-context";
@@ -81,4 +81,20 @@ it("lets staff remove a provider item and restore it without custom visibility c
   const paths = fetchMock.mock.calls.map(([url]) => String(url));
   expect(paths).toContain(`/api/v1/media/${id}/archive`);
   expect(paths).toContain(`/api/v1/media/${id}/restore`);
+});
+
+it("does not redisplay an expired provider draft when live initial props are replaced", () => {
+  vi.useFakeTimers(); vi.setSystemTime(new Date("2026-12-30T00:00:00Z"));
+  try {
+    const provider: CustomItem = { ...saved, type: "album", provenance: "system", title: "Nevermind", discogsSource: { id: "13814", expiresAt: "2026-12-30T04:00:00Z" } };
+    const client = new QueryClient();
+    const tree = (item: CustomItem) => <QueryClientProvider client={client}><SessionContext.Provider value={{ account: { id, handle: "reader", displayName: "Reader", email: "a@example.test", createdAt: "2026-01-01" }, isLoading: false, isTransitioning: false, error: null, refresh: vi.fn(), runExclusive: fn => fn(), changeIdentity: vi.fn() }}><ItemEditor initial={item} viewer={id} active /></SessionContext.Provider></QueryClientProvider>;
+    const rendered = render(tree(provider));
+    expect(screen.getByLabelText("Title")).toHaveValue("Nevermind");
+    act(() => { vi.advanceTimersByTime(4 * 60 * 60 * 1000 + 1); });
+    expect(screen.getByLabelText("Title")).toHaveValue("Unavailable Discogs album");
+    rendered.rerender(tree({ ...provider, title: "Unavailable Discogs album", discogsSource: null, metadata: {} }));
+    expect(screen.getByLabelText("Title")).toHaveValue("Unavailable Discogs album");
+    client.clear();
+  } finally { vi.useRealTimers(); }
 });
