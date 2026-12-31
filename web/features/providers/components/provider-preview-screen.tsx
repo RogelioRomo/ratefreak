@@ -1,4 +1,5 @@
 "use client";
+import { DiscogsAttribution } from "@/features/providers/components/discogs-attribution";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { safePreviewReturnTo } from "@/features/auth/query/return-to";
@@ -39,6 +40,7 @@ function ProviderPreviewContent({ provider, type, externalId }: ProviderPreviewP
       {media.isPending ? <LoadingState layout="detail" label="Loading preview…" /> : media.isError ? <ProviderError error={media.error} onRetry={() => void media.refetch()} /> : <article className={styles.detail}>
         <div className={styles.artwork}><MediaArtwork reference={media.data.imageReference} title={media.data.title} type={media.data.type} sizes="(max-width: 368px) calc(100vw - 3rem), 320px" /></div>
         <div className={styles.content}><h1>{media.data.title}</h1><p className={styles.meta}>{mediaLabels[media.data.type]} · {providerNames[identity.provider]} preview</p>{media.data.type === "book" ? <BookMetadata metadata={media.data.metadata} externalId={identity.externalId} /> : media.data.type === "song" || media.data.type === "album" ? <MusicMetadata metadata={media.data.metadata} /> : <p className={styles.meta}>{media.data.releaseDate ? <time dateTime={media.data.releaseDate}>{media.data.releaseDate}</time> : "Release date unavailable"}</p>}
+          <DiscogsAttribution id={identity.provider === "discogs" ? identity.externalId : null} />
           <ImportControl identity={identity} />
           <section className={styles.description} aria-labelledby="preview-about"><h2>About this title</h2><p>{media.data.description?.trim() || "No description available yet."}</p></section>
         </div>

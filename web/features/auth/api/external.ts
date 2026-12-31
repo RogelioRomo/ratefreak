@@ -13,8 +13,8 @@ export async function getProviders(signal?: AbortSignal): Promise<ProviderAvaila
   if (!Array.isArray(data) || data.length > 2 || data.some(item => !item || !provider(item.name) || typeof item.enabled !== "boolean") || new Set(data.map(item => item.name)).size !== data.length) invalid();
   return data;
 }
-export async function startExternal(name: ExternalProvider, link = false): Promise<string> {
-  const data = await apiRequest<{ authorizationUrl: string }>(link ? `users/me/logins/${name}/start` : `auth/external/${name}/start`, { method: "POST", body: {} });
+export async function startExternal(name: ExternalProvider, link = false, keepSignedIn = false): Promise<string> {
+  const data = await apiRequest<{ authorizationUrl: string }>(link ? `users/me/logins/${name}/start` : `auth/external/${name}/start`, { method: "POST", body: !link && keepSignedIn ? { keepSignedIn: true } : {} });
   if (!data || typeof data.authorizationUrl !== "string") invalid();
   const url = new URL(data.authorizationUrl);
   const endpoint = name === "google" ? "https://accounts.google.com/o/oauth2/v2/auth" : "https://github.com/login/oauth/authorize";

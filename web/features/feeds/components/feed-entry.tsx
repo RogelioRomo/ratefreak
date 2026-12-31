@@ -1,4 +1,5 @@
 'use client';
+import { DiscogsAttribution } from "@/features/providers/components/discogs-attribution";
 import { Avatar } from "@/features/profiles/components/avatar";
 import Link from 'next/link';
 import { useState } from 'react';
@@ -16,7 +17,7 @@ export function FeedEntryCard({entry}:{entry:FeedEntry}) {
     <div className={styles.content}>
       <p className={styles.byline}><Avatar reference={entry.author.avatarUrl} /><Link href={`/users/${entry.author.handle}`}>{entry.author.displayName}</Link><span>{review?'reviewed':'rated'}</span></p>
       <h2><Link href={`/catalog/${entry.media.id}`}>{entry.media.title}</Link></h2>
-      <div className={styles.metadata}>{entry.score!==null && <span className={styles.score} aria-label={`${entry.score} out of 5 stars`}><IconStar size={16} aria-hidden="true"/>{entry.score.toFixed(1)}<span className={styles.outOf}> / 5</span></span>}<time dateTime={entry.publishedAt}>{new Date(entry.publishedAt).toLocaleDateString('en',{month:'short',day:'numeric',year:'numeric'})}</time></div>
+      <DiscogsAttribution id={entry.media.discogsSource?.id} /><div className={styles.metadata}>{entry.score!==null && <span className={styles.score} aria-label={`${entry.score} out of 5 stars`}><IconStar size={16} aria-hidden="true"/>{entry.score.toFixed(1)}<span className={styles.outOf}> / 5</span></span>}<time dateTime={entry.publishedAt}>{new Date(entry.publishedAt).toLocaleDateString('en',{month:'short',day:'numeric',year:'numeric'})}</time></div>
       {review && <ReviewExcerpt key={`${review.id}:${review.excerpt}:${review.isSpoiler}`} excerpt={review.excerpt} spoiler={review.isSpoiler}/>}
       {review && <div className={styles.entryActions}><Link href={`/reviews/${review.id}`}>Read review and comments</Link><ReportControl target={{type:'review',id:review.id,authorId:entry.author.id}} available/></div>}
     </div>

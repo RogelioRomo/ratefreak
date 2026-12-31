@@ -1,4 +1,5 @@
 'use client';
+import { DiscogsAttribution } from "@/features/providers/components/discogs-attribution";
 import Link from 'next/link';
 import { RatingStars } from '@/components/ui/rating-stars';
 import { useEffect } from 'react';
@@ -24,7 +25,7 @@ export function RecentlyRated({ accountId }: { accountId: string }) {
           <div className={styles.cover}><MediaArtwork reference={media.imageReference} title={media.title} type={media.type} sizes="(max-width: 36rem) 40vw, (max-width: 60rem) 22vw, 160px" /></div>
           <h3 title={media.title}>{media.title}</h3>
         </Link>
-        <p className={styles.type}>{mediaLabels[media.type]}</p><div className={styles.score}><RatingStars value={score} label="Your rating" showMaximum={false} /></div>
+        <DiscogsAttribution id={media.discogsSource?.id} /><p className={styles.type}>{mediaLabels[media.type]}</p><div className={styles.score}><RatingStars value={score} label="Your rating" showMaximum={false} /></div>
       </li>)}</ul>
       : <div className={styles.empty}><p>Rate something to start your collection of opinions.</p><Link href="/catalog">Browse the catalog</Link></div>}
   </section>;

@@ -40,7 +40,7 @@ public sealed class SessionExpiryTests(AccountDatabase database) : IClassFixture
         return client;
     }
 
-    private static async Task<string> Login(ApiFactory factory)
+    private static async Task<string> Login(ApiFactory factory, bool keepSignedIn = false)
     {
         using var client = Client(factory);
         using var csrf = await client.GetAsync("/api/v1/auth/csrf", Cancellation);
@@ -53,14 +53,47 @@ public sealed class SessionExpiryTests(AccountDatabase database) : IClassFixture
         using var registration = await client.PostAsJsonAsync("/api/v1/auth/register",
             new { handle, email, password, displayName = "Expiry Reader" }, Cancellation);
         Assert.Equal(HttpStatusCode.Created, registration.StatusCode);
-        using var login = await client.PostAsJsonAsync("/api/v1/auth/login", new { email, password }, Cancellation);
+        using var login = await client.PostAsJsonAsync("/api/v1/auth/login", new { email, password, keepSignedIn }, Cancellation);
         Assert.Equal(HttpStatusCode.OK, login.StatusCode);
+        var header = Assert.Single(login.Headers.GetValues("Set-Cookie"), value => value.StartsWith("__Host-ratefreak.session=", StringComparison.Ordinal));
+        Assert.Equal(keepSignedIn, header.Contains("expires=", StringComparison.OrdinalIgnoreCase));
         return SessionCookie(login);
     }
 
     private static string SessionCookie(HttpResponseMessage response) =>
         Assert.Single(response.Headers.GetValues("Set-Cookie"),
             value => value.StartsWith("__Host-ratefreak.session=", StringComparison.Ordinal)).Split(';')[0];
+
+    [Fact]
+    public async Task Remembered_session_persists_renews_and_expires_after_thirty_idle_days()
+    {
+        var clock = new Clock();
+        await using var factory = Factory(clock);
+        var original = await Login(factory, keepSignedIn: true);
+        var options = factory.Services.GetRequiredService<IOptionsMonitor<CookieAuthenticationOptions>>().Get(IdentityConstants.ApplicationScheme);
+        var ticket = options.TicketDataFormat.Unprotect(original[(original.IndexOf('=') + 1)..]);
+        Assert.NotNull(ticket);
+        Assert.True(ticket.Properties.IsPersistent);
+        Assert.Equal(TimeSpan.FromDays(30), ticket.Properties.ExpiresUtc - ticket.Properties.IssuedUtc);
+        // A fresh client has no browser session state; replaying the stored persistent cookie still authenticates.
+        clock.Advance(TimeSpan.FromDays(20));
+        using var restarted = Client(factory, original);
+        using var renewal = await restarted.GetAsync("/api/v1/users/me", Cancellation);
+        Assert.Equal(HttpStatusCode.OK, renewal.StatusCode);
+        var renewed = SessionCookie(renewal);
+        Assert.Contains("expires=", string.Join(";", renewal.Headers.GetValues("Set-Cookie")), StringComparison.OrdinalIgnoreCase);
+        clock.Advance(TimeSpan.FromDays(11));
+        using var stale = Client(factory, original);
+        using var denied = await stale.GetAsync("/api/v1/users/me", Cancellation);
+        Assert.Equal(HttpStatusCode.Unauthorized, denied.StatusCode);
+        using var current = Client(factory, renewed);
+        using var accepted = await current.GetAsync("/api/v1/users/me", Cancellation);
+        Assert.Equal(HttpStatusCode.OK, accepted.StatusCode);
+        clock.Advance(TimeSpan.FromDays(20));
+        using var expired = Client(factory, renewed);
+        using var rejected = await expired.GetAsync("/api/v1/users/me", Cancellation);
+        Assert.Equal(HttpStatusCode.Unauthorized, rejected.StatusCode);
+    }
 
     [Fact]
     public async Task Idle_session_expires_after_twelve_hours_and_cannot_read_or_write()

@@ -30,7 +30,7 @@ internal sealed class ExternalAccountService(RateFreakDbContext db, UserManager<
         if (user is null) return null;
         if (!await signIn.CanSignInAsync(user) || await users.IsLockedOutAsync(user))
             return new(AccountStatus.Unauthenticated);
-        await signIn.SignInAsync(user, isPersistent: false, authenticationMethod: identity.Provider);
+        await signIn.SignInAsync(user, isPersistent: identity.KeepSignedIn, authenticationMethod: identity.Provider);
         return new(AccountStatus.Success, Profile(user));
     }
 
@@ -65,7 +65,7 @@ internal sealed class ExternalAccountService(RateFreakDbContext db, UserManager<
             db.ChangeTracker.Clear();
             return new(AccountStatus.Conflict);
         }
-        await signIn.SignInAsync(user, isPersistent: false, authenticationMethod: identity.Provider);
+        await signIn.SignInAsync(user, isPersistent: identity.KeepSignedIn, authenticationMethod: identity.Provider);
         return new(AccountStatus.Success, Profile(user));
     }
 

@@ -10,7 +10,7 @@ import type { CatalogSelection, MembershipEditorProps } from "../interfaces/cont
 import { positionValue } from "../query/input-common";
 import styles from "./collections.module.css";
 export function ListMembershipEditor({ details, item, active, actions, refresh, onCancel, onSaved }: MembershipEditorProps) {
- const [snapshot, setSnapshot] = useState(details); const [selection, setSelection] = useState<CatalogSelection | null>(item ? { id: item.mediaItemId, title: item.media.title } : null); const [position, setPosition] = useState(String(item?.position ?? 0)); const [error, setError] = useState("");
+ const [snapshot, setSnapshot] = useState(details); const [selection, setSelection] = useState<CatalogSelection | null>(item ? { id: item.mediaItemId, title: item.media.title, discogsSource: item.media.discogsSource } : null); const [position, setPosition] = useState(String(item?.position ?? 0)); const [error, setError] = useState("");
  const blocked = !active || actions.pending || actions.needsRefresh || actions.outcomeUnknown || actions.error instanceof ApiError && actions.error.status === 409;
  return <form className={styles.form} aria-label={item ? "Reorder item" : "Add item"} onSubmit={async e => {
   e.preventDefault(); if (blocked) return; const value = positionValue(position); if (!selection || value === null) { setError("Choose an item and enter a nonnegative whole-number position."); return; } setError("");

@@ -26,10 +26,19 @@ internal sealed class CatalogQueries(RateFreakDbContext context) : ICatalogQueri
             items = items.Where(x => EF.Functions.ILike(x.Title, pattern, "\\"));
         }
         var total = await items.CountAsync(cancellationToken);
-        var page = await items.OrderBy(x => x.Title).ThenBy(x => x.Id)
+        var ordered = query.Sort switch
+        {
+            "newest" => items.OrderByDescending(x => x.CreatedAt).ThenBy(x => x.Id),
+            "oldest" => items.OrderBy(x => x.CreatedAt).ThenBy(x => x.Id),
+            "title_desc" => items.OrderByDescending(x => x.Title).ThenBy(x => x.Id),
+            "release_newest" => items.OrderBy(x => x.ReleaseDate == null).ThenByDescending(x => x.ReleaseDate).ThenBy(x => x.Title).ThenBy(x => x.Id),
+            "release_oldest" => items.OrderBy(x => x.ReleaseDate == null).ThenBy(x => x.ReleaseDate).ThenBy(x => x.Title).ThenBy(x => x.Id),
+            _ => items.OrderBy(x => x.Title).ThenBy(x => x.Id)
+        };
+        var page = await ordered
             .Skip((query.Page - 1) * query.PageSize).Take(query.PageSize)
             .Select(x => new MediaSummary(x.Id, x.MediaType, x.Title, x.ReleaseDate, MusicBrainzArtwork.Album(x.ImageReference,
-                context.MediaExternalIds.Where(e => x.MediaType == "album" && e.MediaItemId == x.Id && e.Provider == "musicbrainz" && e.Namespace == "release-group").OrderBy(e => e.ExternalId).Select(e => e.ExternalId).FirstOrDefault())))
+                context.MediaExternalIds.Where(e => x.MediaType == "album" && e.MediaItemId == x.Id && e.Provider == "musicbrainz" && e.Namespace == "release-group").OrderBy(e => e.ExternalId).Select(e => e.ExternalId).FirstOrDefault())) { DiscogsSource = DiscogsSource.FromMetadata(x.Metadata) })
             .ToListAsync(cancellationToken);
         await tx.CommitAsync(cancellationToken);
         return new CatalogPage(page, query.Page, query.PageSize, total);

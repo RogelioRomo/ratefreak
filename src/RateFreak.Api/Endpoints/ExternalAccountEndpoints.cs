@@ -13,6 +13,7 @@ internal static class ExternalAccountEndpoints
     private const string Actor = "ratefreak:actor";
     private const string Stamp = "ratefreak:stamp";
     private const string Operation = "ratefreak:operation";
+    private sealed record SignInStartRequest(bool KeepSignedIn = false);
     private sealed record LifecycleStartRequest(string? Operation);
     public static void MapExternalAccountEndpoints(this WebApplication app)
     {
@@ -20,9 +21,9 @@ internal static class ExternalAccountEndpoints
         auth.MapGet("/providers", (IOptions<ExternalProviderOptions> options) => Results.Ok(new[]
         { new { name = "google", enabled = options.Value.Google.Enabled }, new { name = "github", enabled = options.Value.GitHub.Enabled } }))
             .RequireRateLimiting("external-auth-read");
-        auth.MapPost("/external/{provider}/start", (string provider, HttpContext context,
+        auth.MapPost("/external/{provider}/start", (string provider, SignInStartRequest? request, HttpContext context,
             IOptions<ExternalProviderOptions> options, IExternalAccountService accounts, CancellationToken cancellation) =>
-                Start(provider, false, context, options.Value, accounts, cancellation))
+                Start(provider, false, context, options.Value, accounts, cancellation, keepSignedIn: request?.KeepSignedIn ?? false))
             .AddEndpointFilter<AntiforgeryFilter>().RequireRateLimiting("external-auth-start");
         app.MapPost("/api/v1/users/me/logins/{provider}/start", (string provider, HttpContext context,
             IOptions<ExternalProviderOptions> options, IExternalAccountService accounts, CancellationToken cancellation) =>
@@ -58,7 +59,7 @@ internal static class ExternalAccountEndpoints
     }
 
     private static async Task<IResult> Start(string provider, bool link, HttpContext context,
-        ExternalProviderOptions options, IExternalAccountService accounts, CancellationToken cancellation, string? operation = null)
+        ExternalProviderOptions options, IExternalAccountService accounts, CancellationToken cancellation, string? operation = null, bool keepSignedIn = false)
     {
         var configured = options.Find(provider);
         if (configured is null) return Results.NotFound();
@@ -71,6 +72,7 @@ internal static class ExternalAccountEndpoints
         properties.Items[Purpose] = operation is not null ? "reauthenticate" : link ? "link" : "login";
         if (operation is not null) properties.Items[Operation] = operation;
         properties.Items["provider"] = provider;
+        if (!link && keepSignedIn) properties.Items["keepSignedIn"] = "true";
         if (link)
         {
             var id = Id(context.User);
@@ -91,7 +93,7 @@ internal static class ExternalAccountEndpoints
         if (ticket is null) return Results.Unauthorized();
         if (!Guid.TryParse(ticket.Properties!.Items.Get("flow"), out var flow) ||
             !await accounts.ConsumeFlowAsync(flow, cancellation)) return Results.Unauthorized();
-        var identity = ExternalIdentityReader.Read(ticket.Principal)!;
+        var identity = ExternalIdentityReader.Read(ticket.Principal)! with { KeepSignedIn = ticket.Properties!.Items.Get("keepSignedIn") == "true" };
         var purpose = ticket.Properties!.Items.Get(Purpose);
         if (purpose is "link" or "reauthenticate")
         {
@@ -137,7 +139,7 @@ internal static class ExternalAccountEndpoints
     {
         var ticket = await Ticket(context, "pending");
         if (ticket is null || context.User.Identity?.IsAuthenticated == true) return Results.Unauthorized();
-        var result = await accounts.RegisterAsync(ExternalIdentityReader.Read(ticket.Principal)!, request, cancellation);
+        var result = await accounts.RegisterAsync(ExternalIdentityReader.Read(ticket.Principal)! with { KeepSignedIn = ticket.Properties!.Items.Get("keepSignedIn") == "true" }, request, cancellation);
         if (result.Status == AccountStatus.Success)
         {
             await context.SignOutAsync(IdentityConstants.ExternalScheme);

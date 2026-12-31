@@ -17,7 +17,11 @@ public sealed class ProviderEndpointTests
         using var response = await client.GetAsync("/api/v1/media/providers", TestContext.Current.CancellationToken);
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
         var json = await response.Content.ReadFromJsonAsync<JsonElement>(TestContext.Current.CancellationToken);
-        Assert.Equal(4, json.GetArrayLength());
+        Assert.Equal(5, json.GetArrayLength());
+        var discogs = json.EnumerateArray().Single(x => x.GetProperty("name").GetString() == "discogs");
+        Assert.False(discogs.GetProperty("enabled").GetBoolean());
+        Assert.Equal("album", discogs.GetProperty("supportedTypes")[0].GetString());
+        Assert.False(discogs.TryGetProperty("personalAccessToken", out _));
         var books = json.EnumerateArray().Single(x => x.GetProperty("name").GetString() == "openlibrary");
         Assert.False(books.GetProperty("enabled").GetBoolean());
         Assert.Equal("book", books.GetProperty("supportedTypes")[0].GetString());
@@ -36,6 +40,8 @@ public sealed class ProviderEndpointTests
     }
 
     [Theory]
+    [InlineData("/api/v1/media/external/search?provider=discogs&q=Album&type=album")]
+    [InlineData("/api/v1/media/external/discogs/album/13814")]
     [InlineData("/api/v1/media/external/search?provider=igdb&q=Game&type=video_game")]
     [InlineData("/api/v1/media/external/search?provider=openlibrary&q=Book&type=book")]
     [InlineData("/api/v1/media/external/openlibrary/book/OL45804W")]
@@ -57,6 +63,8 @@ public sealed class ProviderEndpointTests
     [Theory]
     [InlineData("/api/v1/media/external/search?q=Alien&type=movie")]
     [InlineData("/api/v1/media/external/search?provider=musicbrainz&q=Album&type=album")]
+    [InlineData("/api/v1/media/external/search?provider=discogs&q=Album&type=album")]
+    [InlineData("/api/v1/media/external/discogs/album/13814")]
     [InlineData("/api/v1/media/external/search?provider=igdb&q=Game&type=video_game")]
     [InlineData("/api/v1/media/external/search?provider=openlibrary&q=Book&type=book")]
     [InlineData("/api/v1/media/external/tmdb/movie/11")]

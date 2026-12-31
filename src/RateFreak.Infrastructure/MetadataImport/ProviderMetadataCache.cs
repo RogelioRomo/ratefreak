@@ -118,6 +118,15 @@ public sealed class ProviderMetadataCache(TimeProvider clock) : IDisposable
         entries.Remove(key); recency.Remove(entry.Node); bytes -= entry.Size;
     }
 
+    public void RemoveExpired()
+    {
+        lock (sync)
+        {
+            foreach (var pair in entries.Where(pair => clock.GetElapsedTime(pair.Value.Started) >= pair.Value.Lifetime).ToArray())
+                Remove(pair.Key, pair.Value);
+        }
+    }
+
     public void Dispose()
     {
         lock (sync)

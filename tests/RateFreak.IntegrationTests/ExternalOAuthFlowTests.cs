@@ -64,11 +64,11 @@ public sealed partial class ExternalAccountTests
             services.PostConfigure<OAuthOptions>("github", options => options.Backchannel = new HttpClient(upstream));
         });
     });
-    private static async Task<string> Start(HttpClient client, string provider, bool link = false)
+    private static async Task<string> Start(HttpClient client, string provider, bool link = false, bool keepSignedIn = false)
     {
         await Token(client);
-        using var response = await client.PostAsync(link ? $"/api/v1/users/me/logins/{provider}/start" :
-            $"/api/v1/auth/external/{provider}/start", null, Cancellation);
+        using var response = await client.PostAsJsonAsync(link ? $"/api/v1/users/me/logins/{provider}/start" :
+            $"/api/v1/auth/external/{provider}/start", new { keepSignedIn }, Cancellation);
         Assert.Equal(HttpStatusCode.Redirect, response.StatusCode);
         Assert.True(response.Headers.CacheControl?.NoStore);
         var query = QueryHelpers.ParseQuery(response.Headers.Location!.Query);
@@ -91,6 +91,31 @@ public sealed partial class ExternalAccountTests
         { handle = "ext_" + Guid.NewGuid().ToString("N")[..14], displayName = "A Reader" }, Cancellation);
         Assert.Equal(HttpStatusCode.Created, response.StatusCode);
         return (await response.Content.ReadFromJsonAsync<JsonElement>(Cancellation)).GetProperty("id").GetGuid();
+    }
+
+    [Theory]
+    [InlineData("google")]
+    [InlineData("github")]
+    public async Task Remembered_external_signin_preserves_preference_through_onboarding_and_login(string provider)
+    {
+        var upstream = new Provider();
+        await using var factory = Enabled(upstream);
+        using var client = Client(factory);
+        using var completion = await Callback(client, provider, await Start(client, provider, keepSignedIn: true));
+        Assert.Equal(HttpStatusCode.OK, completion.StatusCode);
+        await Token(client);
+        using var registration = await client.PostAsJsonAsync("/api/v1/auth/external/register", new
+        { handle = "remember_" + Guid.NewGuid().ToString("N")[..12], displayName = "Remembered Reader" }, Cancellation);
+        Assert.Equal(HttpStatusCode.Created, registration.StatusCode);
+        var cookie = Assert.Single(registration.Headers.GetValues("Set-Cookie"), c => c.StartsWith("__Host-ratefreak.session="));
+        Assert.Contains("expires=", cookie, StringComparison.OrdinalIgnoreCase);
+        await Token(client);
+        using var logout = await client.PostAsync("/api/v1/auth/logout", null, Cancellation);
+        Assert.Equal(HttpStatusCode.NoContent, logout.StatusCode);
+        using var login = await Callback(client, provider, await Start(client, provider, keepSignedIn: true));
+        Assert.Equal(HttpStatusCode.OK, login.StatusCode);
+        cookie = Assert.Single(login.Headers.GetValues("Set-Cookie"), c => c.StartsWith("__Host-ratefreak.session="));
+        Assert.Contains("expires=", cookie, StringComparison.OrdinalIgnoreCase);
     }
 
     [Theory]

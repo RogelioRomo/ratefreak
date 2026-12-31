@@ -42,9 +42,9 @@ internal static class ArtworkEndpoints
             if (form.Files[0].Length > 5 * 1024 * 1024) return Results.StatusCode(413);
             await using var stream = form.Files[0].OpenReadStream();
             return CategoryEndpoints.Result(await service.PutAsync(CategoryEndpoints.Viewer(user)!.Value, id, revision, stream, ct));
-        }).RequireAuthorization().AddEndpointFilter<AntiforgeryFilter>().RequireRateLimiting("personal-write");
+        }).WithMetadata(new StoredCatalogContent()).RequireAuthorization().AddEndpointFilter<AntiforgeryFilter>().RequireRateLimiting("personal-write");
         app.MapDelete("/api/v1/media/{id:guid}/artwork", async (Guid id, [Microsoft.AspNetCore.Mvc.FromBody] ItemStateChange request, ClaimsPrincipal user, IArtworkService service, CancellationToken ct) =>
             request.ExpectedRevision is null or <= 0 ? Results.BadRequest() : CategoryEndpoints.Result(await service.DeleteAsync(CategoryEndpoints.Viewer(user)!.Value, id, request.ExpectedRevision.Value, ct)))
-            .RequireAuthorization().AddEndpointFilter<AntiforgeryFilter>().RequireRateLimiting("personal-write");
+            .WithMetadata(new StoredCatalogContent()).RequireAuthorization().AddEndpointFilter<AntiforgeryFilter>().RequireRateLimiting("personal-write");
     }
 }

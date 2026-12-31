@@ -7,6 +7,7 @@ it.each(["https://images.igdb.com/igdb/image/upload/t_cover_big/co123.jpg"])("bl
   expect(hasRemoteMatch([], config.images?.remotePatterns ?? [], new URL(url))).toBe(false);
 });
 it.each([
+  "https://i.discogs.com/signature/cover.jpeg",
   "https://image.tmdb.org/t/p/w500/example.jpg",
   "http://image.tmdb.org/t/p/w500/example.jpg",
   "https://image.tmdb.org/t/p/original/example.jpg",
