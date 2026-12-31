@@ -15,8 +15,13 @@ using RateFreak.Infrastructure.Providers.Discogs;
 
 namespace RateFreak.IntegrationTests;
 
-public sealed class DiscogsLifecycleTests(AccountDatabase database) : IClassFixture<AccountDatabase>
+public sealed class DiscogsLifecycleTests : IAsyncLifetime
 {
+    // Lifecycle operations sweep the catalog and refresh bounded batches. Each test
+    // needs its own database so other tests cannot add competing due identities.
+    private readonly AccountDatabase database = new();
+    public ValueTask InitializeAsync() => database.InitializeAsync();
+    public ValueTask DisposeAsync() => database.DisposeAsync();
     private static CancellationToken Ct => TestContext.Current.CancellationToken;
     private sealed class Clock(DateTimeOffset now) : TimeProvider
     {
