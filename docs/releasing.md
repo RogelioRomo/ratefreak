@@ -2,18 +2,11 @@
 
 ## Current artifact policy
 
-The owner's [release artifact policy](release-artifact-policy.md), adopted
-2026-12-31, applies to 0.1.8 and subsequent releases: publish only the small
-online installer, checksums and essential verification/licensing metadata.
-Do not upload large source-intake parts, dependency-source packs or runtime image
-archives, including to drafts. Runtime images continue to be acquired from GHCR.
-
-The source-upload procedures below describe the existing implementation and
-historical releases. They are superseded for new uploads by this policy; do not
-dispatch `operation=sources` for 0.1.8 while it still uploads those assets.
-The implemented publisher requires source-pack URLs and a completed receipt, so
-installer-only publication needs a reviewed source-delivery and tooling change.
-Do not fabricate a receipt or disable validation to bypass that requirement.
+Follow the [release artifact policy](release-artifact-policy.md). The owner
+explicitly authorized the existing source-delivery workflow for 0.1.8 so the
+release can finish. Upload its reviewed source intake and required dependency
+sources, while keeping the install/upgrade download small. The smaller-upload
+redesign is deferred to a later release; do not bypass current source validation.
 
 [v0.1.7](https://github.com/RogelioRomo/ratefreak/releases/tag/v0.1.7) is public and
 latest. The Linux amd64 online installer is **3,870,513 bytes**. Fresh HTTPS
@@ -39,9 +32,11 @@ application revision `b57383e8c416ad248a52c5f2ac4b5c80bf81f76b`.
 Preparation and promotion are merged. Frozen tag `v0.1.8` identifies
 `3f1f3598007bef6ad80d424b77141b24b883ef27`; official staging passed all 15 checks
 and 924 backend tests. See the [candidate review](release-evidence/2026-12-31-official-0.1.8/README.md).
-Local image-bound source validation passed, but the owner declined the 6.21 GB
-source-intake upload. The draft has no assets. Resolve the delivery/tooling change
-under the current policy before exact-installer qualification and publication.
+Local image-bound source validation passed. The owner authorized the 6.21 GB
+source-intake upload and the existing source-delivery workflow for this release.
+Complete exact-installer qualification and publication using that workflow;
+source-upload simplification is deferred. The current Caddy version is retained
+with explicit owner publication risk acceptance for this exact 0.1.8 candidate.
 
 ## Promote tested changes
 

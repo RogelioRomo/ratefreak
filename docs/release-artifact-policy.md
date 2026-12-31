@@ -1,77 +1,44 @@
 # Release artifact policy
 
-Owner decision: **2026-12-31**, effective for **0.1.8 and subsequent releases**.
-The owner reports no current application users and wants new GitHub Releases to
-contain only the small files needed to install or upgrade RateFreak.
+Owner decision: **2026-12-31**.
 
-## What to publish
+## Current release: 0.1.8
 
-Publish the Linux amd64 online installer
-(`ratefreak-<VERSION>-linux-amd64-online.tar.gz`), its matching `SHA256SUMS`, and
-small verification or licensing metadata required for that exact installer.
-Release notes must identify the install and upgrade downloads clearly.
+Complete 0.1.8 through the existing qualified source-delivery and installer
+workflows. The owner explicitly authorized uploading the four reviewed source
+intake parts (**6,209,539,018 bytes**) to the unpublished `v0.1.8` draft, followed
+by the matching dependency sources and metadata required by that workflow.
+This supersedes the earlier instruction to keep the 0.1.8 intake local.
 
-Keep the existing 25 MiB installer/publication budget. An unexpected size increase
-requires investigation, rather than adding a large release attachment.
-Runtime images remain digest-pinned in GHCR and are pulled by the installer;
-they are necessary runtime downloads, not GitHub Release image archives.
+Publish the small Linux amd64 online installer, matching `SHA256SUMS`, required
+verification/licensing metadata and the corresponding-source assets required by
+the current workflow. Operators need only the installer and matching checksums
+for installation or upgrade; source downloads are separate. Runtime images stay
+digest-pinned in GHCR and are acquired by the installer. Do not add runtime image
+tarballs, combined offline installers, raw logs, private evidence or instance data
+to the release.
 
-## What not to upload
+Keep the existing 25 MiB installer/publication budget. The separately delivered
+source assets are outside that small-installer budget. Preserve frozen tags,
+image identities, source provenance, notices and qualification evidence.
 
-Do not upload these to new GitHub Releases, including unpublished drafts:
+The owner also accepted retaining the current Caddy version for this exact
+0.1.8 release and revisiting the open finding in a later release. This is a
+publication risk decision, not remediation or a claim about server exposure.
 
-- Reviewed source-intake archives or their split parts.
-- Dependency-source packs or large source/evidence bundles.
-- Runtime image tarballs, combined offline installers or duplicate payloads.
-- Raw build/test logs, database backups, application data or private evidence.
+## Deferred simplification
 
-Do not upload the prepared
-`reviewed-source-materials-0.1.8.tar.gz.part001` through `.part004`
-(**6,209,539,018 bytes** total). The owner declined that upload. The locally
-verified archives remain local; their existence is not authorization to upload
-them elsewhere. Do not create `0.1.8-inputs.json` records implying draft assets
-exist when they do not.
+The owner prefers future GitHub Releases to contain only the small online
+installer, checksums and essential metadata. Source-upload and local-preparation
+simplification are deferred to a later release; they must not delay 0.1.8.
 
-Already published releases and their evidence retain their historical scope.
-This decision does not request deleting existing assets or moving frozen tags.
+Before adopting that change, review source-availability requirements for the
+actual shipped dependencies, then update source references, receipts and hosted
+acceptance together. Reuse exact existing materials or authoritative upstream
+locations only where appropriate. Do not fabricate completed source delivery or
+remove validation while the existing publisher still depends on those assets.
+No alternative publication path is implemented or approved by this document.
 
-## Source and notice review
-
-Keep exact dependency inventories, notices, source provenance and image-bound
-review evidence. Minimizing release downloads does not establish that a shipped
-dependency has no source-delivery requirements. Review each actual dependency's
-license and chosen distribution method before distributing its binaries.
-
-Select and validate an appropriate source-availability method separately from
-the installer downloads. Reuse exact existing sources or authoritative upstream
-locations only where the applicable terms and required materials permit it;
-do not substitute unverified links or label incomplete delivery as complete.
-Any proposal requiring new large uploads conflicts with this decision and must
-be reconsidered with the owner. Application user count is context for the
-artifact preference, not evidence of completed dependency review.
-
-## Current workflow and required change
-
-This is the accepted artifact policy, **not an implemented installer-only
-publication path**. The current `sources` operation in
-`deploy/release/registry_workflow.py` uploads source packs to the version draft.
-`deploy/release/online.py` also requires version-specific GitHub Release source
-URLs, and `online_delivery.py` requires a completed matching source receipt.
-Those existing upload instructions must not be executed for 0.1.8 under this policy.
-
-Before installer publication can resume:
-
-1. Review a source-availability method compatible with this policy and the
-   actual shipped dependencies.
-2. Update source references, receipts and hosted acceptance to validate that
-   method without uploading large source assets to the release.
-3. Enforce the installer/essential-metadata asset set and size budget in
-   publication tooling, including draft uploads.
-4. Qualify the exact installer, all five digest-pinned image pulls, fresh HTTPS
-   installation and the published 0.1.7 upgrade. Source-delivery redesign must
-   not silently disable integrity or acceptance checks.
-
-The 0.1.8 application tag and staged images remain frozen. Current local source
-validation passed, but source delivery and exact-installer acceptance remain
-pending. The open Caddy finding and publication authorization remain separate
-release decisions.
+Already published releases retain their historical assets and evidence. No
+historical deletion, frozen tag replacement or production deployment is
+requested by this policy.

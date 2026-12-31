@@ -32,14 +32,17 @@ The locally prepared intake has 965 regular files and **6,209,539,018 bytes**
 in four bounded parts. Independent verification checked every archive member,
 part hash and the concatenated archive hash against the validated materials.
 Its [packaging receipt](source-intake-packaging.json) records `uploaded: false`.
-No draft source assets or release-input asset bindings have been created.
+All four parts were subsequently uploaded to the unpublished draft and matched
+the independently verified local size/hash inventory. Exact asset IDs and hashes
+are pinned in the [release inputs](../../releases/0.1.8-inputs.json) and
+[upload receipt](source-intake-upload.json).
 
-On 2026-12-31 the owner **declined the source-intake upload** and adopted the
-[release artifact policy](../../release-artifact-policy.md). These archives must
-remain local. The existing draft-source upload path is no longer the approved
-next step for 0.1.8; source delivery requires a reviewed alternative and tooling
-changes before installer publication. The packaging receipt retains its accurate
-`uploaded: false` state. The draft has no uploaded assets.
+The owner subsequently explicitly authorized uploading these four source parts
+and completing the existing source-delivery workflow for 0.1.8. That supersedes
+the earlier no-upload instruction; source-upload simplification is deferred to a
+later release. The local packaging receipt retains its original `uploaded: false`
+scope; a separate upload receipt and exact source-input asset bindings establish
+actual upload completion. See the [artifact policy](../../release-artifact-policy.md).
 
 ## Dependency security review
 
@@ -70,8 +73,10 @@ this is not full alias expansion or proof of absent exploitation.
 
 **Caddy TLS/IDNA GO-2026-7051 remains open.** Its native bytes and bundled Caddyfile
 match the preceding review. The latest official Caddy release still lacks the
-needed dependency update. The 0.1.7 publication acceptance applies only to that
-release; no owner acceptance for publishing this exact 0.1.8 candidate is claimed.
+needed dependency update. On 2026-12-31 the owner explicitly accepted retaining the current Caddy version
+for publication of this exact 0.1.8 candidate and revisiting the finding in a
+later release. This is a separate publication risk decision, not remediation,
+a low-risk classification or an assurance about deployed-server exposure.
 See the [path assessment](../../security-native-triage-2026-12-15.md).
 
 ## Provider and acceptance scope

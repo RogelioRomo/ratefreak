@@ -32,14 +32,12 @@ Preparation and promotion are merged; frozen tag `v0.1.8` passed official stagin
 with all 15 checks and 924 backend tests. Local five-image source validation also
 passed. See the [candidate review](release-evidence/2026-12-31-official-0.1.8/README.md).
 
-The owner declined the large source upload and adopted the
-[release artifact policy](release-artifact-policy.md): new releases contain only
-the small online installer, checksums and essential metadata. No source archives
-were uploaded, and the 0.1.8 draft has no assets. Current publication tooling still
-requires release-hosted source packs; a reviewed alternative and tooling changes
-are needed before installer qualification/publication can resume. The Caddy
-finding remains open without 0.1.8 publication acceptance. Published 0.1.7 remains
-stable; no server was deployed.
+The owner authorized the existing source-intake upload and source-delivery
+workflow to finish 0.1.8. Smaller-upload and local-preparation redesigns are
+deferred to a later release; see the [artifact policy](release-artifact-policy.md).
+The current Caddy version is retained with explicit owner risk acceptance for
+this exact 0.1.8 publication. Source delivery, exact-installer acceptance and
+publication remain pending. Published 0.1.7 remains stable; no server was deployed.
 
 ## Current instructions
 
@@ -54,8 +52,8 @@ and [security report](security-validation-2026-12-15.md).
   Verify the installer and acquire the complete digest-pinned image set before
   explicitly preparing, migrating and starting the instance. Upgrades are manual.
 - Follow the [release procedure](releasing.md) for future packaging work.
-  Apply the [current artifact policy](release-artifact-policy.md) to new releases;
-  do not run the existing source-upload operation until its behavior is updated.
+  Apply the [current artifact policy](release-artifact-policy.md): finish 0.1.8
+  through the existing authorized source-delivery and installer workflows.
 - Preserve frozen release identities and evidence. Historical receipts apply
   only to their recorded versions, configurations and test scope.
 - Verify each deployed instance's HTTPS/proxy trust, OAuth, sessions, durable

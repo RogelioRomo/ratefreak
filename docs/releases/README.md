@@ -5,10 +5,10 @@ Start from TEMPLATE.md. Summarize user-visible changes and document configuratio
 explicit database migrations, supported upgrade baseline, backup and recovery
 limits. No pending provider or source-delivery gate is cleared by writing notes.
 
-For 0.1.8 onward, follow the [release artifact policy](../release-artifact-policy.md):
-only the small online installer, checksums and essential metadata belong in new
-release uploads. Large source-intake/dependency packs and image archives are
-excluded, including from drafts. Source availability remains a separate review.
+Follow the [release artifact policy](../release-artifact-policy.md). Version
+0.1.8 uses the existing source-delivery workflow with owner authorization.
+Install/upgrade downloads remain the small installer and matching checksums;
+source-upload simplification is deferred to a later release.
 
 Use SemVer: before 1.0, incompatible documented HTTP/configuration/operator changes
 increment the minor version; fixes increment patch. A prerelease suffix identifies

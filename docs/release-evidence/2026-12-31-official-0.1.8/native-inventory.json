@@ -7516,7 +7516,17 @@
           }
         ]
       },
-      "publicationApproval": "Pending explicit owner decision for exact 0.1.8; prior 0.1.7 acceptance does not apply. No official Caddy update is available.",
+      "publicationApproval": "Owner explicitly accepted publication risk for this exact 0.1.8 candidate; technical finding remains open.",
+      "publicationRiskAcceptance": {
+        "advisory": "GO-2026-7051",
+        "caddyImageId": "sha256:89c5353334fe5141b1d20f02a0e9a2d088b6e1d4309dc84622e64ef67274acfd",
+        "candidateRevision": "3f1f3598007bef6ad80d424b77141b24b883ef27",
+        "date": "2026-12-31",
+        "ownerDecision": "Retain current Caddy for this exact 0.1.8 publication; reassess in a later release.",
+        "scope": "Publication risk acceptance only. Technical finding remains open; no fix, low-risk reclassification or deployed-server exposure assurance.",
+        "source": "Explicit owner instruction in this release conversation.",
+        "version": "0.1.8"
+      },
       "urls": [
         "https://go.dev/cl/851765",
         "https://go.dev/cl/868821",
@@ -26738,7 +26748,7 @@
     "conditional_compiled_branch_exclusion": 1,
     "needs_validation": 1
   },
-  "interpretation": "Scanner matches are not confirmed application vulnerabilities. Supported-configuration assessments retain affected packages and remaining exposure. One carried Caddy finding remains open without publication approval.",
+  "interpretation": "Scanner matches are not confirmed application vulnerabilities. Supported-configuration assessments retain affected packages and remaining exposure. One carried Caddy finding remains open with explicit owner publication risk acceptance for this exact candidate.",
   "kevScope": "Direct inventoried CVE identifiers only, not an exploitation-exclusion claim or full alias expansion.",
   "localImageIds": {
     "api": "sha256:bea274d47373e29426b4b00b56ab4764aa75152bc614d2c785217b9135dd4b82",
