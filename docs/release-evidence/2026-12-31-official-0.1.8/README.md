@@ -32,7 +32,14 @@ The locally prepared intake has 965 regular files and **6,209,539,018 bytes**
 in four bounded parts. Independent verification checked every archive member,
 part hash and the concatenated archive hash against the validated materials.
 Its [packaging receipt](source-intake-packaging.json) records `uploaded: false`.
-Draft upload and exact release-input asset binding remain pending.
+No draft source assets or release-input asset bindings have been created.
+
+On 2026-12-31 the owner **declined the source-intake upload** and adopted the
+[release artifact policy](../../release-artifact-policy.md). These archives must
+remain local. The existing draft-source upload path is no longer the approved
+next step for 0.1.8; source delivery requires a reviewed alternative and tooling
+changes before installer publication. The packaging receipt retains its accurate
+`uploaded: false` state. The draft has no uploaded assets.
 
 ## Dependency security review
 

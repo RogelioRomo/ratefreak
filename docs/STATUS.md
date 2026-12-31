@@ -1,6 +1,6 @@
 # Current project status
 
-Updated: 2026-12-22. See the [documentation index](README.md) for current guides.
+Updated: 2026-12-31. See the [documentation index](README.md) for current guides.
 
 The first-release product scope and online-only release implementation are
 integrated into `main`. Implementation and qualification of the
@@ -26,6 +26,21 @@ qualification records, tags and GHCR images remain available. The original
 v0.1.1 notices and manifest are now standalone assets. Historical manifests and
 checksums still describe withdrawn runtime files; use v0.1.7 for installation.
 
+## Next release: 0.1.8
+
+Preparation and promotion are merged; frozen tag `v0.1.8` passed official staging
+with all 15 checks and 924 backend tests. Local five-image source validation also
+passed. See the [candidate review](release-evidence/2026-12-31-official-0.1.8/README.md).
+
+The owner declined the large source upload and adopted the
+[release artifact policy](release-artifact-policy.md): new releases contain only
+the small online installer, checksums and essential metadata. No source archives
+were uploaded, and the 0.1.8 draft has no assets. Current publication tooling still
+requires release-hosted source packs; a reviewed alternative and tooling changes
+are needed before installer qualification/publication can resume. The Caddy
+finding remains open without 0.1.8 publication acceptance. Published 0.1.7 remains
+stable; no server was deployed.
+
 ## Current instructions
 
 The official 0.1.7 candidate, complete source delivery, anonymous image acquisition,
@@ -39,8 +54,8 @@ and [security report](security-validation-2026-12-15.md).
   Verify the installer and acquire the complete digest-pinned image set before
   explicitly preparing, migrating and starting the instance. Upgrades are manual.
 - Follow the [release procedure](releasing.md) for future packaging work.
-  Full dependency-source processing is a separate explicit operation; routine
-  installer publication consumes small metadata and completed source receipts.
+  Apply the [current artifact policy](release-artifact-policy.md) to new releases;
+  do not run the existing source-upload operation until its behavior is updated.
 - Preserve frozen release identities and evidence. Historical receipts apply
   only to their recorded versions, configurations and test scope.
 - Verify each deployed instance's HTTPS/proxy trust, OAuth, sessions, durable
