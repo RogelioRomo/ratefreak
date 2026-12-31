@@ -11,6 +11,23 @@ Historical release receipts retain their original scope. The v0.1.2 publication
 and packaging records remain at [publication](release-evidence/2026-12-02-online-only-publication/README.md)
 and [qualification](release-evidence/2026-12-02-online-only-packaging/README.md).
 
+## Next release: 0.1.8 (preparation)
+
+Root `VERSION` and `web/package.json` select unreleased 0.1.8. The
+[draft notes](releases/0.1.8.md) describe Discogs, catalog sorting, persistent
+login and outstanding gates. Published 0.1.7 remains the stable release.
+`online_upgrade.py` now pins its exact installer as the next upgrade baseline:
+3,870,513 bytes, SHA-256
+`b847dde6f803b24113c51a46c70bc35614dc14ef5186d594cdd4406d5d07364d`,
+application revision `b57383e8c416ad248a52c5f2ac4b5c80bf81f76b`.
+
+Merge preparation through `develop` and promote to `main` with passing `verify`.
+Then freeze the accepted application tag, stage and review the candidate, bind
+reviewed sources, qualify the exact installer and obtain publication approval.
+Recheck the free-delivery attestation and current dependency/provider decisions
+before hosted release work. No candidate tag, source-input receipt or release
+qualification is established by this preparation.
+
 ## Promote tested changes
 
 `main` remains the default branch. Contributions target `develop`; explicitly
@@ -195,9 +212,9 @@ Run `publish-online` using the completed source envelope and reviewed receipt
 hash, then the exact-installer acceptance workflow. v0.1.7 passed fresh synthetic
 application acceptance and a nonempty online-to-online upgrade from the exact
 published v0.1.6 installer, preserving original database rows, artwork and keys. The
-upgrade baseline is explicitly pinned in `online_upgrade.py`: published v0.1.6
-for the completed v0.1.7 qualification. The completed v0.1.6 qualification used
-v0.1.5. Review the baseline for each subsequent release.
+upgrade baseline is explicitly pinned in `online_upgrade.py`: published v0.1.7
+for the pending v0.1.8 qualification. The completed v0.1.7 qualification used
+v0.1.6, and v0.1.6 used v0.1.5. Review the baseline for each subsequent release.
 Publish the GitHub release only after
 the actual installer and upgrade receipts pass, then verify public asset hashes.
 
@@ -212,8 +229,9 @@ It checks HTTPS setup readiness through an ephemeral operator-managed Caddy
 endpoint using the documented external-ingress path. No local app containers,
 image rebuilds or browser/provider matrix is part of this packaging gate. For
 v0.1.3 and later, the application job also runs fresh application acceptance and
-a nonempty online-to-online upgrade from the pinned published baseline (v0.1.6
-for v0.1.7; historical v0.1.6 used v0.1.5 and v0.1.5 used v0.1.3),
+a nonempty online-to-online upgrade from the pinned published baseline (v0.1.7
+for pending v0.1.8; historical v0.1.7 used v0.1.6, v0.1.6 used v0.1.5
+and v0.1.5 used v0.1.3),
 checking database rows, artwork and keys. Review the pinned baseline before
 using this gate for another version.
 
