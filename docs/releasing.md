@@ -1,5 +1,13 @@
 # Versioned releases and announcements
 
+## Current artifact policy
+
+Follow the [release artifact policy](release-artifact-policy.md). The owner
+explicitly authorized the existing source-delivery workflow for 0.1.8 so the
+release can finish. Upload its reviewed source intake and required dependency
+sources, while keeping the install/upgrade download small. The smaller-upload
+redesign is deferred to a later release; do not bypass current source validation.
+
 [v0.1.7](https://github.com/RogelioRomo/ratefreak/releases/tag/v0.1.7) is public and
 latest. The Linux amd64 online installer is **3,870,513 bytes**. Fresh HTTPS
 installation and a **0.1.6 → 0.1.7** online upgrade passed. All **27** published
@@ -21,12 +29,14 @@ login and outstanding gates. Published 0.1.7 remains the stable release.
 `b847dde6f803b24113c51a46c70bc35614dc14ef5186d594cdd4406d5d07364d`,
 application revision `b57383e8c416ad248a52c5f2ac4b5c80bf81f76b`.
 
-Merge preparation through `develop` and promote to `main` with passing `verify`.
-Then freeze the accepted application tag, stage and review the candidate, bind
-reviewed sources, qualify the exact installer and obtain publication approval.
-Recheck the free-delivery attestation and current dependency/provider decisions
-before hosted release work. No candidate tag, source-input receipt or release
-qualification is established by this preparation.
+Preparation and promotion are merged. Frozen tag `v0.1.8` identifies
+`3f1f3598007bef6ad80d424b77141b24b883ef27`; official staging passed all 15 checks
+and 924 backend tests. See the [candidate review](release-evidence/2026-12-31-official-0.1.8/README.md).
+Local image-bound source validation passed. The owner authorized the 6.21 GB
+source-intake upload and the existing source-delivery workflow for this release.
+Complete exact-installer qualification and publication using that workflow;
+source-upload simplification is deferred. The current Caddy version is retained
+with explicit owner publication risk acceptance for this exact 0.1.8 candidate.
 
 ## Promote tested changes
 

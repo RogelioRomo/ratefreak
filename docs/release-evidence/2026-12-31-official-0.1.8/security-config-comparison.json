@@ -1,0 +1,42 @@
+{
+  "deploy/self-host/Caddyfile": {
+    "sha256": "1c8f92283187e1b696f4d5d66495306f71f2fc39d2cf536f82dd7bd258ea9c3e",
+    "unchanged_from_0_1_7": true
+  },
+  "deploy/self-host/compose.yaml": {
+    "sha256": "20bfc1237c26cb7e58948f9813fb3b07341b54c70f1b815171c3d8cb66f0acad",
+    "unchanged_from_0_1_7": false
+  },
+  "deploy/self-host/database.sql": {
+    "sha256": "e5a6838312fc141f7b9c4436a328b087357b02e01a5fe71f0a38e6e023c2653b",
+    "unchanged_from_0_1_7": true
+  },
+  "deploy/self-host/entrypoint.py": {
+    "sha256": "a8dd92620f1c240c872b4478fa665da65e52e7ccf21ecd841b2c9099d75d3049",
+    "unchanged_from_0_1_7": false
+  },
+  "deploy/self-host/maintenance.py": {
+    "sha256": "658d54dd1b25fe5c63233462798aa197ae03959ea369e1807092df9993415c72",
+    "unchanged_from_0_1_7": true
+  },
+  "deploy/self-host/ratefreak.py": {
+    "sha256": "08636c0e3e83944b033e2568f257db2510fdd3686dbf8a5bb4cfa691f05e1419",
+    "unchanged_from_0_1_7": true
+  },
+  "review": {
+    "changes": "Compose and entrypoint add opt-in Discogs credentials, disabled by default. API adds managed HTTPS/JSON Discogs requests with redirects disabled, bounded responses, header redaction and no server artwork fetch. Persistent login changes authenticated cookie lifetime only; revocation remains tested. Web CSP adds only the Discogs image host. No SQLite, Perl YAML, native XML, GSS/KDC, OTLP exporter, client-certificate/GOST server, custom certificate-accept callback or custom EVP call workflow was added.",
+    "scope": "Supported bundled topology only. Arbitrary extensions, plugins, SQL, shell sessions, tracing, foreign authentication and deployment overrides require reassessment."
+  },
+  "src/RateFreak.Api/Security/ApiSecurity.cs": {
+    "sha256": "f7cef1bbe60f86e6ce01c2de065389242da3ede6fb10fb19d33be3ad5f50b155",
+    "unchanged_from_0_1_7": false
+  },
+  "src/RateFreak.Infrastructure/DependencyInjection.cs": {
+    "sha256": "5dc3037c7bfa187018e675518083746c83744ef8e5882ccce7caa31204b0a603",
+    "unchanged_from_0_1_7": false
+  },
+  "web/server/security/headers.ts": {
+    "sha256": "980ab9288920197fb75ef1861657a189f376bf6a0da112651ace1f90140ee56a",
+    "unchanged_from_0_1_7": false
+  }
+}

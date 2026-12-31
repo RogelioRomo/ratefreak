@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-31",
+  "version": "0.1.8",
+  "candidateRevision": "3f1f3598007bef6ad80d424b77141b24b883ef27",
+  "caddyImageId": "sha256:89c5353334fe5141b1d20f02a0e9a2d088b6e1d4309dc84622e64ef67274acfd",
+  "advisory": "GO-2026-7051",
+  "ownerDecision": "Retain current Caddy for this exact 0.1.8 publication; reassess in a later release.",
+  "scope": "Publication risk acceptance only. Technical finding remains open; no fix, low-risk reclassification or deployed-server exposure assurance.",
+  "source": "Explicit owner instruction in this release conversation."
+}
