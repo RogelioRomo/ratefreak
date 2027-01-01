@@ -92,8 +92,12 @@ artwork payload was acquired for this qualification. Existing provider-review
 limits, including pending TMDB clarification, retain their scope.
 
 Hosted source delivery, anonymous image acquisition, exact-installer startup,
-fresh HTTPS installation, the published **0.1.7 → 0.1.8** upgrade, publication
-authorization and final public-download verification remain pending. There is no
+fresh HTTPS installation and the **0.1.7 → 0.1.8** upgrade passed. The upgrade
+preserved all 36 original tables, original column rows, migration history, artwork
+and keys. The owner-authorized release is published; all 29 public assets passed anonymous download and SHA-256 verification
+([receipt](anonymous-public-downloads.json)). See [source verification](sources-validation.json),
+[installer verification](publication-validation.json), [anonymous image acquisition](anonymous-acquisition.json),
+[acceptance verification](acceptance-validation.json) and [final asset inventory](final-assets.json). There is no
 new schema migration; the latest remains `20261127222703_AddSongs`.
 Physical mobile, live provider/OAuth, recovery variations, infrastructure and
 capacity evidence retain their recorded limits. No production server was updated.

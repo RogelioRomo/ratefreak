@@ -8,35 +8,28 @@ release can finish. Upload its reviewed source intake and required dependency
 sources, while keeping the install/upgrade download small. The smaller-upload
 redesign is deferred to a later release; do not bypass current source validation.
 
-[v0.1.7](https://github.com/RogelioRomo/ratefreak/releases/tag/v0.1.7) is public and
-latest. The Linux amd64 online installer is **3,870,513 bytes**. Fresh HTTPS
-installation and a **0.1.6 → 0.1.7** online upgrade passed. All **27** published
-assets passed anonymous download and SHA-256 verification (23 canonical assets
-plus four retained source-intake parts).
-See [current release evidence](release-evidence/2026-12-22-release-0.1.7/README.md).
+[v0.1.8](https://github.com/RogelioRomo/ratefreak/releases/tag/v0.1.8) is public and
+latest. The online installer is **3,872,449 bytes**. Fresh HTTPS installation and
+the **0.1.7 → 0.1.8** upgrade passed, preserving original data, artwork and keys.
+Source delivery and anonymous container image acquisition passed. All **29** public assets passed anonymous download and SHA-256 verification. See [current evidence](release-evidence/2026-12-31-official-0.1.8/README.md).
 
 Historical release receipts retain their original scope. The v0.1.2 publication
 and packaging records remain at [publication](release-evidence/2026-12-02-online-only-publication/README.md)
 and [qualification](release-evidence/2026-12-02-online-only-packaging/README.md).
 
-## Next release: 0.1.8 (preparation)
+## Completed release: 0.1.8
 
-Root `VERSION` and `web/package.json` select unreleased 0.1.8. The
-[draft notes](releases/0.1.8.md) describe Discogs, catalog sorting, persistent
-login and outstanding gates. Published 0.1.7 remains the stable release.
-`online_upgrade.py` now pins its exact installer as the next upgrade baseline:
+Root `VERSION` and `web/package.json` select published 0.1.8. The frozen tag
+identifies `3f1f3598007bef6ad80d424b77141b24b883ef27`; no tag or image was moved
+or rebuilt during delivery. Source/operator workflow revision is
+`ebc0ac88a90a344f2176567e3daaaeb19849366d`. All 15 candidate checks and 924 backend
+tests passed. See [release notes](releases/0.1.8.md) and [evidence](release-evidence/2026-12-31-official-0.1.8/README.md).
+
+`online_upgrade.py` pins published 0.1.7 as this qualification's baseline:
 3,870,513 bytes, SHA-256
 `b847dde6f803b24113c51a46c70bc35614dc14ef5186d594cdd4406d5d07364d`,
-application revision `b57383e8c416ad248a52c5f2ac4b5c80bf81f76b`.
-
-Preparation and promotion are merged. Frozen tag `v0.1.8` identifies
-`3f1f3598007bef6ad80d424b77141b24b883ef27`; official staging passed all 15 checks
-and 924 backend tests. See the [candidate review](release-evidence/2026-12-31-official-0.1.8/README.md).
-Local image-bound source validation passed. The owner authorized the 6.21 GB
-source-intake upload and the existing source-delivery workflow for this release.
-Complete exact-installer qualification and publication using that workflow;
-source-upload simplification is deferred. The current Caddy version is retained
-with explicit owner publication risk acceptance for this exact 0.1.8 candidate.
+revision `b57383e8c416ad248a52c5f2ac4b5c80bf81f76b`. Review the baseline for the
+next release. Source-upload simplification and Caddy reassessment are deferred.
 
 ## Promote tested changes
 
@@ -223,7 +216,7 @@ hash, then the exact-installer acceptance workflow. v0.1.7 passed fresh syntheti
 application acceptance and a nonempty online-to-online upgrade from the exact
 published v0.1.6 installer, preserving original database rows, artwork and keys. The
 upgrade baseline is explicitly pinned in `online_upgrade.py`: published v0.1.7
-for the pending v0.1.8 qualification. The completed v0.1.7 qualification used
+for the completed v0.1.8 qualification. The completed v0.1.7 qualification used
 v0.1.6, and v0.1.6 used v0.1.5. Review the baseline for each subsequent release.
 Publish the GitHub release only after
 the actual installer and upgrade receipts pass, then verify public asset hashes.
@@ -240,7 +233,7 @@ endpoint using the documented external-ingress path. No local app containers,
 image rebuilds or browser/provider matrix is part of this packaging gate. For
 v0.1.3 and later, the application job also runs fresh application acceptance and
 a nonempty online-to-online upgrade from the pinned published baseline (v0.1.7
-for pending v0.1.8; historical v0.1.7 used v0.1.6, v0.1.6 used v0.1.5
+for completed v0.1.8; historical v0.1.7 used v0.1.6, v0.1.6 used v0.1.5
 and v0.1.5 used v0.1.3),
 checking database rows, artwork and keys. Review the pinned baseline before
 using this gate for another version.

@@ -1,59 +1,48 @@
 # Current project status
 
-Updated: 2026-12-31. See the [documentation index](README.md) for current guides.
+Updated: 2027-01-01. See the [documentation index](README.md) for current guides.
 
 The first-release product scope and online-only release implementation are
 integrated into `main`. Implementation and qualification of the
 [online-only release plan](superpowers/plans/2026-12-02-online-only-release.md)
 are complete.
 
-## Current release: 0.1.7
+## Current release: 0.1.8
 
-[v0.1.7](https://github.com/RogelioRomo/ratefreak/releases/tag/v0.1.7) is public and
-latest. The Linux amd64 online installer is **3,870,513 bytes**. Fresh HTTPS
-installation and a **0.1.6 → 0.1.7** online upgrade passed. All **27** published
-assets passed anonymous download and SHA-256 verification (23 canonical assets
-plus four retained source-intake parts).
+[v0.1.8](https://github.com/RogelioRomo/ratefreak/releases/tag/v0.1.8) is public and
+latest. The Linux amd64 online installer is **3,872,449 bytes**. Fresh HTTPS
+installation and a **0.1.7 → 0.1.8** upgrade passed, preserving all 36 original
+tables, original column rows, migration history, artwork and keys. All 15 official
+candidate checks and 924 backend tests passed. Source delivery and anonymous
+container image acquisition passed; all **29** public assets passed anonymous download and SHA-256 verification.
 
-Includes MusicBrainz search/contention fixes, ratings and collection improvements,
-mobile navigation and unread notifications, and official semver security updates.
-See the [release notes](releases/0.1.7.md) and
-[release evidence](release-evidence/2026-12-22-release-0.1.7/README.md).
+Includes optional Discogs discovery/import, catalog sorting and optional persistent
+login. See the [release notes](releases/0.1.8.md) and
+[release evidence](release-evidence/2026-12-31-official-0.1.8/README.md).
 
-The five v0.1.0 runtime image archives and the v0.1.1 combined offline installer
-were removed from GitHub Releases. Historical sources, notices, public
-qualification records, tags and GHCR images remain available. The original
-v0.1.1 notices and manifest are now standalone assets. Historical manifests and
-checksums still describe withdrawn runtime files; use v0.1.7 for installation.
+The owner authorized the existing source workflow for 0.1.8. Source downloads are
+separate from the small installer; smaller-upload and local-preparation redesigns
+are deferred under the [artifact policy](release-artifact-policy.md). Caddy is
+unchanged with explicit owner acceptance of the open TLS/IDNA GO-2026-7051 finding
+for this exact candidate. No production server was upgraded.
 
-## Next release: 0.1.8
-
-Preparation and promotion are merged; frozen tag `v0.1.8` passed official staging
-with all 15 checks and 924 backend tests. Local five-image source validation also
-passed. See the [candidate review](release-evidence/2026-12-31-official-0.1.8/README.md).
-
-The owner authorized the existing source-intake upload and source-delivery
-workflow to finish 0.1.8. Smaller-upload and local-preparation redesigns are
-deferred to a later release; see the [artifact policy](release-artifact-policy.md).
-The current Caddy version is retained with explicit owner risk acceptance for
-this exact 0.1.8 publication. Source delivery, exact-installer acceptance and
-publication remain pending. Published 0.1.7 remains stable; no server was deployed.
+Historical sources, notices, qualification records, tags and GHCR images retain
+their original scope. Withdrawn runtime archives remain withdrawn; use the current
+online installer for installation.
 
 ## Current instructions
 
-The official 0.1.7 candidate, complete source delivery, anonymous image acquisition,
-exact online-installer fresh/0.1.6 upgrade acceptance and public asset verification
-passed. Caddy TLS/IDNA GO-2026-7051 remains open with the owner's explicit risk
-acceptance for 0.1.7 publication. Infrastructure and broader physical mobile
-coverage retain their recorded limits. See the [release evidence](release-evidence/2026-12-22-release-0.1.7/README.md)
-and [security report](security-validation-2026-12-15.md).
+The exact 0.1.8 installer passed fresh/upgrade acceptance. Infrastructure, live
+provider/OAuth and physical mobile coverage retain their recorded limits. See the
+[release evidence](release-evidence/2026-12-31-official-0.1.8/README.md) and
+[security report](security-validation-2026-12-15.md).
 
 - Follow the [online installation and upgrade guide](self-hosting.md#online-release-downloads).
   Verify the installer and acquire the complete digest-pinned image set before
   explicitly preparing, migrating and starting the instance. Upgrades are manual.
 - Follow the [release procedure](releasing.md) for future packaging work.
-  Apply the [current artifact policy](release-artifact-policy.md): finish 0.1.8
-  through the existing authorized source-delivery and installer workflows.
+  Apply the [current artifact policy](release-artifact-policy.md): preserve the completed 0.1.8
+  source-delivery and installer evidence; defer workflow simplification.
 - Preserve frozen release identities and evidence. Historical receipts apply
   only to their recorded versions, configurations and test scope.
 - Verify each deployed instance's HTTPS/proxy trust, OAuth, sessions, durable
